@@ -12,6 +12,7 @@ import importlib.util
 import io
 from pathlib import Path
 import shutil
+import sys
 import tempfile
 import unittest
 
@@ -218,6 +219,10 @@ class HelperTests(unittest.TestCase):
 
 
 if __name__ == "__main__":
+    # 리디렉션된 영문 Windows CI에서도 한글 안내와 실패 보고를 그대로 출력한다.
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
     print("도우미 검증: 임시 자료 사본과 명시적으로 주입한 Python 버전으로 로직을 검사합니다.")
     print("실제 Windows 설치·실제 Python 3.11.9 실행·로그인·브라우저 관찰의 통과를 뜻하지 않습니다.")
     unittest.main(verbosity=2)
