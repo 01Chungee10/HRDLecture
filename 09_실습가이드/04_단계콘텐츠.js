@@ -17,9 +17,9 @@ window.HRD_GUIDE = {
   "repository": {
     "url": "https://github.com/01chungee10/HRDLecture",
     "cloneUrl": "https://github.com/01chungee10/HRDLecture.git",
-    "private": true,
+    "private": false,
     "targetVisibility": "public",
-    "publicationStatus": "awaiting-history-cleanup"
+    "publicationStatus": "public"
   },
   "steps": [
     {
@@ -33,7 +33,7 @@ window.HRD_GUIDE = {
         "회사 Enterprise 워크스페이스와 승인된 Windows 샌드박스에서 Codex를 사용한다.",
         "HRDLecture를 Clone하고 FAKE 파일 확인을 거쳐 01 요구분석으로 이동한다."
       ],
-      "context": "Windows 11 x64·설치 지원 기준은 사용자 확인을 마쳤다. 회사 환경이 바뀌면 별도로 안내한다. Windows PowerShell 5.1을 사용하며 실제 참가 PC의 설치·Enterprise SSO·로컬 Codex 권한·샌드박스·DRM/DLP·네트워크는 수업 전 사전 점검으로 확인한다. 저장소는 교육용 공개 예정이며 파일 목록이 로그인 없이 보인 뒤 Clone한다. 이 가이드는 HRD 업무를 ADDIE 순서로 연습한다. 공개 사업 맥락을 참고했으며 개인·조직·요청·출결·평가는 모두 가상이다. 실제 특강 학습자 6명·180분과 사례의 가상 리더 240명·4차시×3시간=12시간은 다른 대상이다.",
+      "context": "Windows 11 x64·설치 지원 기준은 사용자 확인을 마쳤다. 회사 환경이 바뀌면 별도로 안내한다. Windows PowerShell 5.1을 사용하며 실제 참가 PC의 설치·Enterprise SSO·로컬 Codex 권한·샌드박스·DRM/DLP·네트워크는 수업 전 사전 점검으로 확인한다. 저장소는 교육용 공개 원본이며 GitHub 초대나 로그인 없이 파일 목록을 확인하고 Clone한다. 이 가이드는 HRD 업무를 ADDIE 순서로 연습한다. 공개 사업 맥락을 참고했으며 개인·조직·요청·출결·평가는 모두 가상이다. 실제 특강 학습자 6명·180분과 사례의 가상 리더 240명·4차시×3시간=12시간은 다른 대상이다.",
       "inputs": [
         {
           "label": "Windows 환경설정 상세·문제 해결",
@@ -164,7 +164,7 @@ window.HRD_GUIDE = {
         },
         {
           "title": "9. 교육용 저장소의 공개 여부를 확인한다",
-          "body": "실행 장소: Windows PowerShell에서 브라우저를 열고 브라우저에서 확인. 원본 HRDLecture 저장소는 교육용 공개 예정이다. 이 문서가 공개 완료를 증명하지 않는다. 주소의 파일 목록이 로그인 없이 보이는지 시크릿/InPrivate 창에서도 확인한다. 아직 게시되지 않았거나 404·Repository not found가 나오면 강사의 공개 완료 안내를 기다린다. 수강생별 비공개 저장소 초대를 준비 단계로 요구하지 않는다.",
+          "body": "실행 장소: Windows PowerShell에서 브라우저를 열고 브라우저에서 확인. 원본 HRDLecture는 교육용 공개 저장소다. 수강생별 GitHub 초대·로그인·토큰 없이 파일을 조회하고 Clone할 수 있다. 주소의 파일 목록이 로그인 없이 보이는지 시크릿/InPrivate 창에서도 확인한다. 404·Repository not found 또는 연결 오류가 나오면 주소를 다시 확인하고, 사내 GitHub 접속·프록시·네트워크 정책과 실제 오류를 강사·IT에 확인한다. 저장소 접근을 해결하기 위해 비공개 초대나 개인 토큰을 요청하지 않는다.",
           "commands": [
             {
               "label": "Windows PowerShell · 저장소 주소 열기",
@@ -174,10 +174,10 @@ window.HRD_GUIDE = {
             {
               "label": "브라우저 · 직접 확인할 항목",
               "language": "text",
-              "code": "새 시크릿/InPrivate 창에서 같은 저장소 주소를 연다.\n로그인 없이 파일 목록이 보이는지 확인한다.\n00_시작하기.md와 09_실습가이드 폴더가 보이면 다음으로 이동한다.\n보이지 않으면 강사의 공개 완료 안내를 기다린다."
+              "code": "새 시크릿/InPrivate 창에서 같은 저장소 주소를 연다.\n로그인 없이 파일 목록이 보이는지 확인한다.\n00_시작하기.md와 09_실습가이드 폴더가 보이면 다음으로 이동한다.\n보이지 않으면 주소와 사내 GitHub 접속·네트워크 정책을 확인하고 실제 오류를 강사·IT에 전달한다."
             }
           ],
-          "expected": "원본 주소에서 교육자료 파일 목록이 로그인 없이 보인다. 공개 확인 전에는 Clone을 시도하거나 임의 계정·토큰으로 접근하지 않는다."
+          "expected": "공개 원본 주소에서 교육자료 파일 목록이 GitHub 로그인 없이 보인다. 파일 목록을 확인한 뒤 Clone 단계로 이동한다. 접속이 실패하면 주소와 회사 네트워크를 확인하고 실제 오류를 해결한 뒤 진행한다."
         },
         {
           "title": "10. HRDLecture를 Clone하고 개인 브랜치를 만든다",
@@ -313,7 +313,7 @@ window.HRD_GUIDE = {
           "expected": "준비 도구 확인과 FAKE 읽기·쓰기 검증을 마친 뒤 요구분석을 시작한다. 원본·예시답안을 보존하고 개인 결과는 지정된 경로에 저장한다."
         }
       ],
-      "prompt": "Windows PowerShell 5.1에서 HRDLecture 실습 준비를 도와 주세요.\n기준은 Windows 11 x64, Python 3.11.9 정확한 버전, Node.js 26.13.1 LTS,\nGit for Windows, VS Code, Codex CLI 0.166.0입니다.\n먼저 내가 완료한 단계와 실제 오류·버전 출력·현재 작업 폴더를 확인해 주세요.\n회사 PC의 관리자 승인, Enterprise 로컬 Codex 권한, SSO, 네트워크, DRM/DLP가\n확인되었는지는 추정하지 말고 미확인으로 구분해 주세요.\n다른 Python 3.11 패치를 자동 제거하거나 다운그레이드하지 마세요.\n셸 명령은 Windows PowerShell용으로 제시하고 npm.cmd와 codex.cmd를 사용하세요.\n셸에 입력할 명령과 Codex에 보낼 요청문을 구분해 주세요.\n저장소는 교육용 공개 예정이며 URL은 https://github.com/01chungee10/HRDLecture.git 입니다.\n공개 파일 목록 확인 전에는 비공개 초대나 토큰 입력을 요구하지 마세요.\n기본 작업 폴더는 사용자 폴더 아래 Github/HRDLecture이며 브랜치는 practice/my-hrd입니다.\n기존 폴더·파일·브랜치를 지우지 말고 다음 행동 하나씩, 실행 장소와 기대 결과를 설명해 주세요.\n실행 정책·TLS 검사·Windows 샌드박스·회사 정책을 해제하지 마세요.\nCodex 로그인과 상태 확인, 가상자료 읽기, 08_실습산출물/00_환경확인_FAKE.txt 쓰기를 확인한 뒤\n09_실습가이드/01_실습페이지.html을 열어 01 요구분석으로 안내해 주세요.\n기본 경로는 Python 표준라이브러리를 쓰며 venv·pip·R 설치를 선행조건으로 두지 마세요.\n실제로 확인된 성공과 아직 확인하지 못한 항목을 나누어 알려 주세요.",
+      "prompt": "Windows PowerShell 5.1에서 HRDLecture 실습 준비를 도와 주세요.\n기준은 Windows 11 x64, Python 3.11.9 정확한 버전, Node.js 26.13.1 LTS,\nGit for Windows, VS Code, Codex CLI 0.166.0입니다.\n먼저 내가 완료한 단계와 실제 오류·버전 출력·현재 작업 폴더를 확인해 주세요.\n회사 PC의 관리자 승인, Enterprise 로컬 Codex 권한, SSO, 네트워크, DRM/DLP가\n확인되었는지는 추정하지 말고 미확인으로 구분해 주세요.\n다른 Python 3.11 패치를 자동 제거하거나 다운그레이드하지 마세요.\n셸 명령은 Windows PowerShell용으로 제시하고 npm.cmd와 codex.cmd를 사용하세요.\n셸에 입력할 명령과 Codex에 보낼 요청문을 구분해 주세요.\n저장소는 교육용 공개 원본이며 URL은 https://github.com/01chungee10/HRDLecture.git 입니다.\nGitHub 초대·로그인·토큰 없이 파일 조회와 Clone을 안내해 주세요.\n404나 연결 오류가 나면 주소·회사 네트워크·실제 오류를 확인해 주세요.\n기본 작업 폴더는 사용자 폴더 아래 Github/HRDLecture이며 브랜치는 practice/my-hrd입니다.\n기존 폴더·파일·브랜치를 지우지 말고 다음 행동 하나씩, 실행 장소와 기대 결과를 설명해 주세요.\n실행 정책·TLS 검사·Windows 샌드박스·회사 정책을 해제하지 마세요.\nCodex 로그인과 상태 확인, 가상자료 읽기, 08_실습산출물/00_환경확인_FAKE.txt 쓰기를 확인한 뒤\n09_실습가이드/01_실습페이지.html을 열어 01 요구분석으로 안내해 주세요.\n기본 경로는 Python 표준라이브러리를 쓰며 venv·pip·R 설치를 선행조건으로 두지 마세요.\n실제로 확인된 성공과 아직 확인하지 못한 항목을 나누어 알려 주세요.",
       "output": {
         "path": "",
         "templatePath": "",
@@ -358,7 +358,7 @@ window.HRD_GUIDE = {
         "수업의 실제 180분은 도입 10 + 요구분석 25 + 설계 20 + 개발 35 + 휴식 10 + 운영 20 + 평가 45 + 적용 15다. 준비는 수업 전 작업이다.",
         "화면의 체크와 완료 표시는 본인의 확인 기록이다. 가이드는 명령을 대신 실행하거나 파일 존재·답안·코드를 자동 채점하지 않는다.",
         "메모와 진행상태는 이 브라우저의 로컬 저장공간에 남는다. 브라우저·파일 위치·접속주소가 바뀌면 이어지지 않을 수 있으므로 결과를 내려받아 08_실습산출물에 저장한다.",
-        "이 문서는 공개 예정 저장소의 주소를 안내한다. 파일 목록과 게시 상태는 직접 확인하며, 이 안내를 공개·Pages 배포 완료의 증거로 사용하지 않는다.",
+        "이 문서는 교육용 공개 원본 저장소의 주소를 안내한다. 수강생별 GitHub 초대 없이 파일을 조회하고 Clone한다. Pages 게시 완료 여부는 배포 결과와 실제 접속으로 별도 확인한다.",
         "평가 실습은 제공 분석결과를 읽는 경로가 기본이다. R 설치와 전체 데이터 재생성, 추가 Python 패키지 설치는 별도로 선택하는 재현 작업이다."
       ]
     },
