@@ -1,0 +1,579 @@
+(function (root) {
+  "use strict";
+
+  const STATE_VERSION = 1;
+  const LOCAL_CONFIG = Object.freeze({ mode: "local", resourceBase: "../", documentBase: null });
+  const WEB_CONFIG = Object.freeze({ mode: "web", resourceBase: "materials/", documentBase: "reading/" });
+  const own = (object, key) => Object.prototype.hasOwnProperty.call(object || {}, key);
+  const safeKey = (key) => typeof key === "string" && key !== "__proto__" && key !== "prototype" && key !== "constructor";
+  const stepsOf = (guide) => guide && Array.isArray(guide.steps) ? guide.steps : [];
+
+  function isSafeRepoPath(path) {
+    if (typeof path !== "string" || !path || path.trim() !== path) return false;
+    if (/[%\\?#:\u0000-\u001f\u007f]/.test(path) || path.startsWith("/") || path.startsWith("~")) return false;
+    return path.split("/").every((part) => part !== "" && part !== "." && part !== "..");
+  }
+
+  function encodeRepoPath(path) {
+    if (!isSafeRepoPath(path)) throw new TypeError("저장소 안의 상대 경로만 사용할 수 있습니다.");
+    return path.split("/").map((part) => encodeURIComponent(part)).join("/");
+  }
+
+  function normalizeConfig(config) {
+    const source = config && config.mode === "web" ? WEB_CONFIG : LOCAL_CONFIG;
+    return { mode: source.mode, resourceBase: source.resourceBase, documentBase: source.documentBase };
+  }
+
+  function resourceHref(path, config, purpose) {
+    const encoded = encodeRepoPath(path);
+    const settings = normalizeConfig(config);
+    if ((purpose || "read") === "read" && settings.mode === "web" && /\.md$/i.test(path)) {
+      return settings.documentBase + encoded + ".html";
+    }
+    return settings.resourceBase + encoded;
+  }
+
+  function createState(guide) {
+    return { version: STATE_VERSION, courseId: guide && guide.course ? String(guide.course.id || "") : "", currentStep: stepsOf(guide)[0] ? stepsOf(guide)[0].id : "", checks: {}, notes: {} };
+  }
+
+  function normalizeState(value, guide) {
+    const state = createState(guide);
+    if (!value || typeof value !== "object" || Array.isArray(value) || value.version !== STATE_VERSION || value.courseId !== state.courseId) return state;
+    const steps = stepsOf(guide);
+    if (steps.some((step) => step.id === value.currentStep)) state.currentStep = value.currentStep;
+    steps.forEach((step) => {
+      if (safeKey(step.id) && own(value.notes, step.id) && typeof value.notes[step.id] === "string") state.notes[step.id] = value.notes[step.id];
+      (Array.isArray(step.checks) ? step.checks : []).forEach((check) => {
+        if (safeKey(check.id) && own(value.checks, check.id) && value.checks[check.id] === true) state.checks[check.id] = true;
+      });
+    });
+    return state;
+  }
+
+  function parseState(raw, guide) {
+    try { return normalizeState(JSON.parse(raw), guide); } catch (_) { return createState(guide); }
+  }
+
+  function withStep(value, stepId, guide) {
+    const state = normalizeState(value, guide);
+    if (stepsOf(guide).some((step) => step.id === stepId)) state.currentStep = stepId;
+    return state;
+  }
+
+  function withCheck(value, checkId, checked, guide) {
+    const state = normalizeState(value, guide);
+    const known = stepsOf(guide).some((step) => (step.checks || []).some((check) => check.id === checkId));
+    if (known && safeKey(checkId)) {
+      if (checked === true) state.checks[checkId] = true;
+      else delete state.checks[checkId];
+    }
+    return state;
+  }
+
+  function withNote(value, stepId, text, guide) {
+    const state = normalizeState(value, guide);
+    if (safeKey(stepId) && typeof text === "string" && stepsOf(guide).some((step) => step.id === stepId)) state.notes[stepId] = text;
+    return state;
+  }
+
+  function getNote(state, step) {
+    if (own(state && state.notes, step.id) && typeof state.notes[step.id] === "string") return state.notes[step.id];
+    return step.output && typeof step.output.starter === "string" ? step.output.starter : "";
+  }
+
+  function summarizeProgress(value, guide) {
+    const state = normalizeState(value, guide);
+    const result = { checked: 0, total: 0, percent: 0, completedSteps: 0, totalSteps: stepsOf(guide).length, byStep: {} };
+    stepsOf(guide).forEach((step) => {
+      const checks = Array.isArray(step.checks) ? step.checks : [];
+      const checked = checks.filter((check) => state.checks[check.id] === true).length;
+      const complete = checks.length > 0 && checked === checks.length;
+      if (safeKey(step.id)) result.byStep[step.id] = { checked: checked, total: checks.length, complete: complete };
+      result.checked += checked;
+      result.total += checks.length;
+      if (complete) result.completedSteps += 1;
+    });
+    result.percent = result.total ? Math.round(result.checked / result.total * 100) : 0;
+    return result;
+  }
+
+  function stepFromHash(hash, guide) {
+    let id;
+    try { id = decodeURIComponent(String(hash || "").replace(/^#/, "")); } catch (_) { return null; }
+    const step = stepsOf(guide).find((item) => item.id === id || item.number === id);
+    return step ? step.id : null;
+  }
+
+  function exportMarkdown(value, guide) {
+    const state = normalizeState(value, guide);
+    const progress = summarizeProgress(state, guide);
+    const lines = ["# " + (guide.title || "HRD AI 실습실") + " — 전체 실습 기록", "", "- 과정: " + (guide.course && guide.course.title || ""), "- 과정 ID: " + state.courseId, "- 자기점검: " + progress.checked + " / " + progress.total + "개 확인", "- 이 기록은 학습자가 직접 작성·확인했습니다. 코드 실행이나 검증 통과를 자동으로 판정한 결과가 아닙니다.", ""];
+    stepsOf(guide).forEach((step) => {
+      lines.push("---", "", "## " + step.number + " · " + step.title, "", "### 목표", "", step.goal || "", "");
+      if (step.output && step.output.path) lines.push("- 산출물 저장 위치: `" + step.output.path + "`", "");
+      lines.push("### 나의 기록", "", getNote(state, step) || "아직 작성한 내용이 없습니다.", "", "### 자기점검", "");
+      (step.checks || []).forEach((check) => lines.push("- [" + (state.checks[check.id] === true ? "x" : " ") + "] " + check.label));
+      lines.push("");
+    });
+    return lines.join("\n");
+  }
+
+  function escapeHTML(text) {
+    return String(text == null ? "" : text).replace(/[&<>"']/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]);
+  }
+
+  root.HRDGuideLogic = Object.freeze({ isSafeRepoPath, encodeRepoPath, normalizeConfig, resourceHref, createState, normalizeState, parseState, withStep, withCheck, withNote, getNote, summarizeProgress, stepFromHash, exportMarkdown, escapeHTML });
+
+  // Classic scripts and textContent keep the local file independent of a server.
+  if (!root.document) return;
+  const document = root.document;
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot, { once: true });
+  else boot();
+
+  function boot() {
+    const byId = (id) => document.getElementById(id);
+    const guide = root.HRD_GUIDE;
+    if (!guide || !Array.isArray(guide.steps) || !guide.steps.length || !guide.course) {
+      const error = byId("loading-state");
+      if (error) error.textContent = "실습 콘텐츠를 불러오지 못했습니다. 01_실습페이지.html, 02_화면.css, 03_실습진행.js, 04_단계콘텐츠.js가 같은 폴더에 있는지 확인한 뒤 다시 열어 주세요.";
+      return;
+    }
+
+    const config = normalizeConfig(root.HRD_SITE_CONFIG);
+    const storageKey = "hrd-guide-v1:" + guide.course.id;
+    let state = createState(guide);
+    let storageAvailable = true;
+    let feedbackTimer;
+    let lastCopyTrigger = null;
+
+    const element = (tag, className, text) => {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined && text !== null) node.textContent = String(text);
+      return node;
+    };
+
+    function notify(message) {
+      const feedback = byId("feedback");
+      root.clearTimeout(feedbackTimer);
+      feedback.textContent = message;
+      feedback.hidden = false;
+      feedbackTimer = root.setTimeout(() => { feedback.hidden = true; }, 5000);
+    }
+
+    function storageFailure(message) {
+      storageAvailable = false;
+      const warning = byId("storage-warning");
+      warning.textContent = message || "이 브라우저에서 기록을 저장할 수 없습니다. 현재 화면에서는 계속 작성할 수 있지만 새로고침하거나 닫으면 사라질 수 있습니다. ‘전체 기록 내려받기’로 파일을 보관하세요.";
+      warning.hidden = false;
+      updateSaveStatus();
+    }
+
+    function updateSaveStatus() {
+      const status = byId("save-status");
+      status.replaceChildren(element("span", "status-dot"), document.createTextNode(storageAvailable ? "이 브라우저에 저장됨" : "현재 화면에서만 보관"));
+      status.firstChild.setAttribute("aria-hidden", "true");
+      const noteStatus = byId("note-save-status");
+      if (noteStatus) noteStatus.textContent = storageAvailable ? "편집 내용은 이 브라우저에 자동 저장됩니다." : "자동 저장을 사용할 수 없습니다. 파일을 내려받아 보관하세요.";
+    }
+
+    function persist() {
+      try {
+        root.localStorage.setItem(storageKey, JSON.stringify(state));
+        storageAvailable = true;
+        byId("storage-warning").hidden = true;
+        updateSaveStatus();
+      } catch (_) { storageFailure(); }
+    }
+
+    try {
+      const saved = root.localStorage.getItem(storageKey);
+      if (saved !== null) {
+        state = parseState(saved, guide);
+        try { JSON.parse(saved); } catch (_) {
+          byId("storage-warning").textContent = "저장된 기록의 형식을 읽지 못해 새 실습 기록으로 열었습니다. 내려받아 둔 기록이 있다면 내용을 복사해 복원할 수 있습니다.";
+          byId("storage-warning").hidden = false;
+        }
+      }
+    } catch (_) { storageFailure(); }
+
+    const initialHash = stepFromHash(root.location.hash, guide);
+    if (initialHash) state = withStep(state, initialHash, guide);
+    byId("site-title").textContent = guide.title || "HRD AI 실습실";
+    byId("case-heading").textContent = guide.course.title;
+    byId("case-description").textContent = guide.subtitle || "가상 사례 자료를 확인하고, 단계마다 나의 산출물을 남깁니다.";
+    byId("population-count").textContent = String(guide.course.population);
+    byId("attended-count").textContent = String(guide.course.attended);
+    byId("absent-count").textContent = String(guide.course.absent);
+    byId("step-count").textContent = guide.steps.length + "단계";
+    byId("environment-label").textContent = config.mode === "web" ? "웹 실습 가이드" : "로컬 실습 가이드";
+    try {
+      const repository = new URL(guide.repository.url);
+      if (repository.protocol === "https:" && repository.hostname === "github.com") byId("repository-link").href = repository.href;
+    } catch (_) { /* The static link remains available when optional metadata is absent. */ }
+
+    function copyButton(text, label, className) {
+      const button = element("button", className || "copy-button", label || "복사");
+      button.type = "button";
+      button.addEventListener("click", () => copyText(text, button));
+      return button;
+    }
+
+    function showManualCopy(text, trigger) {
+      const dialog = byId("manual-copy-dialog");
+      const field = byId("manual-copy-text");
+      lastCopyTrigger = trigger;
+      field.value = text;
+      if (typeof dialog.showModal === "function") {
+        if (!dialog.open) dialog.showModal();
+      } else {
+        dialog.setAttribute("open", "");
+        dialog.setAttribute("role", "dialog");
+        dialog.scrollIntoView({ block: "center" });
+      }
+      field.focus();
+      field.select();
+      field.setSelectionRange(0, text.length);
+    }
+
+    async function copyText(text, trigger) {
+      try {
+        if (!root.navigator.clipboard || typeof root.navigator.clipboard.writeText !== "function") throw new Error("clipboard unavailable");
+        await root.navigator.clipboard.writeText(text);
+        notify("복사했습니다. 사용할 곳에 붙여넣어 주세요.");
+      } catch (_) { showManualCopy(text, trigger); }
+    }
+
+    byId("close-copy-dialog").addEventListener("click", () => {
+      const dialog = byId("manual-copy-dialog");
+      if (typeof dialog.close === "function") dialog.close();
+      else dialog.removeAttribute("open");
+      if (lastCopyTrigger && lastCopyTrigger.isConnected) lastCopyTrigger.focus();
+    });
+    byId("manual-copy-dialog").addEventListener("close", () => { if (lastCopyTrigger && lastCopyTrigger.isConnected) lastCopyTrigger.focus(); });
+    byId("select-copy-text").addEventListener("click", () => { byId("manual-copy-text").focus(); byId("manual-copy-text").select(); });
+
+    function download(text, filename) {
+      try {
+        const blob = new Blob([text], { type: "text/markdown;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const anchor = element("a");
+        anchor.href = url;
+        anchor.download = filename;
+        anchor.hidden = true;
+        document.body.appendChild(anchor);
+        anchor.click();
+        anchor.remove();
+        root.setTimeout(() => URL.revokeObjectURL(url), 30000);
+        notify("파일 내려받기를 요청했습니다. 브라우저의 다운로드 목록을 확인해 주세요.");
+      } catch (_) {
+        notify("다운로드를 시작하지 못했습니다. 내용을 복사해 Markdown 파일로 저장해 주세요.");
+        showManualCopy(text, document.activeElement);
+      }
+    }
+
+    function renderNavigation() {
+      const navigation = byId("step-nav");
+      const select = byId("step-select");
+      navigation.replaceChildren();
+      select.replaceChildren();
+      guide.steps.forEach((step) => {
+        const item = element("li");
+        const link = element("a", "step-link");
+        link.href = "#" + encodeURIComponent(step.id);
+        link.dataset.stepId = step.id;
+        link.dataset.fullTitle = step.title;
+        link.append(element("span", "nav-number", step.number), element("span", "nav-title", step.title.split(" · ")[0]), element("span", "nav-state"));
+        link.lastChild.setAttribute("aria-hidden", "true");
+        link.addEventListener("click", (event) => { if (event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) { event.preventDefault(); goTo(step.id, true); } });
+        item.appendChild(link);
+        navigation.appendChild(item);
+        const option = element("option", "", step.number + " · " + step.title);
+        option.value = step.id;
+        select.appendChild(option);
+      });
+    }
+
+    function updateProgress() {
+      const progress = summarizeProgress(state, guide);
+      byId("progress-count").textContent = progress.checked + " / " + progress.total;
+      byId("overall-progress").max = Math.max(progress.total, 1);
+      byId("overall-progress").value = progress.checked;
+      byId("overall-progress").setAttribute("aria-valuetext", "자기점검 " + progress.total + "개 중 " + progress.checked + "개 직접 확인");
+      byId("progress-description").textContent = "전체 " + progress.totalSteps + "단계 중 " + progress.completedSteps + "단계의 자기점검을 모두 확인했습니다.";
+      byId("step-select").value = state.currentStep;
+      byId("step-nav").querySelectorAll(".step-link").forEach((link) => {
+        const id = link.dataset.stepId;
+        const completed = progress.byStep[id].complete;
+        if (id === state.currentStep) link.setAttribute("aria-current", "step");
+        else link.removeAttribute("aria-current");
+        link.querySelector(".nav-state").textContent = completed ? "✓" : "";
+        link.setAttribute("aria-label", link.querySelector(".nav-number").textContent + " " + link.dataset.fullTitle + (completed ? ", 자기점검 모두 확인" : ""));
+      });
+      const current = progress.byStep[state.currentStep];
+      byId("footer-progress").textContent = "이 단계 자기점검 " + current.checked + " / " + current.total;
+      const inlineCount = byId("step-check-count");
+      if (inlineCount) inlineCount.textContent = current.checked + " / " + current.total + "개 확인";
+    }
+
+    function section(title, intro, id) {
+      const container = element("section", "content-section");
+      const heading = element("div", "section-heading");
+      const text = element("h2", "", title);
+      text.id = id;
+      container.setAttribute("aria-labelledby", id);
+      heading.appendChild(text);
+      container.appendChild(heading);
+      if (intro) container.appendChild(element("p", "section-intro", intro));
+      return container;
+    }
+
+    function materialList(items) {
+      const list = element("ul", "materials-list");
+      const roles = { input: "실습자료", template: "작성양식", answer: "예시답안", reference: "참고자료" };
+      items.forEach((item) => {
+        const row = element("li", "material-row");
+        const body = element("div");
+        const title = element("div");
+        title.append(element("span", "material-role", roles[item.role] || "자료"), element("span", "material-title", item.label));
+        body.appendChild(title);
+        if (item.description) body.appendChild(element("p", "material-description", item.description));
+        body.appendChild(element("p", "file-path material-path", item.path));
+        const actions = element("div", "material-actions");
+        try {
+          const open = element("a", "", /\.md$/i.test(item.path) && config.mode === "web" ? "읽기 ↗" : "열기 ↗");
+          open.href = resourceHref(item.path, config, "read");
+          open.target = "_blank";
+          open.rel = "noopener noreferrer";
+          open.setAttribute("aria-label", item.label + " 새 탭에서 열기");
+          actions.appendChild(open);
+          if (config.mode === "web") {
+            const original = element("a", "", "자료 ↓");
+            original.href = resourceHref(item.path, config, "download");
+            original.download = item.path.split("/").pop();
+            original.setAttribute("aria-label", item.label + " 배포 자료 내려받기");
+            actions.appendChild(original);
+          }
+          const copyPath = copyButton(item.path, "경로 복사");
+          copyPath.setAttribute("aria-label", item.label + " 파일 경로 복사");
+          actions.appendChild(copyPath);
+        } catch (_) { actions.appendChild(element("span", "material-description", "자료 경로를 확인해 주세요.")); }
+        row.append(body, actions);
+        list.appendChild(row);
+      });
+      return list;
+    }
+
+    function renderMaterials(step, body) {
+      const inputs = Array.isArray(step.inputs) ? step.inputs : [];
+      if (!inputs.length) return;
+      const container = section("준비 자료", "필요한 자료를 먼저 열어 두세요. 경로는 Clone한 저장소의 최상위 폴더를 기준으로 합니다.", "materials-heading");
+      const primary = inputs.filter((item) => item.role !== "answer");
+      const answers = inputs.filter((item) => item.role === "answer");
+      container.appendChild(materialList(primary));
+      if (answers.length) {
+        const details = element("details", "answer-disclosure");
+        details.append(element("summary", "", "작성 후 비교할 예시답안 · " + answers.length + "개"), element("p", "", "먼저 나의 판단을 적고, 예시와 근거를 비교해 보세요. 예시답안은 비교용 참고자료입니다."), materialList(answers));
+        container.appendChild(details);
+      }
+      body.appendChild(container);
+    }
+
+    function renderActions(step, body) {
+      if (!Array.isArray(step.actions) || !step.actions.length) return;
+      const container = section("실습 순서", "명령이 제시된 경우 사용하는 운영체제에 맞는 내용을 복사해 직접 실행하세요.", "actions-heading");
+      const list = element("ol", "actions-list");
+      step.actions.forEach((action, index) => {
+        const item = element("li", "action-item");
+        const main = element("div", "action-main");
+        main.append(element("h3", "", action.title), element("p", "action-description", action.body));
+        (action.commands || []).forEach((command, commandIndex) => {
+          const box = element("div", "command");
+          const toolbar = element("div", "command-toolbar");
+          const label = element("span", "command-label", command.label || "실행 명령");
+          label.id = "command-label-" + index + "-" + commandIndex;
+          const copy = copyButton(command.code, "명령 복사");
+          copy.setAttribute("aria-label", action.title + " — " + (command.label || "명령") + " 복사");
+          toolbar.append(label, copy);
+          const pre = element("pre");
+          pre.tabIndex = 0;
+          pre.setAttribute("aria-labelledby", label.id);
+          pre.appendChild(element("code", "language-" + (command.language || "text"), command.code));
+          box.append(toolbar, pre);
+          main.appendChild(box);
+        });
+        if (action.expected) {
+          const expected = element("p", "expected");
+          expected.append(element("strong", "", "기대 결과"), document.createTextNode(action.expected));
+          main.appendChild(expected);
+        }
+        item.appendChild(main);
+        list.appendChild(item);
+      });
+      container.appendChild(list);
+      body.appendChild(container);
+    }
+
+    function renderPrompt(step, body) {
+      if (!step.prompt) return;
+      const container = section("AI에게 요청하기", "자료를 읽은 뒤 아래 요청을 활용하고, AI의 답변을 자료의 근거와 대조하세요.", "prompt-heading");
+      const panel = element("div", "prompt-panel");
+      panel.appendChild(element("pre", "", step.prompt));
+      const toolbar = element("div", "prompt-toolbar");
+      toolbar.append(element("p", "", "복사만 제공하며, AI 서비스로 자동 전송하지 않습니다."), copyButton(step.prompt, "프롬프트 복사", "button button-secondary"));
+      panel.appendChild(toolbar);
+      container.appendChild(panel);
+      body.appendChild(container);
+    }
+
+    function renderNotes(step, body) {
+      const output = step.output || {};
+      const hasOutput = typeof output.path === "string" && output.path !== "";
+      const container = section(hasOutput ? "나의 산출물" : "사전 준비 메모", hasOutput ? "판단과 근거를 내 말로 정리하세요. 아래 작성양식을 바로 편집할 수 있습니다." : "진행 중 확인한 내용이나 해결할 질문을 적어 두세요.", "notes-heading");
+      const label = element("label", "note-label", hasOutput ? "작성 내용 · Markdown" : "준비 메모");
+      label.htmlFor = "notes-editor";
+      const editor = element("textarea", "notes-editor");
+      editor.id = "notes-editor";
+      editor.value = getNote(state, step);
+      editor.spellcheck = false;
+      editor.placeholder = "확인한 내용과 나의 판단을 여기에 적어 주세요.";
+      editor.setAttribute("aria-describedby", "note-save-status");
+      editor.addEventListener("input", () => { state = withNote(state, step.id, editor.value, guide); persist(); });
+      container.append(label, editor);
+      const toolbar = element("div", "note-toolbar");
+      const saveInfo = element("div");
+      const status = element("p", "note-save-status");
+      status.id = "note-save-status";
+      saveInfo.appendChild(status);
+      if (hasOutput) {
+        const destination = element("p", "note-destination", "내려받은 파일을 옮길 위치");
+        destination.appendChild(element("br"));
+        destination.appendChild(element("code", "file-path", output.path));
+        saveInfo.appendChild(destination);
+      }
+      const save = element("button", "button button-secondary", hasOutput ? "내 산출물 내려받기 ↓" : "준비 메모 내려받기 ↓");
+      save.type = "button";
+      save.addEventListener("click", () => {
+        const text = getNote(state, step);
+        const filename = hasOutput && isSafeRepoPath(output.path) ? output.path.split("/").pop() : step.number + "_사전준비_메모.md";
+        download(text.endsWith("\n") ? text : text + "\n", filename);
+      });
+      toolbar.append(saveInfo, save);
+      container.appendChild(toolbar);
+      const help = element("details", "note-help");
+      help.append(element("summary", "", "저장 위치와 작성양식 안내"), element("p", "", "브라우저 자동 저장은 저장소 파일을 수정하지 않습니다. 내려받기를 누른 뒤 다운로드 폴더에서 파일을 찾아 안내된 위치로 옮겨 주세요. 같은 이름의 파일이 이미 있으면 기존 내용을 먼저 확인하세요."));
+      if (output.starter) {
+        const starter = element("button", "button button-secondary", "빈 작성양식 내려받기 ↓");
+        starter.type = "button";
+        starter.addEventListener("click", () => { const filename = hasOutput && isSafeRepoPath(output.path) ? output.path.split("/").pop() : step.number + "_작성양식.md"; download(output.starter, filename); });
+        help.appendChild(starter);
+      }
+      container.appendChild(help);
+      body.appendChild(container);
+    }
+
+    function renderChecks(step, body) {
+      const checks = Array.isArray(step.checks) ? step.checks : [];
+      if (!checks.length) return;
+      const container = section("완료 전 자기점검", "실제로 수행한 항목을 직접 체크하세요. 이 화면은 명령을 실행하거나 결과의 정답 여부를 자동 판정하지 않습니다.", "checks-heading");
+      const count = element("span", "section-count");
+      count.id = "step-check-count";
+      container.firstChild.appendChild(count);
+      const list = element("ul", "checks-list");
+      checks.forEach((check) => {
+        const item = element("li", "check-item");
+        const label = element("label");
+        const input = element("input");
+        input.type = "checkbox";
+        input.checked = state.checks[check.id] === true;
+        input.dataset.checkId = check.id;
+        input.addEventListener("change", () => { state = withCheck(state, check.id, input.checked, guide); persist(); updateProgress(); });
+        label.append(input, element("span", "", check.label));
+        item.appendChild(label);
+        list.appendChild(item);
+      });
+      container.appendChild(list);
+      body.appendChild(container);
+    }
+
+    function renderStep(focus) {
+      const index = guide.steps.findIndex((step) => step.id === state.currentStep);
+      const step = guide.steps[index];
+      document.title = step.number + " " + step.title + " · " + guide.title;
+      byId("step-number").textContent = "STEP " + step.number;
+      byId("step-duration").textContent = step.duration || "";
+      byId("step-duration").hidden = !step.duration;
+      byId("current-position").textContent = "현재 " + (index + 1) + " / " + guide.steps.length + "단계";
+      byId("step-title").textContent = step.title;
+      byId("step-goal").textContent = step.goal;
+      byId("step-context").textContent = step.context;
+      const outcome = byId("step-outcome");
+      outcome.replaceChildren();
+      if (step.output && step.output.path) {
+        outcome.appendChild(element("span", "outcome-label", "이번 단계에서 남길 파일"));
+        const row = element("div", "output-path-row");
+        row.append(element("code", "file-path", step.output.path), copyButton(step.output.path, "경로 복사"));
+        outcome.appendChild(row);
+      } else if (index === 0 && guide.repository && guide.repository.private) {
+        outcome.append(element("span", "outcome-label", "Clone 전에 접근 권한을 확인하세요"), element("p", "", "실습 저장소는 비공개입니다. 초대받은 GitHub 계정으로 접근해야 합니다. ‘Repository not found’가 나오면 저장소 주소와 초대 수락 여부를 확인하고 강사에게 접근 권한을 요청하세요. 토큰이나 비밀번호를 이 화면에 입력하지 마세요."));
+      }
+      const body = byId("step-body");
+      body.replaceChildren();
+      renderMaterials(step, body);
+      renderActions(step, body);
+      renderPrompt(step, body);
+      renderNotes(step, body);
+      renderChecks(step, body);
+      if (Array.isArray(step.notes) && step.notes.length) {
+        const notes = section("기억할 점", "", "reminders-heading");
+        const list = element("ul", "notes-list");
+        step.notes.forEach((note) => list.appendChild(element("li", "", note)));
+        notes.appendChild(list);
+        body.appendChild(notes);
+      }
+      byId("previous-step").disabled = index === 0;
+      byId("previous-step").setAttribute("aria-label", index > 0 ? "이전 단계: " + guide.steps[index - 1].title : "이전 단계 없음");
+      byId("next-step").textContent = index === guide.steps.length - 1 ? "전체 기록 내려받기 ↓" : "다음 단계 →";
+      byId("next-step").setAttribute("aria-label", index === guide.steps.length - 1 ? "전체 실습 기록 Markdown 내려받기" : "다음 단계: " + guide.steps[index + 1].title);
+      byId("loading-state").hidden = true;
+      byId("step-content").hidden = false;
+      updateProgress();
+      updateSaveStatus();
+      if (focus) { byId("step-title").focus({ preventScroll: true }); byId("main-content").scrollIntoView({ block: "start", behavior: "auto" }); }
+    }
+
+    function goTo(stepId, focus) {
+      if (!guide.steps.some((step) => step.id === stepId)) return;
+      const changed = state.currentStep !== stepId;
+      state = withStep(state, stepId, guide);
+      persist();
+      const hash = "#" + encodeURIComponent(stepId);
+      if (root.location.hash !== hash) {
+        try { root.history.pushState(null, "", hash); } catch (_) { root.location.hash = hash; }
+      }
+      if (changed || focus) renderStep(focus);
+    }
+
+    function exportAll() { download(exportMarkdown(state, guide), "HRD_AI_전체실습기록.md"); }
+    byId("export-all").addEventListener("click", exportAll);
+    byId("step-select").addEventListener("change", (event) => goTo(event.target.value, true));
+    byId("previous-step").addEventListener("click", () => { const index = guide.steps.findIndex((step) => step.id === state.currentStep); if (index > 0) goTo(guide.steps[index - 1].id, true); });
+    byId("next-step").addEventListener("click", () => { const index = guide.steps.findIndex((step) => step.id === state.currentStep); if (index < guide.steps.length - 1) goTo(guide.steps[index + 1].id, true); else exportAll(); });
+    byId("reset-progress").addEventListener("click", () => {
+      if (!root.confirm("이 브라우저에 저장된 모든 단계의 메모와 자기점검 기록을 지울까요? 필요한 기록은 먼저 ‘전체 기록 내려받기’로 보관하세요. 내려받은 파일은 삭제되지 않습니다.")) return;
+      state = createState(guide);
+      persist();
+      try { root.history.replaceState(null, "", "#" + encodeURIComponent(state.currentStep)); } catch (_) { root.location.hash = "#" + encodeURIComponent(state.currentStep); }
+      renderStep(true);
+      notify("브라우저의 실습 기록을 초기화했습니다.");
+    });
+    root.addEventListener("hashchange", () => {
+      const stepId = stepFromHash(root.location.hash, guide);
+      if (stepId && stepId !== state.currentStep) { state = withStep(state, stepId, guide); persist(); renderStep(true); }
+    });
+    renderNavigation();
+    renderStep(false);
+    try { root.history.replaceState(null, "", "#" + encodeURIComponent(state.currentStep)); } catch (_) { /* file:// can restrict History API; the saved current step still works. */ }
+  }
+})(typeof window !== "undefined" ? window : globalThis);

@@ -1,0 +1,312 @@
+#!/usr/bin/env python3
+"""명시한 교육자료만 GitHub Pages 묶음으로 만든다. Python 3.9+ 표준 라이브러리.
+
+python3 07_제작관리/12_Pages_빌드.py [--output-dir _site] [--source-revision SHA]
+원본 파일을 수정하지 않는다. 기존 출력은 이 빌더의 manifest와 해시가 모두
+일치하는 경우에만 교체한다. 수강생의 수정 파일과 제작관리 자료는 포함하지 않는다.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import html
+import json
+import os
+from pathlib import Path, PurePosixPath
+import posixpath
+import re
+import shutil
+import subprocess
+import tempfile
+from urllib.parse import quote, unquote, urlsplit
+
+
+ROOT = Path(__file__).resolve().parents[1]
+GUIDE = "09_실습가이드"
+COURSE_ID = "SYN_COURSE_AI_LEADER_2026_01"
+MANIFEST = "00_build-manifest.json"
+PUBLIC_DIRS = {"01_요구분석", "02_설계", "03_개발", "04_운영", "05_평가", "06_공통자료"}
+KINDS = {"markdown", "csv", "html", "javascript", "code", "json"}
+ASSETS = {
+    "index.html": f"{GUIDE}/01_실습페이지.html",
+    "02_화면.css": f"{GUIDE}/02_화면.css",
+    "03_실습진행.js": f"{GUIDE}/03_실습진행.js",
+    "04_단계콘텐츠.js": f"{GUIDE}/04_단계콘텐츠.js",
+}
+SITE_CONFIG = {"mode": "web", "resourceBase": "materials/", "documentBase": "reading/"}
+MARKER = "<!-- HRD_SITE_CONFIG -->"
+LINK = re.compile(r"(?<!!)\[([^\]\n]+)\]\(([^)\n]+)\)")
+NOTICE = "> 학습용 공개 사본 · 리더·조직·출결·평가·의견은 모두 가상 데이터입니다.\n\n"
+
+
+def digest(value):
+    return hashlib.sha256(value).hexdigest()
+
+
+def safe_path(relative):
+    if not isinstance(relative, str) or not relative or any(c in relative for c in "\\\x00\r\n?#:%"):
+        raise ValueError(f"잘못된 상대 경로: {relative!r}")
+    path = PurePosixPath(relative)
+    if path.is_absolute() or any(part in ("", ".", "..") or part.startswith(".") for part in relative.split("/")):
+        raise ValueError(f"허용되지 않는 경로: {relative}")
+    candidate = ROOT / relative
+    if not candidate.resolve().is_relative_to(ROOT) or not candidate.is_file():
+        raise ValueError(f"저장소 안의 일반 파일이 아닙니다: {relative}")
+    for parent in (candidate, *candidate.parents):
+        if parent == ROOT:
+            break
+        if parent.is_symlink():
+            raise ValueError(f"심볼릭 링크는 공개할 수 없습니다: {relative}")
+    return candidate
+
+
+def load_allowlist():
+    data = json.loads((ROOT / GUIDE / "06_공개자료_목록.json").read_text(encoding="utf-8"))
+    if data.get("version") != 1 or not isinstance(data.get("files"), list) or not data["files"]:
+        raise ValueError("공개 자료 목록 형식이 올바르지 않습니다.")
+    paths = []
+    for item in data["files"]:
+        relative = item.get("path")
+        safe_path(relative)
+        if PurePosixPath(relative).parts[0] not in PUBLIC_DIRS or item.get("kind") not in KINDS:
+            raise ValueError(f"01~06 교육자료 이외의 공개 항목: {relative}")
+        paths.append(relative)
+    if len(paths) != len(set(paths)):
+        raise ValueError("공개 자료 목록에 중복이 있습니다.")
+    return set(paths)
+
+
+def link_target(origin, value, allowed):
+    parsed = urlsplit(html.unescape(value))
+    if parsed.scheme or parsed.netloc:
+        return ("external", value) if parsed.scheme in ("https", "http") and parsed.netloc else None
+    if parsed.path.startswith("/") or "\\" in parsed.path:
+        return None
+    target = posixpath.normpath(posixpath.join(posixpath.dirname(origin), unquote(parsed.path))) if parsed.path else origin
+    if target not in allowed:
+        return None
+    return ("internal", target)
+
+
+def public_text(text, origin, allowed):
+    text = text.replace("SYN_REDACTED_01 매니저", "교육 의뢰 담당자").replace("SYN_REDACTED_02", "강사")
+    text = re.sub(r"^\*\*실제 특강:\*\*[^\n]*", "**실습 운영:** 단계별 안내에 따라 가상 교육과정을 분석하고 각자의 판단을 기록한다.", text, flags=re.M)
+
+    def public_link(match):
+        label, href = match.groups()
+        return match.group(0) if link_target(origin, href, allowed) else label + " (제작자용 참고자료)"
+
+    text = LINK.sub(public_link, text)
+    for private_marker in ("SYN_REDACTED_01", "SYN_REDACTED_02", "SYN_REDACTED_03", "SYN_REDACTED_04", "SYN_REDACTED_05", "SYN_REDACTED_06", "SYN_REDACTED_07"):
+        if private_marker in text:
+            raise ValueError(f"공개 사본에 실명/연락처가 남아 있습니다: {origin}: {private_marker}")
+    return NOTICE + text
+
+
+def url_path(value):
+    return "/".join(quote(part, safe="") for part in value.split("/"))
+
+
+def inline(text, origin, destination, allowed):
+    protected = []
+
+    def hold(value):
+        protected.append(value)
+        return f"\x02{len(protected)-1}\x03"
+
+    text = re.sub(r"`([^`]+)`", lambda m: hold("<code>" + html.escape(m.group(1)) + "</code>"), text)
+
+    def anchor(match):
+        label, href = match.groups()
+        target = link_target(origin, href, allowed)
+        if not target:
+            return html.escape(label)
+        if target[0] == "external":
+            url = target[1]
+            extra = ' rel="noopener noreferrer"'
+        else:
+            source = target[1]
+            artifact = ("reading/" + source + ".html") if source.endswith(".md") else ("materials/" + source)
+            url = url_path(posixpath.relpath(artifact, posixpath.dirname(destination)))
+            extra = ""
+        return hold('<a href="' + html.escape(url, quote=True) + '"' + extra + ">" + html.escape(label) + "</a>")
+
+    text = LINK.sub(anchor, text)
+    text = html.escape(text)
+    text = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", text)
+    text = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<em>\1</em>", text)
+    for i in reversed(range(len(protected))):
+        text = text.replace(f"\x02{i}\x03", protected[i])
+    return text
+
+
+def render_markdown(text, origin, allowed):
+    destination = "reading/" + origin + ".html"
+    fmt = lambda value: inline(value, origin, destination, allowed)
+    lines = text.splitlines()
+    output = []
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        if not line.strip():
+            i += 1
+            continue
+        if line.startswith("```"):
+            code = []
+            i += 1
+            while i < len(lines) and not lines[i].startswith("```"):
+                code.append(lines[i])
+                i += 1
+            output.append("<pre><code>" + html.escape("\n".join(code)) + "</code></pre>")
+            i += 1
+            continue
+        heading = re.match(r"^(#{1,6})\s+(.*)", line)
+        if heading:
+            level = len(heading.group(1))
+            output.append(f"<h{level}>" + fmt(heading.group(2)) + f"</h{level}>")
+            i += 1
+            continue
+        if re.match(r"^\s*[-*_]{3,}\s*$", line):
+            output.append("<hr>")
+            i += 1
+            continue
+        if i+1 < len(lines) and "|" in line and re.match(r"^\s*\|?\s*:?-{3,}", lines[i+1]):
+            cells = lambda value: [cell.strip() for cell in value.strip().strip("|").split("|")]
+            output.append('<div class="table-wrap"><table><thead><tr>' + "".join("<th>" + fmt(c) + "</th>" for c in cells(line)) + "</tr></thead><tbody>")
+            i += 2
+            while i < len(lines) and "|" in lines[i] and lines[i].strip():
+                output.append("<tr>" + "".join("<td>" + fmt(c) + "</td>" for c in cells(lines[i])) + "</tr>")
+                i += 1
+            output.append("</tbody></table></div>")
+            continue
+        item = re.match(r"^\s*(?:[-*]|\d+[.)])\s+(.*)", line)
+        if item:
+            tag = "ol" if re.match(r"^\s*\d", line) else "ul"
+            output.append("<" + tag + ">")
+            while i < len(lines):
+                match = re.match(r"^\s*(?:[-*]|\d+[.)])\s+(.*)", lines[i])
+                if not match:
+                    break
+                value = match.group(1)
+                value = re.sub(r"^\[ \]\s*", "□ ", value)
+                value = re.sub(r"^\[[xX]\]\s*", "☑ ", value)
+                output.append("<li>" + fmt(value) + "</li>")
+                i += 1
+            output.append("</" + tag + ">")
+            continue
+        if line.startswith(">"):
+            output.append("<blockquote><p>" + fmt(line.lstrip("> ")) + "</p></blockquote>")
+            i += 1
+            continue
+        paragraph = [line]
+        i += 1
+        while i < len(lines) and lines[i].strip() and not re.match(r"^(#{1,6}\s|```|>|\s*[-*]\s|\s*\d+[.)]\s)", lines[i]):
+            paragraph.append(lines[i])
+            i += 1
+        output.append("<p>" + fmt(" ".join(paragraph)) + "</p>")
+    title_match = re.search(r"^#\s+(.*)", text, re.M)
+    title = title_match.group(1) if title_match else Path(origin).stem
+    back = url_path(posixpath.relpath("index.html", posixpath.dirname(destination)))
+    raw = url_path(posixpath.relpath("materials/" + origin, posixpath.dirname(destination)))
+    body = "\n".join(output)
+    return f'''<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{html.escape(title)} · HRD AI 실습실</title>
+<style>
+:root{{color-scheme:light;font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#163246;background:#f5f8fa}}body{{margin:0;font-size:17px;line-height:1.8}}main{{max-width:900px;margin:32px auto;padding:30px 36px;background:white;border:1px solid #d9e4e8;border-radius:12px}}nav{{display:flex;flex-wrap:wrap;gap:18px;padding-bottom:20px;border-bottom:1px solid #d9e4e8;font-size:15px}}a{{color:#076b70;text-underline-offset:4px}}h1{{font-size:30px;line-height:1.4}}h2{{font-size:24px;margin-top:42px}}h3{{font-size:20px;margin-top:30px}}code{{font-size:.88em;background:#eef3f5;border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}}pre{{background:#102a3b;color:#edf7f8;padding:18px;overflow:auto;border-radius:8px;line-height:1.6}}pre code{{background:none;padding:0;color:inherit;white-space:pre;overflow-wrap:normal}}blockquote{{margin:20px 0;padding:4px 18px;border-left:3px solid #198183;background:#eef8f7;font-size:15px}}.table-wrap{{overflow:auto;margin:20px 0}}table{{border-collapse:collapse;width:100%;font-size:15px}}th,td{{border:1px solid #d9e4e8;padding:10px 12px;text-align:left;vertical-align:top}}th{{background:#eef5f6}}li{{margin:7px 0}}footer{{margin-top:40px;padding-top:20px;border-top:1px solid #d9e4e8;font-size:14px}}@media(max-width:650px){{main{{margin:0;padding:22px 18px;border:0;border-radius:0}}h1{{font-size:26px}}}}
+</style></head><body><main><nav aria-label="자료 이동"><a href="{back}">실습 안내로 돌아가기</a><a href="{raw}" download>Markdown 내려받기</a></nav>
+{body}
+<footer>가상 사례의 학습용 자료입니다. 결과를 실제 조직의 교육효과로 해석하지 않습니다.</footer></main></body></html>'''
+
+
+def revision():
+    result = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True)
+    return result.stdout.strip() if result.returncode == 0 else "unknown"
+
+
+def verify_replaceable(directory):
+    if not directory.exists():
+        return
+    if directory.is_symlink() or not directory.is_dir():
+        raise ValueError("출력은 심볼릭 링크가 아닌 폴더여야 합니다.")
+    if not any(directory.iterdir()):
+        return
+    manifest_path = directory / MANIFEST
+    if not manifest_path.is_file():
+        raise ValueError("기존 출력에 빌드 manifest가 없어 덮어쓰지 않았습니다. 빈 출력 폴더를 지정하세요.")
+    data = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if data.get("course_id") != COURSE_ID or data.get("version") != 1:
+        raise ValueError("다른 프로젝트의 출력 폴더를 덮어쓸 수 없습니다.")
+    actual = {file.relative_to(directory).as_posix(): digest(file.read_bytes()) for file in directory.rglob("*") if file.is_file()}
+    expected = {item["path"]: item["sha256"] for item in data["files"]}
+    actual.pop(MANIFEST, None)
+    if any(file.is_symlink() for file in directory.rglob("*")) or actual != expected:
+        raise ValueError("기존 출력의 파일이 수정/추가되어 보존했습니다. 새 출력 폴더를 지정하세요.")
+
+
+def build(output, source_revision):
+    allowed = load_allowlist()
+    output = output.absolute()
+    resolved = output.resolve()
+    if resolved == ROOT or ROOT.is_relative_to(resolved) or (resolved.is_relative_to(ROOT) and resolved != ROOT / "_site"):
+        raise ValueError("저장소 내부 출력은 _site만 허용합니다. 원본 폴더를 지정하지 마세요.")
+    verify_replaceable(output)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="hrd-pages-build-", dir=output.parent) as temporary:
+        stage = Path(temporary) / "site"
+        stage.mkdir()
+        records = []
+
+        def emit(relative, content, source=None, transforms=None):
+            target = stage / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            value = content.encode("utf-8") if isinstance(content, str) else content
+            target.write_bytes(value)
+            records.append({"path": relative, "sha256": digest(value), "source": source,
+                            "source_sha256": digest(safe_path(source).read_bytes()) if source else None,
+                            "transforms": transforms or []})
+
+        for destination, source in ASSETS.items():
+            value = safe_path(source).read_bytes()
+            transforms = []
+            if destination == "index.html":
+                text = value.decode("utf-8")
+                if text.count(MARKER) != 1:
+                    raise ValueError("소스 HTML의 Pages 설정 marker는 정확히 하나여야 합니다.")
+                value = text.replace(MARKER, "<script>window.HRD_SITE_CONFIG=" + json.dumps(SITE_CONFIG, ensure_ascii=False, separators=(",", ":")) + ";</script>")
+                transforms = ["site_config"]
+            emit(destination, value, source, transforms)
+        emit(".nojekyll", b"", transforms=["generated"])
+        for source in sorted(allowed):
+            original = safe_path(source).read_bytes()
+            if source.endswith(".md"):
+                text = public_text(original.decode("utf-8-sig"), source, allowed)
+                emit("materials/" + source, text, source, ["public_text"])
+                emit("reading/" + source + ".html", render_markdown(text, source, allowed), source, ["public_text", "markdown_render"])
+            else:
+                emit("materials/" + source, original, source)
+        manifest = {"version": 1, "course_id": COURSE_ID, "source_revision": source_revision,
+                    "files": sorted(records, key=lambda item: item["path"])}
+        (stage / MANIFEST).write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        verify_replaceable(output)
+        if output.exists():
+            # Only a byte-verified, generated directory is replaced; source is never deleted.
+            shutil.rmtree(output)
+        os.replace(stage, output)
+    return {"result": "PASS", "output": str(output), "public_source_files": len(allowed),
+            "artifact_files": len(records)+1, "source_revision": source_revision}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--output-dir", type=Path, default=ROOT / "_site")
+    parser.add_argument("--source-revision", default=None)
+    args = parser.parse_args()
+    try:
+        print(json.dumps(build(args.output_dir, args.source_revision or revision()), ensure_ascii=False))
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        parser.exit(1, "FAIL " + str(error) + "\n")
+
+
+if __name__ == "__main__":
+    main()

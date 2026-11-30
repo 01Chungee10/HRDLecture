@@ -6,3 +6,6 @@ node_modules/
 __pycache__/
 data/private/
 private/
+_site/
+_learner/
+*.pyc

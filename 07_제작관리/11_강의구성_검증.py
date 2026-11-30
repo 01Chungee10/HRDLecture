@@ -17,7 +17,8 @@ def read(rel):
 
 
 def main():
-    paths = [p for p in ROOT.rglob('*') if not any(x.startswith('.') or x in ('__pycache__', 'node_modules') for x in p.relative_to(ROOT).parts)]
+    # Generated publish/export folders are separate artifacts, not numbered source lessons.
+    paths = [p for p in ROOT.rglob('*') if not any(x.startswith('.') or x in ('__pycache__', 'node_modules', '_site', '_learner') for x in p.relative_to(ROOT).parts)]
     for p in paths:
         assert re.match(r'^\d{2}_.+', p.name), 'Numbered path required: ' + str(p)
     docs = [p for p in paths if p.suffix == '.md']

@@ -1,0 +1,59 @@
+name: 01 Pages build and publish
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Pages 사용 조건과 Settings > Pages > GitHub Actions 설정을 확인한 후 게시"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - name: Checkout course repository
+        uses: actions/checkout@v6
+      - name: Build selected learning materials
+        run: python3 07_제작관리/12_Pages_빌드.py --source-revision "$GITHUB_SHA"
+      - name: Verify published files and links
+        run: python3 07_제작관리/13_Pages_검증.py --site-dir _site
+      - name: Verify step guide behavior
+        run: node 09_실습가이드/07_가이드기능_검증.mjs --site-dir _site
+      - name: Configure Pages
+        if: github.event_name == 'workflow_dispatch' && inputs.publish
+        uses: actions/configure-pages@v5
+      - name: Upload only the generated public site
+        if: github.event_name == 'workflow_dispatch' && inputs.publish
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish verified learning site
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,250 @@
+{
+  "version": 1,
+  "purpose": "검토한 가상 교육자료만 공개한다. 제작관리·의뢰교류·개인 산출물·교수자 정답자료는 제외한다.",
+  "files": [
+    {
+      "path": "01_요구분석/00_진행안내.md",
+      "kind": "markdown"
+    },
+    {
+      "path": "01_요구분석/01_사업과조직_배경.md",
+      "kind": "markdown"
+    },
+    {
+      "path": "01_요구분석/02_전체리더_사전명부.csv",
+      "kind": "csv"
+    },
+    {
+      "path": "01_요구분석/03_교육요구_요청.csv",
+      "kind": "csv"
+    },
+    {
+      "path": "01_요구분석/04_요구분석_실습.md",
+      "kind": "markdown"
+    },
+    {
+      "path": "01_요구분석/05_요구분석_작성양식.md",
+      "kind": "markdown"
+    },
+    {
+      "path": "01_요구분석/06_요구분석_예시답안.md",
+      "kind": "markdown"
+    },
+    {
+      "path": "02_설계/00_진행안내.md",
+      "kind": "markdown"
+    },
+    {
+      "path": "02_설계/01_교육과정_설계서.md",
+      "kind": "markdown"
+    },
+    {
+      "path": "02_설계/02_목표활동평가_정렬표.md",
+      "kind": "markdown"
+    },
+    {
+      "path": "02_설계/03_다면평가_문항.csv",
+      "kind": "csv"
+    },
+    {
+      "path": "02_설계/04_측정시점_계획.csv",
+      "kind": "csv"
+    },
+    {
+      "path": "02_설계/05_과정설계_실습.md",
+      "kind": "markdown"
+    },
+    {
+      "path": "02_설계/06_한장기획안_작성양식.md",
+      "kind": "markdown"
+    },
+    {
+      "path": "02_설계/07_한장기획안_예시답안.md",
+      "kind": "markdown"
+    },
+    {
+      "path": "02_설계/08_참석과수료_판정기준.md",
+      "kind": "markdown"
+    },
+    {
+      "path": "03_개발/00_진행안내.md",
+      "kind": "markdown"
+    },
+    {
+      "path": "03_개발/01_운영웹_요구명세.md",
+      "kind": "markdown"
+    },
+    {
+      "path": "03_개발/02_기본화면.html",
+      "kind": "html"
+    },
+    {
+      "path": "03_개발/03_기능추가_실습.md",
+      "kind": "markdown"
+    },
+    {
+      "path": "03_개발/04_완성화면.html",
+      "kind": "html"
+    },
+    {
+      "path": "03_개발/05_기능확인_체크리스트.md",
+      "kind": "markdown"
+    },
+    {
+      "path": "03_개발/06_실습화면_데이터.js",
+      "kind": "javascript"
+    },
+    {
+      "path": "03_개발/07_기능검증.mjs",
+      "kind": "code"
+    },
+    {
+      "path": "04_운영/00_진행안내.md",
+      "kind": "markdown"
+    },
+    {
+      "path": "04_운영/01_전체리더_참석현황.csv",
+      "kind": "csv"
+    },
+    {
+      "path": "04_운영/02_교육참석자_명부.csv",
+      "kind": "csv"
+    },
+    {
+      "path": "04_운영/03_교육불참자_명부.csv",
+      "kind": "csv"
+    },
+    {
+      "path": "04_운영/04_출결수료_기록.csv",
+      "kind": "csv"
+    },
+    {
+      "path": "04_운영/05_차시별출결_기록.csv",
+      "kind": "csv"
+    },
+    {
+      "path": "04_운영/06_안내와공지_문안.md",
+      "kind": "markdown"
+    },
+    {
+      "path": "04_운영/07_운영_실습.md",
+      "kind": "markdown"
+    },
+    {
+      "path": "04_운영/08_운영일지_예시답안.md",
+      "kind": "markdown"
+    },
+    {
+      "path": "04_운영/09_질문과과제_운영기록.csv",
+      "kind": "csv"
+    },
+    {
+      "path": "04_운영/10_운영점검표.md",
+      "kind": "markdown"
+    },
+    {
+      "path": "05_평가/00_진행안내.md",
+      "kind": "markdown"
+    },
+    {
+      "path": "05_평가/01_평가설계_명세.md",
+      "kind": "markdown"
+    },
+    {
+      "path": "05_평가/02_평가_실습.md",
+      "kind": "markdown"
+    },
+    {
+      "path": "05_평가/03_PSM_DID_분석.R",
+      "kind": "code"
+    },
+    {
+      "path": "05_평가/04_결과보고_작성양식.md",
+      "kind": "markdown"
+    },
+    {
+      "path": "05_평가/05_원자료/00_다면평가_원자료.csv",
+      "kind": "csv"
+    },
+    {
+      "path": "05_평가/05_원자료/01_주관식의견.csv",
+      "kind": "csv"
+    },
+    {
+      "path": "05_평가/05_원자료/02_리더시점_패널.csv",
+      "kind": "csv"
+    },
+    {
+      "path": "05_평가/06_분석결과/00_결과요약.md",
+      "kind": "markdown"
+    },
+    {
+      "path": "05_평가/06_분석결과/01_매칭쌍.csv",
+      "kind": "csv"
+    },
+    {
+      "path": "05_평가/06_분석결과/02_성향점수.csv",
+      "kind": "csv"
+    },
+    {
+      "path": "05_평가/06_분석결과/03_공변량균형.csv",
+      "kind": "csv"
+    },
+    {
+      "path": "05_평가/06_분석결과/04_매칭후패널.csv",
+      "kind": "csv"
+    },
+    {
+      "path": "05_평가/06_분석결과/05_DID결과.csv",
+      "kind": "csv"
+    },
+    {
+      "path": "05_평가/06_분석결과/06_시점별요약.csv",
+      "kind": "csv"
+    },
+    {
+      "path": "05_평가/06_분석결과/07_결측탈락.csv",
+      "kind": "csv"
+    },
+    {
+      "path": "05_평가/06_분석결과/08_매칭요약.csv",
+      "kind": "csv"
+    },
+    {
+      "path": "05_평가/06_분석결과/09_최종표본균형.csv",
+      "kind": "csv"
+    },
+    {
+      "path": "05_평가/06_분석결과/10_참석불참_기술통계.csv",
+      "kind": "csv"
+    },
+    {
+      "path": "05_평가/06_분석결과/11_주관식_코딩예시.csv",
+      "kind": "csv"
+    },
+    {
+      "path": "05_평가/06_분석결과/12_한장결과보고_예시답안.md",
+      "kind": "markdown"
+    },
+    {
+      "path": "06_공통자료/00_가상데이터_설명.md",
+      "kind": "markdown"
+    },
+    {
+      "path": "06_공통자료/01_변수사전.csv",
+      "kind": "csv"
+    },
+    {
+      "path": "06_공통자료/02_가상조직.csv",
+      "kind": "csv"
+    },
+    {
+      "path": "06_공통자료/03_사업맥락.csv",
+      "kind": "csv"
+    },
+    {
+      "path": "06_공통자료/05_가상교육과정.csv",
+      "kind": "csv"
+    }
+  ]
+}

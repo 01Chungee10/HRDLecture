@@ -1,0 +1,316 @@
+#!/usr/bin/env python3
+"""공개 Pages 묶음의 범위·출처·파일 연결을 독립적으로 확인한다.
+
+이미 만든 묶음: python3 07_제작관리/13_Pages_검증.py --site-dir _site
+동일 입력 두 번 빌드: python3 07_제작관리/13_Pages_검증.py --build
+
+Python 표준 라이브러리만 사용한다. 실제 배포·브라우저 클릭·통계 재분석은
+실행하지 않는다. --build는 임시 폴더에만 쓰고 원본 파일 해시도 대조한다.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+from html.parser import HTMLParser
+import json
+import os
+from pathlib import Path, PurePosixPath
+import re
+import subprocess
+import sys
+import tempfile
+from urllib.parse import unquote, urlsplit
+
+
+COURSE_ID = "SYN_COURSE_AI_LEADER_2026_01"
+GUIDE_DIR = "09_실습가이드"
+ALLOWLIST = f"{GUIDE_DIR}/06_공개자료_목록.json"
+BUILDER = "07_제작관리/12_Pages_빌드.py"
+MANIFEST = "00_build-manifest.json"
+PUBLIC_DIRS = {
+    "01_요구분석", "02_설계", "03_개발", "04_운영", "05_평가", "06_공통자료"
+}
+ASSETS = {
+    "index.html": f"{GUIDE_DIR}/01_실습페이지.html",
+    "02_화면.css": f"{GUIDE_DIR}/02_화면.css",
+    "03_실습진행.js": f"{GUIDE_DIR}/03_실습진행.js",
+    "04_단계콘텐츠.js": f"{GUIDE_DIR}/04_단계콘텐츠.js",
+}
+KINDS = {"markdown", "csv", "html", "javascript", "code", "json"}
+STEP_ROUTES = {"setup", "analysis", "design", "development", "operations", "evaluation", "finish"}
+SKIP_SOURCE_DIRS = {".git", ".dual-brain", "__pycache__", "node_modules", "_site", "_learner"}
+
+
+class ValidationError(Exception):
+    pass
+
+
+def require(condition, message):
+    if not condition:
+        raise ValidationError(message)
+
+
+def sha256(file):
+    return hashlib.sha256(file.read_bytes()).hexdigest()
+
+
+def read_json(file):
+    try:
+        return json.loads(file.read_text(encoding="utf-8-sig"))
+    except (OSError, ValueError) as error:
+        raise ValidationError(f"JSON을 읽을 수 없습니다: {file}: {error}") from error
+
+
+def safe_relative(value):
+    """URL이 아닌 저장소 내부의 정규화된 파일 이름만 허용한다."""
+    if not isinstance(value, str) or not value or "\\" in value:
+        return False
+    if any(char in value for char in "\x00\r\n?#:%"):
+        return False
+    parts = value.split("/")
+    return all(part not in ("", ".", "..") for part in parts) and not PurePosixPath(value).is_absolute()
+
+
+def source_file(root, relative):
+    require(safe_relative(relative), f"허용되지 않는 상대 경로: {relative!r}")
+    candidate = root / relative
+    require(candidate.resolve().is_relative_to(root), f"저장소를 벗어난 원본: {relative}")
+    require(candidate.is_file(), f"원본 파일 없음: {relative}")
+    require(not any(part.is_symlink() for part in [candidate, *candidate.parents] if part != root and part.is_relative_to(root)),
+            f"공개 원본에 심볼릭 링크 사용 불가: {relative}")
+    return candidate
+
+
+def public_files(root):
+    data = read_json(root / ALLOWLIST)
+    require(data.get("version") == 1 and isinstance(data.get("files"), list), "공개 목록 version/files 형식 오류")
+    entries = data["files"]
+    require(entries, "공개 목록이 비어 있습니다.")
+    paths = []
+    for entry in entries:
+        require(isinstance(entry, dict), "공개 목록은 path/kind 객체를 사용해야 합니다.")
+        relative = entry.get("path")
+        source_file(root, relative)
+        require(PurePosixPath(relative).parts[0] in PUBLIC_DIRS,
+                f"01~06 밖의 자료가 공개 목록에 포함됨: {relative}")
+        require(entry.get("kind") in KINDS, f"공개 자료 kind 오류: {relative}")
+        require(not any(part.startswith(".") for part in PurePosixPath(relative).parts),
+                f"숨김 경로 공개 금지: {relative}")
+        paths.append(relative)
+    require(len(paths) == len(set(paths)), "공개 목록에 중복 경로가 있습니다.")
+    return set(paths)
+
+
+def file_inventory(directory):
+    files = {}
+    for current, directories, names in os.walk(directory, followlinks=False):
+        current = Path(current)
+        for name in directories:
+            require(not (current / name).is_symlink(), f"배포 폴더에 심볼릭 링크: {current / name}")
+        for name in names:
+            candidate = current / name
+            require(not candidate.is_symlink(), f"배포 파일에 심볼릭 링크: {candidate}")
+            require(candidate.is_file(), f"일반 파일이 아닌 배포 항목: {candidate}")
+            files[candidate.relative_to(directory).as_posix()] = sha256(candidate)
+    return files
+
+
+class Document(HTMLParser):
+    def __init__(self, text, relative):
+        super().__init__(convert_charrefs=True)
+        self.relative = relative
+        self.ids = set()
+        self.links = []
+        self.scripts = []
+        self.feed(text)
+
+    def handle_starttag(self, tag, attributes):
+        attrs = dict(attributes)
+        if attrs.get("id"):
+            require(attrs["id"] not in self.ids, f"중복 HTML id: {self.relative}: {attrs['id']}")
+            self.ids.add(attrs["id"])
+        require(tag != "base", f"경로 기준을 바꾸는 base 요소 사용 불가: {self.relative}")
+        for key in ("href", "src", "action", "poster"):
+            if attrs.get(key):
+                self.links.append((tag, key, attrs[key]))
+        if attrs.get("srcset"):
+            for item in attrs["srcset"].split(","):
+                self.links.append((tag, "srcset", item.strip().split()[0]))
+        if tag == "script":
+            self.scripts.append(attrs)
+
+
+def resolve_link(site, origin, value):
+    parsed = urlsplit(value)
+    require(not parsed.scheme and not parsed.netloc, f"내부 링크에 외부 주소: {origin}: {value}")
+    decoded = unquote(parsed.path)
+    require(not decoded.startswith("/") and "\\" not in decoded and "\x00" not in decoded,
+            f"절대/비정상 배포 경로: {origin}: {value}")
+    destination = ((site / origin).parent / decoded).resolve() if decoded else (site / origin).resolve()
+    require(destination.is_relative_to(site), f"배포 폴더를 벗어난 링크: {origin}: {value}")
+    if destination.is_dir():
+        destination /= "index.html"
+    require(destination.is_file(), f"끊어진 배포 링크: {origin}: {value}")
+    return destination.relative_to(site).as_posix(), unquote(parsed.fragment)
+
+
+def verify_links(site, inventory):
+    docs = {
+        relative: Document((site / relative).read_text(encoding="utf-8-sig"), relative)
+        for relative in inventory if relative.endswith(".html")
+    }
+    links = 0
+    for relative, document in docs.items():
+        for attrs in document.scripts:
+            require(attrs.get("type", "").lower() != "module", f"file://에서 읽을 수 없는 module script: {relative}")
+        for tag, attribute, value in document.links:
+            parsed = urlsplit(value)
+            if parsed.scheme or parsed.netloc:
+                require(tag == "a" and attribute == "href" and parsed.scheme in ("http", "https") and bool(parsed.netloc),
+                        f"외부 실행 자산/위험한 URL: {relative}: {value}")
+                continue
+            target, anchor = resolve_link(site, relative, value)
+            if anchor and target.endswith(".html"):
+                # index의 7개 hash는 DOM id가 아니라 classic script의 단계 주소다.
+                # 실제 route 함수는 07_가이드기능_검증.mjs에서 별도로 실행한다.
+                route = target == "index.html" and anchor in STEP_ROUTES
+                require(route or (target in docs and anchor in docs[target].ids),
+                        f"없는 HTML 앵커: {relative}: {value}")
+            links += 1
+    for relative in inventory:
+        if not relative.endswith(".css"):
+            continue
+        text = (site / relative).read_text(encoding="utf-8")
+        require(not re.search(r"@import\b", text, re.I), f"CSS 외부 import 사용 불가: {relative}")
+        for match in re.finditer(r"url\(\s*(['\"]?)(.*?)\1\s*\)", text, re.I):
+            resolve_link(site, relative, match.group(2))
+            links += 1
+    return {"html_files": len(docs), "local_links": links}
+
+
+def verify_public_text(site, inventory):
+    patterns = {
+        "비공개 담당자 실명": re.compile(r"SYN_REDACTED_01|SYN_REDACTED_02"),
+        "연락처 이메일": re.compile(r"(?<![\w.+-])[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}(?![\w.-])"),
+        "휴대전화 연락처": re.compile(r"(?<![\w.])(?:\+82[-. ]?1[016789]|01[016789])[-. ]?\d{3,4}[-. ]?\d{4}(?![\w.])"),
+        "GitHub 인증 토큰": re.compile(r"(?:github_pat_|gh[pousr]_)[A-Za-z0-9_]{12,}"),
+        "비공개 키": re.compile(r"-----BEGIN (?:RSA |OPENSSH |EC )?PRIVATE KEY-----"),
+    }
+    scanned = 0
+    for relative in inventory:
+        if Path(relative).suffix.lower() not in {".html", ".md", ".js", ".mjs", ".json", ".csv", ".r"}:
+            continue
+        content = (site / relative).read_text(encoding="utf-8-sig")
+        for label, pattern in patterns.items():
+            require(not pattern.search(content), f"공개 배포에서 제외할 {label} 발견: {relative}")
+        scanned += 1
+    return scanned
+
+
+def verify_site(root, site):
+    require(site.is_dir(), f"배포 폴더 없음: {site}; 먼저 빌드하거나 --build를 사용하세요.")
+    site = site.resolve()
+    require(site != root and not root.is_relative_to(site), "저장소 원본과 배포 폴더를 구분해야 합니다.")
+    allowed = public_files(root)
+    expected = set(ASSETS) | {MANIFEST, ".nojekyll"}
+    expected |= {"materials/" + relative for relative in allowed}
+    expected |= {"reading/" + relative + ".html" for relative in allowed if relative.endswith(".md")}
+    inventory = file_inventory(site)
+    require(set(inventory) == expected,
+            "배포 파일 범위 불일치: " + json.dumps({"missing": sorted(expected - set(inventory)),
+                                                   "unexpected": sorted(set(inventory) - expected)}, ensure_ascii=False))
+    text_count = verify_public_text(site, inventory)
+    manifest = read_json(site / MANIFEST)
+    require(manifest.get("version") == 1 and manifest.get("course_id") == COURSE_ID, "빌드 manifest version/course_id 오류")
+    require(isinstance(manifest.get("source_revision"), str) and bool(manifest["source_revision"]), "빌드 원본 revision 누락")
+    entries = manifest.get("files")
+    require(isinstance(entries, list), "빌드 manifest.files는 배열이어야 합니다.")
+    require(all(isinstance(entry, dict) for entry in entries), "빌드 manifest.files 항목 형식 오류")
+    require(len(entries) == len({entry.get("path") for entry in entries}), "빌드 manifest 중복 경로")
+    require({entry.get("path") for entry in entries} == expected - {MANIFEST}, "manifest가 실제 배포 파일 전체를 설명하지 않습니다.")
+    byte_exact = 0
+    transformed = 0
+    for entry in entries:
+        relative = entry["path"]
+        require(entry.get("sha256") == inventory[relative], f"배포 해시 불일치: {relative}")
+        if relative == ".nojekyll":
+            require(entry.get("source") is None and entry.get("source_sha256") is None and entry.get("transforms") == ["generated"],
+                    ".nojekyll 생성 출처 오류")
+            continue
+        if relative in ASSETS:
+            source = ASSETS[relative]
+            transforms = ["site_config"] if relative == "index.html" else []
+        elif relative.startswith("materials/"):
+            source = relative[len("materials/"):]
+            transforms = ["public_text"] if source.endswith(".md") else []
+        else:
+            source = relative[len("reading/"):-len(".html")]
+            transforms = ["public_text", "markdown_render"]
+        require(entry.get("source") == source, f"배포 출처 경로 오류: {relative}")
+        original = source_file(root, source)
+        require(entry.get("source_sha256") == sha256(original), f"원본 해시 불일치: {relative}")
+        require(entry.get("transforms") == transforms, f"명시되지 않은 변환: {relative}")
+        if not transforms:
+            require(inventory[relative] == sha256(original), f"그대로 제공해야 할 원자료 변경: {relative}")
+            byte_exact += 1
+        else:
+            transformed += 1
+    link_counts = verify_links(site, inventory)
+    return {"result": "PASS", "public_source_files": len(allowed), "artifact_files": len(inventory),
+            "byte_exact_sources": byte_exact, "declared_transforms": transformed,
+            "public_text_files_checked": text_count, **link_counts}
+
+
+def source_snapshot(root):
+    result = {}
+    for current, directories, names in os.walk(root, followlinks=False):
+        directories[:] = [name for name in directories if name not in SKIP_SOURCE_DIRS]
+        for name in names:
+            file = Path(current) / name
+            if file.is_file() and not file.is_symlink():
+                result[file.relative_to(root).as_posix()] = sha256(file)
+    return result
+
+
+def build_twice(root):
+    before = source_snapshot(root)
+    with tempfile.TemporaryDirectory(prefix="hrd-pages-verify-") as temporary:
+        destinations = [Path(temporary) / "first", Path(temporary) / "second"]
+        results = []
+        for destination in destinations:
+            command = [sys.executable, str(root / BUILDER), "--output-dir", str(destination)]
+            completed = subprocess.run(command, cwd=root, capture_output=True, text=True, timeout=90)
+            require(completed.returncode == 0, "공개 빌드 실패:\n" + completed.stdout + completed.stderr)
+            results.append(verify_site(root, destination))
+        require(file_inventory(destinations[0]) == file_inventory(destinations[1]), "같은 원본에서 두 번 빌드한 결과가 다릅니다.")
+        after = source_snapshot(root)
+        changed = sorted(name for name in before.keys() | after.keys() if before.get(name) != after.get(name))
+        require(not changed, "빌드가 원본을 바꿨습니다: " + ", ".join(changed))
+        return {**results[0], "deterministic_builds": 2, "unchanged_source_files": len(before)}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("root", nargs="?", type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument("--site-dir", type=Path, help="이미 빌드한 폴더. 기본값: 저장소/_site")
+    parser.add_argument("--build", action="store_true", help="두 임시 폴더에 빌드하고 결정성·원본 불변을 확인")
+    args = parser.parse_args()
+    if args.build and args.site_dir is not None:
+        parser.error("--build와 --site-dir는 함께 사용하지 않습니다.")
+    root = args.root.resolve()
+    try:
+        if args.build:
+            result = build_twice(root)
+        else:
+            site = args.site_dir if args.site_dir is not None else root / "_site"
+            result = verify_site(root, site.resolve())
+        print(json.dumps(result, ensure_ascii=False, sort_keys=True))
+        print("미검증: 실제 Pages 게시 상태, 브라우저 DOM 클릭·다운로드·file:// 저장 정책·화면 배치. 가이드 기능 검증은 09_실습가이드/07_가이드기능_검증.mjs를 별도로 실행하세요.")
+    except (ValidationError, OSError, ValueError, subprocess.TimeoutExpired) as error:
+        print("FAIL " + str(error), file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
