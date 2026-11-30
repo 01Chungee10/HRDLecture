@@ -1,0 +1,14 @@
+﻿is_synthetic,scenario_id,file,field,data_type,description_ko,missing_policy,generated_range_not_population,ps_use
+1,FAKE_KYOWON_LEADER_AI_2026_V1,analysis/instructor/simulation_truth.csv,is_synthetic,number,모든 행 1: 실제 관측·인사자료가 아닌 가상 생성 행,none in this release,1..1,no
+1,FAKE_KYOWON_LEADER_AI_2026_V1,analysis/instructor/simulation_truth.csv,scenario_id,string,가상 시나리오 버전 식별자,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V1,analysis/instructor/simulation_truth.csv,leader_id,string,가상 리더 ID; 분석의 개인 단위,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V1,analysis/instructor/simulation_truth.csv,wave_id,string,PRE1/PRE2/PRE3/POST1/POST2,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V1,analysis/instructor/simulation_truth.csv,early_assignment,number,"1=조기교육 배정,0=후속교육 예정; 미수료자도 1 유지",none in this release,0..1,no
+1,FAKE_KYOWON_LEADER_AI_2026_V1,analysis/instructor/simulation_truth.csv,selection_weight_not_propensity,number,고정정원 가중 비복원선정의 가중치; 실제 포함확률/PS 아님,none in this release,0.109777..6.828921,no
+1,FAKE_KYOWON_LEADER_AI_2026_V1,analysis/instructor/simulation_truth.csv,latent_full_dose_tau_likert,number,"생성한 완전참여 잠재효과; 반올림 전 1~5 척도, 관측점수 효과와 다름",none in this release,-0.015365..0.4,no
+1,FAKE_KYOWON_LEADER_AI_2026_V1,analysis/instructor/simulation_truth.csv,hypothetical_early_dose,number,조기배정 시 잠재 교육참여량(0~1); 생성 정답전용,none in this release,0..1,no
+1,FAKE_KYOWON_LEADER_AI_2026_V1,analysis/instructor/simulation_truth.csv,score_y0_observed_mask_100,number,동일 관측·결측 구성에서 미교육 잠재 외부점수,blank=missing/not_applicable; see response_status or README,25.15625..89.453125,no
+1,FAKE_KYOWON_LEADER_AI_2026_V1,analysis/instructor/simulation_truth.csv,score_y1_observed_mask_100,number,동일 관측·결측 구성에서 조기배정 잠재 외부점수,blank=missing/not_applicable; see response_status or README,25.15625..89.453125,no
+1,FAKE_KYOWON_LEADER_AI_2026_V1,analysis/instructor/simulation_truth.csv,true_effect_observed_mask_100,number,동일 채점함수·관측구성의 Y1-Y0(점); 실제 인사자료에서는 알 수 없음,blank=missing/not_applicable; see response_status or README,-0.78125..12.109375,no
+1,FAKE_KYOWON_LEADER_AI_2026_V1,analysis/instructor/simulation_truth.csv,score_y0_complete_forms_100,number,모든 예정폼·문항 응답을 가정한 미교육 잠재점수,none in this release,25.15625..89.453125,no
+1,FAKE_KYOWON_LEADER_AI_2026_V1,analysis/instructor/simulation_truth.csv,score_y1_complete_forms_100,number,모든 예정폼·문항 응답을 가정한 조기배정 잠재점수,none in this release,25.15625..89.453125,no
