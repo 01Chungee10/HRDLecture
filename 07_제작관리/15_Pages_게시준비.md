@@ -1,4 +1,4 @@
-# Pages 게시 준비와 실행 기준
+# Pages 게시 기록과 실행 기준
 
 갱신: 2026-11-30. 대상은 원본 **01chungee10/HRDLecture**다.
 
@@ -6,9 +6,22 @@
 
 00준비부터06적용까지 7단계,59행동,70복사 블록,33자기점검,개인 산출물6종을 연결했다. 준비는 수업 전에 끝내며 학습 중에는 Windows PowerShell·VS Code·Codex CLI를 사용한다. 실행 안내는 [Windows 환경설정](../00_강의안내/07_Windows_환경설정.md), [단계별 실습](../00_강의안내/06_Clone후_단계별실습.md)이 정본이다.
 
-**원본 저장소 공개와 GitHub Actions 방식의 Pages 설정을 완료했다.** 첫 배포 후 실제 URL과 자료 응답을 확인한다. 과거 Git 작성자 주소를 실제 개인 이메일로 단정했던 판단은 사용자 확인에 따라 정정했으며 Support를 게시의 선행조건으로 요구하지 않는다. [이력 정리와 판단 정정](16_공개전_이력정리.md)을 참고한다.
+**원본 저장소 공개와 GitHub Pages 게시를 완료했다.** 과거 Git 작성자 주소를 실제 개인 이메일로 단정했던 판단은 사용자 확인에 따라 정정했으며 Support를 게시의 선행조건으로 요구하지 않는다. [이력 정리와 판단 정정](16_공개전_이력정리.md)을 참고한다.
 
-Pages API에서 확인한 사이트 주소: [HRDLecture](https://01chungee10.github.io/HRDLecture/). 이 기록 시점에는 첫 배포 확인 대기 상태다.
+| 항목 | 확인 결과 |
+| --- | --- |
+| 실제 사이트 | [HRD AI 실습실](https://01chungee10.github.io/HRDLecture/) |
+| 게시 소스 | `f0c81c76251aac03bdb1eb8c050594600abc9317` |
+| 게시 실행 | [46367854930 — build·windows·deploy 성공](https://github.com/01Chungee10/HRDLecture/actions/runs/46367854930) |
+| 원본 저장소 | 공개 상태·GitHub Pages Actions 방식·HTTPS 확인 |
+| 로그인 없는 Clone | 게시 소스의112파일·16커밋 확인. 파일 해시 일치·noreply 작성자 메타데이터 확인 |
+| 실제 배포 묶음 | 업로드된108파일의 경로·SHA-256이 독립 빌드와 일치 |
+| 로그인 없는 사이트 응답 | 자료·코드107파일과manifest1파일, 총108파일 확인. manifest 자체도 독립 빌드와 바이트 일치 |
+| 사이트 첫 화면 | 루트 응답과index.html 해시 일치 |
+
+게시 후 상태 기록만 갱신한 문서 커밋은 게시 소스 SHA와 별도로 관리한다. 이 문서 갱신은 Pages의 학습 파일을 바꾸지 않는다.
+
+로컬 빌드의109파일에는 빈 `.nojekyll` 표시파일이 포함된다. 실제 사용한 [upload-pages-artifact v4](https://github.com/actions/upload-pages-artifact/blob/v4/action.yml)는 점으로 시작하는 파일을 업로드에서 제외한다. 내려받은 실제 배포 아티팩트에서도 제외된 파일은 정확히 이1개였으며 나머지108파일의 경로·해시는 독립 빌드와 일치했다. 첫 전수 HTTP 검사에서 이 표시파일만404였고, 자료·코드107개와manifest는 모두 통과했다. 원래 검사 결과와 이 분류 근거를 함께 보존했으며, 빌드109파일과 실제 배포·HTTP 확인108파일을 혼동하지 않는다.
 
 이전 비공개 저장소의 Pages 생성 요청은 현재 요금제에서 지원하지 않는다는 HTTP422 응답을 받았다. 원본 공개 전환 후 Pages를 생성했고 build_type=workflow·public=true·HTTPS 설정을 확인했다.
 
@@ -41,7 +54,7 @@ Pages API에서 확인한 사이트 주소: [HRDLecture](https://01chungee10.git
 2. 실제 공개 상태에 맞춰 가이드 repository.private와 publicationStatus를 갱신한다.
 3. Settings → Pages → Build and deployment에서 GitHub Actions를 선택한다.
 4. Actions의 `01 Pages build and publish`를 main에서 수동 실행하고 publish=true를 선택한다.
-5. build·deploy 성공, 반환된 Pages URL, 로그인 없는 파일 읽기·Clone·사이트 자료 연결을 확인한다.
+5. build·windows·deploy 성공, 반환된 Pages URL, 로그인 없는 파일 읽기·Clone·사이트 자료 연결을 확인한다.
 
 push와pull request는 검증만 수행한다. 사이트 업로드 대상은 검토한 `_site`다. 상태 확인 전에는 예상 URL을 게시 완료 주소로 안내하지 않는다.
 
