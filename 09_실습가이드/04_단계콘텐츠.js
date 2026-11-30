@@ -26,14 +26,14 @@ window.HRD_GUIDE = {
       "id": "setup",
       "number": "00",
       "title": "준비 · Windows와 Codex CLI",
-      "duration": "수업 전 · 30~60분 + 회사 환경 확인",
+      "duration": "수업 전 · 30~60분 + 회사 PC 사전 점검",
       "goal": "Windows PowerShell에서 필수 도구를 확인하고, Codex CLI로 가상자료 읽기·쓰기를 검증한 뒤 개인 작업 브랜치에서 실습을 시작한다.",
       "goals": [
         "Python 3.11.9·Node.js 26.13.1·Codex CLI 0.166.0과 Git·VS Code의 실제 실행을 확인한다.",
         "회사 Enterprise 워크스페이스와 승인된 Windows 샌드박스에서 Codex를 사용한다.",
         "HRDLecture를 Clone하고 FAKE 파일 확인을 거쳐 01 요구분석으로 이동한다."
       ],
-      "context": "표준안 · 회사 환경 확인 필요. Windows 11 x64, Windows PowerShell 5.1을 기준으로 하며 OS·CPU·관리자 승인·SSO·DRM·네트워크는 실제 회사 PC에서 아직 확인되지 않았다. 저장소는 교육용 공개 예정이며 파일 목록이 로그인 없이 보인 뒤 Clone한다. 이 가이드는 HRD 업무를 ADDIE 순서로 연습한다. 공개 사업 맥락을 참고했으며 개인·조직·요청·출결·평가는 모두 가상이다. 실제 특강 학습자 6명·180분과 사례의 가상 리더 240명·4차시×3시간=12시간은 다른 대상이다.",
+      "context": "Windows 11 x64·설치 지원 기준은 사용자 확인을 마쳤다. 회사 환경이 바뀌면 별도로 안내한다. Windows PowerShell 5.1을 사용하며 실제 참가 PC의 설치·Enterprise SSO·로컬 Codex 권한·샌드박스·DRM/DLP·네트워크는 수업 전 사전 점검으로 확인한다. 저장소는 교육용 공개 예정이며 파일 목록이 로그인 없이 보인 뒤 Clone한다. 이 가이드는 HRD 업무를 ADDIE 순서로 연습한다. 공개 사업 맥락을 참고했으며 개인·조직·요청·출결·평가는 모두 가상이다. 실제 특강 학습자 6명·180분과 사례의 가상 리더 240명·4차시×3시간=12시간은 다른 대상이다.",
       "inputs": [
         {
           "label": "Windows 환경설정 상세·문제 해결",
@@ -63,7 +63,7 @@ window.HRD_GUIDE = {
       "actions": [
         {
           "title": "1. 회사 PC 조건과 PowerShell을 확인한다",
-          "body": "실행 장소: Windows 시작 메뉴 → Windows PowerShell → 일반 권한 창. 이 문서는 표준안이며 회사 환경 확인이 필요하다. Windows 11 x64와 PowerShell 5.1을 기준으로 한다. 회사 IT에 설치 허용, 관리자 승인 지원, Enterprise 로컬 Codex 권한, 다운로드·인증 연결, 실습 폴더의 DRM/DLP 처리 가능 여부를 먼저 확인한다. 이 확인은 아래 진단으로 대신할 수 없다. Windows 10·ARM64·32비트 셸이면 설치 전에 멈추고 담당자에게 환경별 안내를 받는다. 정책을 바꾸거나 다른 설치 경로로 임의 우회하지 않는다.",
+          "body": "실행 장소: Windows 시작 메뉴 → Windows PowerShell → 일반 권한 창. Windows 11 x64와 회사 설치 지원 기준은 사용자 확인을 마쳤으며, 환경이 바뀌면 별도로 안내한다. 각 참가 PC에서는 Windows PowerShell 5.1·WinGet·설치 권한을 먼저 점검한다. 관리자 승인이 필요한 단계는 회사 설치 지원 절차를 따르고, Enterprise 로컬 Codex 권한·SSO·다운로드와 인증 연결·실습 폴더의 DRM/DLP 동작도 수업 전에 확인한다. 아래 진단은 PC 기본 조건을 확인하므로 계정·정책·연결의 실제 점검은 이어지는 단계에서 수행한다. Windows 10·ARM64·32비트 셸이면 설치 전에 멈추고 담당자에게 환경별 안내를 받는다. 정책을 바꾸거나 다른 설치 경로로 임의 우회하지 않는다.",
           "commands": [
             {
               "label": "Windows PowerShell · PC 진단",
@@ -71,7 +71,7 @@ window.HRD_GUIDE = {
               "code": "& {\n    $ErrorActionPreference = 'Stop'\n    $PSVersionTable.PSVersion\n    $hrdOs = Get-CimInstance -ClassName Win32_OperatingSystem -ErrorAction Stop\n    $hrdCpu = Get-CimInstance -ClassName Win32_Processor -ErrorAction Stop | Select-Object -First 1\n    $hrdOs | Select-Object Caption, Version, BuildNumber, OSArchitecture\n    $hrdCpu | Select-Object Name, Architecture\n    if ($PSVersionTable.PSVersion.Major -ne 5 -or $PSVersionTable.PSVersion.Minor -ne 1) { throw 'STOP: Open Windows PowerShell 5.1.' }\n    if ($hrdOs.Caption -notmatch 'Windows 11' -or $hrdCpu.Architecture -ne 9 -or [IntPtr]::Size -ne 8) { throw 'STOP: This guide requires Windows 11 x64 and a 64-bit shell. Ask IT.' }\n    Get-ExecutionPolicy -List\n    Get-Command winget -ErrorAction Stop\n    winget --version\n    if ($LASTEXITCODE -ne 0) { throw 'STOP: Ask IT to prepare WinGet.' }\n    Write-Output 'PC_BASELINE_OK - company approval must be checked separately.'\n}"
             }
           ],
-          "expected": "PowerShell 5.1, Windows 11, CPU Architecture 9, WinGet 버전과 PC_BASELINE_OK가 보인다. 이 출력은 회사 설치 승인이나 Codex 접근 승인을 뜻하지 않는다. WinGet이 없거나 회사 승인이 없으면 다음 설치를 시작하지 않는다."
+          "expected": "PowerShell 5.1, Windows 11, CPU Architecture 9, WinGet 버전과 PC_BASELINE_OK가 보인다. 이 출력은 해당 PC의 기본 조건 확인이며, 도구 설치·SSO·Codex 접근 성공은 뒤의 단계에서 확인한다. WinGet 준비나 해당 PC의 설치 권한에 문제가 있으면 회사 설치 지원 절차로 해결한 뒤 진행한다."
         },
         {
           "title": "2. Python 3.11.9를 정확히 설치한다",
@@ -322,7 +322,7 @@ window.HRD_GUIDE = {
       "checks": [
         {
           "id": "setup-environment",
-          "label": "회사 승인과 Windows 11 x64·PowerShell 5.1·WinGet 조건을 확인했다."
+          "label": "확인된 Windows 11 x64·설치 지원 기준에 따라 참가 PC의 PowerShell 5.1·WinGet과 설치 권한을 점검했다."
         },
         {
           "id": "setup-versions",
@@ -354,7 +354,7 @@ window.HRD_GUIDE = {
         }
       ],
       "notes": [
-        "이 절차는 2026-11-30 공식 문서 확인에 따른 표준안이다. 실제 회사 Windows PC의 설치·SSO·샌드박스·DRM·네트워크 통과를 확인한 결과가 아니다.",
+        "Windows 11 x64·설치 지원 기준은 사용자 확인을 마쳤으며 회사 환경이 바뀌면 별도로 안내한다. 설치 절차의 공식 문서는 2026-11-30 확인했다. 실제 참가 PC의 설치·SSO·샌드박스·DRM·네트워크는 수업 전 사전 점검으로 확인하며, 기준 확인만으로 완료 처리하지 않는다.",
         "수업의 실제 180분은 도입 10 + 요구분석 25 + 설계 20 + 개발 35 + 휴식 10 + 운영 20 + 평가 45 + 적용 15다. 준비는 수업 전 작업이다.",
         "화면의 체크와 완료 표시는 본인의 확인 기록이다. 가이드는 명령을 대신 실행하거나 파일 존재·답안·코드를 자동 채점하지 않는다.",
         "메모와 진행상태는 이 브라우저의 로컬 저장공간에 남는다. 브라우저·파일 위치·접속주소가 바뀌면 이어지지 않을 수 있으므로 결과를 내려받아 08_실습산출물에 저장한다.",
