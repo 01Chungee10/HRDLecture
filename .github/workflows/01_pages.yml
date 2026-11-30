@@ -28,12 +28,25 @@ jobs:
     steps:
       - name: Checkout course repository
         uses: actions/checkout@v6
+      - name: Use the course Python version
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.11.9'
+      - name: Use the course Node version
+        uses: actions/setup-node@v7
+        with:
+          node-version: '26.13.1'
+          package-manager-cache: false
       - name: Build selected learning materials
         run: python3 07_제작관리/12_Pages_빌드.py --source-revision "$GITHUB_SHA"
       - name: Verify published files and links
         run: python3 07_제작관리/13_Pages_검증.py --site-dir _site
       - name: Verify step guide behavior
         run: node 09_실습가이드/07_가이드기능_검증.mjs --site-dir _site
+      - name: Verify source-copy behavior
+        run: node 09_실습가이드/11_문서복사_검증.mjs
+      - name: Verify environment diagnostic logic
+        run: python3 09_실습가이드/08_환경점검.py --self-test
       - name: Configure Pages
         if: github.event_name == 'workflow_dispatch' && inputs.publish
         uses: actions/configure-pages@v5
@@ -43,9 +56,27 @@ jobs:
         with:
           path: _site
 
+  windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout course repository
+        uses: actions/checkout@v6
+      - name: Use the course Python version
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.11.9'
+      - name: Use the course Node version
+        uses: actions/setup-node@v7
+        with:
+          node-version: '26.13.1'
+          package-manager-cache: false
+      - name: Parse Windows PowerShell snippets and read synthetic CSV
+        shell: powershell
+        run: '& "./09_실습가이드/09_Windows구문_검증.ps1"'
+
   deploy:
     if: github.event_name == 'workflow_dispatch' && inputs.publish
-    needs: build
+    needs: [build, windows]
     runs-on: ubuntu-latest
     permissions:
       pages: write

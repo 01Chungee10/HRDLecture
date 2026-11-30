@@ -30,15 +30,21 @@ MANIFEST = "00_build-manifest.json"
 PUBLIC_DIRS = {
     "01_요구분석", "02_설계", "03_개발", "04_운영", "05_평가", "06_공통자료"
 }
+PUBLIC_SUPPORT = {
+    "00_강의안내/07_Windows_환경설정.md", "00_강의안내/06_Clone후_단계별실습.md",
+    "09_실습가이드/08_환경점검.py", "AGENTS.md",
+}
+SOURCE_SUFFIXES = {".py", ".ps1", ".js", ".mjs", ".r", ".json", ".html"}
 ASSETS = {
     "index.html": f"{GUIDE_DIR}/01_실습페이지.html",
     "02_화면.css": f"{GUIDE_DIR}/02_화면.css",
     "03_실습진행.js": f"{GUIDE_DIR}/03_실습진행.js",
     "04_단계콘텐츠.js": f"{GUIDE_DIR}/04_단계콘텐츠.js",
+    "10_문서복사.js": f"{GUIDE_DIR}/10_문서복사.js",
 }
 KINDS = {"markdown", "csv", "html", "javascript", "code", "json"}
 STEP_ROUTES = {"setup", "analysis", "design", "development", "operations", "evaluation", "finish"}
-SKIP_SOURCE_DIRS = {".git", ".dual-brain", "__pycache__", "node_modules", "_site", "_learner"}
+SKIP_SOURCE_DIRS = {".git", ".dual-brain", "__pycache__", "node_modules", "_site", "_learner", "private"}
 
 
 class ValidationError(Exception):
@@ -91,8 +97,8 @@ def public_files(root):
         require(isinstance(entry, dict), "공개 목록은 path/kind 객체를 사용해야 합니다.")
         relative = entry.get("path")
         source_file(root, relative)
-        require(PurePosixPath(relative).parts[0] in PUBLIC_DIRS,
-                f"01~06 밖의 자료가 공개 목록에 포함됨: {relative}")
+        require(PurePosixPath(relative).parts[0] in PUBLIC_DIRS or relative in PUBLIC_SUPPORT,
+                f"검토된 교육자료·환경설정 밖의 자료가 공개 목록에 포함됨: {relative}")
         require(entry.get("kind") in KINDS, f"공개 자료 kind 오류: {relative}")
         require(not any(part.startswith(".") for part in PurePosixPath(relative).parts),
                 f"숨김 경로 공개 금지: {relative}")
@@ -122,6 +128,9 @@ class Document(HTMLParser):
         self.ids = set()
         self.links = []
         self.scripts = []
+        self.copy_targets = []
+        self.code_elements = {}
+        self.active_code = None
         self.feed(text)
 
     def handle_starttag(self, tag, attributes):
@@ -138,6 +147,19 @@ class Document(HTMLParser):
                 self.links.append((tag, "srcset", item.strip().split()[0]))
         if tag == "script":
             self.scripts.append(attrs)
+        if tag == "button" and "data-copy-code" in attrs:
+            self.copy_targets.append(attrs["data-copy-code"])
+        if tag == "code" and attrs.get("id", "").startswith("code-"):
+            self.active_code = attrs["id"]
+            self.code_elements[self.active_code] = ""
+
+    def handle_data(self, data):
+        if self.active_code is not None:
+            self.code_elements[self.active_code] += data
+
+    def handle_endtag(self, tag):
+        if tag == "code":
+            self.active_code = None
 
 
 def resolve_link(site, origin, value):
@@ -190,9 +212,9 @@ def verify_links(site, inventory):
 
 def verify_public_text(site, inventory):
     patterns = {
-        "비공개 담당자 실명": re.compile(r"SYN_REDACTED_01|SYN_REDACTED_02"),
         "연락처 이메일": re.compile(r"(?<![\w.+-])[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}(?![\w.-])"),
         "휴대전화 연락처": re.compile(r"(?<![\w.])(?:\+82[-. ]?1[016789]|01[016789])[-. ]?\d{3,4}[-. ]?\d{4}(?![\w.])"),
+        "차량번호": re.compile(r"(?<!\d)\d{2,3}[가-힣]\d{4}(?!\d)"),
         "GitHub 인증 토큰": re.compile(r"(?:github_pat_|gh[pousr]_)[A-Za-z0-9_]{12,}"),
         "비공개 키": re.compile(r"-----BEGIN (?:RSA |OPENSSH |EC )?PRIVATE KEY-----"),
     }
@@ -207,6 +229,27 @@ def verify_public_text(site, inventory):
     return scanned
 
 
+def verify_copyable_sources(root, site, allowed):
+    blocks = 0
+    source_readers = 0
+    for source in sorted(allowed):
+        if Path(source).suffix.lower() not in SOURCE_SUFFIXES | {".md"}:
+            continue
+        relative = "reading/" + source + ".html"
+        document = Document((site / relative).read_text(encoding="utf-8"), relative)
+        require(len(document.copy_targets) == len(set(document.copy_targets)), f"코드 복사 대상 중복: {source}")
+        require(set(document.copy_targets) == set(document.code_elements), f"복사할 수 없는 코드 블록: {source}")
+        require("copy-status" in document.ids, f"복사 결과 알림 없음: {source}")
+        require(len(document.scripts) == 1 and unquote(document.scripts[0].get("src", "")).endswith("10_문서복사.js"),
+                f"문서 복사 스크립트 누락/변경: {source}")
+        blocks += len(document.copy_targets)
+        if Path(source).suffix.lower() in SOURCE_SUFFIXES:
+            require(document.code_elements == {"code-1": source_file(root, source).read_text(encoding="utf-8-sig")},
+                    f"원본과 복사 코드가 다릅니다: {source}")
+            source_readers += 1
+    return {"copyable_code_blocks": blocks, "byte_text_source_readers": source_readers}
+
+
 def verify_site(root, site):
     require(site.is_dir(), f"배포 폴더 없음: {site}; 먼저 빌드하거나 --build를 사용하세요.")
     site = site.resolve()
@@ -214,7 +257,7 @@ def verify_site(root, site):
     allowed = public_files(root)
     expected = set(ASSETS) | {MANIFEST, ".nojekyll"}
     expected |= {"materials/" + relative for relative in allowed}
-    expected |= {"reading/" + relative + ".html" for relative in allowed if relative.endswith(".md")}
+    expected |= {"reading/" + relative + ".html" for relative in allowed if Path(relative).suffix.lower() in SOURCE_SUFFIXES | {".md"}}
     inventory = file_inventory(site)
     require(set(inventory) == expected,
             "배포 파일 범위 불일치: " + json.dumps({"missing": sorted(expected - set(inventory)),
@@ -245,7 +288,7 @@ def verify_site(root, site):
             transforms = ["public_text"] if source.endswith(".md") else []
         else:
             source = relative[len("reading/"):-len(".html")]
-            transforms = ["public_text", "markdown_render"]
+            transforms = ["public_text", "markdown_render"] if source.endswith(".md") else ["source_render"]
         require(entry.get("source") == source, f"배포 출처 경로 오류: {relative}")
         original = source_file(root, source)
         require(entry.get("source_sha256") == sha256(original), f"원본 해시 불일치: {relative}")
@@ -256,9 +299,10 @@ def verify_site(root, site):
         else:
             transformed += 1
     link_counts = verify_links(site, inventory)
+    copy_counts = verify_copyable_sources(root, site, allowed)
     return {"result": "PASS", "public_source_files": len(allowed), "artifact_files": len(inventory),
             "byte_exact_sources": byte_exact, "declared_transforms": transformed,
-            "public_text_files_checked": text_count, **link_counts}
+            "public_text_files_checked": text_count, **link_counts, **copy_counts}
 
 
 def source_snapshot(root):

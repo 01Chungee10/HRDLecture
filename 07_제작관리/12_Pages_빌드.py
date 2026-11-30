@@ -26,12 +26,18 @@ GUIDE = "09_실습가이드"
 COURSE_ID = "SYN_COURSE_AI_LEADER_2026_01"
 MANIFEST = "00_build-manifest.json"
 PUBLIC_DIRS = {"01_요구분석", "02_설계", "03_개발", "04_운영", "05_평가", "06_공통자료"}
+PUBLIC_SUPPORT = {
+    "00_강의안내/07_Windows_환경설정.md", "00_강의안내/06_Clone후_단계별실습.md",
+    "09_실습가이드/08_환경점검.py", "AGENTS.md",
+}
+SOURCE_SUFFIXES = {".py", ".ps1", ".js", ".mjs", ".r", ".json", ".html"}
 KINDS = {"markdown", "csv", "html", "javascript", "code", "json"}
 ASSETS = {
     "index.html": f"{GUIDE}/01_실습페이지.html",
     "02_화면.css": f"{GUIDE}/02_화면.css",
     "03_실습진행.js": f"{GUIDE}/03_실습진행.js",
     "04_단계콘텐츠.js": f"{GUIDE}/04_단계콘텐츠.js",
+    "10_문서복사.js": f"{GUIDE}/10_문서복사.js",
 }
 SITE_CONFIG = {"mode": "web", "resourceBase": "materials/", "documentBase": "reading/"}
 MARKER = "<!-- HRD_SITE_CONFIG -->"
@@ -68,8 +74,8 @@ def load_allowlist():
     for item in data["files"]:
         relative = item.get("path")
         safe_path(relative)
-        if PurePosixPath(relative).parts[0] not in PUBLIC_DIRS or item.get("kind") not in KINDS:
-            raise ValueError(f"01~06 교육자료 이외의 공개 항목: {relative}")
+        if (PurePosixPath(relative).parts[0] not in PUBLIC_DIRS and relative not in PUBLIC_SUPPORT) or item.get("kind") not in KINDS:
+            raise ValueError(f"검토된 교육자료·환경설정 이외의 공개 항목: {relative}")
         paths.append(relative)
     if len(paths) != len(set(paths)):
         raise ValueError("공개 자료 목록에 중복이 있습니다.")
@@ -89,7 +95,6 @@ def link_target(origin, value, allowed):
 
 
 def public_text(text, origin, allowed):
-    text = text.replace("SYN_REDACTED_01 매니저", "교육 의뢰 담당자").replace("SYN_REDACTED_02", "강사")
     text = re.sub(r"^\*\*실제 특강:\*\*[^\n]*", "**실습 운영:** 단계별 안내에 따라 가상 교육과정을 분석하고 각자의 판단을 기록한다.", text, flags=re.M)
 
     def public_link(match):
@@ -97,9 +102,12 @@ def public_text(text, origin, allowed):
         return match.group(0) if link_target(origin, href, allowed) else label + " (제작자용 참고자료)"
 
     text = LINK.sub(public_link, text)
-    for private_marker in ("SYN_REDACTED_01", "SYN_REDACTED_02", "SYN_REDACTED_03", "SYN_REDACTED_04", "SYN_REDACTED_05", "SYN_REDACTED_06", "SYN_REDACTED_07"):
-        if private_marker in text:
-            raise ValueError(f"공개 사본에 실명/연락처가 남아 있습니다: {origin}: {private_marker}")
+    # 검사 코드에도 실제 개인정보를 넣지 않는다. 실명·업무교류는 공개 전 별도 검토한다.
+    patterns = (r"[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}",
+                r"(?<![\w.])01[016789][- .]?\d{3,4}[- .]?\d{4}(?![\w.])",
+                r"(?<!\d)\d{2,3}[가-힣]\d{4}(?!\d)")
+    if any(re.search(pattern, text) for pattern in patterns):
+        raise ValueError(f"공개 문서에서 연락처·차량번호 형식을 발견했습니다: {origin}")
     return NOTICE + text
 
 
@@ -126,7 +134,8 @@ def inline(text, origin, destination, allowed):
             extra = ' rel="noopener noreferrer"'
         else:
             source = target[1]
-            artifact = ("reading/" + source + ".html") if source.endswith(".md") else ("materials/" + source)
+            readable_source = Path(source).suffix.lower() in SOURCE_SUFFIXES - {".html"}
+            artifact = ("reading/" + source + ".html") if source.endswith(".md") or readable_source else ("materials/" + source)
             url = url_path(posixpath.relpath(artifact, posixpath.dirname(destination)))
             extra = ""
         return hold('<a href="' + html.escape(url, quote=True) + '"' + extra + ">" + html.escape(label) + "</a>")
@@ -140,24 +149,46 @@ def inline(text, origin, destination, allowed):
     return text
 
 
+def code_block(code, language, number):
+    target = f"code-{number}"
+    label = {"powershell": "Windows PowerShell", "text": "복사할 내용", "python": "Python",
+             "javascript": "JavaScript", "r": "R", "html": "HTML", "json": "JSON"}.get(language.lower(), language or "코드")
+    return ('<section class="code-snippet"><div class="code-header"><span>' + html.escape(label)
+            + '</span><button type="button" aria-label="' + html.escape(label, quote=True) + ' 코드 ' + str(number)
+            + ' 복사" data-copy-code="' + target + '">코드 복사</button></div><pre tabindex="0"><code id="'
+            + target + '">' + html.escape(code) + '</code></pre></section>')
+
+
 def render_markdown(text, origin, allowed):
     destination = "reading/" + origin + ".html"
     fmt = lambda value: inline(value, origin, destination, allowed)
     lines = text.splitlines()
     output = []
+    blocks = 0
     i = 0
     while i < len(lines):
         line = lines[i]
         if not line.strip():
             i += 1
             continue
+        if line.strip() in {"<details>", "</details>"}:
+            output.append(line.strip())
+            i += 1
+            continue
+        summary = re.fullmatch(r"\s*<summary>(.*?)</summary>\s*", line)
+        if summary:
+            output.append("<summary>" + fmt(summary.group(1)) + "</summary>")
+            i += 1
+            continue
         if line.startswith("```"):
+            language = line[3:].strip()
             code = []
             i += 1
             while i < len(lines) and not lines[i].startswith("```"):
                 code.append(lines[i])
                 i += 1
-            output.append("<pre><code>" + html.escape("\n".join(code)) + "</code></pre>")
+            blocks += 1
+            output.append(code_block("\n".join(code), language, blocks))
             i += 1
             continue
         heading = re.match(r"^(#{1,6})\s+(.*)", line)
@@ -200,23 +231,38 @@ def render_markdown(text, origin, allowed):
             continue
         paragraph = [line]
         i += 1
-        while i < len(lines) and lines[i].strip() and not re.match(r"^(#{1,6}\s|```|>|\s*[-*]\s|\s*\d+[.)]\s)", lines[i]):
+        while i < len(lines) and lines[i].strip() and not re.match(r"^(#{1,6}\s|```|>|</?details>|<summary>|\s*[-*]\s|\s*\d+[.)]\s)", lines[i]):
             paragraph.append(lines[i])
             i += 1
         output.append("<p>" + fmt(" ".join(paragraph)) + "</p>")
     title_match = re.search(r"^#\s+(.*)", text, re.M)
     title = title_match.group(1) if title_match else Path(origin).stem
+    return render_document(title, "\n".join(output), origin, "Markdown 내려받기")
+
+
+def render_source(text, origin):
+    suffix = Path(origin).suffix.lower()
+    language = {".py": "python", ".ps1": "powershell", ".js": "javascript", ".mjs": "javascript", ".r": "r"}.get(suffix, suffix.lstrip("."))
+    body = '<h1>' + html.escape(Path(origin).name) + '</h1><p>파일 전체를 복사할 수 있습니다. 저장 위치와 수정 범위는 해당 실습 단계에서 확인하세요.</p>'
+    body += code_block(text, language, 1)
+    return render_document(Path(origin).name, body, origin, "원본 파일 내려받기")
+
+
+def render_document(title, body, origin, download_label):
+    destination = "reading/" + origin + ".html"
     back = url_path(posixpath.relpath("index.html", posixpath.dirname(destination)))
     raw = url_path(posixpath.relpath("materials/" + origin, posixpath.dirname(destination)))
-    body = "\n".join(output)
+    copy_script = url_path(posixpath.relpath("10_문서복사.js", posixpath.dirname(destination)))
     return f'''<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)} · HRD AI 실습실</title>
 <style>
 :root{{color-scheme:light;font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#163246;background:#f5f8fa}}body{{margin:0;font-size:17px;line-height:1.8}}main{{max-width:900px;margin:32px auto;padding:30px 36px;background:white;border:1px solid #d9e4e8;border-radius:12px}}nav{{display:flex;flex-wrap:wrap;gap:18px;padding-bottom:20px;border-bottom:1px solid #d9e4e8;font-size:15px}}a{{color:#076b70;text-underline-offset:4px}}h1{{font-size:30px;line-height:1.4}}h2{{font-size:24px;margin-top:42px}}h3{{font-size:20px;margin-top:30px}}code{{font-size:.88em;background:#eef3f5;border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}}pre{{background:#102a3b;color:#edf7f8;padding:18px;overflow:auto;border-radius:8px;line-height:1.6}}pre code{{background:none;padding:0;color:inherit;white-space:pre;overflow-wrap:normal}}blockquote{{margin:20px 0;padding:4px 18px;border-left:3px solid #198183;background:#eef8f7;font-size:15px}}.table-wrap{{overflow:auto;margin:20px 0}}table{{border-collapse:collapse;width:100%;font-size:15px}}th,td{{border:1px solid #d9e4e8;padding:10px 12px;text-align:left;vertical-align:top}}th{{background:#eef5f6}}li{{margin:7px 0}}footer{{margin-top:40px;padding-top:20px;border-top:1px solid #d9e4e8;font-size:14px}}@media(max-width:650px){{main{{margin:0;padding:22px 18px;border:0;border-radius:0}}h1{{font-size:26px}}}}
-</style></head><body><main><nav aria-label="자료 이동"><a href="{back}">실습 안내로 돌아가기</a><a href="{raw}" download>Markdown 내려받기</a></nav>
+.code-snippet{{margin:20px 0;border:1px solid #c8dadd;border-radius:9px;overflow:hidden}}.code-header{{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 14px;background:#eaf2f4;font-size:14px;font-weight:600}}.code-snippet pre{{margin:0;border-radius:0;max-height:70vh}}button{{font:inherit;color:#fff;background:#076b70;border:1px solid #076b70;border-radius:5px;padding:7px 12px;cursor:pointer}}button:focus-visible,a:focus-visible{{outline:3px solid #cb580b;outline-offset:3px}}.copy-status{{min-height:1.8em;font-size:14px;color:#07575b}}pre:focus-visible{{outline:3px solid #cb580b}}
+</style></head><body><main><nav aria-label="자료 이동"><a href="{back}">실습 안내로 돌아가기</a><a href="{raw}" download>{html.escape(download_label)}</a></nav>
+<p class="copy-status" id="copy-status" role="status" aria-live="polite">코드 블록 오른쪽의 복사 버튼을 사용하세요.</p>
 {body}
-<footer>가상 사례의 학습용 자료입니다. 결과를 실제 조직의 교육효과로 해석하지 않습니다.</footer></main></body></html>'''
+<footer>가상 사례의 학습용 자료입니다. 결과를 실제 조직의 교육효과로 해석하지 않습니다.</footer></main><script src="{copy_script}"></script></body></html>'''
 
 
 def revision():
@@ -285,6 +331,8 @@ def build(output, source_revision):
                 emit("reading/" + source + ".html", render_markdown(text, source, allowed), source, ["public_text", "markdown_render"])
             else:
                 emit("materials/" + source, original, source)
+                if Path(source).suffix.lower() in SOURCE_SUFFIXES:
+                    emit("reading/" + source + ".html", render_source(original.decode("utf-8-sig"), source), source, ["source_render"])
         manifest = {"version": 1, "course_id": COURSE_ID, "source_revision": source_revision,
                     "files": sorted(records, key=lambda item: item["path"])}
         (stage / MANIFEST).write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

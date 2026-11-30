@@ -3,6 +3,14 @@
   "purpose": "검토한 가상 교육자료만 공개한다. 제작관리·의뢰교류·개인 산출물·교수자 정답자료는 제외한다.",
   "files": [
     {
+      "path": "00_강의안내/06_Clone후_단계별실습.md",
+      "kind": "markdown"
+    },
+    {
+      "path": "00_강의안내/07_Windows_환경설정.md",
+      "kind": "markdown"
+    },
+    {
       "path": "01_요구분석/00_진행안내.md",
       "kind": "markdown"
     },
@@ -245,6 +253,14 @@
     {
       "path": "06_공통자료/05_가상교육과정.csv",
       "kind": "csv"
+    },
+    {
+      "path": "09_실습가이드/08_환경점검.py",
+      "kind": "code"
+    },
+    {
+      "path": "AGENTS.md",
+      "kind": "markdown"
     }
   ]
 }

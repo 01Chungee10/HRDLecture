@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Clone한 실습 저장소를 이 컴퓨터에서 읽기 전용으로 연다.
 
-python3 09_실습가이드/05_로컬실행.py [--port 8765]
+PowerShell: py -3.11 09_실습가이드/05_로컬실행.py [--port 8765]
 추가 패키지 불필요. 브라우저: http://127.0.0.1:8765/ · 종료: Ctrl+C
 """
 from __future__ import annotations
@@ -21,7 +21,7 @@ class LocalGuide(SimpleHTTPRequestHandler):
     def allowed(self):
         decoded = unquote(urlsplit(self.path).path)
         parts = decoded.split("/")
-        if "\\" in decoded or "\x00" in decoded or any(part.startswith(".") for part in parts if part):
+        if "\\" in decoded or "\x00" in decoded or any(part.startswith(".") or part == "private" for part in parts if part):
             return False
         candidate = (ROOT / decoded.lstrip("/")).resolve()
         return candidate.is_relative_to(ROOT)

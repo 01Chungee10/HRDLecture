@@ -41,6 +41,12 @@ const CONFIGS = {
   local: {mode: 'local', resourceBase: '../', documentBase: null},
   web: {mode: 'web', resourceBase: 'materials/', documentBase: 'reading/'}
 };
+const ADDITIONAL_PUBLIC_INPUTS = new Set([
+  '00_강의안내/07_Windows_환경설정.md',
+  '00_강의안내/06_Clone후_단계별실습.md',
+  '09_실습가이드/08_환경점검.py',
+  'AGENTS.md'
+]);
 let passed = 0;
 function check(label, fn) {
   fn();
@@ -65,7 +71,7 @@ function attributes(fragment) {
 }
 function publicSource(relative, allowlist) {
   assert.ok(allowlist.has(relative), '공개 목록에 없는 가이드 입력: ' + relative);
-  assert.match(relative, /^(?:01_요구분석|02_설계|03_개발|04_운영|05_평가|06_공통자료)\//);
+  assert.ok(/^(?:01_요구분석|02_설계|03_개발|04_운영|05_평가|06_공통자료)\//.test(relative) || ADDITIONAL_PUBLIC_INPUTS.has(relative), '학습 자료 범위 밖의 입력: ' + relative);
   const target = fs.realpathSync(path.join(root, relative));
   assert.ok(target.startsWith(fs.realpathSync(root) + path.sep), '저장소 밖의 입력: ' + relative);
   assert.ok(fs.statSync(target).isFile(), '입력 파일 없음: ' + relative);
@@ -88,6 +94,7 @@ function staticPage(html, app) {
   assert.equal(new Set(ids).size, ids.length, 'HTML id 중복');
   const staticIds = new Set(ids);
   const templateIds = new Set([...app.matchAll(/\bid\s*=\s*["']([^"']+)["']/g)].map(match => match[1]));
+  for (const match of app.matchAll(/\bsection\([^\n;]*,\s*["']([^"']+)["']\s*\)/g)) templateIds.add(match[1]);
   const references = [...app.matchAll(/\b(?:byId|getElementById)\(\s*["']([^"']+)["']\s*\)/g)].map(match => match[1]);
   assert.ok(references.length, '정적 DOM 연결점이 있어야 합니다.');
   for (const id of references) assert.ok(staticIds.has(id) || templateIds.has(id), '가이드 HTML/생성 템플릿에 없는 DOM 연결점: ' + id);
@@ -130,10 +137,11 @@ try {
       }
       for (const action of step.actions) {
         for (const field of ['title', 'body', 'expected']) text(action[field], step.id + '.action.' + field);
+        if (action.location !== undefined) text(action.location, step.id + '.action.location');
         assert.ok(Array.isArray(action.commands), 'commands는 빈 배열 또는 명령 배열입니다.');
         for (const command of action.commands) {
           text(command.label, 'command.label');
-          assert.ok(['bash', 'powershell', 'text'].includes(command.language));
+          assert.ok(['powershell', 'text'].includes(command.language), 'Windows 실습 명령은 PowerShell 또는 복사용 텍스트여야 합니다.');
           text(command.code, 'command.code');
         }
       }
@@ -165,7 +173,7 @@ try {
   });
 
   check('실제 180분 진행과 사전 준비·가상 12시간 과정 구분', () => {
-    assert.match(guide.steps[0].duration, /사전/);
+    assert.match(guide.steps[0].duration, /사전|수업\s*전/);
     const minutes = guide.steps.slice(1).map(step => Number(step.duration.match(/^(\d+)분/)?.[1]));
     assert.deepEqual(minutes, [25, 20, 35, 20, 45, 15]);
     assert.equal(minutes.reduce((sum, value) => sum + value, 0) + 10 + 10, 180);
@@ -209,7 +217,12 @@ try {
     assert.equal(repositoryAnchor?.href, guide.repository.url, '정적 저장소 링크와 가이드 메타데이터가 같아야 합니다.');
     const setup = guide.steps[0];
     const setupText = JSON.stringify(setup);
-    if (guide.repository.private) {
+    if (guide.repository.publicationStatus === 'awaiting-history-cleanup') {
+      assert.equal(guide.repository.private, true, '이력 정리 대기 중에는 현재 공개 여부를 true로 기록해야 합니다.');
+      assert.equal(guide.repository.targetVisibility, 'public');
+      assert.ok(/공개\s*(?:준비|예정)/.test(setupText), '현재 상태는 공개 준비 중 또는 공개 예정으로 안내해야 합니다.');
+      assert.doesNotMatch(setupText, /초대받은 GitHub|참여자별 접근 권한|초대 수락/, '공개 준비 안내를 이전 비공개 초대 방식으로 설명하면 안 됩니다.');
+    } else if (guide.repository.private) {
       assert.match(setupText, /비공개|private/i);
       assert.match(setupText, /권한|접근/);
     } else {
@@ -217,15 +230,20 @@ try {
     }
     assert.match(setupText, /Repository not found/i);
     const commands = setup.actions.flatMap(action => action.commands);
-    for (const language of ['bash', 'powershell']) {
+    for (const language of ['powershell']) {
       const sequence = commands.filter(command => command.language === language).map(command => command.code).join('\n');
-      const clone = sequence.match(/git clone\s+["']?(https:\/\/github\.com\/01chungee10\/[\w.-]+\.git)["']?(?:[ \t]+["']?(HRDLecture)["']?)?[ \t]*$/m);
-      const enter = sequence.match(/(?:cd|Set-Location(?:\s+-LiteralPath)?)\s+["']?HRDLecture["']?/);
-      const branch = sequence.match(/git switch -c\s+["']?practice\/my-hrd["']?/);
+      const clone = sequence.match(/git(?:\.exe)?\s+clone(?:\s+--)?\s+["']?(https:\/\/github\.com\/01chungee10\/[\w.-]+\.git)["']?(?:[ \t]+(\$[A-Za-z][\w]*|["']?HRDLecture["']?))?[ \t]*$/m);
+      const enter = sequence.match(/(?:cd|Set-Location(?:\s+-LiteralPath)?)\s+(\$[A-Za-z][\w]*|["']?HRDLecture["']?)/);
+      const branch = sequence.match(/git(?:\.exe)?\s+switch -c\s+["']?practice\/my-hrd["']?/);
       assert.ok(clone && enter && branch, language + '의 clone→cd→branch 명령이 필요합니다.');
       assert.equal(clone[1], guide.repository.cloneUrl, '안내한 저장소를 실제로 Clone해야 합니다.');
       assert.ok(clone.index < enter.index && enter.index < branch.index, language + '의 clone→cd→branch 순서 오류');
-      if (!repository.pathname.endsWith('/HRDLecture')) assert.equal(clone[2], 'HRDLecture', '저장소 이름이 다르면 실습 작업 폴더를 명시해야 합니다.');
+      const destination = (clone[2] || path.posix.basename(repository.pathname)).replace(/["']/g, '');
+      assert.equal(enter[1].replace(/["']/g, ''), destination, 'Clone한 목적 폴더와 실제 이동 폴더가 같아야 합니다.');
+      if (destination.startsWith('$')) {
+        const variable = destination.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        assert.ok(new RegExp(variable + '\\s*=\\s*Join-Path[^\\n]+["\']HRDLecture["\']').test(sequence.slice(0, clone.index)), 'Clone 목적 변수는 HRDLecture 폴더로 설정되어야 합니다.');
+      } else assert.equal(destination, 'HRDLecture');
     }
     assert.ok(setupText.includes('09_실습가이드/01_실습페이지.html'), '복제 후 열 가이드 경로가 필요합니다.');
     assert.doesNotMatch(content + app + html, /(?:github_pat_|ghp_|gho_|ghu_|ghs_)[a-zA-Z0-9_]{10,}/);
@@ -236,7 +254,32 @@ try {
     assert.match(development, /03_개발\/06_실습화면_데이터\.js/);
     const developmentCommands = developmentStep.actions.flatMap(action => action.commands).map(command => command.code);
     assert.ok(developmentCommands.some(code => code.includes('03_개발/02_기본화면.html') && code.includes('03_개발/02_기본화면_내수정.html') && /\bcp\b|Copy-Item/.test(code)), '기본 화면을 같은 폴더의 개인 수정본으로 복사하는 명령이 필요합니다.');
-    assert.ok(developmentCommands.some(code => /node\s+["']?03_개발\/07_기능검증\.mjs["']?\s+--candidate\s+["']?(?:\.\/)?03_개발\/02_기본화면_내수정\.html/.test(code)), '실제 개인 수정본을 지정한 기능 검증 명령이 필요합니다.');
+    assert.ok(developmentCommands.some(code => /node(?:\.exe)?\s+["']?03_개발\/07_기능검증\.mjs["']?\s+--candidate\s+["']?(?:\.\/)?03_개발\/02_기본화면_내수정\.html/.test(code)), '실제 개인 수정본을 지정한 기능 검증 명령이 필요합니다.');
+  });
+
+  check('Windows 필수 준비·고정 도구 버전·준비 중/공개 상태 안내', () => {
+    const setup = guide.steps[0];
+    const setupText = JSON.stringify(setup);
+    assert.match(setupText, /PowerShell/);
+    assert.match(setupText, /Python/i);
+    assert.match(setupText, /3\.11\.9/);
+    assert.match(setupText, /Node(?:\.js)?/i);
+    assert.match(setupText, /26\.13\.1/);
+    assert.match(setupText, /Codex/i);
+    assert.match(setupText, /0\.166\.0/);
+    assert.match(setupText, /VS\s*Code|Visual Studio Code/i);
+    assert.match(setupText, /필수/);
+    assert.ok(setup.inputs.some(input => input.path === '00_강의안내/07_Windows_환경설정.md'));
+    assert.ok(setupText.includes('09_실습가이드/08_환경점검.py'));
+    assert.ok(setup.actions.every(action => action.commands.every(command => command.language === 'powershell' || command.language === 'text')));
+    const pending = normalized(L.repositoryNotice({private: true, targetVisibility: 'public', publicationStatus: 'awaiting-history-cleanup'}));
+    assert.equal(pending.label, '공개 준비 중');
+    assert.match(pending.body, /공유받은 저장소 주소/);
+    assert.doesNotMatch(pending.body, /초대/);
+    const published = normalized(L.repositoryNotice({private: false, targetVisibility: 'public'}));
+    assert.equal(published.label, '공개 학습 저장소');
+    assert.doesNotMatch(published.body, /공개 준비|초대/);
+    assert.notEqual(L.repositoryNotice({private: true}).label, published.label, '실제 private 상태를 공개 완료처럼 표시하면 안 됩니다.');
   });
 
   check('file:// classic script·로컬 자산·정적 HTML 연결점', () => {
@@ -251,7 +294,7 @@ try {
     }
   });
 
-  check('경로 검증·한글 URL 인코딩·local/web 읽기/다운로드 분리', () => {
+  check('경로 검증·한글 URL 인코딩·local/web 읽기/소스/다운로드 분리', () => {
     const relative = '01_요구분석/05_요구분석_작성양식.md';
     assert.equal(L.isSafeRepoPath(relative), true);
     const encoded = relative.split('/').map(encodeURIComponent).join('/');
@@ -265,8 +308,23 @@ try {
     assert.equal(L.resourceHref(relative, CONFIGS.local), '../' + encoded);
     assert.equal(L.resourceHref(relative, CONFIGS.web), 'reading/' + encoded + '.html');
     assert.equal(L.resourceHref(relative, CONFIGS.web, 'download'), 'materials/' + encoded);
+    assert.equal(L.resourceHref(relative, CONFIGS.web, 'source'), 'reading/' + encoded + '.html');
     const csv = '04_운영/01_전체리더_참석현황.csv';
     assert.equal(L.resourceHref(csv, CONFIGS.web), 'materials/' + csv.split('/').map(encodeURIComponent).join('/'));
+    const codePaths = ['09_실습가이드/08_환경점검.py', '01_요구분석/환경확인.ps1', '03_개발/06_실습화면_데이터.js', '03_개발/07_기능검증.mjs', '05_평가/03_PSM_DID_분석.R', '06_공통자료/04_생성기록.json', '03_개발/02_기본화면.html'];
+    for (const codePath of codePaths) {
+      const encodedCode = codePath.split('/').map(encodeURIComponent).join('/');
+      assert.equal(L.sourceFile(codePath), true, codePath);
+      assert.equal(L.resourceHref(codePath, CONFIGS.local, 'source'), '../' + encodedCode);
+      assert.equal(L.sourceOpenCommand(codePath), 'code.cmd "' + codePath + '"', '로컬 소스는 VS Code에서 여는 복사 명령을 제공해야 합니다.');
+      assert.equal(L.resourceHref(codePath, CONFIGS.web, 'source'), 'reading/' + encodedCode + '.html');
+      assert.equal(L.resourceHref(codePath, CONFIGS.web, 'download'), 'materials/' + encodedCode);
+      assert.equal(L.resourceHref(codePath, CONFIGS.web, 'read'), /\.html$/i.test(codePath) ? 'materials/' + encodedCode : 'reading/' + encodedCode + '.html');
+    }
+    assert.equal(L.sourceFile(csv), false);
+    assert.equal(L.sourceFile(relative), false);
+    assert.equal(L.sourceOpenCommand('03_개발/값$와`인용".html'), 'code.cmd "03_개발/값`$와``인용`".html"');
+    assert.throws(() => L.sourceOpenCommand('../outside.html'), {name: 'TypeError'});
     for (const bad of [null, {}, {mode: 'bogus'}, {mode: 'web', resourceBase: 'https://example.com/', documentBase: '../../'}]) {
       const config = normalized(L.normalizeConfig(bad));
       assert.ok(['local', 'web'].includes(config.mode));
@@ -276,8 +334,10 @@ try {
 
   check('새 시작·잘못된 JSON/버전/다른 과정 저장자료 안전 복구', () => {
     const initial = normalized(L.createState(guide));
-    assert.deepEqual(initial, {version: 1, courseId: COURSE_ID, currentStep: 'setup', checks: {}, notes: {}});
-    for (const raw of [undefined, null, '', '{broken', 'null', '[]', '42', '"text"', JSON.stringify({...initial, version: 999, checks: {[allChecks[0]]: true}}), JSON.stringify({...initial, courseId: 'OTHER_COURSE', checks: {[allChecks[0]]: true}})]) {
+    assert.deepEqual(initial, {version: 2, courseId: COURSE_ID, currentStep: 'setup', actionIndices: {}, checks: {}, notes: {}});
+    assert.equal(L.storageKeyFor(guide), 'hrd-guide-v2:' + COURSE_ID);
+    assert.doesNotMatch(app, /localStorage\s*\.\s*(?:clear|removeItem)\s*\(/, 'v1을 포함한 기존 저장공간을 지우면 안 됩니다.');
+    for (const raw of [undefined, null, '', '{broken', 'null', '[]', '42', '"text"', JSON.stringify({...initial, version: 1, checks: {[allChecks[0]]: true}}), JSON.stringify({...initial, version: 999, checks: {[allChecks[0]]: true}}), JSON.stringify({...initial, courseId: 'OTHER_COURSE', checks: {[allChecks[0]]: true}})]) {
       assert.deepEqual(normalized(L.parseState(raw, guide)), initial);
     }
     const fixture = JSON.parse(JSON.stringify({...initial, currentStep: 'REMOVED_STEP', checks: {[allChecks[0]]: true, [allChecks[1]]: 'true', UNKNOWN: true}, notes: {analysis: '내 메모', design: 123, REMOVED_STEP: '삭제된 단계'}}));
@@ -288,6 +348,63 @@ try {
     assert.deepEqual(restored.notes, {analysis: '내 메모'});
     assert.equal({}.polluted, undefined);
     assert.equal(fixture.currentStep, 'REMOVED_STEP', '복원은 입력 객체를 변경하면 안 됩니다.');
+  });
+
+  check('첫 실행·이전/다음 경계·단계별 위치 복원·자가점검 독립성', () => {
+    const initial = L.createState(guide);
+    for (const step of guide.steps) assert.equal(L.getActionIndex(initial, step.id, guide), 0, step.id + '는 첫 실행에서 시작해야 합니다.');
+    let state = initial;
+    const savedNote = '실제 실행 결과\n한글 파일명과 따옴표: "요구분석"\n다음에 확인할 내용: 아직 미확인';
+    state = L.withNote(state, 'analysis', savedNote, guide);
+    state = L.withCheck(state, guide.steps[1].checks[0].id, true, guide);
+    const before = normalized(L.summarizeProgress(state, guide));
+    for (const step of guide.steps) {
+      state = L.withStep(state, step.id, guide);
+      for (let index = 1; index < step.actions.length; index += 1) {
+        state = L.moveAction(state, step.id, 1, guide);
+        assert.equal(L.getActionIndex(state, step.id, guide), index, step.id + '의 실행을 빠짐없이 차례대로 방문해야 합니다.');
+      }
+      state = L.moveAction(state, step.id, 1, guide);
+      assert.equal(L.getActionIndex(state, step.id, guide), step.actions.length - 1, '마지막 실행 뒤로 넘어가면 안 됩니다.');
+      assert.equal(state.currentStep, step.id, '마지막 실행 이동이 다음 단계로 자동 전환되면 안 됩니다.');
+    }
+    for (const step of guide.steps) {
+      state = L.withStep(state, step.id, guide);
+      assert.equal(L.getActionIndex(state, step.id, guide), step.actions.length - 1, '단계를 오가도 실행 위치가 남아야 합니다.');
+    }
+    assert.deepEqual(normalized(L.summarizeProgress(state, guide)), before, '안내 이동이 실행 성공이나 자기점검으로 집계되면 안 됩니다.');
+    assert.equal(L.getNote(state, guide.steps[1]), savedNote);
+    assert.deepEqual(normalized(L.parseState(JSON.stringify(state), guide)), normalized(state));
+    const setup = guide.steps[0];
+    const lastState = state;
+    state = L.withActionIndex(state, setup.id, -100, guide);
+    assert.equal(L.getActionIndex(state, setup.id, guide), 0);
+    state = L.moveAction(state, setup.id, -1, guide);
+    assert.equal(L.getActionIndex(state, setup.id, guide), 0, '첫 실행 이전으로 넘어가면 안 됩니다.');
+    assert.equal(L.getActionIndex(lastState, setup.id, guide), setup.actions.length - 1, '실행 이동은 입력 상태를 변경하면 안 됩니다.');
+    assert.equal(L.getActionIndex(initial, setup.id, guide), 0);
+    for (const index of [NaN, Infinity, 1.5, '2', null, undefined]) assert.deepEqual(normalized(L.withActionIndex(state, setup.id, index, guide)), normalized(state));
+    assert.deepEqual(normalized(L.withActionIndex(state, 'REMOVED_STEP', 2, guide)), normalized(state));
+    assert.deepEqual(normalized(L.moveAction(state, setup.id, '1', guide)), normalized(state));
+    assert.deepEqual(normalized(L.withStep(state, 'evaluation', guide).checks), normalized(state.checks), '체크가 없더라도 자료 검토용 단계 이동을 막으면 안 됩니다.');
+    const damaged = {...state, actionIndices: {setup: 999999, analysis: -4, design: '2', development: 1.5, REMOVED_STEP: 9}};
+    Object.defineProperty(damaged.actionIndices, '__proto__', {value: {polluted: true}, enumerable: true});
+    const restored = normalized(L.normalizeState(damaged, guide));
+    assert.deepEqual(restored.actionIndices, {setup: setup.actions.length - 1, analysis: 0});
+    assert.equal({}.polluted, undefined);
+    const noActions = {...guide, steps: [{...setup, actions: []}]};
+    assert.equal(L.getActionIndex(L.withActionIndex(L.createState(noActions), setup.id, 9, noActions), setup.id, noActions), 0);
+  });
+
+  check('실행 안의 동일 프롬프트 중복 제거·한글 원문 보존', () => {
+    const prompt = '이 자료로 요구분석을 도와주세요.\n파일: "01_요구분석/한글자료.md"\n확인된 사실과 가정을 구분하세요.';
+    const fixture = {prompt, actions: [{commands: [{label: 'VS Code · Codex 채팅', language: 'text', code: prompt}]}]};
+    assert.equal(L.promptIsAction(fixture), true);
+    assert.equal(L.promptIsAction({prompt, actions: [{commands: [{code: prompt + '\n다른 요청'}]}]}), false);
+    assert.equal(L.promptIsAction({prompt: '', actions: []}), false);
+    assert.equal(L.promptIsAction(null), false);
+    assert.equal(fixture.actions[0].commands[0].code, prompt, '중복 판단 중 복사할 원문을 수정하면 안 됩니다.');
+    for (const step of guide.steps.slice(1)) assert.equal(L.promptIsAction(step), true, step.id + '의 AI 요청은 실행 순서 안에서 복사할 수 있어야 합니다.');
   });
 
   check('단계별 체크·해제·100%·체크 없는 단계 처리', () => {
@@ -369,6 +486,8 @@ try {
     check('실제 공개 묶음에서도 동일한 classic script·가이드·경로 함수', () => {
       const built = loadScripts(siteDirectory);
       assert.deepEqual(built.guide, guide);
+      assert.equal(fs.readFileSync(path.join(siteDirectory, '03_실습진행.js'), 'utf8'), app, '공개 묶음이 최신 실행 순서 UI와 같아야 합니다.');
+      assert.equal(fs.readFileSync(path.join(siteDirectory, '02_화면.css'), 'utf8'), read('09_실습가이드/02_화면.css'), '공개 묶음이 최신 화면 스타일과 같아야 합니다.');
       const published = fs.readFileSync(path.join(siteDirectory, 'index.html'), 'utf8');
       staticPage(published, fs.readFileSync(path.join(siteDirectory, '03_실습진행.js'), 'utf8'));
       const configContext = vm.createContext({window: {}});
@@ -377,7 +496,7 @@ try {
       }
       assert.deepEqual(normalized(configContext.window.HRD_SITE_CONFIG), CONFIGS.web);
       for (const step of guide.steps) for (const input of step.inputs) {
-        for (const purpose of ['read', 'download']) {
+        for (const purpose of built.logic.sourceFile(input.path) ? ['read', 'source', 'download'] : ['read', 'download']) {
           const href = built.logic.resourceHref(input.path, CONFIGS.web, purpose);
           assert.doesNotMatch(href, /^(?:\/|[a-z][a-z\d+.-]*:)/i);
           const file = path.resolve(siteDirectory, decodeURIComponent(href));

@@ -21,6 +21,7 @@
       </a>
       <div class="header-tools">
         <span class="environment-label" id="environment-label">로컬 실습 가이드</span>
+        <span class="repository-status" id="repository-status">저장소 주소 확인</span>
         <a class="repository-link" id="repository-link" href="https://github.com/01chungee10/HRDLecture" target="_blank" rel="noopener noreferrer">GitHub 저장소 <span aria-hidden="true">↗</span></a>
       </div>
     </div>
@@ -48,6 +49,7 @@
         <label class="mobile-nav-label" for="step-select">이동할 단계</label>
         <select id="step-select" class="mobile-step-select" aria-label="실습 단계 선택"></select>
         <nav aria-label="실습 단계" class="step-navigation"><ol id="step-nav"></ol></nav>
+        <p class="sidebar-guide">00부터 순서대로 진행하세요. 자료를 다시 볼 때는 원하는 단계로 바로 이동할 수 있습니다.</p>
         <section class="progress-panel" aria-labelledby="progress-heading">
           <div class="progress-heading"><h3 id="progress-heading">나의 자기점검</h3><strong id="progress-count">0 / 0</strong></div>
           <progress id="overall-progress" value="0" max="1" aria-label="확인한 자기점검 항목"></progress>
@@ -56,7 +58,7 @@
         <div class="sidebar-records">
           <span class="save-status" id="save-status"><span aria-hidden="true" class="status-dot"></span>이 브라우저에 저장</span>
           <button type="button" id="export-all" class="button button-secondary">전체 기록 내려받기 <span aria-hidden="true">↓</span></button>
-          <details class="record-options"><summary>기록 관리</summary><p>메모와 자기점검 기록은 이 브라우저에만 저장됩니다. 파일을 내려받아 보관하세요.</p><button type="button" id="reset-progress" class="text-button danger">실습 기록 초기화</button></details>
+          <details class="record-options"><summary>기록 관리</summary><p>단계별 실행 위치, 메모와 자기점검 기록은 이 브라우저에 저장됩니다. 메모와 자기점검은 파일로도 내려받아 보관하세요.</p><button type="button" id="reset-progress" class="text-button danger">실습 기록 초기화</button></details>
         </div>
       </aside>
 
@@ -66,6 +68,7 @@
           <header class="step-header">
             <div class="step-meta"><span class="step-number" id="step-number">STEP 00</span><span class="duration" id="step-duration"></span><span class="current-position" id="current-position"></span></div>
             <h1 id="step-title" tabindex="-1"></h1>
+            <p class="goal-label">이번 단계 목표</p>
             <p class="step-goal" id="step-goal"></p>
             <p class="step-context" id="step-context"></p>
             <div class="step-outcome" id="step-outcome"></div>
@@ -74,7 +77,7 @@
           <footer class="step-footer">
             <button type="button" id="previous-step" class="button button-secondary"><span aria-hidden="true">←</span> 이전 단계</button>
             <span class="footer-progress" id="footer-progress"></span>
-            <button type="button" id="next-step" class="button button-primary">다음 단계 <span aria-hidden="true">→</span></button>
+            <button type="button" id="next-step" class="button button-secondary">다음 단계 <span aria-hidden="true">→</span></button>
           </footer>
         </article>
       </main>

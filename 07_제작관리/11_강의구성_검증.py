@@ -18,8 +18,10 @@ def read(rel):
 
 def main():
     # Generated publish/export folders are separate artifacts, not numbered source lessons.
-    paths = [p for p in ROOT.rglob('*') if not any(x.startswith('.') or x in ('__pycache__', 'node_modules', '_site', '_learner') for x in p.relative_to(ROOT).parts)]
+    paths = [p for p in ROOT.rglob('*') if not any(x.startswith('.') or x in ('__pycache__', 'node_modules', '_site', '_learner', 'private') for x in p.relative_to(ROOT).parts)]
     for p in paths:
+        if p == ROOT / 'AGENTS.md':  # Codex가 지정 이름으로 읽는 도구 지침이다.
+            continue
         assert re.match(r'^\d{2}_.+', p.name), 'Numbered path required: ' + str(p)
     docs = [p for p in paths if p.suffix == '.md']
     checked = 0
