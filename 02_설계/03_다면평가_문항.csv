@@ -1,0 +1,9 @@
+﻿is_synthetic,scenario_id,course_id,item_id,domain_id,domain_label,item_text,minimum,maximum,anchors,scale_status
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,q01,decision,의사결정,여러 대안을 비교하고 선택 근거를 설명한다,1,5,1=거의 관찰되지 않음;2=드물게;3=때때로;4=자주;5=일관되게,fictional_teaching_scale_not_validated
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,q02,decision,의사결정,AI가 제시한 정보의 근거와 누락을 확인한다,1,5,1=거의 관찰되지 않음;2=드물게;3=때때로;4=자주;5=일관되게,fictional_teaching_scale_not_validated
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,q03,coaching,코칭·피드백,구성원이 스스로 생각하도록 구체적인 질문을 한다,1,5,1=거의 관찰되지 않음;2=드물게;3=때때로;4=자주;5=일관되게,fictional_teaching_scale_not_validated
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,q04,coaching,코칭·피드백,관찰한 행동과 개선 방법을 연결해 피드백한다,1,5,1=거의 관찰되지 않음;2=드물게;3=때때로;4=자주;5=일관되게,fictional_teaching_scale_not_validated
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,q05,collaboration,협업·위임,목표와 완료 기준을 명확하게 공유한다,1,5,1=거의 관찰되지 않음;2=드물게;3=때때로;4=자주;5=일관되게,fictional_teaching_scale_not_validated
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,q06,collaboration,협업·위임,다른 의견을 듣고 역할과 후속 조치를 조정한다,1,5,1=거의 관찰되지 않음;2=드물게;3=때때로;4=자주;5=일관되게,fictional_teaching_scale_not_validated
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,q07,responsible_ai,책임 있는 AI 활용,업무에 AI를 사용할 때 입력자료의 허용 범위를 확인한다,1,5,1=거의 관찰되지 않음;2=드물게;3=때때로;4=자주;5=일관되게,fictional_teaching_scale_not_validated
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,q08,responsible_ai,책임 있는 AI 활용,AI 산출물을 검토하고 최종 판단의 책임을 명확히 한다,1,5,1=거의 관찰되지 않음;2=드물게;3=때때로;4=자주;5=일관되게,fictional_teaching_scale_not_validated

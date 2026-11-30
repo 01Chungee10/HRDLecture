@@ -1,0 +1,269 @@
+﻿is_synthetic,scenario_id,course_id,file,field,data_type,description_ko,missing_policy,generated_range_not_population,ps_use
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,06_공통자료/03_사업맥락.csv,is_synthetic,number,모든 행 1: 실제 관측·인사자료가 아닌 가상 생성 행,none in this release,1..1,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,06_공통자료/03_사업맥락.csv,scenario_id,string,가상 시나리오 버전 식별자,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,06_공통자료/03_사업맥락.csv,course_id,string,전 단계 공통 단일 가상 과정ID; SYN_COURSE_AI_LEADER_2026_01,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,06_공통자료/03_사업맥락.csv,business_context_code,string,교육용 사업·직무 집단; 실제 조직코드 아님,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,06_공통자료/03_사업맥락.csv,public_business_domain,string,공식 사업 분류 참고; SHARED는 교육용 공통직무 묶음,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,06_공통자료/03_사업맥락.csv,context_label,string,공개 사업맥락을 요약한 교육용 명칭,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,06_공통자료/03_사업맥락.csv,public_legal_entity_context,string,공개 자료의 관련 법인명; 가상조직 소속/보고체계를 뜻하지 않음,blank=missing/not_applicable; see response_status or 06_공통자료/00_가상데이터_설명.md,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,06_공통자료/03_사업맥락.csv,context_source_ids,string,공개 출처 ID; 01_요구분석/01_사업과조직_배경.md 참조,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,06_공통자료/03_사업맥락.csv,fictional_ai_task,string,공개 사업맥락에서 만든 가상 리더 과제,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,06_공통자료/03_사업맥락.csv,organization_basis,string,공개 사업맥락과 가상 조직계층의 조합이라는 표시,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,06_공통자료/02_가상조직.csv,is_synthetic,number,모든 행 1: 실제 관측·인사자료가 아닌 가상 생성 행,none in this release,1..1,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,06_공통자료/02_가상조직.csv,scenario_id,string,가상 시나리오 버전 식별자,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,06_공통자료/02_가상조직.csv,course_id,string,전 단계 공통 단일 가상 과정ID; SYN_COURSE_AI_LEADER_2026_01,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,06_공통자료/02_가상조직.csv,org_id,string,가상 조직 노드 ID,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,06_공통자료/02_가상조직.csv,parent_org_id,string,가상 상위 노드 ID; root는 빈칸,blank=missing/not_applicable; see response_status or 06_공통자료/00_가상데이터_설명.md,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,06_공통자료/02_가상조직.csv,org_level,string,root/division/unit/team: 교육용 계층,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,06_공통자료/02_가상조직.csv,org_name,string,가상_ 접두어 조직명; 실제 조직도 아님,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,06_공통자료/02_가상조직.csv,business_context_code,string,교육용 사업·직무 집단; 실제 조직코드 아님,blank=missing/not_applicable; see response_status or 06_공통자료/00_가상데이터_설명.md,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,01_요구분석/02_전체리더_사전명부.csv,is_synthetic,number,모든 행 1: 실제 관측·인사자료가 아닌 가상 생성 행,none in this release,1..1,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,01_요구분석/02_전체리더_사전명부.csv,scenario_id,string,가상 시나리오 버전 식별자,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,01_요구분석/02_전체리더_사전명부.csv,course_id,string,전 단계 공통 단일 가상 과정ID; SYN_COURSE_AI_LEADER_2026_01,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,01_요구분석/02_전체리더_사전명부.csv,leader_id,string,가상 리더 ID; 분석의 개인 단위,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,01_요구분석/02_전체리더_사전명부.csv,leader_label,string,가상 표시명; 실명 아님,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,01_요구분석/02_전체리더_사전명부.csv,business_context_code,string,교육용 사업·직무 집단; 실제 조직코드 아님,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,01_요구분석/02_전체리더_사전명부.csv,unit_id,string,가상 운영단위; exact matching과 군집 추론 단위,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,01_요구분석/02_전체리더_사전명부.csv,team_id,string,리더가 담당하는 가상 팀 ID,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,01_요구분석/02_전체리더_사전명부.csv,baseline_date,string,선정 이전 특성의 기준일,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,01_요구분석/02_전체리더_사전명부.csv,leader_tenure_years,number,"리더 역할 경력(년), 사전 변수",none in this release,0.3..15.8,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,01_요구분석/02_전체리더_사전명부.csv,team_size,number,"가상 팀 인원(명), 사전 변수",none in this release,6..18,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,01_요구분석/02_전체리더_사전명부.csv,pre_ai_score,number,"사전 AI 수행평가(0~100), 리더십 결과변수와 별개",none in this release,8..93,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,01_요구분석/02_전체리더_사전명부.csv,digital_readiness,number,"사전 디지털업무 준비도(0~100), 교육용 지표",none in this release,16.2..95,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,01_요구분석/02_전체리더_사전명부.csv,prior_ai_hours,number,사전 AI 학습 시간(시간),none in this release,0..19.7,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,01_요구분석/02_전체리더_사전명부.csv,manager_support,number,"사전 상위리더 지원도(1~5), 교육용 지표",none in this release,1.73..4.9,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,01_요구분석/02_전체리더_사전명부.csv,workload_index,number,"사전 업무부담(0~100), 교육용 지표",none in this release,23.7..96,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/04_출결수료_기록.csv,is_synthetic,number,모든 행 1: 실제 관측·인사자료가 아닌 가상 생성 행,none in this release,1..1,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/04_출결수료_기록.csv,scenario_id,string,가상 시나리오 버전 식별자,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/04_출결수료_기록.csv,course_id,string,전 단계 공통 단일 가상 과정ID; SYN_COURSE_AI_LEADER_2026_01,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/04_출결수료_기록.csv,leader_id,string,가상 리더 ID; 분석의 개인 단위,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/04_출결수료_기록.csv,invited_to_course,number,이번 과정 초대 여부:1/0; 실제 참석·수료와 별개; PS 제외,none in this release,0..1,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/04_출결수료_기록.csv,invitation_date,string,이번 단일 과정의 초대일; 미초대자는 빈칸,blank=missing/not_applicable; see response_status or 06_공통자료/00_가상데이터_설명.md,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/04_출결수료_기록.csv,planned_start_date,string,동일한 단일 과정 시작일; 참석 여부와 무관,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/04_출결수료_기록.csv,planned_end_date,string,동일한 단일 과정 종료일; 참석 여부와 무관,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/04_출결수료_기록.csv,observed_through_date,string,교육 후 추적관측 종료일,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/04_출결수료_기록.csv,scheduled_hours,number,예정 교육시간:12시간,none in this release,12..12,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/04_출결수료_기록.csv,attendance_hours,number,이번 단일 과정의 실제 누적 출석시간; 불참은 0시간; 결측 아님,none in this release,0.0..12,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/04_출결수료_기록.csv,attended,number,"실제 참석 여부:1=누적 출석시간>0,0=0시간; 주 분석 집단",none in this release,0..1,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/04_출결수료_기록.csv,attendance_status,string,attended에 대응하는 참석/불참 표시,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/04_출결수료_기록.csv,completed,number,수료 여부:누적 출석시간>=9.6이면1; 학습성취와 별개,none in this release,0..1,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/04_출결수료_기록.csv,completion_status,string,completed=수료;not_completed=일부참석 미수료;not_attended=불참,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/04_출결수료_기록.csv,absence_category,string,불참사유 유형:invited_no_show/not_invited; 참석자는 해당없음,blank=missing/not_applicable; see response_status or 06_공통자료/00_가상데이터_설명.md,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/04_출결수료_기록.csv,absence_reason,string,교육용 가상 불참사유; 실제 개인 사유 아님,blank=missing/not_applicable; see response_status or 06_공통자료/00_가상데이터_설명.md,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/04_출결수료_기록.csv,post_quiz_score,number,"교육 후 퀴즈(0~100); 교육 미제공/불참은 빈칸, PS 제외",blank=missing/not_applicable; see response_status or 06_공통자료/00_가상데이터_설명.md,28.416708..100,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/04_출결수료_기록.csv,post1_ai_use_days_per_week,number,교육 후 1차 시점 자기보고 활용일수(1~5); PS 제외,blank=missing/not_applicable; see response_status or 06_공통자료/00_가상데이터_설명.md,1..5,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/04_출결수료_기록.csv,external_ai_training_during_followup,number,관측기간 다른 AI 교육 노출; 기본 생성설정 0,none in this release,0..0,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,02_설계/04_측정시점_계획.csv,is_synthetic,number,모든 행 1: 실제 관측·인사자료가 아닌 가상 생성 행,none in this release,1..1,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,02_설계/04_측정시점_계획.csv,scenario_id,string,가상 시나리오 버전 식별자,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,02_설계/04_측정시점_계획.csv,course_id,string,전 단계 공통 단일 가상 과정ID; SYN_COURSE_AI_LEADER_2026_01,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,02_설계/04_측정시점_계획.csv,wave_id,string,PRE1/PRE2/PRE3/POST1/POST2,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,02_설계/04_측정시점_계획.csv,measurement_date,string,평가 기준일 ISO 날짜,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,02_설계/04_측정시점_계획.csv,relative_week,number,2026-08-03 교육 시작일 기준 주차,none in this release,-9..13,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,02_설계/04_측정시점_계획.csv,phase,string,pre/post,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,02_설계/03_다면평가_문항.csv,is_synthetic,number,모든 행 1: 실제 관측·인사자료가 아닌 가상 생성 행,none in this release,1..1,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,02_설계/03_다면평가_문항.csv,scenario_id,string,가상 시나리오 버전 식별자,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,02_설계/03_다면평가_문항.csv,course_id,string,전 단계 공통 단일 가상 과정ID; SYN_COURSE_AI_LEADER_2026_01,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,02_설계/03_다면평가_문항.csv,item_id,string,가상 행동평가 문항 ID,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,02_설계/03_다면평가_문항.csv,domain_id,string,가상 역량영역 ID,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,02_설계/03_다면평가_문항.csv,domain_label,string,가상 역량영역 한국어명,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,02_설계/03_다면평가_문항.csv,item_text,string,직접 만든 행동문항; 실제 교원 평가도구 아님,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,02_설계/03_다면평가_문항.csv,minimum,number,문항 최솟값,none in this release,1..1,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,02_설계/03_다면평가_문항.csv,maximum,number,문항 최댓값,none in this release,5..5,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,02_설계/03_다면평가_문항.csv,anchors,string,교육용 응답척도 설명,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,02_설계/03_다면평가_문항.csv,scale_status,string,가상·미타당화 척도임을 표시,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,05_평가/05_원자료/00_다면평가_원자료.csv,is_synthetic,number,모든 행 1: 실제 관측·인사자료가 아닌 가상 생성 행,none in this release,1..1,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,05_평가/05_원자료/00_다면평가_원자료.csv,scenario_id,string,가상 시나리오 버전 식별자,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,05_평가/05_원자료/00_다면평가_원자료.csv,course_id,string,전 단계 공통 단일 가상 과정ID; SYN_COURSE_AI_LEADER_2026_01,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,05_평가/05_원자료/00_다면평가_원자료.csv,form_id,string,리더-시점-역할-슬롯 평가기회 ID; 미응답도 행 유지,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,05_평가/05_원자료/00_다면평가_원자료.csv,leader_id,string,가상 리더 ID; 분석의 개인 단위,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,05_평가/05_원자료/00_다면평가_원자료.csv,unit_id,string,가상 운영단위; exact matching과 군집 추론 단위,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,05_평가/05_원자료/00_다면평가_원자료.csv,wave_id,string,PRE1/PRE2/PRE3/POST1/POST2,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,05_평가/05_원자료/00_다면평가_원자료.csv,rater_id,string,가상 평가자 ID; unit 안에서 상사/동료 평가자가 공유될 수 있음,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,05_평가/05_원자료/00_다면평가_원자료.csv,rater_role,string,manager/peer/report/self,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,05_평가/05_원자료/00_다면평가_원자료.csv,rater_slot,number,역할 안의 평가기회 순번,none in this release,1..5,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,05_평가/05_원자료/00_다면평가_원자료.csv,same_rater_as_pre3,number,PRE3의 같은 역할·슬롯 평가자와 동일하면 1,none in this release,0..1,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,05_평가/05_원자료/00_다면평가_원자료.csv,response_status,string,submitted/no_response/leader_unavailable,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,05_평가/05_원자료/00_다면평가_원자료.csv,item_missing_reason,string,빈 문항 사유; 제출 내 결측은 not_observed; 그 외 응답상태,blank=missing/not_applicable; see response_status or 06_공통자료/00_가상데이터_설명.md,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,05_평가/05_원자료/00_다면평가_원자료.csv,q01,number,1~5 정수 행동평가: 여러 대안을 비교하고 선택 근거를 설명한다; 빈칸은 미관찰/미응답,blank=missing/not_applicable; see response_status or 06_공통자료/00_가상데이터_설명.md,1..5,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,05_평가/05_원자료/00_다면평가_원자료.csv,q02,number,1~5 정수 행동평가: AI가 제시한 정보의 근거와 누락을 확인한다; 빈칸은 미관찰/미응답,blank=missing/not_applicable; see response_status or 06_공통자료/00_가상데이터_설명.md,1..5,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,05_평가/05_원자료/00_다면평가_원자료.csv,q03,number,1~5 정수 행동평가: 구성원이 스스로 생각하도록 구체적인 질문을 한다; 빈칸은 미관찰/미응답,blank=missing/not_applicable; see response_status or 06_공통자료/00_가상데이터_설명.md,1..5,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,05_평가/05_원자료/00_다면평가_원자료.csv,q04,number,1~5 정수 행동평가: 관찰한 행동과 개선 방법을 연결해 피드백한다; 빈칸은 미관찰/미응답,blank=missing/not_applicable; see response_status or 06_공통자료/00_가상데이터_설명.md,1..5,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,05_평가/05_원자료/00_다면평가_원자료.csv,q05,number,1~5 정수 행동평가: 목표와 완료 기준을 명확하게 공유한다; 빈칸은 미관찰/미응답,blank=missing/not_applicable; see response_status or 06_공통자료/00_가상데이터_설명.md,1..5,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,05_평가/05_원자료/00_다면평가_원자료.csv,q06,number,1~5 정수 행동평가: 다른 의견을 듣고 역할과 후속 조치를 조정한다; 빈칸은 미관찰/미응답,blank=missing/not_applicable; see response_status or 06_공통자료/00_가상데이터_설명.md,1..5,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,05_평가/05_원자료/00_다면평가_원자료.csv,q07,number,1~5 정수 행동평가: 업무에 AI를 사용할 때 입력자료의 허용 범위를 확인한다; 빈칸은 미관찰/미응답,blank=missing/not_applicable; see response_status or 06_공통자료/00_가상데이터_설명.md,1..5,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,05_평가/05_원자료/00_다면평가_원자료.csv,q08,number,1~5 정수 행동평가: AI 산출물을 검토하고 최종 판단의 책임을 명확히 한다; 빈칸은 미관찰/미응답,blank=missing/not_applicable; see response_status or 06_공통자료/00_가상데이터_설명.md,1..5,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,05_평가/05_원자료/00_다면평가_원자료.csv,valid_form,number,"8문항 중 6개 이상, 각 영역 1개 이상 응답이면 1",none in this release,0..1,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,05_평가/05_원자료/01_주관식의견.csv,is_synthetic,number,모든 행 1: 실제 관측·인사자료가 아닌 가상 생성 행,none in this release,1..1,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,05_평가/05_원자료/01_주관식의견.csv,scenario_id,string,가상 시나리오 버전 식별자,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,05_평가/05_원자료/01_주관식의견.csv,course_id,string,전 단계 공통 단일 가상 과정ID; SYN_COURSE_AI_LEADER_2026_01,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,05_평가/05_원자료/01_주관식의견.csv,comment_id,string,가상 주관식 응답 ID,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,05_평가/05_원자료/01_주관식의견.csv,form_id,string,리더-시점-역할-슬롯 평가기회 ID; 미응답도 행 유지,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,05_평가/05_원자료/01_주관식의견.csv,leader_id,string,가상 리더 ID; 분석의 개인 단위,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,05_평가/05_원자료/01_주관식의견.csv,wave_id,string,PRE1/PRE2/PRE3/POST1/POST2,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,05_평가/05_원자료/01_주관식의견.csv,rater_role,string,manager/peer/report/self,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,05_평가/05_원자료/01_주관식의견.csv,comment_text,string,템플릿 조합으로 생성한 가상 발언; 실제 직원 인용 아님,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,05_평가/05_원자료/02_리더시점_패널.csv,is_synthetic,number,모든 행 1: 실제 관측·인사자료가 아닌 가상 생성 행,none in this release,1..1,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,05_평가/05_원자료/02_리더시점_패널.csv,scenario_id,string,가상 시나리오 버전 식별자,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,05_평가/05_원자료/02_리더시점_패널.csv,course_id,string,전 단계 공통 단일 가상 과정ID; SYN_COURSE_AI_LEADER_2026_01,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,05_평가/05_원자료/02_리더시점_패널.csv,leader_id,string,가상 리더 ID; 분석의 개인 단위,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,05_평가/05_원자료/02_리더시점_패널.csv,business_context_code,string,교육용 사업·직무 집단; 실제 조직코드 아님,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,05_평가/05_원자료/02_리더시점_패널.csv,unit_id,string,가상 운영단위; exact matching과 군집 추론 단위,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,05_평가/05_원자료/02_리더시점_패널.csv,invited_to_course,number,이번 과정 초대 여부:1/0; 실제 참석·수료와 별개; PS 제외,none in this release,0..1,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,05_평가/05_원자료/02_리더시점_패널.csv,attended,number,"실제 참석 여부:1=누적 출석시간>0,0=0시간; 주 분석 집단",none in this release,0..1,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,05_평가/05_원자료/02_리더시점_패널.csv,wave_id,string,PRE1/PRE2/PRE3/POST1/POST2,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,05_평가/05_원자료/02_리더시점_패널.csv,measurement_date,string,평가 기준일 ISO 날짜,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,05_평가/05_원자료/02_리더시점_패널.csv,relative_week,number,2026-08-03 교육 시작일 기준 주차,none in this release,-9..13,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,05_평가/05_원자료/02_리더시점_패널.csv,leader_available,number,해당 평가 시점 추적 가능 여부; 후기 탈락 후 0 유지,none in this release,0..1,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,05_평가/05_원자료/02_리더시점_패널.csv,score_external_100,number,역할 가중 외부 다면평가(0~100):상사.25+동료.25+부하.50,blank=missing/not_applicable; see response_status or 06_공통자료/00_가상데이터_설명.md,25.15625..89.453125,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,05_평가/05_원자료/02_리더시점_패널.csv,score_self_100,number,자기평가(0~100); 외부 종합과 분리,blank=missing/not_applicable; see response_status or 06_공통자료/00_가상데이터_설명.md,28.125..96.875,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,05_평가/05_원자료/02_리더시점_패널.csv,score_stable_raters_100,number,PRE3와 같은 평가자만 사용한 외부점수; 최소요건 동일,blank=missing/not_applicable; see response_status or 06_공통자료/00_가상데이터_설명.md,25.15625..89.453125,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,05_평가/05_원자료/02_리더시점_패널.csv,valid_external_score,number,"상사>=1,동료>=1,부하>=3의 유효폼 확보 시 1",none in this release,0..1,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,05_평가/05_원자료/02_리더시점_패널.csv,invalid_reason,string,점수 산출 최소요건에 미달한 역할 목록,blank=missing/not_applicable; see response_status or 06_공통자료/00_가상데이터_설명.md,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,05_평가/05_원자료/02_리더시점_패널.csv,manager_n,number,유효 상사 평가폼 수,none in this release,0..1,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,05_평가/05_원자료/02_리더시점_패널.csv,peer_n,number,유효 동료 평가폼 수,none in this release,0..2,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,05_평가/05_원자료/02_리더시점_패널.csv,report_n,number,유효 부하 평가폼 수,none in this release,0..5,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,05_평가/05_원자료/02_리더시점_패널.csv,self_n,number,유효 자기 평가폼 수,none in this release,0..1,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,05_평가/05_원자료/02_리더시점_패널.csv,external_valid_forms,number,유효 상사·동료·부하 평가폼 합계; 독립 표본 수 아님,none in this release,0..8,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,05_평가/05_원자료/02_리더시점_패널.csv,retained_rater_share,number,유효 외부 평가폼 중 PRE3와 동일 평가자의 비율,blank=missing/not_applicable; see response_status or 06_공통자료/00_가상데이터_설명.md,0.428571..1,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,05_평가/05_원자료/02_리더시점_패널.csv,decision_score_100,number,가상 decision 영역의 고정 역할가중 점수(0~100),blank=missing/not_applicable; see response_status or 06_공통자료/00_가상데이터_설명.md,25.3125..94.375,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,05_평가/05_원자료/02_리더시점_패널.csv,coaching_score_100,number,가상 coaching 영역의 고정 역할가중 점수(0~100),blank=missing/not_applicable; see response_status or 06_공통자료/00_가상데이터_설명.md,22.5..90.9375,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,05_평가/05_원자료/02_리더시점_패널.csv,collaboration_score_100,number,가상 collaboration 영역의 고정 역할가중 점수(0~100),blank=missing/not_applicable; see response_status or 06_공통자료/00_가상데이터_설명.md,22.8125..84.6875,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,05_평가/05_원자료/02_리더시점_패널.csv,responsible_ai_score_100,number,가상 responsible_ai 영역의 고정 역할가중 점수(0~100),blank=missing/not_applicable; see response_status or 06_공통자료/00_가상데이터_설명.md,26.875..95.0,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,01_요구분석/03_교육요구_요청.csv,is_synthetic,number,모든 행 1: 실제 관측·인사자료가 아닌 가상 생성 행,none in this release,1..1,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,01_요구분석/03_교육요구_요청.csv,scenario_id,string,가상 시나리오 버전 식별자,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,01_요구분석/03_교육요구_요청.csv,course_id,string,전 단계 공통 단일 가상 과정ID; SYN_COURSE_AI_LEADER_2026_01,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,01_요구분석/03_교육요구_요청.csv,request_id,string,가상 교육요청 ID,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,01_요구분석/03_교육요구_요청.csv,business_context_code,string,교육용 사업·직무 집단; 실제 조직코드 아님,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,01_요구분석/03_교육요구_요청.csv,fictional_request,string,가상 사업별 교육요청 문장,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,01_요구분석/03_교육요구_요청.csv,hrd_followup_question,string,요구분석에서 점검할 HRD 질문,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/01_전체리더_참석현황.csv,is_synthetic,number,모든 행 1: 실제 관측·인사자료가 아닌 가상 생성 행,none in this release,1..1,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/01_전체리더_참석현황.csv,scenario_id,string,가상 시나리오 버전 식별자,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/01_전체리더_참석현황.csv,course_id,string,전 단계 공통 단일 가상 과정ID; SYN_COURSE_AI_LEADER_2026_01,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/01_전체리더_참석현황.csv,leader_id,string,가상 리더 ID; 분석의 개인 단위,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/01_전체리더_참석현황.csv,leader_label,string,가상 표시명; 실명 아님,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/01_전체리더_참석현황.csv,business_context_code,string,교육용 사업·직무 집단; 실제 조직코드 아님,none in this release,,predictor
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/01_전체리더_참석현황.csv,unit_id,string,가상 운영단위; exact matching과 군집 추론 단위,none in this release,,exact_stratum
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/01_전체리더_참석현황.csv,team_id,string,리더가 담당하는 가상 팀 ID,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/01_전체리더_참석현황.csv,baseline_date,string,선정 이전 특성의 기준일,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/01_전체리더_참석현황.csv,leader_tenure_years,number,"리더 역할 경력(년), 사전 변수",none in this release,0.3..15.8,predictor
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/01_전체리더_참석현황.csv,team_size,number,"가상 팀 인원(명), 사전 변수",none in this release,6..18,predictor
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/01_전체리더_참석현황.csv,pre_ai_score,number,"사전 AI 수행평가(0~100), 리더십 결과변수와 별개",none in this release,8..93,predictor
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/01_전체리더_참석현황.csv,digital_readiness,number,"사전 디지털업무 준비도(0~100), 교육용 지표",none in this release,16.2..95,predictor
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/01_전체리더_참석현황.csv,prior_ai_hours,number,사전 AI 학습 시간(시간),none in this release,0..19.7,predictor
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/01_전체리더_참석현황.csv,manager_support,number,"사전 상위리더 지원도(1~5), 교육용 지표",none in this release,1.73..4.9,predictor
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/01_전체리더_참석현황.csv,workload_index,number,"사전 업무부담(0~100), 교육용 지표",none in this release,23.7..96,predictor
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/01_전체리더_참석현황.csv,invited_to_course,number,이번 과정 초대 여부:1/0; 실제 참석·수료와 별개; PS 제외,none in this release,0..1,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/01_전체리더_참석현황.csv,invitation_date,string,이번 단일 과정의 초대일; 미초대자는 빈칸,blank=missing/not_applicable; see response_status or 06_공통자료/00_가상데이터_설명.md,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/01_전체리더_참석현황.csv,planned_start_date,string,동일한 단일 과정 시작일; 참석 여부와 무관,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/01_전체리더_참석현황.csv,planned_end_date,string,동일한 단일 과정 종료일; 참석 여부와 무관,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/01_전체리더_참석현황.csv,observed_through_date,string,교육 후 추적관측 종료일,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/01_전체리더_참석현황.csv,scheduled_hours,number,예정 교육시간:12시간,none in this release,12..12,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/01_전체리더_참석현황.csv,attendance_hours,number,이번 단일 과정의 실제 누적 출석시간; 불참은 0시간; 결측 아님,none in this release,0.0..12,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/01_전체리더_참석현황.csv,attended,number,"실제 참석 여부:1=누적 출석시간>0,0=0시간; 주 분석 집단",none in this release,0..1,treatment
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/01_전체리더_참석현황.csv,attendance_status,string,attended에 대응하는 참석/불참 표시,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/01_전체리더_참석현황.csv,completed,number,수료 여부:누적 출석시간>=9.6이면1; 학습성취와 별개,none in this release,0..1,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/01_전체리더_참석현황.csv,completion_status,string,completed=수료;not_completed=일부참석 미수료;not_attended=불참,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/01_전체리더_참석현황.csv,absence_category,string,불참사유 유형:invited_no_show/not_invited; 참석자는 해당없음,blank=missing/not_applicable; see response_status or 06_공통자료/00_가상데이터_설명.md,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/01_전체리더_참석현황.csv,absence_reason,string,교육용 가상 불참사유; 실제 개인 사유 아님,blank=missing/not_applicable; see response_status or 06_공통자료/00_가상데이터_설명.md,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/01_전체리더_참석현황.csv,post_quiz_score,number,"교육 후 퀴즈(0~100); 교육 미제공/불참은 빈칸, PS 제외",blank=missing/not_applicable; see response_status or 06_공통자료/00_가상데이터_설명.md,28.416708..100,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/01_전체리더_참석현황.csv,post1_ai_use_days_per_week,number,교육 후 1차 시점 자기보고 활용일수(1~5); PS 제외,blank=missing/not_applicable; see response_status or 06_공통자료/00_가상데이터_설명.md,1..5,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/01_전체리더_참석현황.csv,external_ai_training_during_followup,number,관측기간 다른 AI 교육 노출; 기본 생성설정 0,none in this release,0..0,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/02_교육참석자_명부.csv,is_synthetic,number,모든 행 1: 실제 관측·인사자료가 아닌 가상 생성 행,none in this release,1..1,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/02_교육참석자_명부.csv,scenario_id,string,가상 시나리오 버전 식별자,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/02_교육참석자_명부.csv,course_id,string,전 단계 공통 단일 가상 과정ID; SYN_COURSE_AI_LEADER_2026_01,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/02_교육참석자_명부.csv,leader_id,string,가상 리더 ID; 분석의 개인 단위,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/02_교육참석자_명부.csv,leader_label,string,가상 표시명; 실명 아님,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/02_교육참석자_명부.csv,business_context_code,string,교육용 사업·직무 집단; 실제 조직코드 아님,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/02_교육참석자_명부.csv,unit_id,string,가상 운영단위; exact matching과 군집 추론 단위,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/02_교육참석자_명부.csv,team_id,string,리더가 담당하는 가상 팀 ID,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/02_교육참석자_명부.csv,baseline_date,string,선정 이전 특성의 기준일,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/02_교육참석자_명부.csv,leader_tenure_years,number,"리더 역할 경력(년), 사전 변수",none in this release,0.8..13.3,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/02_교육참석자_명부.csv,team_size,number,"가상 팀 인원(명), 사전 변수",none in this release,6..18,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/02_교육참석자_명부.csv,pre_ai_score,number,"사전 AI 수행평가(0~100), 리더십 결과변수와 별개",none in this release,13.5..93,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/02_교육참석자_명부.csv,digital_readiness,number,"사전 디지털업무 준비도(0~100), 교육용 지표",none in this release,24.8..93.0,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/02_교육참석자_명부.csv,prior_ai_hours,number,사전 AI 학습 시간(시간),none in this release,0..19.1,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/02_교육참석자_명부.csv,manager_support,number,"사전 상위리더 지원도(1~5), 교육용 지표",none in this release,2.05..4.9,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/02_교육참석자_명부.csv,workload_index,number,"사전 업무부담(0~100), 교육용 지표",none in this release,23.7..96,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/02_교육참석자_명부.csv,invited_to_course,number,이번 과정 초대 여부:1/0; 실제 참석·수료와 별개; PS 제외,none in this release,1..1,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/02_교육참석자_명부.csv,invitation_date,string,이번 단일 과정의 초대일; 미초대자는 빈칸,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/02_교육참석자_명부.csv,planned_start_date,string,동일한 단일 과정 시작일; 참석 여부와 무관,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/02_교육참석자_명부.csv,planned_end_date,string,동일한 단일 과정 종료일; 참석 여부와 무관,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/02_교육참석자_명부.csv,observed_through_date,string,교육 후 추적관측 종료일,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/02_교육참석자_명부.csv,scheduled_hours,number,예정 교육시간:12시간,none in this release,12..12,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/02_교육참석자_명부.csv,attendance_hours,number,이번 단일 과정의 실제 누적 출석시간; 불참은 0시간; 결측 아님,none in this release,7.3..12,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/02_교육참석자_명부.csv,attended,number,"실제 참석 여부:1=누적 출석시간>0,0=0시간; 주 분석 집단",none in this release,1..1,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/02_교육참석자_명부.csv,attendance_status,string,attended에 대응하는 참석/불참 표시,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/02_교육참석자_명부.csv,completed,number,수료 여부:누적 출석시간>=9.6이면1; 학습성취와 별개,none in this release,0..1,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/02_교육참석자_명부.csv,completion_status,string,completed=수료;not_completed=일부참석 미수료;not_attended=불참,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/02_교육참석자_명부.csv,absence_category,string,불참사유 유형:invited_no_show/not_invited; 참석자는 해당없음,blank=missing/not_applicable; see response_status or 06_공통자료/00_가상데이터_설명.md,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/02_교육참석자_명부.csv,absence_reason,string,교육용 가상 불참사유; 실제 개인 사유 아님,blank=missing/not_applicable; see response_status or 06_공통자료/00_가상데이터_설명.md,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/02_교육참석자_명부.csv,post_quiz_score,number,"교육 후 퀴즈(0~100); 교육 미제공/불참은 빈칸, PS 제외",none in this release,28.416708..100,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/02_교육참석자_명부.csv,post1_ai_use_days_per_week,number,교육 후 1차 시점 자기보고 활용일수(1~5); PS 제외,none in this release,1..5,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/02_교육참석자_명부.csv,external_ai_training_during_followup,number,관측기간 다른 AI 교육 노출; 기본 생성설정 0,none in this release,0..0,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/03_교육불참자_명부.csv,is_synthetic,number,모든 행 1: 실제 관측·인사자료가 아닌 가상 생성 행,none in this release,1..1,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/03_교육불참자_명부.csv,scenario_id,string,가상 시나리오 버전 식별자,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/03_교육불참자_명부.csv,course_id,string,전 단계 공통 단일 가상 과정ID; SYN_COURSE_AI_LEADER_2026_01,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/03_교육불참자_명부.csv,leader_id,string,가상 리더 ID; 분석의 개인 단위,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/03_교육불참자_명부.csv,leader_label,string,가상 표시명; 실명 아님,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/03_교육불참자_명부.csv,business_context_code,string,교육용 사업·직무 집단; 실제 조직코드 아님,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/03_교육불참자_명부.csv,unit_id,string,가상 운영단위; exact matching과 군집 추론 단위,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/03_교육불참자_명부.csv,team_id,string,리더가 담당하는 가상 팀 ID,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/03_교육불참자_명부.csv,baseline_date,string,선정 이전 특성의 기준일,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/03_교육불참자_명부.csv,leader_tenure_years,number,"리더 역할 경력(년), 사전 변수",none in this release,0.3..15.8,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/03_교육불참자_명부.csv,team_size,number,"가상 팀 인원(명), 사전 변수",none in this release,6..18,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/03_교육불참자_명부.csv,pre_ai_score,number,"사전 AI 수행평가(0~100), 리더십 결과변수와 별개",none in this release,8..86.4,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/03_교육불참자_명부.csv,digital_readiness,number,"사전 디지털업무 준비도(0~100), 교육용 지표",none in this release,16.2..95,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/03_교육불참자_명부.csv,prior_ai_hours,number,사전 AI 학습 시간(시간),none in this release,0..19.7,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/03_교육불참자_명부.csv,manager_support,number,"사전 상위리더 지원도(1~5), 교육용 지표",none in this release,1.73..4.9,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/03_교육불참자_명부.csv,workload_index,number,"사전 업무부담(0~100), 교육용 지표",none in this release,26.9..96,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/03_교육불참자_명부.csv,invited_to_course,number,이번 과정 초대 여부:1/0; 실제 참석·수료와 별개; PS 제외,none in this release,0..1,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/03_교육불참자_명부.csv,invitation_date,string,이번 단일 과정의 초대일; 미초대자는 빈칸,blank=missing/not_applicable; see response_status or 06_공통자료/00_가상데이터_설명.md,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/03_교육불참자_명부.csv,planned_start_date,string,동일한 단일 과정 시작일; 참석 여부와 무관,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/03_교육불참자_명부.csv,planned_end_date,string,동일한 단일 과정 종료일; 참석 여부와 무관,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/03_교육불참자_명부.csv,observed_through_date,string,교육 후 추적관측 종료일,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/03_교육불참자_명부.csv,scheduled_hours,number,예정 교육시간:12시간,none in this release,12..12,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/03_교육불참자_명부.csv,attendance_hours,number,이번 단일 과정의 실제 누적 출석시간; 불참은 0시간; 결측 아님,none in this release,0.0..0.0,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/03_교육불참자_명부.csv,attended,number,"실제 참석 여부:1=누적 출석시간>0,0=0시간; 주 분석 집단",none in this release,0..0,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/03_교육불참자_명부.csv,attendance_status,string,attended에 대응하는 참석/불참 표시,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/03_교육불참자_명부.csv,completed,number,수료 여부:누적 출석시간>=9.6이면1; 학습성취와 별개,none in this release,0..0,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/03_교육불참자_명부.csv,completion_status,string,completed=수료;not_completed=일부참석 미수료;not_attended=불참,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/03_교육불참자_명부.csv,absence_category,string,불참사유 유형:invited_no_show/not_invited; 참석자는 해당없음,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/03_교육불참자_명부.csv,absence_reason,string,교육용 가상 불참사유; 실제 개인 사유 아님,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/03_교육불참자_명부.csv,post_quiz_score,string,"교육 후 퀴즈(0~100); 교육 미제공/불참은 빈칸, PS 제외",blank=missing/not_applicable; see response_status or 06_공통자료/00_가상데이터_설명.md,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/03_교육불참자_명부.csv,post1_ai_use_days_per_week,string,교육 후 1차 시점 자기보고 활용일수(1~5); PS 제외,blank=missing/not_applicable; see response_status or 06_공통자료/00_가상데이터_설명.md,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/03_교육불참자_명부.csv,external_ai_training_during_followup,number,관측기간 다른 AI 교육 노출; 기본 생성설정 0,none in this release,0..0,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/05_차시별출결_기록.csv,is_synthetic,number,모든 행 1: 실제 관측·인사자료가 아닌 가상 생성 행,none in this release,1..1,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/05_차시별출결_기록.csv,scenario_id,string,가상 시나리오 버전 식별자,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/05_차시별출결_기록.csv,course_id,string,전 단계 공통 단일 가상 과정ID; SYN_COURSE_AI_LEADER_2026_01,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/05_차시별출결_기록.csv,leader_id,string,가상 리더 ID; 분석의 개인 단위,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/05_차시별출결_기록.csv,session_id,string,단일 과정의 차시ID; 기수나 별도 교육과정 아님,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/05_차시별출결_기록.csv,session_no,number,동일 과정 안의 차시 순서1~4,none in this release,1..4,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/05_차시별출결_기록.csv,session_date,string,차시의 가상 운영일,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/05_차시별출결_기록.csv,scheduled_start,string,가상 차시 시작시각(KST),none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/05_차시별출결_기록.csv,scheduled_end,string,가상 차시 종료시각(KST),none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/05_차시별출결_기록.csv,session_scheduled_hours,number,차시 예정시간3시간,none in this release,3..3,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/05_차시별출결_기록.csv,session_attendance_hours,number,누적시간을 차시별로 가상 배분한 출석시간0~3,none in this release,0.0..3.0,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/05_차시별출결_기록.csv,session_attended,number,차시 출석시간>0이면1,none in this release,0..1,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/05_차시별출결_기록.csv,session_record_basis,string,차시기록이 누적시간으로부터 합성되었음을 명시,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/09_질문과과제_운영기록.csv,is_synthetic,number,모든 행 1: 실제 관측·인사자료가 아닌 가상 생성 행,none in this release,1..1,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/09_질문과과제_운영기록.csv,scenario_id,string,가상 시나리오 버전 식별자,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/09_질문과과제_운영기록.csv,course_id,string,전 단계 공통 단일 가상 과정ID; SYN_COURSE_AI_LEADER_2026_01,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/09_질문과과제_운영기록.csv,post_id,string,교육용 질문·과제 게시물ID,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/09_질문과과제_운영기록.csv,type,string,question/assignment; 과제는 미답변 질문 건수에서 제외,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/09_질문과과제_운영기록.csv,leader_id,string,가상 리더 ID; 분석의 개인 단위,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/09_질문과과제_운영기록.csv,body,string,가상 게시글 본문,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/09_질문과과제_운영기록.csv,answered,number,질문 답변완료1/미답변0; 과제는0이며 질문 집계 제외,none in this release,0..1,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,04_운영/09_질문과과제_운영기록.csv,answer,string,가상 질문 답변; 미답변/과제는 빈칸,blank=missing/not_applicable; see response_status or 06_공통자료/00_가상데이터_설명.md,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,06_공통자료/05_가상교육과정.csv,is_synthetic,number,모든 행 1: 실제 관측·인사자료가 아닌 가상 생성 행,none in this release,1..1,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,06_공통자료/05_가상교육과정.csv,scenario_id,string,가상 시나리오 버전 식별자,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,06_공통자료/05_가상교육과정.csv,course_id,string,전 단계 공통 단일 가상 과정ID; SYN_COURSE_AI_LEADER_2026_01,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,06_공통자료/05_가상교육과정.csv,course_title,string,단일 가상 교육과정명,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,06_공통자료/05_가상교육과정.csv,course_start_date,string,단일 가상 과정 시작일,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,06_공통자료/05_가상교육과정.csv,course_end_date,string,단일 가상 과정 종료일,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,06_공통자료/05_가상교육과정.csv,scheduled_hours,number,예정 교육시간:12시간,none in this release,12..12,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,06_공통자료/05_가상교육과정.csv,session_count,number,단일 과정 차시 수4,none in this release,4..4,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,06_공통자료/05_가상교육과정.csv,eligible_leaders,number,대상 모집단240명,none in this release,240..240,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,06_공통자료/05_가상교육과정.csv,planned_invitees,number,이번 과정 초대96명; 실제 참석90명과 구분,none in this release,96..96,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,06_공통자료/05_가상교육과정.csv,attendance_rule,string,전체 리더를 참석/불참으로 나누는 판정식,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,06_공통자료/05_가상교육과정.csv,completion_rule,string,참석자 안의 수료 판정식,none in this release,,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,06_공통자료/05_가상교육과정.csv,course_population_note,string,동일 단일 과정의 비교라는 범위 설명,none in this release,,no

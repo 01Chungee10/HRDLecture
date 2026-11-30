@@ -1,0 +1,126 @@
+{
+  "scenario_id": "FAKE_KYOWON_LEADER_AI_2026_V2",
+  "course_id": "SYN_COURSE_AI_LEADER_2026_01",
+  "synthetic": true,
+  "seed": 20261130,
+  "effect_scale": 1.0,
+  "specification_date": "2026-11-30",
+  "encoding": "UTF-8 with BOM",
+  "csv_missing": "empty cell=missing or not applicable; confirmed absence=0 attendance hours",
+  "selection": "four invitees per ten leaders in each fictional unit; observed pre-course covariates only",
+  "treatment_definition": "actual attendance_hours > 0; invitation and completion are separate",
+  "real_employee_records": 0,
+  "actual_workshop_attendees": 6,
+  "fictional_leaders": 240,
+  "fictional_invited": 96,
+  "fictional_attended": 90,
+  "fictional_nonattended": 150,
+  "fictional_completed": 74,
+  "fictional_partial_attendees": 16,
+  "fictional_invited_no_shows": 6,
+  "fictional_not_invited": 144,
+  "units": 24,
+  "raters_per_leader_wave": 9,
+  "item_count": 8,
+  "session_record_basis": "synthetic allocation of preserved original total hours, not observed timestamps",
+  "score_rule": "valid form >=6/8 items and >=1/domain; equal 4 domain means; manager .25 peer .25 report .50; minima1/1/3; (likert-1)*25; self separate",
+  "files": {
+    "06_공통자료/03_사업맥락.csv": {
+      "rows": 8,
+      "columns": 10,
+      "sha256": "e39cafbdf7c44e9c826337eaf5dc719553649ae54555762dbf806112d89eed0e"
+    },
+    "06_공통자료/02_가상조직.csv": {
+      "rows": 273,
+      "columns": 8,
+      "sha256": "3ce23948f96ae5fed890926e3370be65efba0d9d575301680605ee17833628e9"
+    },
+    "01_요구분석/02_전체리더_사전명부.csv": {
+      "rows": 240,
+      "columns": 16,
+      "sha256": "ae4fce3fbd7d3569c7ac88e20382ff83e96089cf423150d58177436ece5a69ed"
+    },
+    "04_운영/04_출결수료_기록.csv": {
+      "rows": 240,
+      "columns": 20,
+      "sha256": "705ad8cbc97952f33a1ef352f6423bb1fa484ca9032f6b87470a12d485226c90"
+    },
+    "02_설계/04_측정시점_계획.csv": {
+      "rows": 5,
+      "columns": 7,
+      "sha256": "3520a8977895afd5d20a521433dd05f69ecaadf67b56cc167b22846e27e6bc2e"
+    },
+    "02_설계/03_다면평가_문항.csv": {
+      "rows": 8,
+      "columns": 11,
+      "sha256": "0c294f3e216b72968b585e908fa1ca33c8791b734c396f37d5db506602a0ef31"
+    },
+    "05_평가/05_원자료/00_다면평가_원자료.csv": {
+      "rows": 10800,
+      "columns": 22,
+      "sha256": "200c26f4c07b35caaf5dc1fb60f6ec02e262efb5340dfcc8bbc860bb8f04087b"
+    },
+    "05_평가/05_원자료/01_주관식의견.csv": {
+      "rows": 1613,
+      "columns": 9,
+      "sha256": "bc01cd85570fb1ca4b0b3670ede01cfcb3d39b7436cb7d0d3994bed863a136f9"
+    },
+    "05_평가/05_원자료/02_리더시점_패널.csv": {
+      "rows": 1200,
+      "columns": 27,
+      "sha256": "16a988df7458f708a5a1b2403f8bb3adbbe465d3a145b1cc4679fefc9e659f47"
+    },
+    "01_요구분석/03_교육요구_요청.csv": {
+      "rows": 8,
+      "columns": 7,
+      "sha256": "8bf8fa42f2c0c7161915bff1e9bd9390060192235e55130b4389868040c7f6db"
+    },
+    "07_제작관리/09_교수자자료/01_잠재결과.csv": {
+      "rows": 1200,
+      "columns": 15,
+      "sha256": "5cd52c74a72cd508bc3a8fd55f3a02240c32a81e9a2d68009cf84730fd57bca5"
+    },
+    "04_운영/01_전체리더_참석현황.csv": {
+      "rows": 240,
+      "columns": 32,
+      "sha256": "5b086ccc81dd35d3d9463a147a0446f2e289f23ae37db7766eeb541d92650ae4"
+    },
+    "04_운영/02_교육참석자_명부.csv": {
+      "rows": 90,
+      "columns": 32,
+      "sha256": "daf68172f43f01b5d4e2331ecce993a06948b5c1d6b8e89b8511b3e6a352c31a"
+    },
+    "04_운영/03_교육불참자_명부.csv": {
+      "rows": 150,
+      "columns": 32,
+      "sha256": "c600aeb54272f02ee60177f3e5eefa0fc90e1160f8ef518a9ae691483c31ec68"
+    },
+    "04_운영/05_차시별출결_기록.csv": {
+      "rows": 960,
+      "columns": 13,
+      "sha256": "ce005ea6c7145d52ba6c8b6d1170077b30c4b1e54e7eaa9a6f31ee295575e824"
+    },
+    "04_운영/09_질문과과제_운영기록.csv": {
+      "rows": 6,
+      "columns": 9,
+      "sha256": "93408c27e3c7c6087d618318a8740106dfd03fdc27c6ac603921cfd112e3acb8"
+    },
+    "06_공통자료/05_가상교육과정.csv": {
+      "rows": 1,
+      "columns": 13,
+      "sha256": "9eaee2a611884b57c6c855845841b1cb1a9700968eab524f3fc80720131e91ef"
+    },
+    "06_공통자료/01_변수사전.csv": {
+      "rows": 268,
+      "columns": 10,
+      "sha256": "1bd4b5d48a3b1a5958db9411d4d789fe41b3bc11e4925c918935f22b202e0072"
+    },
+    "07_제작관리/09_교수자자료/02_정답변수사전.csv": {
+      "rows": 15,
+      "columns": 10,
+      "sha256": "d8829cd2070240b6e8fce3f017980395dca1fea8c14ba5503e49c6a4abfaabf5"
+    }
+  },
+  "app_data_sha256": "c63e06b64679721b09e67e614cc78ba48f9d681633c679cc025863aa7dd2cd63",
+  "generator_sha256": "2755df5cd6fab10e0b1d1cd7882ccbe695ae1304f7267fad28ac958a0a1fa4a3"
+}

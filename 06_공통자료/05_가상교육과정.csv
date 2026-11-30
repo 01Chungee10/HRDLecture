@@ -1,0 +1,2 @@
+﻿is_synthetic,scenario_id,course_id,course_title,course_start_date,course_end_date,scheduled_hours,session_count,eligible_leaders,planned_invitees,attendance_rule,completion_rule,course_population_note
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,AI로 판단·코칭·협업을 개선하는 리더 업무활용 과정,2026-08-03,2026-08-07,12,4,240,96,attendance_hours > 0,attendance_hours >= 9.6,가상 전체 리더 대상 단일 과정; 다른 교육기수·후속과정 없음

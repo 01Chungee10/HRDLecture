@@ -1,9 +1,0 @@
-﻿is_synthetic,scenario_id,business_context_code,public_business_domain,context_label,public_legal_entity_context,context_source_ids,fictional_ai_task,organization_basis
-1,FAKE_KYOWON_LEADER_AI_2026_V1,EDU,교육문화,교육콘텐츠·플랫폼,㈜교원,SRC-ORG-01|SRC-ORG-04|SRC-ORG-05,콘텐츠 개발 요구를 구조화하고 검토 기준을 합의한다,public_business_context_plus_fictional_structure
-1,FAKE_KYOWON_LEADER_AI_2026_V1,KUMON,교육문화,학습서비스 운영,㈜교원구몬,SRC-ORG-01|SRC-ORG-04|SRC-ORG-05,현장 피드백을 정리하고 구성원 코칭 질문을 만든다,public_business_context_plus_fictional_structure
-1,FAKE_KYOWON_LEADER_AI_2026_V1,WELLS,생활문화,건강가전·렌탈,㈜교원프라퍼티,SRC-ORG-02|SRC-ORG-04|SRC-ORG-05,서비스 이슈를 분류하고 부문 간 개선안을 비교한다,public_business_context_plus_fictional_structure
-1,FAKE_KYOWON_LEADER_AI_2026_V1,LIFE,생활문화,라이프서비스,㈜교원라이프,SRC-ORG-02|SRC-ORG-04|SRC-ORG-05,고객 안내와 제휴 제안의 근거·표현을 검토한다,public_business_context_plus_fictional_structure
-1,FAKE_KYOWON_LEADER_AI_2026_V1,HOTEL,호텔레저,호텔·연수운영,㈜교원프라퍼티,SRC-ORG-03|SRC-ORG-04|SRC-ORG-06,행사·인수인계 정보를 구조화하고 예외 대응을 분담한다,public_business_context_plus_fictional_structure
-1,FAKE_KYOWON_LEADER_AI_2026_V1,TOUR,호텔레저,여행상품·운영,㈜교원투어,SRC-ORG-03|SRC-ORG-04|SRC-ORG-05,여행상품 대안을 비교하고 변경 안내를 검토한다,public_business_context_plus_fictional_structure
-1,FAKE_KYOWON_LEADER_AI_2026_V1,LOGISTICS,생활문화,물류운영·영업,㈜교원스타트원,SRC-ORG-02|SRC-ORG-04|SRC-ORG-05,업무 지연 요인과 고객 요구를 묶어 개선 과제를 정한다,public_business_context_plus_fictional_structure
-1,FAKE_KYOWON_LEADER_AI_2026_V1,SHARED,교육용 공통직무 묶음,경영지원·디지털,,SRC-ORG-05,보고서·회의 자료를 검토하고 자동화 후보를 비교한다,public_business_context_plus_fictional_structure

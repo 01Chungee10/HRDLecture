@@ -1,0 +1,71 @@
+﻿course_id,scenario_id,is_synthetic,population,wave_id,metric,numerator,denominator,value,unit,notes
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,전체리더,,전체_인원,240,240,240,명,단일 과정; 서로 겹치는 행이므로 행들을 합산하지 않음
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,전체리더,,초대_인원,96,240,96,명,단일 과정; 서로 겹치는 행이므로 행들을 합산하지 않음
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,전체리더,,참석_인원,90,240,90,명,단일 과정; 서로 겹치는 행이므로 행들을 합산하지 않음
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,전체리더,,불참_인원,150,240,150,명,단일 과정; 서로 겹치는 행이므로 행들을 합산하지 않음
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,전체리더,,수료_인원,74,240,74,명,단일 과정; 서로 겹치는 행이므로 행들을 합산하지 않음
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,전체리더,,부분참석_인원,16,240,16,명,단일 과정; 서로 겹치는 행이므로 행들을 합산하지 않음
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,전체리더,,초대후불참_인원,6,240,6,명,단일 과정; 서로 겹치는 행이므로 행들을 합산하지 않음
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,전체리더,,미초대_인원,144,240,144,명,단일 과정; 서로 겹치는 행이므로 행들을 합산하지 않음
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,전체리더_참석률,,비율,90,240,37.5,%,분모를 명시한 운영지표; 교육효과 아님
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,초대자_참석률,,비율,90,96,93.75,%,분모를 명시한 운영지표; 교육효과 아님
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,참석자_수료율,,비율,74,90,82.222222,%,분모를 명시한 운영지표; 교육효과 아님
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,초대자_수료율,,비율,74,96,77.083333,%,분모를 명시한 운영지표; 교육효과 아님
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,참석,,pre_ai_score_mean,,90,56.066667,원변수 단위,교육 전 공변량; 실제 참석으로 사후 집단 구분
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,참석,,pre_ai_score_sd,,90,18.07564,원변수 단위,표본 SD(n-1)
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,참석,,leader_tenure_years_mean,,90,4.822222,원변수 단위,교육 전 공변량; 실제 참석으로 사후 집단 구분
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,참석,,leader_tenure_years_sd,,90,2.713337,원변수 단위,표본 SD(n-1)
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,참석,,team_size_mean,,90,11.8,원변수 단위,교육 전 공변량; 실제 참석으로 사후 집단 구분
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,참석,,team_size_sd,,90,3.842986,원변수 단위,표본 SD(n-1)
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,참석,,digital_readiness_mean,,90,62.216667,원변수 단위,교육 전 공변량; 실제 참석으로 사후 집단 구분
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,참석,,digital_readiness_sd,,90,14.165025,원변수 단위,표본 SD(n-1)
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,참석,,prior_ai_hours_mean,,90,6.317778,원변수 단위,교육 전 공변량; 실제 참석으로 사후 집단 구분
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,참석,,prior_ai_hours_sd,,90,4.208567,원변수 단위,표본 SD(n-1)
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,참석,,manager_support_mean,,90,3.478444,원변수 단위,교육 전 공변량; 실제 참석으로 사후 집단 구분
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,참석,,manager_support_sd,,90,0.618803,원변수 단위,표본 SD(n-1)
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,참석,,workload_index_mean,,90,61.96,원변수 단위,교육 전 공변량; 실제 참석으로 사후 집단 구분
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,참석,,workload_index_sd,,90,13.739476,원변수 단위,표본 SD(n-1)
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,참석,PRE1,external_score_valid_n,88,90,88,명,역할별 유효응답 요건 충족; 결측은0점이 아님
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,참석,PRE1,external_score_mean,,88,58.935251,점/100,"시점별 관측평균; 구성 변화 가능, 개인 변화·인과효과로 해석 금지"
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,참석,PRE1,external_score_sd,,88,8.896295,점/100,유효 관측자의 표본 SD
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,참석,PRE2,external_score_valid_n,85,90,85,명,역할별 유효응답 요건 충족; 결측은0점이 아님
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,참석,PRE2,external_score_mean,,85,59.87163,점/100,"시점별 관측평균; 구성 변화 가능, 개인 변화·인과효과로 해석 금지"
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,참석,PRE2,external_score_sd,,85,7.772996,점/100,유효 관측자의 표본 SD
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,참석,PRE3,external_score_valid_n,89,90,89,명,역할별 유효응답 요건 충족; 결측은0점이 아님
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,참석,PRE3,external_score_mean,,89,59.015391,점/100,"시점별 관측평균; 구성 변화 가능, 개인 변화·인과효과로 해석 금지"
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,참석,PRE3,external_score_sd,,89,7.688562,점/100,유효 관측자의 표본 SD
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,참석,POST1,external_score_valid_n,85,90,85,명,역할별 유효응답 요건 충족; 결측은0점이 아님
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,참석,POST1,external_score_mean,,85,63.395833,점/100,"시점별 관측평균; 구성 변화 가능, 개인 변화·인과효과로 해석 금지"
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,참석,POST1,external_score_sd,,85,7.950911,점/100,유효 관측자의 표본 SD
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,참석,POST2,external_score_valid_n,83,90,83,명,역할별 유효응답 요건 충족; 결측은0점이 아님
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,참석,POST2,external_score_mean,,83,65.067771,점/100,"시점별 관측평균; 구성 변화 가능, 개인 변화·인과효과로 해석 금지"
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,참석,POST2,external_score_sd,,83,8.041517,점/100,유효 관측자의 표본 SD
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,불참,,pre_ai_score_mean,,150,43.644,원변수 단위,교육 전 공변량; 실제 참석으로 사후 집단 구분
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,불참,,pre_ai_score_sd,,150,14.775022,원변수 단위,표본 SD(n-1)
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,불참,,leader_tenure_years_mean,,150,4.404667,원변수 단위,교육 전 공변량; 실제 참석으로 사후 집단 구분
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,불참,,leader_tenure_years_sd,,150,2.818975,원변수 단위,표본 SD(n-1)
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,불참,,team_size_mean,,150,11.913333,원변수 단위,교육 전 공변량; 실제 참석으로 사후 집단 구분
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,불참,,team_size_sd,,150,3.791436,원변수 단위,표본 SD(n-1)
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,불참,,digital_readiness_mean,,150,54.246667,원변수 단위,교육 전 공변량; 실제 참석으로 사후 집단 구분
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,불참,,digital_readiness_sd,,150,15.154655,원변수 단위,표본 SD(n-1)
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,불참,,prior_ai_hours_mean,,150,5.417333,원변수 단위,교육 전 공변량; 실제 참석으로 사후 집단 구분
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,불참,,prior_ai_hours_sd,,150,3.709063,원변수 단위,표본 SD(n-1)
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,불참,,manager_support_mean,,150,3.2848,원변수 단위,교육 전 공변량; 실제 참석으로 사후 집단 구분
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,불참,,manager_support_sd,,150,0.660621,원변수 단위,표본 SD(n-1)
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,불참,,workload_index_mean,,150,62.549333,원변수 단위,교육 전 공변량; 실제 참석으로 사후 집단 구분
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,불참,,workload_index_sd,,150,13.171195,원변수 단위,표본 SD(n-1)
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,불참,PRE1,external_score_valid_n,143,150,143,명,역할별 유효응답 요건 충족; 결측은0점이 아님
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,불참,PRE1,external_score_mean,,143,56.172968,점/100,"시점별 관측평균; 구성 변화 가능, 개인 변화·인과효과로 해석 금지"
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,불참,PRE1,external_score_sd,,143,8.221695,점/100,유효 관측자의 표본 SD
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,불참,PRE2,external_score_valid_n,146,150,146,명,역할별 유효응답 요건 충족; 결측은0점이 아님
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,불참,PRE2,external_score_mean,,146,56.650792,점/100,"시점별 관측평균; 구성 변화 가능, 개인 변화·인과효과로 해석 금지"
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,불참,PRE2,external_score_sd,,146,8.21871,점/100,유효 관측자의 표본 SD
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,불참,PRE3,external_score_valid_n,143,150,143,명,역할별 유효응답 요건 충족; 결측은0점이 아님
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,불참,PRE3,external_score_mean,,143,56.197188,점/100,"시점별 관측평균; 구성 변화 가능, 개인 변화·인과효과로 해석 금지"
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,불참,PRE3,external_score_sd,,143,7.997441,점/100,유효 관측자의 표본 SD
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,불참,POST1,external_score_valid_n,146,150,146,명,역할별 유효응답 요건 충족; 결측은0점이 아님
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,불참,POST1,external_score_mean,,146,57.450771,점/100,"시점별 관측평균; 구성 변화 가능, 개인 변화·인과효과로 해석 금지"
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,불참,POST1,external_score_sd,,146,8.146779,점/100,유효 관측자의 표본 SD
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,불참,POST2,external_score_valid_n,139,150,139,명,역할별 유효응답 요건 충족; 결측은0점이 아님
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,불참,POST2,external_score_mean,,139,58.331647,점/100,"시점별 관측평균; 구성 변화 가능, 개인 변화·인과효과로 해석 금지"
+SYN_COURSE_AI_LEADER_2026_01,FAKE_KYOWON_LEADER_AI_2026_V2,TRUE,불참,POST2,external_score_sd,,139,8.211454,점/100,유효 관측자의 표본 SD
