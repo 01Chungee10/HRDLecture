@@ -152,7 +152,8 @@ progress::-moz-progress-bar { background: var(--teal); border-radius: 20px; }
 .execution-outline { min-width: 0; color: var(--muted); font-size: 14px; }
 .execution-outline > summary { padding-block: 8px; min-height: 40px; text-decoration: underline; text-underline-offset: 4px; }
 .execution-outline[open] { flex-basis: 100%; }
-.execution-outline-list { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 8px; }
+.execution-outline-list { list-style: none; padding: 0 5px 0 0; margin: 8px 0 0; display: grid; gap: 8px; max-height: 60vh; overflow-y: auto; }
+.execution-outline-group { padding: 16px 4px 4px; color: var(--navy); font-size: 15px; font-weight: 750; }
 .execution-outline-button { width: 100%; min-height: 44px; border: 1px solid var(--line); background: #fff; color: var(--text); border-radius: 6px; padding: 10px 14px; text-align: start; font-size: 15px; line-height: 1.6; overflow-wrap: anywhere; }
 .execution-outline-button:hover { background: #f1f6f4; }
 .execution-outline-button[aria-current="step"] { border-color: #95c8ba; background: var(--teal-light); color: var(--teal-deep); font-weight: 700; }
@@ -161,6 +162,43 @@ progress::-moz-progress-bar { background: var(--teal); border-radius: 20px; }
 .action-location { display: flex; flex-wrap: wrap; gap: 4px 12px; color: var(--muted); font-size: 15px; margin-block: 12px 20px; overflow-wrap: anywhere; }
 .action-location strong { color: var(--teal-deep); font-weight: 700; flex-shrink: 0; }
 .action-description { white-space: pre-line; overflow-wrap: anywhere; }
+.step-background { margin-block: 18px; color: var(--muted); font-size: 15px; }
+.step-background > summary { min-height: 44px; padding-block: 10px; color: var(--teal-deep); text-decoration: underline; text-underline-offset: 4px; }
+.step-background .step-context { margin-block: 10px 0; }
+.surface-label { padding: 4px 9px; border-radius: 5px; background: var(--teal-light); }
+.current-action[data-surface="codex"] .surface-label { color: #553780; background: #eee8f7; }
+.current-action[data-surface="powershell"] .surface-label { color: #224f7c; background: #e5eef7; }
+.current-action[data-surface="browser"] .surface-label { color: #75500a; background: #fff0ce; }
+.action-before { margin-block-end: 18px; padding: 12px 15px; background: #fff; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); font-size: 15px; white-space: pre-line; overflow-wrap: anywhere; }
+.action-before strong { display: block; color: var(--navy); margin-block-end: 4px; }
+.action-why { margin-block: 12px; color: var(--muted); font-size: 15px; white-space: pre-line; overflow-wrap: anywhere; }
+.optional-action { margin-block-end: 14px; color: var(--amber); font-size: 15px; font-weight: 650; }
+.optional-action .button { margin-block-start: 10px; max-width: 100%; overflow-wrap: anywhere; }
+.action-links { display: flex; flex-wrap: wrap; gap: 10px; margin-block: 18px; }
+.action-links .button { overflow-wrap: anywhere; }
+.location-map { margin-block: 12px 18px; color: var(--muted); font-size: 14px; }
+.location-map > summary { min-height: 40px; padding-block: 8px; color: var(--teal-deep); text-decoration: underline; text-underline-offset: 4px; }
+.location-map-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-block: 10px; }
+.location-map-item { display: flex; flex-direction: column; gap: 4px; padding: 12px; border: 1px solid var(--line); background: #fff; border-radius: 6px; overflow-wrap: anywhere; }
+.location-map-item strong { color: var(--navy); }
+.location-map-item.is-current { border: 2px solid var(--teal); background: var(--teal-light); }
+.location-map-current { color: var(--teal-deep); font-weight: 750; }
+.location-map-caption { font-size: 14px; }
+.output-example { margin-block-start: 18px; padding: 14px 16px; background: #fff; border: 1px dashed #9bb0b7; border-radius: 6px; }
+.output-example-label { color: var(--muted); font-size: 14px; font-weight: 700; margin-block-end: 8px; }
+.output-example pre { margin: 0; color: var(--text); font-size: 15px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+.action-recovery { margin-block-start: 20px; border: 1px solid #e0ccaa; border-radius: 6px; background: #fffcf5; }
+.action-recovery > summary { min-height: 48px; padding: 12px 16px; color: var(--amber); font-size: 15px; font-weight: 700; }
+.recovery-entry { margin: 0 16px; padding: 16px 0; border-block-start: 1px solid #eadcc4; }
+.recovery-entry h4 { margin: 0 0 8px; color: var(--navy); font-size: 16px; }
+.recovery-entry p { font-size: 15px; white-space: pre-line; overflow-wrap: anywhere; }
+.recovery-entry .text-button { color: var(--teal-deep); text-align: start; overflow-wrap: anywhere; }
+.action-visual { margin: 0 0 16px; min-width: 0; }
+.action-visual-image { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); }
+.action-visual-caption { margin-top: 8px; color: var(--muted); font-size: 14px; line-height: 1.6; }
+.action-visual-steps { padding-inline-start: 24px; margin: 12px 0; line-height: 1.8; overflow-wrap: anywhere; }
+.action-visual-steps li { padding-inline-start: 4px; }
+.action-visual-next { margin-block: 12px 18px; font-weight: 650; color: var(--teal-deep); overflow-wrap: anywhere; }
 .execution-confirmation { margin-block-start: 24px; color: var(--muted); font-size: 14px; }
 .execution-controls { display: flex; justify-content: space-between; align-items: stretch; flex-wrap: wrap; gap: 12px; margin-block-start: 12px; }
 .execution-controls .button { max-width: 100%; min-width: 0; min-height: 48px; word-break: keep-all; overflow-wrap: anywhere; }
@@ -299,6 +337,8 @@ progress::-moz-progress-bar { background: var(--teal); border-radius: 20px; }
   .current-action { padding: 18px 14px; }
   .action-title { font-size: 20px; }
   .action-location { margin-block-end: 16px; }
+  .location-map-grid { grid-template-columns: minmax(0, 1fr); }
+  .action-links .button { width: 100%; }
   .execution-controls { flex-direction: column; }
   .execution-controls .button { width: 100%; }
   .command-toolbar { padding: 9px 10px; flex-wrap: wrap; gap: 8px; }

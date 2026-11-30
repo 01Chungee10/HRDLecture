@@ -28,7 +28,8 @@ MANIFEST = "00_build-manifest.json"
 PUBLIC_DIRS = {"01_요구분석", "02_설계", "03_개발", "04_운영", "05_평가", "06_공통자료"}
 PUBLIC_SUPPORT = {
     "00_강의안내/07_Windows_환경설정.md", "00_강의안내/06_Clone후_단계별실습.md",
-    "09_실습가이드/08_환경점검.py", "AGENTS.md",
+    "00_강의안내/08_선택설정과재현.md", "09_실습가이드/08_환경점검.py",
+    "09_실습가이드/13_실습도우미.py", "AGENTS.md",
 }
 SOURCE_SUFFIXES = {".py", ".ps1", ".js", ".mjs", ".r", ".json", ".html"}
 KINDS = {"markdown", "csv", "html", "javascript", "code", "json"}
@@ -38,10 +39,15 @@ ASSETS = {
     "03_실습진행.js": f"{GUIDE}/03_실습진행.js",
     "04_단계콘텐츠.js": f"{GUIDE}/04_단계콘텐츠.js",
     "10_문서복사.js": f"{GUIDE}/10_문서복사.js",
+    "12_설명용이미지/01_PowerShell_실행.png": f"{GUIDE}/12_설명용이미지/01_PowerShell_실행.png",
+    "12_설명용이미지/03_VSCode_터미널선택.png": f"{GUIDE}/12_설명용이미지/03_VSCode_터미널선택.png",
+    "12_설명용이미지/04_VSCode_터미널목록.png": f"{GUIDE}/12_설명용이미지/04_VSCode_터미널목록.png",
+    "15_화면출처.json": f"{GUIDE}/15_화면출처.json",
 }
 SITE_CONFIG = {"mode": "web", "resourceBase": "materials/", "documentBase": "reading/"}
 MARKER = "<!-- HRD_SITE_CONFIG -->"
 LINK = re.compile(r"(?<!!)\[([^\]\n]+)\]\(([^)\n]+)\)")
+IMAGE = re.compile(r"!\[([^\]\n]*)\]\(([^)\n]+)\)")
 NOTICE = "> 학습용 공개 사본 · 리더·조직·출결·평가·의견은 모두 가상 데이터입니다.\n\n"
 
 
@@ -89,6 +95,9 @@ def link_target(origin, value, allowed):
     if parsed.path.startswith("/") or "\\" in parsed.path:
         return None
     target = posixpath.normpath(posixpath.join(posixpath.dirname(origin), unquote(parsed.path))) if parsed.path else origin
+    for destination, source in ASSETS.items():
+        if target == source:
+            return ("asset", destination)
     if target not in allowed:
         return None
     return ("internal", target)
@@ -102,6 +111,7 @@ def public_text(text, origin, allowed):
         return match.group(0) if link_target(origin, href, allowed) else label + " (제작자용 참고자료)"
 
     text = LINK.sub(public_link, text)
+    text = IMAGE.sub(lambda match: match.group(0) if link_target(origin, match.group(2), allowed) else match.group(1), text)
     # 검사 코드에도 실제 개인정보를 넣지 않는다. 실명·업무교류는 공개 전 별도 검토한다.
     patterns = (r"[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}",
                 r"(?<![\w.])01[016789][- .]?\d{3,4}[- .]?\d{4}(?![\w.])",
@@ -124,6 +134,16 @@ def inline(text, origin, destination, allowed):
 
     text = re.sub(r"`([^`]+)`", lambda m: hold("<code>" + html.escape(m.group(1)) + "</code>"), text)
 
+    def picture(match):
+        alt, href = match.groups()
+        target = link_target(origin, href, allowed)
+        if not target or target[0] != "asset" or not target[1].endswith(".png"):
+            return html.escape(alt)
+        url = url_path(posixpath.relpath(target[1], posixpath.dirname(destination)))
+        return hold('<img class="document-image" src="' + html.escape(url, quote=True) + '" alt="' + html.escape(alt, quote=True) + '" loading="lazy">')
+
+    text = IMAGE.sub(picture, text)
+
     def anchor(match):
         label, href = match.groups()
         target = link_target(origin, href, allowed)
@@ -132,6 +152,9 @@ def inline(text, origin, destination, allowed):
         if target[0] == "external":
             url = target[1]
             extra = ' rel="noopener noreferrer"'
+        elif target[0] == "asset":
+            url = url_path(posixpath.relpath(target[1], posixpath.dirname(destination)))
+            extra = ""
         else:
             source = target[1]
             readable_source = Path(source).suffix.lower() in SOURCE_SUFFIXES - {".html"}
@@ -226,8 +249,11 @@ def render_markdown(text, origin, allowed):
             output.append("</" + tag + ">")
             continue
         if line.startswith(">"):
-            output.append("<blockquote><p>" + fmt(line.lstrip("> ")) + "</p></blockquote>")
-            i += 1
+            quoted = []
+            while i < len(lines) and lines[i].startswith(">"):
+                quoted.append(fmt(lines[i].lstrip("> ")))
+                i += 1
+            output.append("<blockquote><p>" + "<br>".join(quoted) + "</p></blockquote>")
             continue
         paragraph = [line]
         i += 1
@@ -259,6 +285,7 @@ def render_document(title, body, origin, download_label):
 <style>
 :root{{color-scheme:light;font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#163246;background:#f5f8fa}}body{{margin:0;font-size:17px;line-height:1.8}}main{{max-width:900px;margin:32px auto;padding:30px 36px;background:white;border:1px solid #d9e4e8;border-radius:12px}}nav{{display:flex;flex-wrap:wrap;gap:18px;padding-bottom:20px;border-bottom:1px solid #d9e4e8;font-size:15px}}a{{color:#076b70;text-underline-offset:4px}}h1{{font-size:30px;line-height:1.4}}h2{{font-size:24px;margin-top:42px}}h3{{font-size:20px;margin-top:30px}}code{{font-size:.88em;background:#eef3f5;border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}}pre{{background:#102a3b;color:#edf7f8;padding:18px;overflow:auto;border-radius:8px;line-height:1.6}}pre code{{background:none;padding:0;color:inherit;white-space:pre;overflow-wrap:normal}}blockquote{{margin:20px 0;padding:4px 18px;border-left:3px solid #198183;background:#eef8f7;font-size:15px}}.table-wrap{{overflow:auto;margin:20px 0}}table{{border-collapse:collapse;width:100%;font-size:15px}}th,td{{border:1px solid #d9e4e8;padding:10px 12px;text-align:left;vertical-align:top}}th{{background:#eef5f6}}li{{margin:7px 0}}footer{{margin-top:40px;padding-top:20px;border-top:1px solid #d9e4e8;font-size:14px}}@media(max-width:650px){{main{{margin:0;padding:22px 18px;border:0;border-radius:0}}h1{{font-size:26px}}}}
 .code-snippet{{margin:20px 0;border:1px solid #c8dadd;border-radius:9px;overflow:hidden}}.code-header{{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 14px;background:#eaf2f4;font-size:14px;font-weight:600}}.code-snippet pre{{margin:0;border-radius:0;max-height:70vh}}button{{font:inherit;color:#fff;background:#076b70;border:1px solid #076b70;border-radius:5px;padding:7px 12px;cursor:pointer}}button:focus-visible,a:focus-visible{{outline:3px solid #cb580b;outline-offset:3px}}.copy-status{{min-height:1.8em;font-size:14px;color:#07575b}}pre:focus-visible{{outline:3px solid #cb580b}}
+.document-image{{display:block;max-width:100%;height:auto;border:1px solid #d9e4e8;border-radius:8px}}
 </style></head><body><main><nav aria-label="자료 이동"><a href="{back}">실습 안내로 돌아가기</a><a href="{raw}" download>{html.escape(download_label)}</a></nav>
 <p class="copy-status" id="copy-status" role="status" aria-live="polite">코드 블록 오른쪽의 복사 버튼을 사용하세요.</p>
 {body}

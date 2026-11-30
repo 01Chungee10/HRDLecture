@@ -36,8 +36,8 @@
       </div>
       <dl class="case-numbers" aria-label="가상 교육과정의 학습 모집단">
         <div><dt>교육대상</dt><dd><strong id="population-count">—</strong><span>명</span></dd></div>
-        <div><dt>참석</dt><dd><strong id="attended-count">—</strong><span>명</span></dd></div>
-        <div><dt>미참석</dt><dd><strong id="absent-count">—</strong><span>명</span></dd></div>
+        <div><dt id="case-second-label">과정 구성</dt><dd><strong id="attended-count">—</strong><span id="case-second-unit">차시</span></dd></div>
+        <div><dt id="case-third-label">계획 시간</dt><dd><strong id="absent-count">—</strong><span id="case-third-unit">시간</span></dd></div>
       </dl>
     </section>
 
@@ -70,7 +70,7 @@
             <h1 id="step-title" tabindex="-1"></h1>
             <p class="goal-label">이번 단계 목표</p>
             <p class="step-goal" id="step-goal"></p>
-            <p class="step-context" id="step-context"></p>
+            <details class="step-background"><summary>사례와 진행 기준 보기</summary><p class="step-context" id="step-context"></p></details>
             <div class="step-outcome" id="step-outcome"></div>
           </header>
           <div id="step-body"></div>

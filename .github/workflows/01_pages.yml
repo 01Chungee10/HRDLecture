@@ -40,6 +40,12 @@ jobs:
           package-manager-cache: false
       - name: Build selected learning materials
         run: python3 07_제작관리/12_Pages_빌드.py --source-revision "$GITHUB_SHA"
+      - name: Verify tutorial documents match the screen guide
+        run: python3 07_제작관리/17_튜토리얼문서_생성.py --check
+      - name: Verify helper logic and personal-file preservation
+        run: python3 09_실습가이드/14_실습도우미_검증.py
+      - name: Read real pre-course inputs with the course Python
+        run: python3 09_실습가이드/13_실습도우미.py inspect analysis
       - name: Verify published files and links
         run: python3 07_제작관리/13_Pages_검증.py --site-dir _site
       - name: Verify step guide behavior
@@ -80,6 +86,17 @@ jobs:
           $hrdScripts = @(Get-ChildItem -Path './09_*/09_Windows*.ps1' -File)
           if ($hrdScripts.Count -ne 1) { throw 'Expected one Windows validation script.' }
           & $hrdScripts[0].FullName
+      - name: Exercise helper on Windows with the course Python
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $hrdHelperTests = @(Get-ChildItem -Path './09_*/14_*.py' -File)
+          $hrdHelper = @(Get-ChildItem -Path './09_*/13_*.py' -File)
+          if ($hrdHelperTests.Count -ne 1 -or $hrdHelper.Count -ne 1) { throw 'Expected one helper and one helper test script.' }
+          python $hrdHelperTests[0].FullName
+          if ($LASTEXITCODE -ne 0) { throw 'Helper tests failed.' }
+          python $hrdHelper[0].FullName inspect analysis
+          if ($LASTEXITCODE -ne 0) { throw 'Reading real pre-course inputs failed.' }
 
   deploy:
     if: github.event_name == 'workflow_dispatch' && inputs.publish

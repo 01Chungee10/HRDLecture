@@ -11,6 +11,10 @@
       "kind": "markdown"
     },
     {
+      "path": "00_강의안내/08_선택설정과재현.md",
+      "kind": "markdown"
+    },
+    {
       "path": "01_요구분석/00_진행안내.md",
       "kind": "markdown"
     },
@@ -256,6 +260,10 @@
     },
     {
       "path": "09_실습가이드/08_환경점검.py",
+      "kind": "code"
+    },
+    {
+      "path": "09_실습가이드/13_실습도우미.py",
       "kind": "code"
     },
     {

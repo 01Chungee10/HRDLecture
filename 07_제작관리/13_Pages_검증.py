@@ -32,7 +32,8 @@ PUBLIC_DIRS = {
 }
 PUBLIC_SUPPORT = {
     "00_강의안내/07_Windows_환경설정.md", "00_강의안내/06_Clone후_단계별실습.md",
-    "09_실습가이드/08_환경점검.py", "AGENTS.md",
+    "00_강의안내/08_선택설정과재현.md", "09_실습가이드/08_환경점검.py",
+    "09_실습가이드/13_실습도우미.py", "AGENTS.md",
 }
 SOURCE_SUFFIXES = {".py", ".ps1", ".js", ".mjs", ".r", ".json", ".html"}
 ASSETS = {
@@ -41,6 +42,10 @@ ASSETS = {
     "03_실습진행.js": f"{GUIDE_DIR}/03_실습진행.js",
     "04_단계콘텐츠.js": f"{GUIDE_DIR}/04_단계콘텐츠.js",
     "10_문서복사.js": f"{GUIDE_DIR}/10_문서복사.js",
+    "12_설명용이미지/01_PowerShell_실행.png": f"{GUIDE_DIR}/12_설명용이미지/01_PowerShell_실행.png",
+    "12_설명용이미지/03_VSCode_터미널선택.png": f"{GUIDE_DIR}/12_설명용이미지/03_VSCode_터미널선택.png",
+    "12_설명용이미지/04_VSCode_터미널목록.png": f"{GUIDE_DIR}/12_설명용이미지/04_VSCode_터미널목록.png",
+    "15_화면출처.json": f"{GUIDE_DIR}/15_화면출처.json",
 }
 KINDS = {"markdown", "csv", "html", "javascript", "code", "json"}
 STEP_ROUTES = {"setup", "analysis", "design", "development", "operations", "evaluation", "finish"}

@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "images": [
+    {
+      "path": "12_설명용이미지/01_PowerShell_실행.png",
+      "kind": "generated",
+      "sourceUrl": null,
+      "imageUrl": null,
+      "sha256": "1b779df87ee6961477463f8d85f176244588751586917ed02367657314f6e466",
+      "bytes": 1619653,
+      "caption": "설명용 재현 화면 · 이미지 생성으로 만든 안내이며 실제 Windows 캡처가 아닙니다.",
+      "limitation": "Windows 검색창과 PowerShell 선택 위치를 이해하는 용도다. 실제 검색 결과·프로그램 버전은 보증하지 않는다.",
+      "checkedOn": "2026-11-30"
+    },
+    {
+      "path": "12_설명용이미지/03_VSCode_터미널선택.png",
+      "kind": "official-document",
+      "sourceUrl": "https://code.visualstudio.com/docs/terminal/profiles",
+      "imageUrl": "https://code.visualstudio.com/assets/docs/terminal/basics/terminal-dropdown.png",
+      "sha256": "79994abac5045719521fa43d1331f71bfbfc8870550854bc890dda723f0c92e0",
+      "bytes": 90562,
+      "caption": "공식 문서의 참고 화면 · 수업 PC 직접 캡처가 아닙니다. 언어·목록은 PC에 따라 다릅니다.",
+      "limitation": "Select Default Profile 메뉴 위치를 보여준다. Windows PowerShell 5.1 실행 성공을 증명하지 않는다.",
+      "checkedOn": "2026-11-30"
+    },
+    {
+      "path": "12_설명용이미지/04_VSCode_터미널목록.png",
+      "kind": "official-document",
+      "sourceUrl": "https://code.visualstudio.com/docs/terminal/getting-started#run-commands-in-another-shell",
+      "imageUrl": "https://code.visualstudio.com/assets/docs/terminal/getting-started/terminal-list.png",
+      "sha256": "0d0452e64d4860aa2af0f73dbdf5ff17ff5560640e4d16a19a0536bab02cee0d",
+      "bytes": 23338,
+      "caption": "공식 문서의 참고 화면 · 수업 PC 직접 캡처가 아닙니다. 터미널 이름은 실습 중 직접 지정합니다.",
+      "limitation": "터미널 목록과 전환 위치를 보여준다. Rename 메뉴와 Codex 실행 화면 자체는 아니다.",
+      "checkedOn": "2026-11-30"
+    }
+  ],
+  "excludedReferences": [
+    {
+      "sourceUrl": "https://docs.python.org/3.11/using/windows.html#installation-steps",
+      "imageUrl": "https://docs.python.org/3.11/_images/win_installer.png",
+      "reason": "실제 파일을 열어 Python 3.8.0 화면임을 확인했다. 수업 기준 3.11.9와 혼동을 피하기 위해 사용하지 않는다."
+    }
+  ],
+  "pending": [
+    "Windows 11 x64에서 Python 3.11.9 설치 각 화면 직접 캡처",
+    "참가 PC의 실제 VS Code·Codex 로그인 및 결과 읽기 화면 직접 캡처"
+  ],
+  "policy": "생성 이미지는 설명용으로 표시한다. 공식 문서 참고 화면도 수업 PC의 직접 캡처와 구분한다. 버튼 이름과 명령은 복사 가능한 텍스트로 제공한다.",
+  "previousAttachments": [
+    {
+      "order": 1,
+      "bytes": 1597760,
+      "sha256": "41fa8f468f7e564638e2395bb96d84e1ee16f9efb469c137ca931176327c0896",
+      "inspection": "같은 Windows PowerShell 시작·검색·열기 설명 이미지의 변형. 생성된 재현 화면이며 직접 캡처가 아니다.",
+      "use": "중복 안내를 줄이기 위해 두 번째 첨부와 같은 저장소 이미지를 사용한다."
+    },
+    {
+      "order": 2,
+      "bytes": 1619653,
+      "sha256": "1b779df87ee6961477463f8d85f176244588751586917ed02367657314f6e466",
+      "inspection": "실제 열어 확인했으며 현재 01_PowerShell_실행.png와 바이트가 일치한다.",
+      "use": "준비 단계에서 설명용 재현 화면으로 표시한다."
+    }
+  ]
+}

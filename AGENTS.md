@@ -16,7 +16,13 @@
 
 ```powershell
 Get-Location
+```
+
+```powershell
 py -3.11 -c "import sys; print(sys.version); assert sys.version_info[:3] == (3, 11, 9), 'Python 3.11.9 required'"
+```
+
+```powershell
 py -3.11 "09_실습가이드/08_환경점검.py"
 ```
 
@@ -68,7 +74,7 @@ codex.cmd --sandbox workspace-write --ask-for-approval on-request
 
 표에서 폴더를 먼저 적은 파일명은 그 폴더 안의 파일을 뜻한다. 각 단계의 전체 경로와 복사할 요청문은 09_실습가이드/04_단계콘텐츠.js 및 00_강의안내/06_Clone후_단계별실습.md에서 확인한다. 예시답안은 자신의 초안을 작성한 뒤 비교할 때만 읽고, 참고한 범위를 결과에 적는다.
 
-요구분석·설계의 사례 기준일은 2026-07-27이다. 8월 실제 출결·수료·사후 퀴즈·POST 평가·분석 결과를 읽어 사전 판단 근거로 사용하지 않는다. 설계의 초대 96명은 계획이다. 개발에서는 화면 검사를 위해 운영 종료 상태의 가상 데이터를 미리 쓰되 사전 판단으로 되돌려 사용하지 않는다. 운영은 8월 종료 시점, 평가는 11월 2일 추적 후 자료를 사용한다.
+요구분석·설계의 가상 명부·교육 요청 기준일은 2026-07-27이다. 사업 배경의 공개 자료는 2026-11-30에 확인한 시나리오 설명이며 7월 27일 당시 실제 조직을 진단하는 근거로 사용하지 않는다. 8월 실제 출결·수료·사후 퀴즈·POST 평가·분석 결과를 읽어 사전 판단 근거로 사용하지 않는다. 설계의 초대 96명은 계획이다. 개발에서는 화면 검사를 위해 운영 종료 상태의 가상 데이터를 미리 쓰되 사전 판단으로 되돌려 사용하지 않는다. 운영은 8월 종료 시점, 평가는 11월 2일 추적 후 자료를 사용한다.
 
 ## 4. 수정 범위와 원본 보존
 
@@ -115,23 +121,18 @@ py -3.11 "09_실습가이드/08_환경점검.py" --self-test
 
 ## 7. 완료 보고와 파일 이름
 
-결과를 저장한 뒤 변경한 파일, 이유, 실제 실행한 검사, 사람의 관찰, 남은 확인 사항을 간단히 보고한다. Codex 대화에서 /exit로 종료한 뒤 학습자가 PowerShell로 돌아와 파일을 확인하도록 안내한다. 아래 예시의 경로는 해당 단계의 실제 결과로 바꾸어 사용한다.
+결과를 저장한 뒤 변경한 파일, 이유, 실제 실행한 검사, 사람의 관찰, 남은 확인 사항을 간단히 보고한다. Codex 대화에서 /exit로 종료한 뒤 학습자가 명령 실행 터미널의 PowerShell로 돌아와 파일을 확인하도록 안내한다. 한 행동에 한 명령을 제공하며 입력할 명령과 출력 예시를 분리한다. 아래 analysis는 해당 단계명으로 바꾸어 사용한다.
 
 ```powershell
-& {
-    $ErrorActionPreference = 'Stop'
-    $hrdResultPath = "08_실습산출물/01_요구분석_내결과.md"
-    if (-not (Test-Path -LiteralPath $hrdResultPath -PathType Leaf -ErrorAction Stop)) {
-        throw "결과 파일이 없습니다. 해당 단계에서 실제 파일을 저장한 뒤 다시 확인하세요."
-    }
-    Get-Content -LiteralPath $hrdResultPath -Encoding UTF8 -ErrorAction Stop
-    git status --short --untracked-files=all
-    if ($LASTEXITCODE -ne 0) { throw "Git 상태 확인에 실패했습니다. 저장소 위치를 확인하세요." }
-    git diff -- $hrdResultPath
-    if ($LASTEXITCODE -ne 0) { throw "변경 내용 확인에 실패했습니다. 실제 오류를 확인하세요." }
-}
+py -3.11 "09_실습가이드/13_실습도우미.py" result analysis
 ```
 
-새 파일은 Git 추적 전이면 git diff가 비어 있을 수 있으므로 실제 본문과 상태를 함께 확인한다. 파일 존재만으로 내용의 완성이나 기능의 동작을 판정하지 않는다.
+파일의 실제 본문을 읽은 다음 별도 행동으로 변경 파일 목록을 확인한다.
+
+```powershell
+git status --short --untracked-files=all
+```
+
+필요한 경우 git diff에 실제 개인 결과 경로를 지정해 변경 내용을 확인한다. 새 파일은 Git 추적 전이면 git diff가 비어 있을 수 있으므로 실제 본문과 상태를 함께 확인한다. 도우미의 읽기 확인은 파일이 읽힌다는 뜻이며 내용 완성이나 기능 동작을 판정하지 않는다. 웹 메모는 PC 결과 파일과 별도임을 설명한다.
 
 학습 자료와 산출물은 기존의 NN_제목 형식과 경로를 따른다. AGENTS.md는 Codex가 읽는 저장소 지침 파일이므로 번호형 파일명의 예외다.

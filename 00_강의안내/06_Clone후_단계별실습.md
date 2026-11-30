@@ -1,166 +1,166 @@
-# Clone 후 단계별 실습 — Windows · VS Code · Codex CLI
+# Clone 후 단계별 실습 · 한 화면, 한 행동
 
-**이 문서는 처음 Clone한 학습자가 VS Code의 PowerShell과 Codex CLI를 오가며, ADDIE의 5단계와 적용계획을 실제 파일로 남기는 실행 안내다.** [실습페이지](../09_실습가이드/01_실습페이지.html)와 같은 순서로 진행한다. 각 행동에 작업 위치, 복사할 내용, 확인할 결과가 있다.
+[Windows 환경설정](07_Windows_환경설정.md)을 마치고 VS Code에서 `HRDLecture` 폴더를 연 상태에서 시작한다. **명령 실행** 터미널과 **AI 대화** 터미널을 구분한다. 각 행동을 마친 뒤 실제 결과를 읽고 다음으로 이동한다.
 
-아직 도구 설치·Clone·Codex 로그인을 하지 않았다면 [07_Windows_환경설정.md](07_Windows_환경설정.md)의 **00 준비를 먼저 끝낸다.** 수업 환경은 Windows PowerShell 5.1, Python **3.11.9**, Git, Node.js, VS Code, Codex CLI다. Python 실습에는 표준 라이브러리를 사용하며, 평가 45분은 제공된 R 분석결과를 읽어 완료한다.
+실제 특강은 HRD 학습자 6명·180분이다. 가상 사례의 리더 240명·4차시·12시간 과정과 구분한다.
 
-## 시작 전에: 두 입력창을 구분한다
-
-| 표시된 위치 | 붙여넣을 내용 | 다음 상태 |
+| 구간 | 시간 | 남길 실제 결과 |
 |---|---|---|
-| VS Code → 터미널의 `PS ...\HRDLecture>` | `powershell` 코드 블록 | 명령의 실행 결과가 나타남 |
-| `codex.cmd ...` 실행 후 Codex 대화 입력창 | “Codex 대화에 붙여넣기” 요청문 | Codex가 지정 파일을 읽고 초안·코드를 저장함 |
-| Codex 대화 입력창에서 `/exit` | 종료 명령 한 줄 | PowerShell의 `PS ...>`로 돌아옴 |
-| 브라우저의 개발·운영 화면 | 설명된 버튼과 입력란 조작 | 실제 건수·답변·다운로드 변화를 관찰함 |
-| VS Code 편집기 | 결과 검토·사람의 판단 수정 후 `Ctrl+S` | 파일 본문에 수정 내용이 저장됨 |
+| 도입 | 10분 | 사례와 두 입력 위치 이해 |
+| 요구분석 | 25분 | 01 요구분석 |
+| 설계 | 20분 | 02 과정기획 |
+| 개발 | 35분 | 개인 HTML·03 기능수정 기록 |
+| 휴식 | 10분 | 개발 이후 휴식 |
+| 운영 | 20분 | 04 운영일지 |
+| 평가 | 45분 | 05 평가보고 |
+| 적용 | 15분 | 06 적용계획 |
 
-한 행동씩 실행하고 **기대 결과를 확인한 다음** 넘어간다. PowerShell 블록은 & { ... } 전체를 한 번에 붙여넣는다. 필수 파일의 누락·빈 내용·읽기 오류 또는 명령 실패에서 멈추면 해결 전에는 다음 행동을 완료로 처리하지 않는다. 터미널 명령과 Codex 요청문은 서로 다른 입력창에 붙여넣는다. 모든 단계의 요청은 VS Code에서 실행한 Codex CLI 입력창에 보낸다.
+요구분석·설계의 **가상 명부·교육 요청 기준일은 2026-07-27**이다. 공개 사업 배경은 2026-11-30에 확인한 시나리오 설명으로, 7월 27일 당시 실제 조직을 진단하는 근거가 아니다. 개발에서는 화면 검사를 위해 운영 종료 상태의 가상 데이터를 사용한다. 운영·평가에서 알게 된 실제 참석·수료·POST 결과를 사전 판단으로 되돌려 쓰지 않는다.
 
-### 00 준비가 완료됐는지 확인
+Codex가 저장한 실제 결과 파일은 VS Code에서 확인한다. 가이드의 **웹 메모**는 브라우저에 별도로 보관되며 결과 파일과 자동 연결되지 않는다. 내 문장과 판단을 보존하면서 초안을 검토한다.
 
-**작업 위치:** Windows에서 연 VS Code의 PowerShell 터미널. 준비 문서의 기본 Clone 위치는 사용자 폴더 아래 `Github\HRDLecture`다. 이미 다른 위치를 회사 승인 아래 사용한다면 아래 hrdRepoPath 값만 그 실제 경로로 바꾼 뒤 블록 전체를 실행한다. 폴더 이동·버전 검사 실패 시 브라우저를 열지 않고 멈춘다.
+## 화면과 입력칸 구분
 
-```powershell
-& {
-    $ErrorActionPreference = 'Stop'
-    $hrdRepoPath = Join-Path (Join-Path $env:USERPROFILE 'Github') 'HRDLecture'
-    if (-not (Test-Path -LiteralPath $hrdRepoPath -PathType Container)) { throw 'STOP: The approved HRDLecture folder does not exist.' }
-    Set-Location -LiteralPath $hrdRepoPath -ErrorAction Stop
-    if (-not (Test-Path -LiteralPath '00_시작하기.md' -PathType Leaf) -or -not (Test-Path -LiteralPath '.git')) { throw 'STOP: This is not the cloned repository root.' }
-    Get-Location
-    git status --short --branch
-    if ($LASTEXITCODE -ne 0) { throw 'STOP: Git status failed.' }
-    py -3.11 '09_실습가이드/08_환경점검.py'
-    if ($LASTEXITCODE -ne 0) { throw 'STOP: Resolve the environment checks in 00 preparation.' }
-    $hrdGuidePath = '09_실습가이드/01_실습페이지.html'
-    $hrdGuideText = Get-Content -LiteralPath $hrdGuidePath -Raw -Encoding UTF8 -ErrorAction Stop
-    if ([string]::IsNullOrWhiteSpace($hrdGuideText)) { throw 'STOP: The guide file is empty.' }
-    Start-Process -FilePath (Resolve-Path -LiteralPath $hrdGuidePath -ErrorAction Stop).Path -ErrorAction Stop
-}
-```
-
-**기대 결과:** 현재 폴더 끝이 `HRDLecture`, 브랜치는 `practice/my-hrd`, Python은 **3.11.9**다. 환경 점검의 필수 항목이 모두 통과하고 브라우저에 00~06 안내가 열린다. 이 자동 점검은 Codex 로그인·실제 샌드박스 권한을 대신 확인하지 않는다. Python 버전이 다르거나 명령을 찾지 못하면 준비 문서의 해당 도구 설치·터미널 다시 열기 절차를 먼저 완료한다. Codex 로그인은 00 준비에서 완료한 상태여야 한다.
-
-`Test-Path`의 `True`는 파일 존재만 확인한다. `Get-Content`와 편집기로 본문을 열어 판단이 기록되어 있는지 확인한다. 처음 만든 결과 파일은 Git 추적 전이므로 `git status`에 `??`로 표시되며 `git diff`는 비어 있을 수 있다.
-
-## 학습 목표와 파일 인계
-
-실제 특강은 HRD 담당자 **6명·180분**이다. 사례는 `SYN_COURSE_AI_LEADER_2026_01` 하나이며 **가상 리더 240명·8개 맥락별 30명·4차시 12시간**이다. 과정명은 “AI로 판단·코칭·협업을 개선하는 리더 업무활용 과정”이다. 공개 사업 맥락을 참고한 전량 가상 자료이며 실제 기업의 인원·문제·교육효과를 진단한 자료가 아니다.
-
-| 단계 | 시간 | 이번 단계의 목표 | 다음 단계에 넘기는 결과 |
-|---|---:|---|---|
-| 01 요구분석 | 25분 | 요청의 근거·가정·미확인을 구분 | `08_실습산출물/01_요구분석_내결과.md` |
-| 02 설계 | 20분 | 행동목표·과제·평가를 정렬 | `08_실습산출물/02_과정기획_내결과.md` |
-| 03 개발 | 35분 | 기본 화면 사본에 미답변 기능 추가 | `08_실습산출물/03_기능수정_내기록.md` |
-| 04 운영 | 20분 | 출결의 분모와 실제 질문 처리 기록 | `08_실습산출물/04_운영일지_내결과.md` |
-| 05 평가 | 45분 | 결과표·원문에 근거한 평가보고 | `08_실습산출물/05_평가보고_내결과.md` |
-| 06 적용 | 15분 | 내 업무의 다음 행동 하나 결정 | `08_실습산출물/06_적용계획_내결과.md` |
-
-위 160분에 도입 10분과 개발 후 휴식 10분을 더해 180분이다. 준비는 수업 전에 마친다. 강사 시연과 짧은 판단 활동을 포함한 시간이며, 개인이 모든 코딩·분석을 독립 수행하면 추가 시간이 필요할 수 있다.
-
-개발 코드 사본은 상대경로를 유지하도록 `03_개발/02_기본화면_내수정.html`에 둔다. 매 단계의 판단 기록은 위 표의 **08 결과 파일 하나**에 저장한다. 원본 HTML·CSV·분석결과는 읽기 자료다.
-
-### 사례 시점에 맞는 입력만 사용
-
-| 단계 | 사례 속 시점 | 이번 판단에 사용하는 입력 |
+| 화면 | 여기서 하는 행동 | 구분할 표시 |
 |---|---|---|
-| 요구분석·설계 | 2026-07-27까지 | 배경·사전명부·요청·사전 설계 규칙 |
-| 개발 | 과정 전 화면 준비 | 화면 검사에 필요한 가상 운영 종료 데이터 |
-| 운영 | 8월 가상 과정 운영 후 | 출결·질문·과제와 실제 로컬 관찰 |
-| 평가 | 11월 2일 추적 후 | 제공된 분석결과·주관식 원문 |
+| 웹브라우저 | 이 안내 읽기, 공식 설치 파일 받기, 실습 HTML 조작 | 주소창·다운로드 목록 |
+| VS Code 화면 | 메뉴 선택, 결과 파일 열기, 본문 읽기·수정 | 명령 팔레트·파일 탭·탐색기 |
+| 명령 실행 터미널 | 짧은 PowerShell 명령 실행 | 입력줄의 `PS …>` |
+| AI 대화 터미널 | Codex에 자연어 요청, `/status`, `/exit` 입력 | 실행 중인 Codex 화면 |
 
-설계의 초대 96명은 계획이다. 운영 결과의 참석 90명·불참 150명·수료 74명·부분참석 16명·초대 후 불참 6명·미초대 144명은 사전 요구분석의 근거로 되돌려 쓰지 않는다.
+명령의 **복사** 버튼은 글자를 복사한다. 실제 입력은 지정한 창에 붙여넣고 Enter를 눌러 수행한다. `PS …>`와 출력 예시는 입력하지 않는다. 화면이 다르면 다음 행동으로 넘어가기 전에 그 행동의 **막혔을 때** 안내를 읽는다.
+
+두 터미널의 이름은 준비 단계에서 **명령 실행**과 **AI 대화**로 정한다. Codex가 실행 중인 터미널에는 PowerShell 명령을 넣지 않는다. 각 ADDIE 단계는 새 Codex 대화로 시작한다.
 
 ## 01 요구분석 · 근거와 가정
 
-**목표:** 사전 자료 3개를 읽어 근거·가정·미확인을 구분한 요구분석 결과 파일 1개를 저장한다.
-
 **시간:** 25분 · 입력 확인 5분 + 초안 10분 + 판단 5분 + 저장 확인 5분
 
-**사례 시점:** 가상 사례의 시간을2026-07-27에 둔다. 리더240명과 요청8건의 사전 정보만 읽는다. 교육을 원한다는 요청은 현재 수행 격차나 원인을 입증하지 않는다. 화면 전체에 보이는 운영 결과도 지금의 요구분석 근거로 사용하지 않는다.
+**목표:** 사전 자료 3개를 읽어 근거·가정·미확인을 구분한 요구분석 결과 파일 1개를 저장한다.
 
-**저장할 파일:** `08_실습산출물/01_요구분석_내결과.md`
+<details>
+<summary>사례와 진행 기준 보기</summary>
 
-### 1. 사전 입력과 시작 위치를 확인한다
+가상 명부와 교육 요청의 기준일은 2026-07-27이다. 리더 240명과 요청 8건을 확인한다. 공개 사업 배경은 2026-11-30에 확인한 시나리오 설명이며, 7/27 당시 실제 조직을 진단한 근거가 아니다. 교육 요청은 현재 수행 격차나 원인을 입증하지 않으며 운영·평가 결과도 요구분석 근거로 되돌려 쓰지 않는다.
 
-작업 위치: HRDLecture를 연 VS Code → 터미널 → 새 터미널의 PowerShell. 아래 코드를 붙여넣어 루트 파일과 사전 CSV만 확인한다. Get-Location이 다른 폴더면 00 준비에서 연 HRDLecture 폴더로 돌아온다.
+</details>
 
-**VS Code 터미널 · PowerShell · 저장소 루트**
+**남길 실제 파일:** `08_실습산출물/01_요구분석_내결과.md`
 
-```powershell
-& {
-    $ErrorActionPreference = 'Stop'
-    if (-not (Test-Path -LiteralPath '00_시작하기.md' -PathType Leaf) -or -not (Test-Path -LiteralPath '.git')) {
-        throw 'STOP: Open the cloned HRDLecture repository root before continuing.'
-    }
-    function Assert-HrdFile([string]$hrdPathToCheck) {
-        if (-not (Test-Path -LiteralPath $hrdPathToCheck -PathType Leaf)) {
-            throw "STOP: Required file is missing: $hrdPathToCheck"
-        }
-        $hrdCheckedText = Get-Content -LiteralPath $hrdPathToCheck -Raw -Encoding UTF8 -ErrorAction Stop
-        if ([string]::IsNullOrWhiteSpace($hrdCheckedText)) {
-            throw "STOP: Required file is empty: $hrdPathToCheck"
-        }
-    }
-    Assert-HrdFile '01_요구분석/01_사업과조직_배경.md'
-    Assert-HrdFile '01_요구분석/02_전체리더_사전명부.csv'
-    Assert-HrdFile '01_요구분석/03_교육요구_요청.csv'
+### 1. 사전명부와 교육 요청을 읽는다
 
-    Get-Location
-    Test-Path -LiteralPath "00_시작하기.md"
-    code.cmd --reuse-window "01_요구분석/01_사업과조직_배경.md"
-    if ($LASTEXITCODE -ne 0) { throw 'STOP: code.cmd failed. Read the error before continuing.' }
-    $hrdBaseline = @(Import-Csv -LiteralPath "01_요구분석/02_전체리더_사전명부.csv" -Encoding UTF8 -ErrorAction Stop)
-    $hrdRequests = @(Import-Csv -LiteralPath "01_요구분석/03_교육요구_요청.csv" -Encoding UTF8 -ErrorAction Stop)
-    [pscustomobject]@{Leaders=$hrdBaseline.Count; UniqueLeaders=@($hrdBaseline.leader_id | Sort-Object -Unique).Count; DuplicateIds=@($hrdBaseline | Group-Object leader_id | Where-Object Count -gt 1).Count; Requests=$hrdRequests.Count}
-    $hrdBaseline | Group-Object baseline_date | Select-Object Name,Count
-    $hrdBaseline | Group-Object business_context_code | Select-Object Name,Count
-    $hrdRequests | Select-Object request_id,business_context_code,fictional_request | Format-List
-}
-```
+**묶음:** 근거 확인
 
-**확인할 결과:** 루트 확인은 True, 기준일은 2026-07-27, 리더 240명·고유 ID 240개·중복 0개, 맥락 8개가 각각 30명, 요청 8건이 표시된다.
+**사용할 화면:** PowerShell 명령 · VS Code → 명령 실행 터미널
 
-### 2. Codex CLI를 연다
+**시작 화면:** 명령 실행 탭에 PS로 시작하는 입력줄이 보이고, 현재 폴더가 HRDLecture입니다. AI 대화 탭은 선택하지 않습니다.
 
-작업 위치: HRDLecture 폴더를 연 VS Code의 PowerShell 터미널. 현재 경로 끝이 HRDLecture인지 확인한 다음 실행한다. 00 준비에서 Codex 로그인까지 완료한 상태를 전제로 한다. Codex 입력창이 나타나면 다음 행동의 요청문을 그 대화 입력창에 붙여넣는다. 저장소 루트가 아니면 Codex를 시작하지 않는다.
+아래 한 줄을 붙여넣고 Enter를 누르세요. 출력이 끝나 PS 입력줄이 다시 나타날 때까지 기다립니다.
 
-**VS Code 터미널 · PowerShell · 저장소 루트**
+**이 행동의 의미:** 긴 집계 코드를 작성하는 대신, 허용된 원본을 실제로 읽고 해석할 근거를 확인합니다.
+
+**명령 실행 터미널 · PowerShell**
 
 ```powershell
-& {
-    $ErrorActionPreference = 'Stop'
-    if (-not (Test-Path -LiteralPath '00_시작하기.md' -PathType Leaf) -or -not (Test-Path -LiteralPath '.git')) {
-        throw 'STOP: Open the cloned HRDLecture repository root before continuing.'
-    }
-    function Assert-HrdFile([string]$hrdPathToCheck) {
-        if (-not (Test-Path -LiteralPath $hrdPathToCheck -PathType Leaf)) {
-            throw "STOP: Required file is missing: $hrdPathToCheck"
-        }
-        $hrdCheckedText = Get-Content -LiteralPath $hrdPathToCheck -Raw -Encoding UTF8 -ErrorAction Stop
-        if ([string]::IsNullOrWhiteSpace($hrdCheckedText)) {
-            throw "STOP: Required file is empty: $hrdPathToCheck"
-        }
-    }
-
-    Get-Location
-    codex.cmd --sandbox workspace-write --ask-for-approval on-request
-    if ($LASTEXITCODE -ne 0) { throw 'STOP: codex.cmd failed. Read the error before continuing.' }
-}
+py -3.11 "09_실습가이드/13_실습도우미.py" inspect analysis
 ```
 
-**확인할 결과:** PowerShell의 PS ...> 대신 Codex 대화 입력창이 보인다. 로그인·설치 오류가 나면 00 준비의 실제 오류 해결 절차를 먼저 완료한다.
+**출력 예시 · 입력하거나 복사하지 마세요**
 
-### 3. 사전 근거로 요구분석 파일을 작성한다
+> 리더 240명 | 고유 ID 240개 | 중복 0개
+> 기준일: 2026-07-27
+> 맥락별 인원: … (8개 맥락, 각 30명)
 
-작업 위치: 직전에 연 Codex 대화 입력창. 아래 요청 전체를 붙여넣고 실행한다. 이 단계에서 쓰는 파일은 08의 요구분석 결과 하나다.
+**다음으로 가기 전에 확인:** 리더 240명·고유 ID 240개·중복 0개, 기준일 2026-07-27, 8개 맥락별 30명, 요청 8건이 나옵니다. 이 수는 가상 교육 대상이며 오늘 특강 학습자 6명과 다릅니다.
 
-**Codex 대화에 붙여넣기 · PowerShell 명령 아님**
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**[중단 · 확인 필요]가 나와요.**
+
+마지막 오류에 적힌 파일을 확인하세요. 앞 단계 개인 결과가 없거나 비어 있으면 해당 단계로 돌아가 먼저 저장합니다. 원본 수치를 예상값에 맞춰 고치지 않습니다.
+
+**파일을 찾지 못하거나 명령을 알아듣지 못해요.**
+
+VS Code에서 HRDLecture 폴더를 열었는지, 명령 실행 탭의 입력줄이 PS인지 확인하세요. Python 오류이면 00 준비의 Python 버전 확인으로 돌아갑니다.
+
+</details>
+
+### 2. 사업 배경에서 사실과 요청을 구분한다
+
+**묶음:** 근거 확인
+
+**사용할 화면:** VS Code 화면 · VS Code → 파일 편집기
+
+**시작 화면:** VS Code가 HRDLecture 폴더를 열고 있습니다.
+
+Ctrl+P로 01_요구분석/01_사업과조직_배경.md를 열어 읽으세요. 공개 사업 배경의 확인일과 가상 명부·교육 요청의 기준일을 구분합니다.
+
+**이 행동의 의미:** 실제 기업의 결함이나 교육효과를 가정하지 않고 가상 사례의 출발점을 정합니다.
+
+**다음으로 가기 전에 확인:** 2026-07-27은 가상 명부·요청의 기준일입니다. 공개 사업 배경은 2026-11-30에 확인한 시나리오 설명이며 7/27 당시 실제 조직의 상태·수행 부족을 진단한 근거가 아닙니다. 교육 요청도 현재 수행 실패나 그 원인을 입증하지 않습니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**안내한 화면이나 결과가 보이지 않아요.**
+
+현재 단계와 파일 이름을 먼저 확인하세요. 오류 문구를 그대로 남기고 강사에게 보여 주세요. 확인하지 못한 항목은 미검증으로 둡니다.
+
+</details>
+
+### 3. 이번 단계의 새 AI 대화를 연다
+
+**묶음:** AI 초안
+
+**사용할 화면:** PowerShell 명령 · VS Code → AI 대화 터미널 → PowerShell
+
+**시작 화면:** AI 대화 탭을 선택한 상태입니다. 입력줄은 PS로 시작하고 현재 경로 끝은 HRDLecture입니다.
+
+아래 한 줄을 실행하세요. 앞 단계 대화를 이어 쓰지 않고 이번 단계의 새 Codex 대화를 시작합니다.
+
+**이 행동의 의미:** 단계별로 읽을 자료와 저장할 결과를 구분합니다.
+
+**AI 대화 터미널 · PowerShell**
+
+```powershell
+codex.cmd --sandbox workspace-write --ask-for-approval on-request
+```
+
+**다음으로 가기 전에 확인:** Codex의 요청 입력창이 나타납니다. 이후 요청문은 이 AI 대화 탭에 넣고, 일반 명령은 명령 실행 탭에 넣습니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**아직 앞 단계의 Codex 대화가 보여요.**
+
+진행 중인 저장이 끝난 뒤 이 AI 대화 입력창에서만 /exit를 입력하세요. PS가 다시 보이면 위 시작 명령을 실행합니다.
+
+**로그인 또는 권한 안내가 나와요.**
+
+00 준비에서 로그인 상태를 확인하세요. 표시되는 로그인·회사 SSO·권한 화면은 환경마다 다릅니다. 파일 수정 요청은 이번 개인 결과 경로에 해당하는지 읽고 판단합니다.
+
+</details>
+
+### 4. 사전 근거로 요구분석 초안을 요청한다
+
+**묶음:** AI 초안
+
+**사용할 화면:** AI 대화 · Codex CLI · VS Code → AI 대화 터미널 → Codex 입력창
+
+**시작 화면:** 이번 단계의 새 Codex 대화 입력창이 열려 있습니다.
+
+아래 요청문을 AI 대화 입력창에 붙여넣어 보내세요. 7/27 기준의 가상 명부·요청과 11/30에 확인한 공개 사업 배경의 시나리오 설명을 구분하게 합니다. 응답의 저장 경로와 검토할 쟁점을 읽고, 수정 승인은 요청문에 적힌 개인 파일인지 확인합니다.
+
+**이 행동의 의미:** AI에게 읽을 근거·판단 범위·저장 위치를 함께 줍니다. 대화에 글이 보이는 것만으로 파일 저장을 대신할 수 없습니다.
+
+**AI 대화 터미널 · Codex 요청 · PowerShell 명령 아님**
 
 ```text
 현재 VS Code에서 연 HRDLecture 저장소를 사용하는 Codex CLI다.
-가상 과정 ID는 SYN_COURSE_AI_LEADER_2026_01이며 사례 기준일은 2026-07-27이다.
-다음 파일을 직접 읽어라. 요구분석 근거는 이 사전 자료 3개로 제한한다.
+가상 과정 ID는 SYN_COURSE_AI_LEADER_2026_01이며 가상 명부·교육 요청의 기준일은 2026-07-27이다.
+공개 사업 배경은 2026-11-30에 확인한 시나리오 설명이다. 이를 7/27 당시 실제 조직의 상태·수행 격차를 진단한 근거로 쓰지 마라.
+다음 파일 3개만 직접 읽고, 사업 배경의 시나리오 설명과 가상 명부·요청의 사전 정보를 구분하라.
 - 01_요구분석/01_사업과조직_배경.md
 - 01_요구분석/02_전체리더_사전명부.csv
 - 01_요구분석/03_교육요구_요청.csv
@@ -186,13 +186,61 @@ leader_id 고유 수, 중복, baseline_date, business_context_code별 수, reque
 다른 원본·CSV·예시답안은 수정하지 마라. Git 커밋과 외부 전송은 수행하지 마라.
 ```
 
-**확인할 결과:** Codex가 지정된 사전 파일을 읽고 08_실습산출물/01_요구분석_내결과.md를 저장한다. 표에 요청 ID와 사실·요청·가정·미확인이 구분되어 있다.
+**다음으로 가기 전에 확인:** Codex가 허용된 입력을 읽고 08_실습산출물/01_요구분석_내결과.md에 초안을 저장했다고 보고합니다. 앞 단계 결과가 없으면 멈추어야 하며, 확인하지 못한 일은 미검증으로 남깁니다.
 
-### 4. 원인 단정 한 문장을 사람의 판단으로 고친다
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
 
-작업 위치: 같은 Codex 대화 입력창. SYN_REQ_06의 요청과 초안 행을 직접 비교한 뒤 아래 수정 요청을 보낸다. 실제 수행 격차를 입증한 것처럼 쓴 문장이 있는지 판단하고 수정 전후와 이유를 남긴다.
+**답변은 있지만 파일을 저장하지 않았어요.**
 
-**Codex 대화에 붙여넣기 · PowerShell 명령 아님**
+“요청문에 지정한 개인 결과 파일에 실제 저장하고 경로를 알려 주세요”라고 같은 대화에 요청하세요. 원본이나 앞 단계 결과를 덮어쓰는 제안은 채택하지 않습니다.
+
+**명령 오류처럼 빨간 글자가 나와요.**
+
+요청문을 명령 실행 탭에 넣었는지 확인하세요. 한국어 요청은 Codex 입력창에만 보냅니다.
+
+돌아갈 행동: 이 단계의 3. **이번 단계의 새 AI 대화를 연다**.
+
+</details>
+
+### 5. SYN_REQ_06을 반영한 문장을 읽는다
+
+**묶음:** 사람의 검토
+
+**사용할 화면:** VS Code 화면 · VS Code → 파일 편집기
+
+**시작 화면:** VS Code 편집기가 보입니다. AI가 개인 결과 파일을 저장한 뒤입니다.
+
+Ctrl+P를 누르고 08_실습산출물/01_요구분석_내결과.md를 입력한 다음 Enter로 여세요. 파일에서 Ctrl+F로 SYN_REQ_06을 찾으세요. 원인이나 수행 부족을 단정한 문장이 있는지 한 문장을 고릅니다.
+
+**이 행동의 의미:** AI가 실제로 저장한 문장을 사람이 읽고 다음 판단을 고릅니다.
+
+**다음으로 가기 전에 확인:** 요청 ID와 연결된 행, 교육에서 연습할 행동, 교육 외 조치, 추가 질문이 구분되어 있습니다. 문제가 없다면 유지할 이유를 고릅니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**파일이 없거나 비어 있어요.**
+
+AI 대화에서 지정한 개인 경로에 저장했는지 확인하세요. 초안 저장 행동으로 돌아가 실제 파일을 먼저 만듭니다.
+
+돌아갈 행동: 이 단계의 4. **사전 근거로 요구분석 초안을 요청한다**.
+
+</details>
+
+### 6. 원인 단정 여부에 대한 내 판단을 보낸다
+
+**묶음:** 사람의 판단 반영
+
+**사용할 화면:** AI 대화 · Codex CLI · VS Code → AI 대화 터미널 → Codex 입력창
+
+**시작 화면:** 같은 AI 대화가 열려 있고, 방금 저장된 내 파일에서 검토할 부분을 읽었습니다.
+
+아래 판단이 내 검토와 맞는지 읽고 필요한 표현을 고친 뒤 같은 AI 대화로 보내세요. 초안을 다시 만들기보다 선택한 문장과 이유를 보완합니다.
+
+**이 행동의 의미:** 초안 생성에서 끝내지 않고 사람이 채택할 기준과 수정 이유를 남깁니다.
+
+**AI 대화 터미널 · Codex 요청 · PowerShell 명령 아님**
 
 ```text
 SYN_REQ_06의 원문과 방금 작성한 행을 다시 대조해 주세요.
@@ -203,190 +251,349 @@ SYN_REQ_06의 원문과 방금 작성한 행을 다시 대조해 주세요.
 단정한 문장이 없었다면 확인한 행과 유지한 이유를 기록해 주세요.
 ```
 
-**확인할 결과:** 교육에서 연습할 행동 1개, 교육 외 조치 1개, 추가 질문 1개와 내가 고친 이유가 같은 결과 파일에 기록된다.
+**다음으로 가기 전에 확인:** 같은 개인 결과 파일에 수정 전·후 또는 유지한 이유가 기록됩니다. 저장했다는 답변을 확인한 뒤 실제 파일에서도 읽습니다.
 
-### 5. Codex를 종료하고 PowerShell로 돌아온다
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
 
-작업 위치: 현재 실행 중인 Codex 대화 입력창. 요청한 저장이 끝난 것을 확인하고 아래 명령을 입력한다. 명령 실행 중이면 완료를 기다린다.
+**수정할 문제 문장이 없어요.**
 
-**Codex 대화의 종료 명령**
+확인한 문장과 유지 이유를 기록하게 하세요. 일부러 오류를 만들어 수정했다고 쓰지 않습니다.
+
+**AI가 앞 단계 파일이나 원본까지 바꾸려고 해요.**
+
+이번 개인 결과 파일의 허용 범위를 다시 알려 주세요. 다른 파일의 수정안을 적용하지 않고 원래 판단과 근거를 보존합니다.
+
+</details>
+
+### 7. 이번 AI 대화를 닫는다
+
+**묶음:** 저장 확인
+
+**사용할 화면:** AI 대화 · Codex CLI · VS Code → AI 대화 터미널 → Codex 입력창
+
+**시작 화면:** AI 대화 탭에 저장 완료 응답이 보이고 실행 중인 명령이 없습니다.
+
+AI 대화 입력창에 /exit를 입력하세요. 명령 실행 탭에는 입력하지 않습니다.
+
+**이 행동의 의미:** 다음 단계는 새로운 입력 범위로 새 대화를 시작합니다.
+
+**AI 대화 터미널 · Codex 요청 · PowerShell 명령 아님**
 
 ```text
 /exit
 ```
 
-**확인할 결과:** VS Code 터미널에 PS ...\HRDLecture> 프롬프트가 다시 보인다. 그때부터 다음 PowerShell 명령을 실행한다.
+**다음으로 가기 전에 확인:** 같은 AI 대화 탭에 PS로 시작하는 PowerShell 입력줄이 다시 나타납니다.
 
-### 6. 저장한 파일을 열고 변경 범위를 확인한다
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
 
-작업 위치: Codex를 종료한 뒤 VS Code의 PowerShell 터미널, HRDLecture 저장소 루트. 결과 파일의 존재·비어 있지 않음·실제 읽기를 검사한 뒤 편집기를 연다. 없거나 비어 있거나 DRM 때문에 읽을 수 없으면 블록이 멈추므로 저장·권한 문제를 해결한다. 읽힌 본문에서 이 단계의 실제 판단과 미검증 범위를 확인하고, 수정한 내용은 Ctrl+S로 저장한다. 새 파일은 Git 추적 전이라 diff가 비어도 정상이다. status의 ??와 실제 본문을 함께 확인한다.
+**저장 작업이 진행 중이에요.**
 
-**VS Code 터미널 · PowerShell · 저장소 루트**
+작업이 끝나고 저장 경로가 표시될 때까지 기다리세요. 처리 중인 작업을 임의로 종료하지 않습니다.
 
-```powershell
-& {
-    $ErrorActionPreference = 'Stop'
-    if (-not (Test-Path -LiteralPath '00_시작하기.md' -PathType Leaf) -or -not (Test-Path -LiteralPath '.git')) {
-        throw 'STOP: Open the cloned HRDLecture repository root before continuing.'
-    }
-    function Assert-HrdFile([string]$hrdPathToCheck) {
-        if (-not (Test-Path -LiteralPath $hrdPathToCheck -PathType Leaf)) {
-            throw "STOP: Required file is missing: $hrdPathToCheck"
-        }
-        $hrdCheckedText = Get-Content -LiteralPath $hrdPathToCheck -Raw -Encoding UTF8 -ErrorAction Stop
-        if ([string]::IsNullOrWhiteSpace($hrdCheckedText)) {
-            throw "STOP: Required file is empty: $hrdPathToCheck"
-        }
-    }
-    Assert-HrdFile '08_실습산출물/01_요구분석_내결과.md'
+**/exit가 명령으로 인식되지 않아요.**
 
-    Test-Path -LiteralPath "08_실습산출물/01_요구분석_내결과.md"
-    Get-Content -LiteralPath "08_실습산출물/01_요구분석_내결과.md" -Encoding UTF8 -ErrorAction Stop
-    code.cmd --reuse-window "08_실습산출물/01_요구분석_내결과.md"
-    if ($LASTEXITCODE -ne 0) { throw 'STOP: code.cmd failed. Read the error before continuing.' }
-    git status --short --untracked-files=all
-    if ($LASTEXITCODE -ne 0) { throw 'STOP: git failed. Read the error before continuing.' }
-    git diff -- "08_실습산출물/01_요구분석_내결과.md"
-    if ($LASTEXITCODE -ne 0) { throw 'STOP: git failed. Read the error before continuing.' }
-    git diff --cached -- "08_실습산출물/01_요구분석_내결과.md"
-    if ($LASTEXITCODE -ne 0) { throw 'STOP: git failed. Read the error before continuing.' }
-    git diff --name-only -- "01_요구분석" "04_운영" "05_평가"
-    if ($LASTEXITCODE -ne 0) { throw 'STOP: git failed. Read the error before continuing.' }
-}
-```
+이미 PS 입력줄이라면 종료가 끝난 상태입니다. 다시 실행할 필요 없이 다음 행동으로 이동합니다.
 
-**확인할 결과:** 필수 결과 파일의 읽기 검사를 통과한 뒤 실제 본문이 보인다. 본문에 판단과 미검증 범위가 기록되어야 하며 파일이 있다는 사실만으로 완료 처리하지 않는다. 원본 변경이나 명령 오류가 발견되면 해결 전에는 다음 단계의 완료로 넘기지 않는다.
+</details>
 
-### 7. 내 결과를 예시와 비교해 설계로 넘긴다
+### 8. 저장된 결과의 실제 본문을 읽는다
 
-작업 위치: VS Code PowerShell에서 아래 두 파일을 열고 편집기에서 비교한다. 내 결과를 먼저 읽은 뒤 예시의 우선순위와 다른 이유를 한 문장 적고 Ctrl+S로 저장한다. 예시를 사용했다면 그 사실을 결과에 표시한다.
+**묶음:** 저장 확인
 
-**VS Code 터미널 · PowerShell · 저장소 루트**
+**사용할 화면:** PowerShell 명령 · VS Code → 명령 실행 터미널
+
+**시작 화면:** 명령 실행 탭의 PS 입력줄이 보입니다. Codex 입력창이 아닙니다.
+
+아래 한 줄을 실행하고 파일 이름 아래의 실제 본문을 읽으세요. 나의 판단과 이유, 수행한 범위, 미검증 항목이 저장되어 있는지 확인합니다.
+
+**이 행동의 의미:** 파일 존재와 내용 읽기를 함께 확인합니다. 자동으로 학습 완료를 판정하는 명령은 아닙니다.
+
+**명령 실행 터미널 · PowerShell**
 
 ```powershell
-& {
-    $ErrorActionPreference = 'Stop'
-    if (-not (Test-Path -LiteralPath '00_시작하기.md' -PathType Leaf) -or -not (Test-Path -LiteralPath '.git')) {
-        throw 'STOP: Open the cloned HRDLecture repository root before continuing.'
-    }
-    function Assert-HrdFile([string]$hrdPathToCheck) {
-        if (-not (Test-Path -LiteralPath $hrdPathToCheck -PathType Leaf)) {
-            throw "STOP: Required file is missing: $hrdPathToCheck"
-        }
-        $hrdCheckedText = Get-Content -LiteralPath $hrdPathToCheck -Raw -Encoding UTF8 -ErrorAction Stop
-        if ([string]::IsNullOrWhiteSpace($hrdCheckedText)) {
-            throw "STOP: Required file is empty: $hrdPathToCheck"
-        }
-    }
-    Assert-HrdFile '08_실습산출물/01_요구분석_내결과.md'
-    Assert-HrdFile '01_요구분석/06_요구분석_예시답안.md'
-
-    code.cmd --reuse-window "08_실습산출물/01_요구분석_내결과.md" "01_요구분석/06_요구분석_예시답안.md"
-    if ($LASTEXITCODE -ne 0) { throw 'STOP: code.cmd failed. Read the error before continuing.' }
-    Get-Content -LiteralPath "08_실습산출물/01_요구분석_내결과.md" -Encoding UTF8 -ErrorAction Stop
-}
+py -3.11 "09_실습가이드/13_실습도우미.py" result analysis
 ```
 
-**확인할 결과:** 내 결과에 설계로 넘길 행동·요청 ID·교육 외 확인 질문이 있고, 예시와 다른 판단의 이유가 남아 있다.
+**출력 예시 · 입력하거나 복사하지 마세요**
 
-### 단계 완료 기준
+> [읽기 확인 · 내용 검토 필요] 08_실습산출물/01_요구분석_내결과.md
+> (다음 줄부터 내 파일의 실제 본문)
 
-- 7/27까지의 사전 입력만 사용했고240명·8개 맥락을 확인했다.
-- 우선순위에 요청ID를 붙이고 사실·요청·가정·미확인을 구분했다.
-- 교육 행동과 교육 외 조치·추가 질문을 각각 적었다.
-- 내가 고친 문장·이유와 설계로 넘길 범위를01_요구분석_내결과.md에 저장했다.
+**다음으로 가기 전에 확인:** [읽기 확인 · 내용 검토 필요] 뒤에 08_실습산출물/01_요구분석_내결과.md와 본문이 나옵니다. 오류 또는 비어 있는 본문이면 완료 체크를 하지 않습니다.
 
-사전 단계의 근거는 지정한 3개 입력뿐이다. 가이드에 먼저 보이는 운영 인원이나 평가 결과를 요구분석 근거로 되돌려 쓰지 않는다.
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
 
-복사한 요청문은 Codex 대화에 입력한다. PowerShell은 명령을 실행하는 곳이며 한국어 요청문을 붙여넣는 곳이 아니다.
+**[중단 · 확인 필요] 또는 파일 읽기 오류가 나와요.**
 
-예시답안은 직접 초안을 만든 다음 비교한다. 예시를 참고한 범위와 내 판단을 구분한다.
+오류가 가리킨 파일을 편집기에서 확인하세요. 저장 누락이면 AI 초안 단계로 돌아가 같은 개인 파일에 저장합니다. DRM·권한 문제면 강사에게 실제 오류를 보여 주세요.
+
+돌아갈 행동: 이 단계의 4. **사전 근거로 요구분석 초안을 요청한다**.
+
+</details>
+
+### 9. 이번 작업에서 바뀐 파일 이름을 확인한다
+
+**묶음:** 저장 확인
+
+**사용할 화면:** PowerShell 명령 · VS Code → 명령 실행 터미널
+
+**시작 화면:** 명령 실행 탭의 PS 입력줄이 보이고, 개인 결과의 본문을 읽었습니다.
+
+아래 한 줄을 실행하세요. 이번 개인 결과·개인 HTML 외에 원본 CSV나 예시답안이 바뀌었는지 파일 이름을 읽습니다.
+
+**이 행동의 의미:** 기존 작업을 보존하면서 의도한 파일에만 내 결과가 남았는지 점검합니다.
+
+**명령 실행 터미널 · PowerShell**
+
+```powershell
+git status --short --untracked-files=all
+```
+
+**다음으로 가기 전에 확인:** 새 개인 파일 앞의 ??는 아직 Git이 추적하지 않는 파일이라는 뜻입니다. 새 파일은 git diff에 나오지 않아도 정상입니다. 기존 변경이 있다면 이번 작업과 구분하고 임의로 되돌리지 않습니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**원본 파일에도 M이 표시돼요.**
+
+새로 만든 개인 결과와 원래 있던 변경을 구분하세요. 원본을 고쳤다면 현재 내용을 보존하고 강사와 확인합니다. reset·clean 같은 일괄 복구 명령은 실행하지 않습니다.
+
+**한국어 파일 이름이 숫자와 역슬래시로 보여요.**
+
+Git의 경로 표시 방식일 수 있습니다. VS Code 왼쪽 소스 제어 화면에서 같은 파일 이름을 확인하세요.
+
+</details>
+
+### 10. 내 초안을 만든 뒤 예시답안을 비교한다
+
+**묶음:** 다음 단계 인계
+
+**사용할 화면:** VS Code 화면 · VS Code → 파일 편집기
+
+**시작 화면:** 01_요구분석_내결과.md가 실제 저장되어 있고 내 수정 이유까지 확인했습니다.
+
+Ctrl+P로 01_요구분석/06_요구분석_예시답안.md를 여세요. 내 결과와 “요청 근거·미확인 원인·교육 외 조치”의 구분을 비교합니다.
+
+**이 행동의 의미:** 예시는 초안의 정답을 대신하지 않고, 내가 놓친 구분을 찾는 비교 자료입니다.
+
+**다음으로 가기 전에 확인:** 내 판단을 유지하거나 보완할 이유 한 가지를 고릅니다. 이후 설계에는 예시답안이 아니라 내 결과 파일을 넘깁니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**내 결과가 아직 없어요.**
+
+예시를 먼저 읽어 베끼지 말고 개인 초안 저장으로 돌아가세요. 이미 읽었다면 참고 사실을 기록하고 내 판단을 따로 작성합니다.
+
+돌아갈 행동: 이 단계의 4. **사전 근거로 요구분석 초안을 요청한다**.
+
+</details>
+
+### 11. 비교를 마치고 내 요구분석 파일로 돌아간다
+
+**묶음:** 다음 단계 인계
+
+**사용할 화면:** VS Code 화면 · VS Code → 파일 편집기
+
+**시작 화면:** 01_요구분석/06_요구분석_예시답안.md를 비교한 상태입니다.
+
+Ctrl+P를 누르고 08_실습산출물/01_요구분석_내결과.md를 입력한 뒤 Enter로 여세요.
+
+**이 행동의 의미:** 다음에 보완할 문장을 예시 원본이 아니라 내 개인 결과에 저장합니다.
+
+**다음으로 가기 전에 확인:** 편집기 탭의 파일 이름이 01_요구분석_내결과.md입니다. 이 개인 파일을 연 상태에서 다음 행동으로 진행합니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**예시답안 탭이 계속 열려 있거나 개인 파일이 없어요.**
+
+예시 원본에 쓰지 말고 개인 결과 경로를 다시 확인하세요. 실제 개인 파일을 저장하지 않았다면 초안 단계로 돌아갑니다.
+
+돌아갈 행동: 이 단계의 4. **사전 근거로 요구분석 초안을 요청한다**.
+
+</details>
+
+### 12. 설계에 넘길 판단을 한 줄 남긴다
+
+**묶음:** 다음 단계 인계
+
+**사용할 화면:** VS Code 화면 · VS Code → 파일 편집기
+
+**시작 화면:** 바로 앞 행동에서 08_실습산출물/01_요구분석_내결과.md를 다시 열었고, 편집기 탭 이름에도 내결과가 표시되어 있습니다.
+
+파일 끝에 “설계로 넘길 범위”와 “아직 확인할 질문”을 내 말로 보완하고 Ctrl+S로 저장하세요. 이미 있다면 비교 후 유지한 이유만 덧붙입니다.
+
+**이 행동의 의미:** 설계가 예시답안이나 기억이 아니라 내 요구분석에서 이어지게 합니다.
+
+**다음으로 가기 전에 확인:** 저장 표시가 사라지고, 내 판단과 미확인 범위가 개인 파일에 남습니다. 단계 완료 체크는 이 내용을 확인한 뒤 선택합니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**안내한 화면이나 결과가 보이지 않아요.**
+
+현재 단계와 파일 이름을 먼저 확인하세요. 오류 문구를 그대로 남기고 강사에게 보여 주세요. 확인하지 못한 항목은 미검증으로 둡니다.
+
+</details>
+
+### 이 단계에서 사용하는 자료
+
+- [공개 사업 맥락과 가상 조직](../01_요구분석/01_사업과조직_배경.md) — 공개 사업 정보와 창작한 조직·업무 문제의 경계.
+- [전체리더 사전명부](../01_요구분석/02_전체리더_사전명부.csv) — 240명·8개 맥락별30명·기준일과 사전 특성.
+- [교육요구 요청8건](../01_요구분석/03_교육요구_요청.csv) — request_id별 원하는 행동과 추가 확인 질문.
+- [요구분석 작성양식](../01_요구분석/05_요구분석_작성양식.md) — 근거·가정·교육 외 조치를 적는 원본 양식.
+- [요구분석 실습 상세](../01_요구분석/04_요구분석_실습.md) — 3분 판단 과제와 과장된 초안 수정 예.
+
+<details>
+<summary>내 초안 작성 후 비교할 예시답안</summary>
+
+- [내 답안과 비교할 예시](../01_요구분석/06_요구분석_예시답안.md) — 직접 작성한 뒤 우선순위·근거·보류한 주장을 비교한다.
+
+</details>
+
+### 완료 전 자기점검
+
+실제로 수행한 항목만 직접 확인한다. 안내를 넘기거나 파일이 존재한다는 사실만으로 완료 처리하지 않는다.
+
+- [ ] 가상 명부·요청의 7/27 기준과 사업 배경의 시나리오 성격을 구분하고 240명·8개 맥락을 확인했다.
+- [ ] 우선순위에 요청ID를 붙이고 사실·요청·가정·미확인을 구분했다.
+- [ ] 교육 행동과 교육 외 조치·추가 질문을 각각 적었다.
+- [ ] 내가 고친 문장·이유와 설계로 넘길 범위를01_요구분석_내결과.md에 저장했다.
+
+### 기억할 점
+
+- 요구분석 입력은 지정한 3개 파일뿐이다. 7/27은 가상 명부·요청의 기준일이며 공개 사업 배경은 11/30 확인한 시나리오 설명이다. 운영·평가 결과를 요구분석 근거로 되돌려 쓰거나 사업 배경으로 당시 실제 조직의 문제를 단정하지 않는다.
+- 복사한 요청문은 Codex 대화에 입력한다. PowerShell은 명령을 실행하는 곳이며 한국어 요청문을 붙여넣는 곳이 아니다.
+- 예시답안은 직접 초안을 만든 다음 비교한다. 예시를 참고한 범위와 내 판단을 구분한다.
 
 ## 02 설계 · 목표와 평가 연결
 
-**목표:** 내 요구분석을 행동목표·과제·평가로 연결하여 4차시 12시간의 과정기획 파일 1개를 저장한다.
-
 **시간:** 20분 · 입력 3분 + 초안 8분 + 목표 수정 4분 + 확인 5분
 
-**사례 시점:** 내 요구분석표를 받아7/27까지의 사전 정보로 가상 과정을 기획한다. 8/3·4·6·7에 각3시간, 계획 초대96명이다. 사전에는 출결 규칙을 정하고 운영 후의 실제 인원은 다음 단계에서 확인한다.
+**목표:** 내 요구분석을 행동목표·과제·평가로 연결하여 4차시 12시간의 과정기획 파일 1개를 저장한다.
 
-**저장할 파일:** `08_실습산출물/02_과정기획_내결과.md`
+<details>
+<summary>사례와 진행 기준 보기</summary>
 
-### 1. 요구분석 결과와 사전 설계 입력을 연다
+내 요구분석표를 받아7/27까지의 사전 정보로 가상 과정을 기획한다. 8/3·4·6·7에 각3시간, 계획 초대96명이다. 사전에는 출결 규칙을 정하고 운영 후의 실제 인원은 다음 단계에서 확인한다.
 
-작업 위치: VS Code의 PowerShell, HRDLecture 저장소 루트. 이전 결과가 없으면 01 단계로 돌아가 실제 파일을 저장한다. 참석 판정 문서는 아래 코드가 출력하는 1~3절만 설계 입력으로 사용한다.
+</details>
 
-**VS Code 터미널 · PowerShell · 저장소 루트**
+**남길 실제 파일:** `08_실습산출물/02_과정기획_내결과.md`
 
-```powershell
-& {
-    $ErrorActionPreference = 'Stop'
-    if (-not (Test-Path -LiteralPath '00_시작하기.md' -PathType Leaf) -or -not (Test-Path -LiteralPath '.git')) {
-        throw 'STOP: Open the cloned HRDLecture repository root before continuing.'
-    }
-    function Assert-HrdFile([string]$hrdPathToCheck) {
-        if (-not (Test-Path -LiteralPath $hrdPathToCheck -PathType Leaf)) {
-            throw "STOP: Required file is missing: $hrdPathToCheck"
-        }
-        $hrdCheckedText = Get-Content -LiteralPath $hrdPathToCheck -Raw -Encoding UTF8 -ErrorAction Stop
-        if ([string]::IsNullOrWhiteSpace($hrdCheckedText)) {
-            throw "STOP: Required file is empty: $hrdPathToCheck"
-        }
-    }
-    Assert-HrdFile '08_실습산출물/01_요구분석_내결과.md'
-    Assert-HrdFile '02_설계/01_교육과정_설계서.md'
-    Assert-HrdFile '02_설계/02_목표활동평가_정렬표.md'
-    Assert-HrdFile '02_설계/08_참석과수료_판정기준.md'
-    Assert-HrdFile '02_설계/04_측정시점_계획.csv'
+### 1. 내 요구분석과 설계 규칙을 읽는다
 
-    Test-Path -LiteralPath "08_실습산출물/01_요구분석_내결과.md"
-    Get-Content -LiteralPath "08_실습산출물/01_요구분석_내결과.md" -Encoding UTF8 -ErrorAction Stop
-    code.cmd --reuse-window "02_설계/01_교육과정_설계서.md" "02_설계/02_목표활동평가_정렬표.md"
-    if ($LASTEXITCODE -ne 0) { throw 'STOP: code.cmd failed. Read the error before continuing.' }
-    $hrdRuleText = Get-Content -LiteralPath "02_설계/08_참석과수료_판정기준.md" -Raw -Encoding UTF8 -ErrorAction Stop
-    ($hrdRuleText -split '(?m)^## 4\.')[0]
-    Import-Csv -LiteralPath "02_설계/04_측정시점_계획.csv" -Encoding UTF8 -ErrorAction Stop | Format-Table -AutoSize
-}
-```
+**묶음:** 근거 확인
 
-**확인할 결과:** 내 요구분석 파일이 존재하고, 사전 규칙에서 참석시간>0과 수료 9.6시간 이상을 읽을 수 있다. 운영 후 집계는 이 단계에 사용하지 않는다.
+**사용할 화면:** PowerShell 명령 · VS Code → 명령 실행 터미널
 
-### 2. Codex CLI를 연다
+**시작 화면:** 명령 실행 탭에 PS로 시작하는 입력줄이 보이고, 현재 폴더가 HRDLecture입니다. AI 대화 탭은 선택하지 않습니다.
 
-작업 위치: HRDLecture 폴더를 연 VS Code의 PowerShell 터미널. 현재 경로 끝이 HRDLecture인지 확인한 다음 실행한다. 00 준비에서 Codex 로그인까지 완료한 상태를 전제로 한다. Codex 입력창이 나타나면 다음 행동의 요청문을 그 대화 입력창에 붙여넣는다. 저장소 루트와 필요한 앞 단계 결과가 없거나 비어 있거나 읽히지 않으면 Codex를 시작하지 않는다.
+아래 한 줄을 붙여넣고 Enter를 누르세요. 출력이 끝나 PS 입력줄이 다시 나타날 때까지 기다립니다.
 
-**VS Code 터미널 · PowerShell · 저장소 루트**
+**이 행동의 의미:** 긴 집계 코드를 작성하는 대신, 허용된 원본을 실제로 읽고 해석할 근거를 확인합니다.
+
+**명령 실행 터미널 · PowerShell**
 
 ```powershell
-& {
-    $ErrorActionPreference = 'Stop'
-    if (-not (Test-Path -LiteralPath '00_시작하기.md' -PathType Leaf) -or -not (Test-Path -LiteralPath '.git')) {
-        throw 'STOP: Open the cloned HRDLecture repository root before continuing.'
-    }
-    function Assert-HrdFile([string]$hrdPathToCheck) {
-        if (-not (Test-Path -LiteralPath $hrdPathToCheck -PathType Leaf)) {
-            throw "STOP: Required file is missing: $hrdPathToCheck"
-        }
-        $hrdCheckedText = Get-Content -LiteralPath $hrdPathToCheck -Raw -Encoding UTF8 -ErrorAction Stop
-        if ([string]::IsNullOrWhiteSpace($hrdCheckedText)) {
-            throw "STOP: Required file is empty: $hrdPathToCheck"
-        }
-    }
-    Assert-HrdFile '08_실습산출물/01_요구분석_내결과.md'
-
-    Get-Location
-    codex.cmd --sandbox workspace-write --ask-for-approval on-request
-    if ($LASTEXITCODE -ne 0) { throw 'STOP: codex.cmd failed. Read the error before continuing.' }
-}
+py -3.11 "09_실습가이드/13_실습도우미.py" inspect design
 ```
 
-**확인할 결과:** PowerShell의 PS ...> 대신 Codex 대화 입력창이 보인다. 로그인·설치 오류가 나면 00 준비의 실제 오류 해결 절차를 먼저 완료한다.
+**출력 예시 · 입력하거나 복사하지 마세요**
 
-### 3. 요구와 목표를 연결한 기획안을 저장한다
+> 앞 단계의 실제 파일: 08_실습산출물/01_요구분석_내결과.md
+> 사전 규칙 근거: … / 1~3절만 표시
+> 측정 계획 근거: … / wave_id, measurement_date, phase
 
-작업 위치: Codex 대화 입력창. 아래 요청을 붙여넣고, 실제로 저장했다고 보고한 경로가 이번 단계의 결과 경로인지 확인한다.
+**다음으로 가기 전에 확인:** 내 요구분석 본문, 참석·수료 사전 규칙 1~3절, PRE1부터 POST2까지의 날짜가 나옵니다. POST 날짜는 앞으로 측정할 계획이며 사후 결과를 읽은 것이 아닙니다.
 
-**Codex 대화에 붙여넣기 · PowerShell 명령 아님**
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**[중단 · 확인 필요]가 나와요.**
+
+마지막 오류에 적힌 파일을 확인하세요. 앞 단계 개인 결과가 없거나 비어 있으면 해당 단계로 돌아가 먼저 저장합니다. 원본 수치를 예상값에 맞춰 고치지 않습니다.
+
+**파일을 찾지 못하거나 명령을 알아듣지 못해요.**
+
+VS Code에서 HRDLecture 폴더를 열었는지, 명령 실행 탭의 입력줄이 PS인지 확인하세요. Python 오류이면 00 준비의 Python 버전 확인으로 돌아갑니다.
+
+</details>
+
+### 2. 기획안의 활동·시간 기준을 읽는다
+
+**묶음:** 근거 확인
+
+**사용할 화면:** VS Code 화면 · VS Code → 파일 편집기
+
+**시작 화면:** 사전 규칙과 내 요구분석을 읽었습니다.
+
+Ctrl+P로 02_설계/01_교육과정_설계서.md를 여세요. 8/3·4·6·7의 각 180분 활동과 합계 720분을 확인합니다.
+
+**이 행동의 의미:** 가상 교육의 4차시·12시간과 실제 오늘 특강 180분을 구분합니다.
+
+**다음으로 가기 전에 확인:** 기획 범위와 교육 대상, 차시 시간이 보입니다. 아직 발생하지 않은 실제 참석·사후 평가값은 설계 근거로 사용하지 않습니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**안내한 화면이나 결과가 보이지 않아요.**
+
+현재 단계와 파일 이름을 먼저 확인하세요. 오류 문구를 그대로 남기고 강사에게 보여 주세요. 확인하지 못한 항목은 미검증으로 둡니다.
+
+</details>
+
+### 3. 이번 단계의 새 AI 대화를 연다
+
+**묶음:** AI 초안
+
+**사용할 화면:** PowerShell 명령 · VS Code → AI 대화 터미널 → PowerShell
+
+**시작 화면:** AI 대화 탭을 선택한 상태입니다. 입력줄은 PS로 시작하고 현재 경로 끝은 HRDLecture입니다.
+
+아래 한 줄을 실행하세요. 앞 단계 대화를 이어 쓰지 않고 이번 단계의 새 Codex 대화를 시작합니다.
+
+**이 행동의 의미:** 단계별로 읽을 자료와 저장할 결과를 구분합니다.
+
+**AI 대화 터미널 · PowerShell**
+
+```powershell
+codex.cmd --sandbox workspace-write --ask-for-approval on-request
+```
+
+**다음으로 가기 전에 확인:** Codex의 요청 입력창이 나타납니다. 이후 요청문은 이 AI 대화 탭에 넣고, 일반 명령은 명령 실행 탭에 넣습니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**아직 앞 단계의 Codex 대화가 보여요.**
+
+진행 중인 저장이 끝난 뒤 이 AI 대화 입력창에서만 /exit를 입력하세요. PS가 다시 보이면 위 시작 명령을 실행합니다.
+
+**로그인 또는 권한 안내가 나와요.**
+
+00 준비에서 로그인 상태를 확인하세요. 표시되는 로그인·회사 SSO·권한 화면은 환경마다 다릅니다. 파일 수정 요청은 이번 개인 결과 경로에 해당하는지 읽고 판단합니다.
+
+</details>
+
+### 4. 내 요구를 목표·활동·평가로 연결하게 한다
+
+**묶음:** AI 초안
+
+**사용할 화면:** AI 대화 · Codex CLI · VS Code → AI 대화 터미널 → Codex 입력창
+
+**시작 화면:** 이번 단계의 새 Codex 대화 입력창이 열려 있습니다.
+
+아래 요청문을 AI 대화 입력창에 붙여넣어 보내세요. 응답의 “저장한 파일”과 검토할 쟁점을 읽습니다. 파일 수정 승인을 묻는 경우 요청문에 적힌 개인 파일인지 확인합니다.
+
+**이 행동의 의미:** AI에게 읽을 근거·판단 범위·저장 위치를 함께 줍니다. 대화에 글이 보이는 것만으로 파일 저장을 대신할 수 없습니다.
+
+**AI 대화 터미널 · Codex 요청 · PowerShell 명령 아님**
 
 ```text
 HRDLecture 저장소에서 내 요구분석을 다음 단계의 기획안으로 연결하라.
@@ -420,13 +627,61 @@ Git 커밋과 외부 전송은 수행하지 마라.
 앞 단계 결과 08_실습산출물/01_요구분석_내결과.md가 없거나 비어 있거나 읽기 오류가 나면 이 단계 초안을 만들지 말고 중단하라. 오류와 앞 단계에서 해결할 일을 알려라.
 ```
 
-**확인할 결과:** 08_실습산출물/02_과정기획_내결과.md에 목표 4행, 4차시 일정, 활동별 시간, 판정기준과 개발 요구가 저장된다.
+**다음으로 가기 전에 확인:** Codex가 허용된 입력을 읽고 08_실습산출물/02_과정기획_내결과.md에 초안을 저장했다고 보고합니다. 앞 단계 결과가 없으면 멈추어야 하며, 확인하지 못한 일은 미검증으로 남깁니다.
 
-### 4. 추상적인 목표를 수행 가능한 목표로 고친다
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
 
-작업 위치: 같은 Codex 대화 입력창. 초안의 목표 하나를 읽고 아래 수정 기준이 자신의 요구분석에 맞는지 판단한다. 맞지 않으면 요청문의 행동과 산출물만 자신의 판단으로 바꾸어 보낸다.
+**답변은 있지만 파일을 저장하지 않았어요.**
 
-**Codex 대화에 붙여넣기 · PowerShell 명령 아님**
+“요청문에 지정한 개인 결과 파일에 실제 저장하고 경로를 알려 주세요”라고 같은 대화에 요청하세요. 원본이나 앞 단계 결과를 덮어쓰는 제안은 채택하지 않습니다.
+
+**명령 오류처럼 빨간 글자가 나와요.**
+
+요청문을 명령 실행 탭에 넣었는지 확인하세요. 한국어 요청은 Codex 입력창에만 보냅니다.
+
+돌아갈 행동: 이 단계의 3. **이번 단계의 새 AI 대화를 연다**.
+
+</details>
+
+### 5. 관찰 가능한 행동목표인지 읽는다
+
+**묶음:** 사람의 검토
+
+**사용할 화면:** VS Code 화면 · VS Code → 파일 편집기
+
+**시작 화면:** VS Code 편집기가 보입니다. AI가 개인 결과 파일을 저장한 뒤입니다.
+
+Ctrl+P를 누르고 08_실습산출물/02_과정기획_내결과.md를 입력한 다음 Enter로 여세요. “이해한다”처럼 결과를 확인하기 어려운 표현 한 가지를 찾으세요. 연결된 요구 ID와 산출물·판정기준을 함께 읽습니다.
+
+**이 행동의 의미:** AI가 실제로 저장한 문장을 사람이 읽고 다음 판단을 고릅니다.
+
+**다음으로 가기 전에 확인:** 조건·행동·산출물·판정기준으로 바꿀 대상 또는 현재 표현을 유지할 이유가 정해집니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**파일이 없거나 비어 있어요.**
+
+AI 대화에서 지정한 개인 경로에 저장했는지 확인하세요. 초안 저장 행동으로 돌아가 실제 파일을 먼저 만듭니다.
+
+돌아갈 행동: 이 단계의 4. **내 요구를 목표·활동·평가로 연결하게 한다**.
+
+</details>
+
+### 6. 내가 채택할 목표 기준을 보낸다
+
+**묶음:** 사람의 판단 반영
+
+**사용할 화면:** AI 대화 · Codex CLI · VS Code → AI 대화 터미널 → Codex 입력창
+
+**시작 화면:** 같은 AI 대화가 열려 있고, 방금 저장된 내 파일에서 검토할 부분을 읽었습니다.
+
+아래 목표 예시가 내 요구 ID와 맞는지 판단하고 필요한 부분을 고쳐 보내세요. 목표의 멋진 표현보다 실제 산출물을 보고 판단할 수 있는지 확인합니다.
+
+**이 행동의 의미:** 초안 생성에서 끝내지 않고 사람이 채택할 기준과 수정 이유를 남깁니다.
+
+**AI 대화 터미널 · Codex 요청 · PowerShell 명령 아님**
 
 ```text
 목표 중 "이해한다"처럼 관찰하기 어려운 표현이 있으면 하나를 골라 다음 기준으로 고쳐 주세요.
@@ -436,160 +691,295 @@ Git 커밋과 외부 전송은 수행하지 마라.
 각 차시 180분·전체 720분도 다시 확인해 08_실습산출물/02_과정기획_내결과.md에 저장해 주세요.
 ```
 
-**확인할 결과:** 수정한 목표에 조건·행동·산출물·확인 기준이 있고 수정 이유가 기록된다. 네 차시는 각각 180분, 전체는 720분이다.
+**다음으로 가기 전에 확인:** 같은 개인 결과 파일에 수정 전·후 또는 유지한 이유가 기록됩니다. 저장했다는 답변을 확인한 뒤 실제 파일에서도 읽습니다.
 
-### 5. Codex를 종료하고 PowerShell로 돌아온다
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
 
-작업 위치: 현재 실행 중인 Codex 대화 입력창. 요청한 저장이 끝난 것을 확인하고 아래 명령을 입력한다. 명령 실행 중이면 완료를 기다린다.
+**수정할 문제 문장이 없어요.**
 
-**Codex 대화의 종료 명령**
+확인한 문장과 유지 이유를 기록하게 하세요. 일부러 오류를 만들어 수정했다고 쓰지 않습니다.
+
+**AI가 앞 단계 파일이나 원본까지 바꾸려고 해요.**
+
+이번 개인 결과 파일의 허용 범위를 다시 알려 주세요. 다른 파일의 수정안을 적용하지 않고 원래 판단과 근거를 보존합니다.
+
+</details>
+
+### 7. 이번 AI 대화를 닫는다
+
+**묶음:** 저장 확인
+
+**사용할 화면:** AI 대화 · Codex CLI · VS Code → AI 대화 터미널 → Codex 입력창
+
+**시작 화면:** AI 대화 탭에 저장 완료 응답이 보이고 실행 중인 명령이 없습니다.
+
+AI 대화 입력창에 /exit를 입력하세요. 명령 실행 탭에는 입력하지 않습니다.
+
+**이 행동의 의미:** 다음 단계는 새로운 입력 범위로 새 대화를 시작합니다.
+
+**AI 대화 터미널 · Codex 요청 · PowerShell 명령 아님**
 
 ```text
 /exit
 ```
 
-**확인할 결과:** VS Code 터미널에 PS ...\HRDLecture> 프롬프트가 다시 보인다. 그때부터 다음 PowerShell 명령을 실행한다.
+**다음으로 가기 전에 확인:** 같은 AI 대화 탭에 PS로 시작하는 PowerShell 입력줄이 다시 나타납니다.
 
-### 6. 저장한 파일을 열고 변경 범위를 확인한다
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
 
-작업 위치: Codex를 종료한 뒤 VS Code의 PowerShell 터미널, HRDLecture 저장소 루트. 결과 파일의 존재·비어 있지 않음·실제 읽기를 검사한 뒤 편집기를 연다. 없거나 비어 있거나 DRM 때문에 읽을 수 없으면 블록이 멈추므로 저장·권한 문제를 해결한다. 읽힌 본문에서 이 단계의 실제 판단과 미검증 범위를 확인하고, 수정한 내용은 Ctrl+S로 저장한다. 새 파일은 Git 추적 전이라 diff가 비어도 정상이다. status의 ??와 실제 본문을 함께 확인한다.
+**저장 작업이 진행 중이에요.**
 
-**VS Code 터미널 · PowerShell · 저장소 루트**
+작업이 끝나고 저장 경로가 표시될 때까지 기다리세요. 처리 중인 작업을 임의로 종료하지 않습니다.
+
+**/exit가 명령으로 인식되지 않아요.**
+
+이미 PS 입력줄이라면 종료가 끝난 상태입니다. 다시 실행할 필요 없이 다음 행동으로 이동합니다.
+
+</details>
+
+### 8. 저장된 결과의 실제 본문을 읽는다
+
+**묶음:** 저장 확인
+
+**사용할 화면:** PowerShell 명령 · VS Code → 명령 실행 터미널
+
+**시작 화면:** 명령 실행 탭의 PS 입력줄이 보입니다. Codex 입력창이 아닙니다.
+
+아래 한 줄을 실행하고 파일 이름 아래의 실제 본문을 읽으세요. 나의 판단과 이유, 수행한 범위, 미검증 항목이 저장되어 있는지 확인합니다.
+
+**이 행동의 의미:** 파일 존재와 내용 읽기를 함께 확인합니다. 자동으로 학습 완료를 판정하는 명령은 아닙니다.
+
+**명령 실행 터미널 · PowerShell**
 
 ```powershell
-& {
-    $ErrorActionPreference = 'Stop'
-    if (-not (Test-Path -LiteralPath '00_시작하기.md' -PathType Leaf) -or -not (Test-Path -LiteralPath '.git')) {
-        throw 'STOP: Open the cloned HRDLecture repository root before continuing.'
-    }
-    function Assert-HrdFile([string]$hrdPathToCheck) {
-        if (-not (Test-Path -LiteralPath $hrdPathToCheck -PathType Leaf)) {
-            throw "STOP: Required file is missing: $hrdPathToCheck"
-        }
-        $hrdCheckedText = Get-Content -LiteralPath $hrdPathToCheck -Raw -Encoding UTF8 -ErrorAction Stop
-        if ([string]::IsNullOrWhiteSpace($hrdCheckedText)) {
-            throw "STOP: Required file is empty: $hrdPathToCheck"
-        }
-    }
-    Assert-HrdFile '08_실습산출물/02_과정기획_내결과.md'
-
-    Test-Path -LiteralPath "08_실습산출물/02_과정기획_내결과.md"
-    Get-Content -LiteralPath "08_실습산출물/02_과정기획_내결과.md" -Encoding UTF8 -ErrorAction Stop
-    code.cmd --reuse-window "08_실습산출물/02_과정기획_내결과.md"
-    if ($LASTEXITCODE -ne 0) { throw 'STOP: code.cmd failed. Read the error before continuing.' }
-    git status --short --untracked-files=all
-    if ($LASTEXITCODE -ne 0) { throw 'STOP: git failed. Read the error before continuing.' }
-    git diff -- "08_실습산출물/02_과정기획_내결과.md"
-    if ($LASTEXITCODE -ne 0) { throw 'STOP: git failed. Read the error before continuing.' }
-    git diff --cached -- "08_실습산출물/02_과정기획_내결과.md"
-    if ($LASTEXITCODE -ne 0) { throw 'STOP: git failed. Read the error before continuing.' }
-    git diff --name-only -- "01_요구분석" "02_설계" "04_운영" "05_평가"
-    if ($LASTEXITCODE -ne 0) { throw 'STOP: git failed. Read the error before continuing.' }
-}
+py -3.11 "09_실습가이드/13_실습도우미.py" result design
 ```
 
-**확인할 결과:** 필수 결과 파일의 읽기 검사를 통과한 뒤 실제 본문이 보인다. 본문에 판단과 미검증 범위가 기록되어야 하며 파일이 있다는 사실만으로 완료 처리하지 않는다. 원본 변경이나 명령 오류가 발견되면 해결 전에는 다음 단계의 완료로 넘기지 않는다.
+**출력 예시 · 입력하거나 복사하지 마세요**
 
-### 단계 완료 기준
+> [읽기 확인 · 내용 검토 필요] 08_실습산출물/02_과정기획_내결과.md
+> (다음 줄부터 내 파일의 실제 본문)
 
-- 요구ID→목표→활동→산출물→판정기준→문항을 연결했다.
-- 4차시×180분=720분과 사전·사후5개 측정시점을 확인했다.
-- 출결 수료·과제 성취·현업 행동을 구분했고 미래 결과를 기획 근거로 쓰지 않았다.
-- 수정 이유와 개발 요구를02_과정기획_내결과.md에 저장했다.
+**다음으로 가기 전에 확인:** [읽기 확인 · 내용 검토 필요] 뒤에 08_실습산출물/02_과정기획_내결과.md와 본문이 나옵니다. 오류 또는 비어 있는 본문이면 완료 체크를 하지 않습니다.
 
-수료 기준 9.6시간은 9시간 36분이다. 화면에서 반올림한 표시값으로 수료를 판정하지 않는다.
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
 
-내 요구분석 파일이 없는 경우의 기본 경로는 01 단계로 돌아가 작성하는 것이다. 강사 안내로 예시를 사용했다면 기획안에 예시 입력 사용을 명시한다.
+**[중단 · 확인 필요] 또는 파일 읽기 오류가 나와요.**
 
-초대 계획 96명은 사전 계획이다. 실제 참석·수료 수와 교육효과는 이 단계의 설계 근거가 아니다.
+오류가 가리킨 파일을 편집기에서 확인하세요. 저장 누락이면 AI 초안 단계로 돌아가 같은 개인 파일에 저장합니다. DRM·권한 문제면 강사에게 실제 오류를 보여 주세요.
+
+돌아갈 행동: 이 단계의 4. **내 요구를 목표·활동·평가로 연결하게 한다**.
+
+</details>
+
+### 9. 이번 작업에서 바뀐 파일 이름을 확인한다
+
+**묶음:** 저장 확인
+
+**사용할 화면:** PowerShell 명령 · VS Code → 명령 실행 터미널
+
+**시작 화면:** 명령 실행 탭의 PS 입력줄이 보이고, 개인 결과의 본문을 읽었습니다.
+
+아래 한 줄을 실행하세요. 이번 개인 결과·개인 HTML 외에 원본 CSV나 예시답안이 바뀌었는지 파일 이름을 읽습니다.
+
+**이 행동의 의미:** 기존 작업을 보존하면서 의도한 파일에만 내 결과가 남았는지 점검합니다.
+
+**명령 실행 터미널 · PowerShell**
+
+```powershell
+git status --short --untracked-files=all
+```
+
+**다음으로 가기 전에 확인:** 새 개인 파일 앞의 ??는 아직 Git이 추적하지 않는 파일이라는 뜻입니다. 새 파일은 git diff에 나오지 않아도 정상입니다. 기존 변경이 있다면 이번 작업과 구분하고 임의로 되돌리지 않습니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**원본 파일에도 M이 표시돼요.**
+
+새로 만든 개인 결과와 원래 있던 변경을 구분하세요. 원본을 고쳤다면 현재 내용을 보존하고 강사와 확인합니다. reset·clean 같은 일괄 복구 명령은 실행하지 않습니다.
+
+**한국어 파일 이름이 숫자와 역슬래시로 보여요.**
+
+Git의 경로 표시 방식일 수 있습니다. VS Code 왼쪽 소스 제어 화면에서 같은 파일 이름을 확인하세요.
+
+</details>
+
+### 10. 개발에 넘길 기능의 완료 기준을 읽는다
+
+**묶음:** 다음 단계 인계
+
+**사용할 화면:** VS Code 화면 · VS Code → 파일 편집기
+
+**시작 화면:** 내 기획안 08_실습산출물/02_과정기획_내결과.md가 열려 있습니다.
+
+기획안의 개발 인계 부분에서 “미답변 목록·건수·답변 후 갱신”을 확인하세요. 불명확하면 확인할 행동을 한 줄 덧붙이고 Ctrl+S로 저장합니다.
+
+**이 행동의 의미:** 다음 개발 단계에서 무엇이 동작하면 완료인지 기준을 갖고 시작합니다.
+
+**다음으로 가기 전에 확인:** 전체 질문과 과제를 구분하며, 답변 저장 후 미답변 수와 목록이 함께 바뀌어야 한다는 요구가 남습니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**안내한 화면이나 결과가 보이지 않아요.**
+
+현재 단계와 파일 이름을 먼저 확인하세요. 오류 문구를 그대로 남기고 강사에게 보여 주세요. 확인하지 못한 항목은 미검증으로 둡니다.
+
+</details>
+
+### 이 단계에서 사용하는 자료
+
+- [가상 과정 설계서](../02_설계/01_교육과정_설계서.md) — 4차시·12시간·목표와 개발로 넘길 요구.
+- [목표·활동·평가 정렬표](../02_설계/02_목표활동평가_정렬표.md) — 네 행동목표의 과제·판정기준·현업 문항 연결.
+- [다면평가 문항8개](../02_설계/03_다면평가_문항.csv) — q01~q08의 행동과 가상 척도 표시.
+- [다섯 측정시점](../02_설계/04_측정시점_계획.csv) — PRE3을 주 사전, POST2를 주 사후로 삼는 일정.
+- [참석과 수료의 사전 규칙](../02_설계/08_참석과수료_판정기준.md) — 설계에서는1~3절만 사용한다. 4~6절 집계는 운영 후 자료.
+- [한 장 기획안 작성양식](../02_설계/06_한장기획안_작성양식.md) — 목표·시간표·평가·개발 요구를 담는 양식.
+
+<details>
+<summary>내 초안 작성 후 비교할 예시답안</summary>
+
+- [내 요구분석 작성 후 비교할 예시](../01_요구분석/06_요구분석_예시답안.md) — 내 요구분석을 실제로 작성한 뒤 판단을 비교한다. 선행 개인 결과가 없을 때 대신 넣는 입력은 아니다.
+- [내 기획안과 비교할 예시](../02_설계/07_한장기획안_예시답안.md) — 직접 쓴 목표·과제·기준과 비교한다.
+
+</details>
+
+### 완료 전 자기점검
+
+실제로 수행한 항목만 직접 확인한다. 안내를 넘기거나 파일이 존재한다는 사실만으로 완료 처리하지 않는다.
+
+- [ ] 요구ID→목표→활동→산출물→판정기준→문항을 연결했다.
+- [ ] 4차시×180분=720분과 사전·사후5개 측정시점을 확인했다.
+- [ ] 출결 수료·과제 성취·현업 행동을 구분했고 미래 결과를 기획 근거로 쓰지 않았다.
+- [ ] 수정 이유와 개발 요구를02_과정기획_내결과.md에 저장했다.
+
+### 기억할 점
+
+- 수료 기준 9.6시간은 9시간 36분이다. 화면에서 반올림한 표시값으로 수료를 판정하지 않는다.
+- 내 요구분석 파일이 없거나 비어 있으면 01 단계로 돌아가 직접 작성·저장한다. 이전 단계 예시는 내 결과를 작성한 뒤 비교하는 자료이며 선행 개인 결과를 대신하지 않는다.
+- 초대 계획 96명은 사전 계획이다. 실제 참석·수료 수와 교육효과는 이 단계의 설계 근거가 아니다.
 
 ## 03 개발 · 미답변 기능 추가
 
-**목표:** 기본 HTML의 사본에 미답변 필터 하나를 추가하고, 코드 검사·브라우저 관찰을 구분한 기록 파일을 저장한다.
-
 **시간:** 35분 · 사본 3분 + 기능 추가 12분 + 코드 검사 5분 + 화면 관찰 10분 + 기록 5분
 
-**사례 시점:** 가상 과정 시작 전의 화면을 개발하되, 기능 확인용으로 운영 종료 상태를 담은 가상 데이터를 미리 연다. 240명·참석90명·불참150명은 검증용 데이터이며 앞 단계의 사전 근거로 되돌려 쓰지 않는다.
+**목표:** 기본 HTML의 사본에 미답변 필터 하나를 추가하고, 코드 검사·브라우저 관찰을 구분한 기록 파일을 저장한다.
 
-**저장할 파일:** `08_실습산출물/03_기능수정_내기록.md`
+<details>
+<summary>사례와 진행 기준 보기</summary>
 
-### 1. 기본 화면을 같은 폴더의 개인 사본으로 복사한다
+가상 과정 시작 전의 화면을 개발하되, 기능 확인용으로 운영 종료 상태를 담은 가상 데이터를 미리 연다. 240명·참석90명·불참150명은 검증용 데이터이며 앞 단계의 사전 근거로 되돌려 쓰지 않는다.
 
-작업 위치: VS Code PowerShell, HRDLecture 저장소 루트. 이전 기획안이 존재하는지 확인하고 아래 복사 명령을 실행한다. 기존 내수정 파일이 있으면 덮어쓰지 않고 이어서 사용한다. 앞 단계 기획안이 없거나 비어 있거나 읽기·복사가 실패하면 블록이 멈춘다. 오류를 해결한 뒤 다시 실행하며 빈 편집기에서 완료 처리하지 않는다.
+</details>
 
-**VS Code 터미널 · PowerShell · 저장소 루트**
+**남길 실제 파일:** `08_실습산출물/03_기능수정_내기록.md`
 
-```powershell
-& {
-    $ErrorActionPreference = 'Stop'
-    if (-not (Test-Path -LiteralPath '00_시작하기.md' -PathType Leaf) -or -not (Test-Path -LiteralPath '.git')) {
-        throw 'STOP: Open the cloned HRDLecture repository root before continuing.'
-    }
-    function Assert-HrdFile([string]$hrdPathToCheck) {
-        if (-not (Test-Path -LiteralPath $hrdPathToCheck -PathType Leaf)) {
-            throw "STOP: Required file is missing: $hrdPathToCheck"
-        }
-        $hrdCheckedText = Get-Content -LiteralPath $hrdPathToCheck -Raw -Encoding UTF8 -ErrorAction Stop
-        if ([string]::IsNullOrWhiteSpace($hrdCheckedText)) {
-            throw "STOP: Required file is empty: $hrdPathToCheck"
-        }
-    }
-    Assert-HrdFile '08_실습산출물/02_과정기획_내결과.md'
-    Assert-HrdFile '03_개발/02_기본화면.html'
-    Assert-HrdFile '03_개발/06_실습화면_데이터.js'
-    Assert-HrdFile '03_개발/01_운영웹_요구명세.md'
+### 1. 기본 화면의 개인 사본을 준비한다
 
-    Test-Path -LiteralPath "08_실습산출물/02_과정기획_내결과.md"
-    Get-Content -LiteralPath "08_실습산출물/02_과정기획_내결과.md" -Encoding UTF8 -ErrorAction Stop
-    if (-not (Test-Path -LiteralPath "03_개발/02_기본화면_내수정.html")) {
-      Copy-Item -LiteralPath "03_개발/02_기본화면.html" -Destination "03_개발/02_기본화면_내수정.html" -ErrorAction Stop
-    } else {
-      Write-Output "기존 내수정 파일을 보존합니다. 그 파일에서 이어서 진행하세요."
-    }
-    Assert-HrdFile '03_개발/02_기본화면_내수정.html'
-    code.cmd --reuse-window "03_개발/01_운영웹_요구명세.md" "03_개발/02_기본화면_내수정.html"
-    if ($LASTEXITCODE -ne 0) { throw 'STOP: code.cmd failed. Read the error before continuing.' }
-}
-```
+**묶음:** 개인 사본 준비
 
-**확인할 결과:** 03_개발/02_기본화면_내수정.html이 존재한다. 같은 03 폴더의 데이터 JS를 읽는 경로가 유지되고 원본 HTML은 그대로다.
+**사용할 화면:** PowerShell 명령 · VS Code → 명령 실행 터미널
 
-### 2. Codex CLI를 연다
+**시작 화면:** 명령 실행 탭의 PS 입력줄이 보이고 HRDLecture 폴더에 있습니다.
 
-작업 위치: HRDLecture 폴더를 연 VS Code의 PowerShell 터미널. 현재 경로 끝이 HRDLecture인지 확인한 다음 실행한다. 00 준비에서 Codex 로그인까지 완료한 상태를 전제로 한다. Codex 입력창이 나타나면 다음 행동의 요청문을 그 대화 입력창에 붙여넣는다. 저장소 루트와 필요한 앞 단계 결과가 없거나 비어 있거나 읽히지 않으면 Codex를 시작하지 않는다.
+아래 한 줄을 실행하세요. 도우미가 내 기획안을 읽은 다음 기본 화면을 같은 폴더의 개인 사본으로 복사합니다.
 
-**VS Code 터미널 · PowerShell · 저장소 루트**
+**이 행동의 의미:** 원본을 보존하고 공통 데이터 JS와의 상대경로를 유지합니다.
+
+**명령 실행 터미널 · PowerShell**
 
 ```powershell
-& {
-    $ErrorActionPreference = 'Stop'
-    if (-not (Test-Path -LiteralPath '00_시작하기.md' -PathType Leaf) -or -not (Test-Path -LiteralPath '.git')) {
-        throw 'STOP: Open the cloned HRDLecture repository root before continuing.'
-    }
-    function Assert-HrdFile([string]$hrdPathToCheck) {
-        if (-not (Test-Path -LiteralPath $hrdPathToCheck -PathType Leaf)) {
-            throw "STOP: Required file is missing: $hrdPathToCheck"
-        }
-        $hrdCheckedText = Get-Content -LiteralPath $hrdPathToCheck -Raw -Encoding UTF8 -ErrorAction Stop
-        if ([string]::IsNullOrWhiteSpace($hrdCheckedText)) {
-            throw "STOP: Required file is empty: $hrdPathToCheck"
-        }
-    }
-    Assert-HrdFile '08_실습산출물/02_과정기획_내결과.md'
-
-    Get-Location
-    codex.cmd --sandbox workspace-write --ask-for-approval on-request
-    if ($LASTEXITCODE -ne 0) { throw 'STOP: codex.cmd failed. Read the error before continuing.' }
-}
+py -3.11 "09_실습가이드/13_실습도우미.py" prepare-development
 ```
 
-**확인할 결과:** PowerShell의 PS ...> 대신 Codex 대화 입력창이 보인다. 로그인·설치 오류가 나면 00 준비의 실제 오류 해결 절차를 먼저 완료한다.
+**다음으로 가기 전에 확인:** [개인 사본 생성] 또는 [기존 개인 사본 보존] 뒤에 03_개발/02_기본화면_내수정.html이 나옵니다. 파일을 만들었다고 기능까지 구현된 것은 아닙니다.
 
-### 3. Codex에 미답변 기능 하나를 추가하게 한다
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
 
-작업 위치: Codex 대화 입력창. 아래 요구를 붙여넣는다. 오류가 나면 실제 오류와 같은 후보 파일 경로로 수정하게 하며 기존 기본·완성 파일을 대신 덮어쓰지 않는다.
+**앞 단계 결과를 읽지 못했다고 나와요.**
 
-**Codex 대화에 붙여넣기 · PowerShell 명령 아님**
+설계 단계의 02_과정기획_내결과.md를 먼저 저장하세요. 예시 기획안을 개인 결과로 대신 복사하지 않습니다.
+
+**기존 개인 사본 보존이라고 나와요.**
+
+이미 작성한 파일을 그대로 이어서 사용합니다. 다시 복사하거나 덮어쓸 필요가 없습니다.
+
+</details>
+
+### 2. 수정할 개인 HTML을 편집기에서 확인한다
+
+**묶음:** 개인 사본 준비
+
+**사용할 화면:** VS Code 화면 · VS Code → 파일 편집기
+
+**시작 화면:** 개인 사본 준비가 성공했습니다.
+
+Ctrl+P로 03_개발/02_기본화면_내수정.html을 여세요. 편집기 탭의 파일 이름에 “내수정”이 들어 있는지 확인합니다.
+
+**이 행동의 의미:** 기본 원본이나 완성 예시를 잘못 수정하지 않도록 대상을 고정합니다.
+
+**다음으로 가기 전에 확인:** 개인 HTML의 코드가 보입니다. 02_기본화면.html·04_완성화면.html·06_실습화면_데이터.js는 수정 대상이 아닙니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**안내한 화면이나 결과가 보이지 않아요.**
+
+현재 단계와 파일 이름을 먼저 확인하세요. 오류 문구를 그대로 남기고 강사에게 보여 주세요. 확인하지 못한 항목은 미검증으로 둡니다.
+
+</details>
+
+### 3. 이번 단계의 새 AI 대화를 연다
+
+**묶음:** AI 초안
+
+**사용할 화면:** PowerShell 명령 · VS Code → AI 대화 터미널 → PowerShell
+
+**시작 화면:** AI 대화 탭을 선택한 상태입니다. 입력줄은 PS로 시작하고 현재 경로 끝은 HRDLecture입니다.
+
+아래 한 줄을 실행하세요. 앞 단계 대화를 이어 쓰지 않고 이번 단계의 새 Codex 대화를 시작합니다.
+
+**이 행동의 의미:** 단계별로 읽을 자료와 저장할 결과를 구분합니다.
+
+**AI 대화 터미널 · PowerShell**
+
+```powershell
+codex.cmd --sandbox workspace-write --ask-for-approval on-request
+```
+
+**다음으로 가기 전에 확인:** Codex의 요청 입력창이 나타납니다. 이후 요청문은 이 AI 대화 탭에 넣고, 일반 명령은 명령 실행 탭에 넣습니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**아직 앞 단계의 Codex 대화가 보여요.**
+
+진행 중인 저장이 끝난 뒤 이 AI 대화 입력창에서만 /exit를 입력하세요. PS가 다시 보이면 위 시작 명령을 실행합니다.
+
+**로그인 또는 권한 안내가 나와요.**
+
+00 준비에서 로그인 상태를 확인하세요. 표시되는 로그인·회사 SSO·권한 화면은 환경마다 다릅니다. 파일 수정 요청은 이번 개인 결과 경로에 해당하는지 읽고 판단합니다.
+
+</details>
+
+### 4. 미답변 기능 한 가지를 개인 사본에 추가하게 한다
+
+**묶음:** AI 초안
+
+**사용할 화면:** AI 대화 · Codex CLI · VS Code → AI 대화 터미널 → Codex 입력창
+
+**시작 화면:** 이번 단계의 새 Codex 대화 입력창이 열려 있습니다.
+
+아래 요청문을 AI 대화 입력창에 붙여넣어 보내세요. 응답의 “저장한 파일”과 검토할 쟁점을 읽습니다. 파일 수정 승인을 묻는 경우 요청문에 적힌 개인 파일인지 확인합니다.
+
+**이 행동의 의미:** AI에게 읽을 근거·판단 범위·저장 위치를 함께 줍니다. 대화에 글이 보이는 것만으로 파일 저장을 대신할 수 없습니다.
+
+**AI 대화 터미널 · Codex 요청 · PowerShell 명령 아님**
 
 ```text
 HRDLecture 저장소에서 기본 화면의 개인 사본에 미답변 질문 필터를 추가해 주세요.
@@ -626,388 +1016,1437 @@ node "03_개발/07_기능검증.mjs" --candidate "03_개발/02_기본화면_내�
 앞 단계 결과 08_실습산출물/02_과정기획_내결과.md가 없거나 비어 있거나 읽기 오류가 나면 이 단계 초안을 만들지 말고 중단하라. 오류와 앞 단계에서 해결할 일을 알려라.
 ```
 
-**확인할 결과:** 후보 HTML에 미답변 버튼·필터·건수 갱신·0건 안내가 추가되고, 08_실습산출물/03_기능수정_내기록.md에 변경 이유와 실제 검사 결과가 저장된다.
+**다음으로 가기 전에 확인:** Codex가 허용된 입력을 읽고 08_실습산출물/03_기능수정_내기록.md에 초안을 저장했다고 보고합니다. 앞 단계 결과가 없으면 멈추어야 하며, 확인하지 못한 일은 미검증으로 남깁니다.
 
-### 4. Codex를 종료하고 PowerShell로 돌아온다
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
 
-작업 위치: 현재 실행 중인 Codex 대화 입력창. 요청한 저장이 끝난 것을 확인하고 아래 명령을 입력한다. 명령 실행 중이면 완료를 기다린다.
+**답변은 있지만 파일을 저장하지 않았어요.**
 
-**Codex 대화의 종료 명령**
+“요청문에 지정한 개인 결과 파일에 실제 저장하고 경로를 알려 주세요”라고 같은 대화에 요청하세요. 원본이나 앞 단계 결과를 덮어쓰는 제안은 채택하지 않습니다.
+
+**명령 오류처럼 빨간 글자가 나와요.**
+
+요청문을 명령 실행 탭에 넣었는지 확인하세요. 한국어 요청은 Codex 입력창에만 보냅니다.
+
+돌아갈 행동: 이 단계의 3. **이번 단계의 새 AI 대화를 연다**.
+
+</details>
+
+### 5. 내 수정본을 기존 검사로 실행한다
+
+**묶음:** 자동 검사
+
+**사용할 화면:** PowerShell 명령 · VS Code → 명령 실행 터미널
+
+**시작 화면:** AI가 저장을 마쳤습니다. 명령 실행 탭의 PS 입력줄을 선택한 상태입니다.
+
+아래 한 줄을 실행하세요. --candidate 뒤가 내수정 HTML인지 확인하고 출력 마지막의 성공·실패 항목을 읽습니다.
+
+**이 행동의 의미:** 완성 예시가 아니라 내가 수정한 파일의 동작 규칙을 검사합니다.
+
+**명령 실행 터미널 · PowerShell**
+
+```powershell
+node "03_개발/07_기능검증.mjs" --candidate "03_개발/02_기본화면_내수정.html"
+```
+
+**다음으로 가기 전에 확인:** 모든 검사 항목이 통과하면 다음 행동에서 종료코드를 읽습니다. 실패했다면 실제 실패 문구를 보관하고 같은 개인 HTML의 수정을 요청합니다. 브라우저 클릭과 다운로드는 별도 관찰이 필요합니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**Cannot find module 또는 파일 없음이 나와요.**
+
+현재 폴더와 내수정 파일 이름을 확인하세요. 개인 사본이 없으면 준비 행동으로 돌아갑니다.
+
+돌아갈 행동: 이 단계의 1. **기본 화면의 개인 사본을 준비한다**.
+
+**검사 항목이 실패했어요.**
+
+실패한 항목과 오류 문구를 다음 수정 요청에 넣으세요. 검사 파일이나 완성 예시를 고쳐 통과시켜서는 안 됩니다.
+
+돌아갈 행동: 이 단계의 7. **검사 결과와 내 완료 기준으로 보완을 요청한다**.
+
+</details>
+
+### 6. 방금 검사의 종료코드를 읽는다
+
+**묶음:** 자동 검사
+
+**사용할 화면:** PowerShell 명령 · VS Code → 명령 실행 터미널
+
+**시작 화면:** Node 검사 뒤에 PS 입력줄이 다시 나타났고, 다른 외부 명령은 아직 실행하지 않았습니다.
+
+아래 한 줄을 입력하세요. 숫자 0인지 읽고 앞의 검사 출력과 함께 기록합니다.
+
+**이 행동의 의미:** 명령이 끝난 사실과 성공한 사실을 구분합니다.
+
+**명령 실행 터미널 · PowerShell**
+
+```powershell
+$LASTEXITCODE
+```
+
+**출력 예시 · 입력하거나 복사하지 마세요**
+
+> 0
+
+**다음으로 가기 전에 확인:** 0은 방금 Node 명령이 성공 종료했다는 뜻입니다. 0이 아니면 검사 통과로 쓰지 않습니다. 이 숫자만으로 브라우저에서 직접 조작했다고 판단하지 않습니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**아무 값도 안 나오거나 다른 명령을 실행했어요.**
+
+Node 검사 행동으로 돌아가 다시 실행한 직후 이 값을 읽으세요.
+
+돌아갈 행동: 이 단계의 5. **내 수정본을 기존 검사로 실행한다**.
+
+</details>
+
+### 7. 검사 결과와 내 완료 기준으로 보완을 요청한다
+
+**묶음:** 사람의 판단 반영
+
+**사용할 화면:** AI 대화 · Codex CLI · VS Code → AI 대화 터미널 → Codex 입력창
+
+**시작 화면:** 같은 AI 대화가 열려 있고, 방금 저장된 내 파일에서 검토할 부분을 읽었습니다.
+
+대괄호를 내 실제 검사 출력과 종료코드로 바꾼 뒤 AI 대화로 보내세요. 수정이 이루어졌다면 앞의 검사 행동부터 다시 확인합니다.
+
+**이 행동의 의미:** 초안 생성에서 끝내지 않고 사람이 채택할 기준과 수정 이유를 남깁니다.
+
+**AI 대화 터미널 · Codex 요청 · PowerShell 명령 아님**
+
+```text
+제가 실행한 검사 결과: [실제 마지막 출력과 종료코드]
+내 판단: 자동 검사 통과와 브라우저 관찰은 별개입니다. 전체 질문 5건·과제 1건을 유지하고, 답변한 같은 질문 ID가 전체 목록에 남아야 합니다.
+실패했다면 실제 오류의 원인을 설명하고 03_개발/02_기본화면_내수정.html만 수정한 뒤 기존 Node 검사를 다시 실행해 주세요.
+이미 통과했다면 이 기준을 구현한 위치와 유지할 이유를 짧게 설명해 주세요.
+검사 명령·실제 결과·수정 또는 유지 이유를 08_실습산출물/03_기능수정_내기록.md에 저장하세요.
+브라우저 조작과 다운로드는 제가 뒤에서 관찰하므로 아직 미검증으로 남기세요. 원본·검사 파일·완성 예시는 수정하지 마세요.
+```
+
+**다음으로 가기 전에 확인:** 같은 개인 결과 파일에 수정 전·후 또는 유지한 이유가 기록됩니다. 저장했다는 답변을 확인한 뒤 실제 파일에서도 읽습니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**수정할 문제 문장이 없어요.**
+
+확인한 문장과 유지 이유를 기록하게 하세요. 일부러 오류를 만들어 수정했다고 쓰지 않습니다.
+
+**AI가 앞 단계 파일이나 원본까지 바꾸려고 해요.**
+
+이번 개인 결과 파일의 허용 범위를 다시 알려 주세요. 다른 파일의 수정안을 적용하지 않고 원래 판단과 근거를 보존합니다.
+
+</details>
+
+### 8. 이번 AI 대화를 닫는다
+
+**묶음:** 저장 확인
+
+**사용할 화면:** AI 대화 · Codex CLI · VS Code → AI 대화 터미널 → Codex 입력창
+
+**시작 화면:** AI 대화 탭에 저장 완료 응답이 보이고 실행 중인 명령이 없습니다.
+
+AI 대화 입력창에 /exit를 입력하세요. 명령 실행 탭에는 입력하지 않습니다.
+
+**이 행동의 의미:** 다음 단계는 새로운 입력 범위로 새 대화를 시작합니다.
+
+**AI 대화 터미널 · Codex 요청 · PowerShell 명령 아님**
 
 ```text
 /exit
 ```
 
-**확인할 결과:** VS Code 터미널에 PS ...\HRDLecture> 프롬프트가 다시 보인다. 그때부터 다음 PowerShell 명령을 실행한다.
+**다음으로 가기 전에 확인:** 같은 AI 대화 탭에 PS로 시작하는 PowerShell 입력줄이 다시 나타납니다.
 
-### 5. 내 수정본을 기존 Node 검사로 확인한다
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
 
-작업 위치: Codex 종료 후 VS Code PowerShell, HRDLecture 저장소 루트. 00 준비에서 Node.js를 설치한 상태다. 아래 명령의 --candidate가 내수정 HTML을 가리키는지 확인한다. 실패하면 실제 출력에서 실패 항목을 읽고 Codex에 같은 파일 수정을 요청한다. 종료코드가 0이 아니면 이 블록은 중단된다. 정상 후보를 확인하기 전에는 후보 구현이 통과했다고 기록하지 않는다.
+**저장 작업이 진행 중이에요.**
 
-**VS Code 터미널 · PowerShell · 저장소 루트**
+작업이 끝나고 저장 경로가 표시될 때까지 기다리세요. 처리 중인 작업을 임의로 종료하지 않습니다.
 
-```powershell
-& {
-    $ErrorActionPreference = 'Stop'
-    if (-not (Test-Path -LiteralPath '00_시작하기.md' -PathType Leaf) -or -not (Test-Path -LiteralPath '.git')) {
-        throw 'STOP: Open the cloned HRDLecture repository root before continuing.'
-    }
-    function Assert-HrdFile([string]$hrdPathToCheck) {
-        if (-not (Test-Path -LiteralPath $hrdPathToCheck -PathType Leaf)) {
-            throw "STOP: Required file is missing: $hrdPathToCheck"
-        }
-        $hrdCheckedText = Get-Content -LiteralPath $hrdPathToCheck -Raw -Encoding UTF8 -ErrorAction Stop
-        if ([string]::IsNullOrWhiteSpace($hrdCheckedText)) {
-            throw "STOP: Required file is empty: $hrdPathToCheck"
-        }
-    }
-    Assert-HrdFile '03_개발/07_기능검증.mjs'
-    Assert-HrdFile '03_개발/02_기본화면_내수정.html'
+**/exit가 명령으로 인식되지 않아요.**
 
-    node --version
-    if ($LASTEXITCODE -ne 0) { throw 'STOP: node failed. Read the error before continuing.' }
-    node "03_개발/07_기능검증.mjs" --candidate "03_개발/02_기본화면_내수정.html"
-    $hrdCandidateExit = $LASTEXITCODE
-    Write-Output "후보 검사 종료코드: $hrdCandidateExit"
-    if ($hrdCandidateExit -ne 0) { throw 'STOP: Candidate check failed. Fix the same candidate or explicitly choose example-only review.' }
-}
-```
+이미 PS 입력줄이라면 종료가 끝난 상태입니다. 다시 실행할 필요 없이 다음 행동으로 이동합니다.
 
-**확인할 결과:** 검사가 PASS 항목을 출력하고 마지막 종료코드가 0이다. 이 결과는 코드·자료 계약 검사이며 실제 클릭이나 다운로드의 통과를 뜻하지 않는다.
+</details>
 
-### 6. 브라우저에서 3→2→0을 관찰하고 기록한다
+### 9. 개인 수정 화면을 브라우저에서 연다
 
-작업 위치: VS Code PowerShell에서 기본 경로 명령으로 내수정 HTML과 기존 기록 파일을 열고 브라우저로 이동한다. 실제 관찰값을 VS Code 기록 파일에 적고 Ctrl+S로 저장한다. 구현을 마치지 못한 경우에만 선택 경로에서 EXAMPLE을 입력해 완성 예시를 연다. Enter만 누르면 예시는 열리지 않는다. 예시를 관찰했으면 실제 파일 경로와 예시검토만 수행·내수정 구현 미완료를 기록한다. 두 경로를 모두 순서대로 실행할 필요는 없다. 기록 파일이 아직 없으면 앞의 2번 명령으로 Codex를 다시 열어 실제 수행 범위와 미검증 항목을 보내 이 단계 기록을 먼저 저장하게 한 뒤, /exit로 돌아와 확인한다.
+**묶음:** 브라우저 관찰
 
-**기본 경로 · PowerShell · 내수정 HTML만 열기**
+**사용할 화면:** PowerShell 명령 · VS Code → 명령 실행 터미널
+
+**시작 화면:** 명령 실행 탭의 PS 입력줄이 보입니다. 브라우저 관찰할 개인 파일 이름을 확인했습니다.
+
+아래 한 줄을 실행하세요. 열린 브라우저 주소의 파일 이름에 02_기본화면_내수정.html이 있는지 확인합니다.
+
+**이 행동의 의미:** 자동 검사와 별도로 실제 버튼·목록·다운로드의 동작을 관찰합니다.
+
+**명령 실행 터미널 · PowerShell**
 
 ```powershell
-& {
-    $ErrorActionPreference = 'Stop'
-    if (-not (Test-Path -LiteralPath '00_시작하기.md' -PathType Leaf) -or -not (Test-Path -LiteralPath '.git')) {
-        throw 'STOP: Open the cloned HRDLecture repository root before continuing.'
-    }
-    function Assert-HrdFile([string]$hrdPathToCheck) {
-        if (-not (Test-Path -LiteralPath $hrdPathToCheck -PathType Leaf)) {
-            throw "STOP: Required file is missing: $hrdPathToCheck"
-        }
-        $hrdCheckedText = Get-Content -LiteralPath $hrdPathToCheck -Raw -Encoding UTF8 -ErrorAction Stop
-        if ([string]::IsNullOrWhiteSpace($hrdCheckedText)) {
-            throw "STOP: Required file is empty: $hrdPathToCheck"
-        }
-    }
-    Assert-HrdFile '03_개발/02_기본화면_내수정.html'
-    Assert-HrdFile '08_실습산출물/03_기능수정_내기록.md'
-
-    $hrdPreview = (Resolve-Path -LiteralPath '03_개발/02_기본화면_내수정.html' -ErrorAction Stop).Path
-    Write-Output "OPENING_CANDIDATE: $hrdPreview"
-    Start-Process -FilePath $hrdPreview -ErrorAction Stop
-    code.cmd --reuse-window "08_실습산출물/03_기능수정_내기록.md"
-    if ($LASTEXITCODE -ne 0) { throw 'STOP: code.cmd failed. Read the error before continuing.' }
-}
+Start-Process -FilePath "./03_개발/02_기본화면_내수정.html"
 ```
 
-**브라우저에서 따라 할 순서 · 기록용 복사**
+**다음으로 가기 전에 확인:** 개인 운영 화면이 나타납니다. 이 화면의 행동은 현재 기기에서 가상 자료로 수행하는 연습입니다.
 
-```text
-브라우저 관찰 순서
-1. 질문·과제 탭 → 답변 초기화 → 확인.
-2. 전체 질문 5, 미답변 3, 과제 1을 확인한다.
-3. 미답변 버튼 → 첫 질문 ID와 리더 ID를 기록한다.
-4. 그 질문의 원문에 맞는 답변을 작성·저장한다.
-5. 목록·버튼·요약이 모두 미답변 2인지 확인한다.
-6. 전체 질문으로 돌아가 5건과 같은 질문 ID의 답변을 확인한다.
-7. 남은 두 질문에 답하고 미답변 0건 안내를 확인한다.
-8. 초기화를 취소하면 유지되는지, 다시 초기화하고 확인하면 3건으로 돌아오는지 확인한다.
-9. 공백 답변 저장이 거부되는지 확인한다.
-10. 열었던 파일·브라우저·날짜·관찰값·미검증 항목을 기록 파일에 쓰고 Ctrl+S로 저장한다.
-```
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
 
-**선택 경로 · 미완성일 때만 EXAMPLE 입력 · 완성 예시 열기**
+**파일이 없거나 기능 구현을 마치지 못했어요.**
+
+내 구현 통과로 표시하지 말고 아래 선택 행동에서 완성 예시를 사용하세요. 실제 파일 경로와 예시검토·내 구현 미완료를 기록합니다.
+
+돌아갈 행동: 이 단계의 10. **선택 · 구현을 못 마쳤을 때만 완성 예시를 연다**.
+
+</details>
+
+### 10. 선택 · 구현을 못 마쳤을 때만 완성 예시를 연다
+
+**묶음:** 브라우저 관찰
+
+**선택 행동:** 이 상황에 해당할 때 진행한다.
+
+**개인 수정 화면이 정상이면 건너뛰기:** 11. 질문·과제 탭을 연다 행동으로 이동한다.
+
+**사용할 화면:** PowerShell 명령 · VS Code → 명령 실행 터미널
+
+**시작 화면:** 개인 구현을 마치지 못해 예시로 관찰을 이어가기로 한 경우입니다. 개인 화면이 정상이라면 이 행동을 건너뜁니다.
+
+예시를 사용할 경우에만 아래 한 줄을 실행하세요. 기록에는 03_개발/04_완성화면.html·EXAMPLE_ONLY·내수정 구현 미완료라고 남깁니다.
+
+**이 행동의 의미:** 시간 안에 구현을 끝내지 못해도 운영 흐름을 관찰하되 내 구현과 예시검토를 구분합니다.
+
+**명령 실행 터미널 · PowerShell**
 
 ```powershell
-& {
-    $ErrorActionPreference = 'Stop'
-    if (-not (Test-Path -LiteralPath '00_시작하기.md' -PathType Leaf) -or -not (Test-Path -LiteralPath '.git')) {
-        throw 'STOP: Open the cloned HRDLecture repository root before continuing.'
-    }
-    function Assert-HrdFile([string]$hrdPathToCheck) {
-        if (-not (Test-Path -LiteralPath $hrdPathToCheck -PathType Leaf)) {
-            throw "STOP: Required file is missing: $hrdPathToCheck"
-        }
-        $hrdCheckedText = Get-Content -LiteralPath $hrdPathToCheck -Raw -Encoding UTF8 -ErrorAction Stop
-        if ([string]::IsNullOrWhiteSpace($hrdCheckedText)) {
-            throw "STOP: Required file is empty: $hrdPathToCheck"
-        }
-    }
-
-    $hrdExampleChoice = Read-Host 'Type EXAMPLE only to review the provided example; press Enter to skip'
-    if ($hrdExampleChoice -cne 'EXAMPLE') {
-        Write-Output 'SKIPPED: The provided example was not opened.'
-        return
-    }
-    Assert-HrdFile '03_개발/04_완성화면.html'
-    $hrdExamplePreview = (Resolve-Path -LiteralPath '03_개발/04_완성화면.html' -ErrorAction Stop).Path
-    Write-Output "EXAMPLE_ONLY: $hrdExamplePreview"
-    Write-Output 'Record this as example-only observation. It does not validate your candidate HTML.'
-    Start-Process -FilePath $hrdExamplePreview -ErrorAction Stop
-}
+Start-Process -FilePath "./03_개발/04_완성화면.html"
 ```
 
-**확인할 결과:** 내수정 경로를 관찰했을 때만 그 파일의 동작 결과로 기록한다. 예시 경로를 선택했다면 EXAMPLE_ONLY와 실제 파일 경로를 기록하고 내수정 구현의 통과로 바꾸지 않는다. 선택한 화면에서 전체 질문 5·미답변 3·과제 1, 답변 후 3→2→0, 같은 질문 ID의 답변, 공백 거부·초기화 결과와 미검증 범위를 확인한다.
+**다음으로 가기 전에 확인:** 완성 예시가 열립니다. 예시 관찰로 개인 HTML의 검사나 구현을 완료 처리하지 않습니다.
 
-### 7. 저장한 파일을 열고 변경 범위를 확인한다
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
 
-작업 위치: Codex를 종료한 뒤 VS Code의 PowerShell 터미널, HRDLecture 저장소 루트. 결과 파일의 존재·비어 있지 않음·실제 읽기를 검사한 뒤 편집기를 연다. 없거나 비어 있거나 DRM 때문에 읽을 수 없으면 블록이 멈추므로 저장·권한 문제를 해결한다. 읽힌 본문에서 이 단계의 실제 판단과 미검증 범위를 확인하고, 수정한 내용은 Ctrl+S로 저장한다. 새 파일은 Git 추적 전이라 diff가 비어도 정상이다. status의 ??와 실제 본문을 함께 확인한다.
+**개인 수정 화면이 정상적으로 열려 있어요.**
 
-**VS Code 터미널 · PowerShell · 저장소 루트**
+이 선택 명령을 실행하지 말고 개인 화면의 질문·과제 탭으로 이동하세요.
+
+돌아갈 행동: 이 단계의 11. **질문·과제 탭을 연다**.
+
+</details>
+
+### 11. 질문·과제 탭을 연다
+
+**묶음:** 브라우저 관찰
+
+**사용할 화면:** 웹브라우저 · 브라우저 → 운영 실습 화면
+
+**시작 화면:** 관찰할 운영 화면이 열려 있고 사용한 파일을 구분했습니다.
+
+위쪽 탭에서 “03 질문·과제”를 클릭하세요.
+
+**이 행동의 의미:** 명부가 아닌 질문 응대 화면에서 같은 항목을 관찰합니다.
+
+**다음으로 가기 전에 확인:** 질문 목록과 질문 건수, 과제 영역, “답변 초기화” 버튼이 보입니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**안내한 화면이나 결과가 보이지 않아요.**
+
+현재 단계와 파일 이름을 먼저 확인하세요. 오류 문구를 그대로 남기고 강사에게 보여 주세요. 확인하지 못한 항목은 미검증으로 둡니다.
+
+</details>
+
+### 12. 답변 초기화 확인창을 연다
+
+**묶음:** 브라우저 관찰
+
+**사용할 화면:** 웹브라우저 · 브라우저 → 운영 실습 화면
+
+**시작 화면:** 질문·과제 탭이 열려 있습니다. 기존 답변 중 보관할 관찰 기록이 있다면 이미 내 기록에 남겼습니다.
+
+“답변 초기화”를 클릭하세요. 아직 확인 버튼은 누르지 않습니다.
+
+**이 행동의 의미:** 지금 연 연습 화면의 답변을 초기 상태로 돌릴지 확인합니다. 원본 CSV를 바꾸는 행동은 아닙니다.
+
+**다음으로 가기 전에 확인:** 초기화 여부를 묻는 확인창이 나타납니다. 바로 초기화되거나 확인창이 없으면 관찰 사실을 기록합니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**안내한 화면이나 결과가 보이지 않아요.**
+
+현재 단계와 파일 이름을 먼저 확인하세요. 오류 문구를 그대로 남기고 강사에게 보여 주세요. 확인하지 못한 항목은 미검증으로 둡니다.
+
+</details>
+
+### 13. 초기화를 확인한다
+
+**묶음:** 브라우저 관찰
+
+**사용할 화면:** 웹브라우저 · 브라우저 → 운영 실습 화면
+
+**시작 화면:** 답변 초기화 확인창이 열려 있습니다.
+
+확인창의 “확인”을 클릭하세요.
+
+**이 행동의 의미:** 비교할 출발 상태를 같게 만듭니다.
+
+**다음으로 가기 전에 확인:** 전체 질문 5건·미답변 3건·과제 1건이 보입니다. 다른 값이면 파일 이름과 초기화 결과를 확인하고 예상값을 관찰값으로 대신 쓰지 않습니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**미답변이 3이 아니에요.**
+
+현재 파일 이름과 필터, 초기화 확인 여부를 확인하세요. 기능 오류라면 실제 값을 기록하고 개인 구현을 보완하거나 예시를 선택합니다.
+
+돌아갈 행동: 이 단계의 10. **선택 · 구현을 못 마쳤을 때만 완성 예시를 연다**.
+
+</details>
+
+### 14. 미답변 질문만 표시한다
+
+**묶음:** 브라우저 관찰
+
+**사용할 화면:** 웹브라우저 · 브라우저 → 운영 실습 화면
+
+**시작 화면:** 초기화 후 전체 질문 5건·미답변 3건·과제 1건을 확인했습니다.
+
+“미답변 3” 버튼을 클릭하세요.
+
+**이 행동의 의미:** 답변이 필요한 질문과 별도 과제를 구분합니다.
+
+**다음으로 가기 전에 확인:** 미답변 질문 3건만 보이고 버튼의 선택 표시가 바뀝니다. 과제 1건은 질문 건수에 포함되지 않습니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**안내한 화면이나 결과가 보이지 않아요.**
+
+현재 단계와 파일 이름을 먼저 확인하세요. 오류 문구를 그대로 남기고 강사에게 보여 주세요. 확인하지 못한 항목은 미검증으로 둡니다.
+
+</details>
+
+### 15. 첫 미답변 질문의 답변 입력칸을 연다
+
+**묶음:** 브라우저 관찰
+
+**사용할 화면:** 웹브라우저 · 브라우저 → 운영 실습 화면
+
+**시작 화면:** 미답변 목록이 보입니다.
+
+첫 미답변 질문에서 “답변 작성”을 클릭하세요. 질문 위의 질문 ID(post_id)·리더 ID와 원문을 읽습니다.
+
+**이 행동의 의미:** 건수만 줄이는 대신 어떤 사람의 어떤 질문에 답했는지 연결합니다.
+
+**다음으로 가기 전에 확인:** 해당 질문의 답변 입력칸과 “답변 저장” 버튼이 보입니다. ID와 원문 요지를 기록할 수 있습니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**안내한 화면이나 결과가 보이지 않아요.**
+
+현재 단계와 파일 이름을 먼저 확인하세요. 오류 문구를 그대로 남기고 강사에게 보여 주세요. 확인하지 못한 항목은 미검증으로 둡니다.
+
+</details>
+
+### 16. 첫 미답변 질문에 맞는 답변을 쓴다
+
+**묶음:** 브라우저 관찰
+
+**사용할 화면:** 웹브라우저 · 브라우저 → 운영 실습 화면
+
+**시작 화면:** 해당 질문의 답변 입력칸이 열려 있습니다.
+
+입력칸에 질문 원문에 맞는 답변과 다음 행동을 적으세요. 확정하지 않은 담당·시간·지원은 확정 필요로 남깁니다.
+
+**이 행동의 의미:** 실제 질문과 연결된 운영 응대를 연습합니다.
+
+**다음으로 가기 전에 확인:** 내가 작성한 답변이 입력칸에 보입니다. 아직 저장 전이므로 미답변 수는 변하지 않습니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**안내한 화면이나 결과가 보이지 않아요.**
+
+현재 단계와 파일 이름을 먼저 확인하세요. 오류 문구를 그대로 남기고 강사에게 보여 주세요. 확인하지 못한 항목은 미검증으로 둡니다.
+
+</details>
+
+### 17. 첫 미답변 질문의 답변을 저장한다
+
+**묶음:** 브라우저 관찰
+
+**사용할 화면:** 웹브라우저 · 브라우저 → 운영 실습 화면
+
+**시작 화면:** 답변 입력칸에 내가 작성한 문장이 보입니다.
+
+그 질문의 “답변 저장” 버튼을 클릭하세요.
+
+**이 행동의 의미:** 답변 저장이 목록·버튼·요약을 함께 갱신하는지 봅니다.
+
+**다음으로 가기 전에 확인:** 해당 질문은 미답변 목록에서 사라지고 미답변 수가 2건이 됩니다. 버튼·요약·목록 수가 다르면 실제 관찰값을 기록합니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**버튼 수와 목록 수가 달라요.**
+
+기대값으로 기록을 채우지 말고 어느 값이 다른지 남기세요. 개인 구현이라면 같은 후보 파일의 갱신 기능을 보완하고 다시 검사합니다.
+
+</details>
+
+### 18. 전체 질문에서 같은 ID의 답변을 확인한다
+
+**묶음:** 브라우저 관찰
+
+**사용할 화면:** 웹브라우저 · 브라우저 → 운영 실습 화면
+
+**시작 화면:** 한 건을 답변해 미답변이 2건인 상태입니다.
+
+“전체 질문” 버튼을 클릭하세요. 방금 답한 질문 ID를 찾아 답변을 읽습니다.
+
+**이 행동의 의미:** 필터가 질문을 지우는 기능이 아니라 보여 줄 목록을 바꾸는 기능인지 확인합니다.
+
+**다음으로 가기 전에 확인:** 전체는 여전히 5건이고, 같은 질문 ID에 내가 저장한 답변이 보입니다. 과제는 별도 1건입니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**안내한 화면이나 결과가 보이지 않아요.**
+
+현재 단계와 파일 이름을 먼저 확인하세요. 오류 문구를 그대로 남기고 강사에게 보여 주세요. 확인하지 못한 항목은 미검증으로 둡니다.
+
+</details>
+
+### 19. 남은 미답변 목록으로 돌아간다
+
+**묶음:** 브라우저 관찰
+
+**사용할 화면:** 웹브라우저 · 브라우저 → 운영 실습 화면
+
+**시작 화면:** 전체 질문에서 방금 답한 ID를 확인했습니다.
+
+“미답변 2” 버튼을 클릭하세요.
+
+**이 행동의 의미:** 남은 두 질문을 답한 뒤 0건 상태를 확인합니다.
+
+**다음으로 가기 전에 확인:** 처리하지 않은 두 질문만 보입니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**안내한 화면이나 결과가 보이지 않아요.**
+
+현재 단계와 파일 이름을 먼저 확인하세요. 오류 문구를 그대로 남기고 강사에게 보여 주세요. 확인하지 못한 항목은 미검증으로 둡니다.
+
+</details>
+
+### 20. 남은 첫 질문의 답변 입력칸을 연다
+
+**묶음:** 브라우저 관찰
+
+**사용할 화면:** 웹브라우저 · 브라우저 → 운영 실습 화면
+
+**시작 화면:** 미답변 목록이 보입니다.
+
+남은 첫 질문에서 “답변 작성”을 클릭하세요. 질문 위의 질문 ID(post_id)·리더 ID와 원문을 읽습니다.
+
+**이 행동의 의미:** 건수만 줄이는 대신 어떤 사람의 어떤 질문에 답했는지 연결합니다.
+
+**다음으로 가기 전에 확인:** 해당 질문의 답변 입력칸과 “답변 저장” 버튼이 보입니다. ID와 원문 요지를 기록할 수 있습니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**안내한 화면이나 결과가 보이지 않아요.**
+
+현재 단계와 파일 이름을 먼저 확인하세요. 오류 문구를 그대로 남기고 강사에게 보여 주세요. 확인하지 못한 항목은 미검증으로 둡니다.
+
+</details>
+
+### 21. 남은 첫 질문에 맞는 답변을 쓴다
+
+**묶음:** 브라우저 관찰
+
+**사용할 화면:** 웹브라우저 · 브라우저 → 운영 실습 화면
+
+**시작 화면:** 해당 질문의 답변 입력칸이 열려 있습니다.
+
+입력칸에 질문 원문에 맞는 답변과 다음 행동을 적으세요. 확정하지 않은 담당·시간·지원은 확정 필요로 남깁니다.
+
+**이 행동의 의미:** 실제 질문과 연결된 운영 응대를 연습합니다.
+
+**다음으로 가기 전에 확인:** 내가 작성한 답변이 입력칸에 보입니다. 아직 저장 전이므로 미답변 수는 변하지 않습니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**안내한 화면이나 결과가 보이지 않아요.**
+
+현재 단계와 파일 이름을 먼저 확인하세요. 오류 문구를 그대로 남기고 강사에게 보여 주세요. 확인하지 못한 항목은 미검증으로 둡니다.
+
+</details>
+
+### 22. 남은 첫 질문의 답변을 저장한다
+
+**묶음:** 브라우저 관찰
+
+**사용할 화면:** 웹브라우저 · 브라우저 → 운영 실습 화면
+
+**시작 화면:** 답변 입력칸에 내가 작성한 문장이 보입니다.
+
+그 질문의 “답변 저장” 버튼을 클릭하세요.
+
+**이 행동의 의미:** 답변 저장이 목록·버튼·요약을 함께 갱신하는지 봅니다.
+
+**다음으로 가기 전에 확인:** 해당 질문은 미답변 목록에서 사라지고 미답변 수가 1건이 됩니다. 버튼·요약·목록 수가 다르면 실제 관찰값을 기록합니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**버튼 수와 목록 수가 달라요.**
+
+기대값으로 기록을 채우지 말고 어느 값이 다른지 남기세요. 개인 구현이라면 같은 후보 파일의 갱신 기능을 보완하고 다시 검사합니다.
+
+</details>
+
+### 23. 마지막 미답변 질문의 답변 입력칸을 연다
+
+**묶음:** 브라우저 관찰
+
+**사용할 화면:** 웹브라우저 · 브라우저 → 운영 실습 화면
+
+**시작 화면:** 미답변 목록이 보입니다.
+
+마지막 미답변 질문에서 “답변 작성”을 클릭하세요. 질문 위의 질문 ID(post_id)·리더 ID와 원문을 읽습니다.
+
+**이 행동의 의미:** 건수만 줄이는 대신 어떤 사람의 어떤 질문에 답했는지 연결합니다.
+
+**다음으로 가기 전에 확인:** 해당 질문의 답변 입력칸과 “답변 저장” 버튼이 보입니다. ID와 원문 요지를 기록할 수 있습니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**안내한 화면이나 결과가 보이지 않아요.**
+
+현재 단계와 파일 이름을 먼저 확인하세요. 오류 문구를 그대로 남기고 강사에게 보여 주세요. 확인하지 못한 항목은 미검증으로 둡니다.
+
+</details>
+
+### 24. 마지막 미답변 질문에 맞는 답변을 쓴다
+
+**묶음:** 브라우저 관찰
+
+**사용할 화면:** 웹브라우저 · 브라우저 → 운영 실습 화면
+
+**시작 화면:** 해당 질문의 답변 입력칸이 열려 있습니다.
+
+입력칸에 질문 원문에 맞는 답변과 다음 행동을 적으세요. 확정하지 않은 담당·시간·지원은 확정 필요로 남깁니다.
+
+**이 행동의 의미:** 실제 질문과 연결된 운영 응대를 연습합니다.
+
+**다음으로 가기 전에 확인:** 내가 작성한 답변이 입력칸에 보입니다. 아직 저장 전이므로 미답변 수는 변하지 않습니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**안내한 화면이나 결과가 보이지 않아요.**
+
+현재 단계와 파일 이름을 먼저 확인하세요. 오류 문구를 그대로 남기고 강사에게 보여 주세요. 확인하지 못한 항목은 미검증으로 둡니다.
+
+</details>
+
+### 25. 마지막 미답변 질문의 답변을 저장한다
+
+**묶음:** 브라우저 관찰
+
+**사용할 화면:** 웹브라우저 · 브라우저 → 운영 실습 화면
+
+**시작 화면:** 답변 입력칸에 내가 작성한 문장이 보입니다.
+
+그 질문의 “답변 저장” 버튼을 클릭하세요.
+
+**이 행동의 의미:** 답변 저장이 목록·버튼·요약을 함께 갱신하는지 봅니다.
+
+**다음으로 가기 전에 확인:** 해당 질문은 미답변 목록에서 사라지고 미답변 수가 0건이 됩니다. 버튼·요약·목록 수가 다르면 실제 관찰값을 기록합니다. “미답변 질문이 없습니다”와 전체 질문에서 확인하라는 안내가 보여야 합니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**버튼 수와 목록 수가 달라요.**
+
+기대값으로 기록을 채우지 말고 어느 값이 다른지 남기세요. 개인 구현이라면 같은 후보 파일의 갱신 기능을 보완하고 다시 검사합니다.
+
+</details>
+
+### 26. 초기화 취소를 시험할 확인창을 연다
+
+**묶음:** 브라우저 관찰
+
+**사용할 화면:** 웹브라우저 · 브라우저 → 운영 실습 화면
+
+**시작 화면:** 모든 질문을 답해 미답변 0건 안내가 보입니다.
+
+“답변 초기화”를 클릭하세요.
+
+**이 행동의 의미:** 취소하면 기존 답변을 보존하는지 확인합니다.
+
+**다음으로 가기 전에 확인:** 초기화 확인창이 보입니다. 다음 행동에서는 취소를 선택합니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**안내한 화면이나 결과가 보이지 않아요.**
+
+현재 단계와 파일 이름을 먼저 확인하세요. 오류 문구를 그대로 남기고 강사에게 보여 주세요. 확인하지 못한 항목은 미검증으로 둡니다.
+
+</details>
+
+### 27. 초기화를 취소한다
+
+**묶음:** 브라우저 관찰
+
+**사용할 화면:** 웹브라우저 · 브라우저 → 운영 실습 화면
+
+**시작 화면:** 초기화 확인창이 열려 있습니다.
+
+“취소”를 클릭하세요.
+
+**이 행동의 의미:** 되돌릴 수 없는 초기화를 실수로 진행하지 않도록 확인창의 동작을 점검합니다.
+
+**다음으로 가기 전에 확인:** 미답변 0건과 기존 답변이 유지됩니다. 취소했는데 3건으로 바뀌면 오류로 기록합니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**안내한 화면이나 결과가 보이지 않아요.**
+
+현재 단계와 파일 이름을 먼저 확인하세요. 오류 문구를 그대로 남기고 강사에게 보여 주세요. 확인하지 못한 항목은 미검증으로 둡니다.
+
+</details>
+
+### 28. 공백 답변 검사를 위해 초기화 창을 연다
+
+**묶음:** 브라우저 관찰
+
+**사용할 화면:** 웹브라우저 · 브라우저 → 운영 실습 화면
+
+**시작 화면:** 초기화를 취소해 미답변 0건을 유지한 화면입니다.
+
+“답변 초기화”를 다시 클릭하세요.
+
+**이 행동의 의미:** 빈 답변이 거부되는지 초기 상태에서 확인합니다.
+
+**다음으로 가기 전에 확인:** 초기화 확인창이 다시 보입니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**안내한 화면이나 결과가 보이지 않아요.**
+
+현재 단계와 파일 이름을 먼저 확인하세요. 오류 문구를 그대로 남기고 강사에게 보여 주세요. 확인하지 못한 항목은 미검증으로 둡니다.
+
+</details>
+
+### 29. 다시 초기화해 미답변 3건으로 돌린다
+
+**묶음:** 브라우저 관찰
+
+**사용할 화면:** 웹브라우저 · 브라우저 → 운영 실습 화면
+
+**시작 화면:** 초기화 확인창이 열려 있습니다.
+
+“확인”을 클릭하세요.
+
+**이 행동의 의미:** 초기화 확인을 선택하면 실제로 답변 상태가 돌아오는지 확인합니다.
+
+**다음으로 가기 전에 확인:** 미답변 3건이 됩니다. 전체 질문은 5건, 과제는 1건을 유지합니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**안내한 화면이나 결과가 보이지 않아요.**
+
+현재 단계와 파일 이름을 먼저 확인하세요. 오류 문구를 그대로 남기고 강사에게 보여 주세요. 확인하지 못한 항목은 미검증으로 둡니다.
+
+</details>
+
+### 30. 미답변의 빈 입력칸을 연다
+
+**묶음:** 브라우저 관찰
+
+**사용할 화면:** 웹브라우저 · 브라우저 → 운영 실습 화면
+
+**시작 화면:** 초기화한 미답변 질문이 보입니다.
+
+아직 답하지 않은 질문의 “답변 작성”을 클릭하세요.
+
+**이 행동의 의미:** 공백 저장을 검사할 대상을 고릅니다.
+
+**다음으로 가기 전에 확인:** 아무 글도 입력하지 않은 답변 입력칸이 보입니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**안내한 화면이나 결과가 보이지 않아요.**
+
+현재 단계와 파일 이름을 먼저 확인하세요. 오류 문구를 그대로 남기고 강사에게 보여 주세요. 확인하지 못한 항목은 미검증으로 둡니다.
+
+</details>
+
+### 31. 아무 글 없이 저장해 거부되는지 본다
+
+**묶음:** 브라우저 관찰
+
+**사용할 화면:** 웹브라우저 · 브라우저 → 운영 실습 화면
+
+**시작 화면:** 답변 입력칸이 비어 있습니다.
+
+빈 상태에서 “답변 저장”을 클릭하세요.
+
+**이 행동의 의미:** 내용 없는 응대를 답변 완료로 처리하지 않아야 합니다.
+
+**다음으로 가기 전에 확인:** 빈 답변을 입력하라는 안내가 나오고 미답변 3건이 유지됩니다. 브라우저의 기본 입력 안내나 화면 오류 안내 중 실제 표시된 방식을 기록합니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**안내한 화면이나 결과가 보이지 않아요.**
+
+현재 단계와 파일 이름을 먼저 확인하세요. 오류 문구를 그대로 남기고 강사에게 보여 주세요. 확인하지 못한 항목은 미검증으로 둡니다.
+
+</details>
+
+### 32. 브라우저 관찰을 내 기록에 저장한다
+
+**묶음:** 관찰 기록
+
+**사용할 화면:** VS Code 화면 · VS Code → 파일 편집기
+
+**시작 화면:** 브라우저 조작을 마쳤고 어떤 파일을 사용했는지 알고 있습니다.
+
+Ctrl+P로 08_실습산출물/03_기능수정_내기록.md를 여세요. 아래 항목에 실제 관찰값을 적고 Ctrl+S로 저장합니다. 기존 AI 검사 기록은 보존하세요.
+
+**이 행동의 의미:** 자동 검사·사람의 관찰·예시검토·미검증을 구분해 다음 운영 단계로 넘깁니다.
+
+**출력 예시 · 입력하거나 복사하지 마세요**
+
+> 사용 파일 / 브라우저 / 관찰 날짜: (실제 값)
+> 실행 범위: 직접 구현 또는 EXAMPLE_ONLY·내 구현 미완료
+> 질문 ID / 리더 ID / 내 답변: (실제 값)
+> 미답변 전후 / 전체 질문 / 과제: (실제 값)
+> 0건 안내 / 초기화 취소·확인 / 공백 거부: (실제 결과 또는 미검증)
+> 다음에 보완할 일: (내 판단)
+
+**다음으로 가기 전에 확인:** 사용 파일·날짜·브라우저, 실제 3→2→0 변화, 같은 ID의 답변, 초기화 취소·확인, 공백 답변 거부가 기록됩니다. 못 한 항목은 미검증으로 남습니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**기록 파일이 아직 없어요.**
+
+AI 초안 요청으로 돌아가 실제 수행 범위와 예시검토 여부를 알려 주세요. 03_기능수정_내기록.md를 먼저 저장하게 한 다음 관찰을 적습니다.
+
+돌아갈 행동: 이 단계의 4. **미답변 기능 한 가지를 개인 사본에 추가하게 한다**.
+
+</details>
+
+### 33. 저장된 결과의 실제 본문을 읽는다
+
+**묶음:** 저장 확인
+
+**사용할 화면:** PowerShell 명령 · VS Code → 명령 실행 터미널
+
+**시작 화면:** 명령 실행 탭의 PS 입력줄이 보입니다. Codex 입력창이 아닙니다.
+
+아래 한 줄을 실행하고 파일 이름 아래의 실제 본문을 읽으세요. 나의 판단과 이유, 수행한 범위, 미검증 항목이 저장되어 있는지 확인합니다.
+
+**이 행동의 의미:** 파일 존재와 내용 읽기를 함께 확인합니다. 자동으로 학습 완료를 판정하는 명령은 아닙니다.
+
+**명령 실행 터미널 · PowerShell**
 
 ```powershell
-& {
-    $ErrorActionPreference = 'Stop'
-    if (-not (Test-Path -LiteralPath '00_시작하기.md' -PathType Leaf) -or -not (Test-Path -LiteralPath '.git')) {
-        throw 'STOP: Open the cloned HRDLecture repository root before continuing.'
-    }
-    function Assert-HrdFile([string]$hrdPathToCheck) {
-        if (-not (Test-Path -LiteralPath $hrdPathToCheck -PathType Leaf)) {
-            throw "STOP: Required file is missing: $hrdPathToCheck"
-        }
-        $hrdCheckedText = Get-Content -LiteralPath $hrdPathToCheck -Raw -Encoding UTF8 -ErrorAction Stop
-        if ([string]::IsNullOrWhiteSpace($hrdCheckedText)) {
-            throw "STOP: Required file is empty: $hrdPathToCheck"
-        }
-    }
-    Assert-HrdFile '08_실습산출물/03_기능수정_내기록.md'
-
-    Test-Path -LiteralPath "08_실습산출물/03_기능수정_내기록.md"
-    Get-Content -LiteralPath "08_실습산출물/03_기능수정_내기록.md" -Encoding UTF8 -ErrorAction Stop
-    code.cmd --reuse-window "08_실습산출물/03_기능수정_내기록.md"
-    if ($LASTEXITCODE -ne 0) { throw 'STOP: code.cmd failed. Read the error before continuing.' }
-    git status --short --untracked-files=all
-    if ($LASTEXITCODE -ne 0) { throw 'STOP: git failed. Read the error before continuing.' }
-    git diff -- "08_실습산출물/03_기능수정_내기록.md"
-    if ($LASTEXITCODE -ne 0) { throw 'STOP: git failed. Read the error before continuing.' }
-    git diff --cached -- "08_실습산출물/03_기능수정_내기록.md"
-    if ($LASTEXITCODE -ne 0) { throw 'STOP: git failed. Read the error before continuing.' }
-    git diff --name-only -- "03_개발/02_기본화면.html" "03_개발/04_완성화면.html" "03_개발/06_실습화면_데이터.js"
-    if ($LASTEXITCODE -ne 0) { throw 'STOP: git failed. Read the error before continuing.' }
-    git diff -- "03_개발/02_기본화면_내수정.html"
-    if ($LASTEXITCODE -ne 0) { throw 'STOP: git failed. Read the error before continuing.' }
-}
+py -3.11 "09_실습가이드/13_실습도우미.py" result development
 ```
 
-**확인할 결과:** 필수 결과 파일의 읽기 검사를 통과한 뒤 실제 본문이 보인다. 본문에 판단과 미검증 범위가 기록되어야 하며 파일이 있다는 사실만으로 완료 처리하지 않는다. 원본 변경이나 명령 오류가 발견되면 해결 전에는 다음 단계의 완료로 넘기지 않는다.
+**출력 예시 · 입력하거나 복사하지 마세요**
 
-### 단계 완료 기준
+> [읽기 확인 · 내용 검토 필요] 08_실습산출물/03_기능수정_내기록.md
+> (다음 줄부터 내 파일의 실제 본문)
 
-- 같은03폴더의 내수정 사본을 사용하고 원본 HTML·데이터를 보존했다.
-- 실제 화면에서 질문5·과제1을 구분하고 미답변3→2→0·목록 갱신을 관찰했다.
-- 코드 자동 검사와 실제 브라우저 관찰·미검증을 구분했다.
-- 수정본 구현 또는 예시검토 범위를03_기능수정_내기록.md에 저장했다.
+**다음으로 가기 전에 확인:** [읽기 확인 · 내용 검토 필요] 뒤에 08_실습산출물/03_기능수정_내기록.md와 본문이 나옵니다. 오류 또는 비어 있는 본문이면 완료 체크를 하지 않습니다.
 
-03_개발/02_기본화면_내수정.html은 원본과 같은 03 폴더에 둔다. 개발 기록 하나만 08_실습산출물에 저장한다.
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
 
-완성 예시를 관찰한 결과와 내수정 HTML의 구현 완료는 구분한다. 코드 검사·실제 브라우저 관찰·미검증을 각각 기록한다.
+**[중단 · 확인 필요] 또는 파일 읽기 오류가 나와요.**
 
-브라우저의 질문 답변은 이 한 기기의 연습 상태다. 여러 학습자의 답변을 모으는 서버나 실제 학습관리시스템은 아니다.
+오류가 가리킨 파일을 편집기에서 확인하세요. 저장 누락이면 AI 초안 단계로 돌아가 같은 개인 파일에 저장합니다. DRM·권한 문제면 강사에게 실제 오류를 보여 주세요.
 
-실제 특강에서는 개발 35분이 끝난 뒤 10분 휴식하고 운영 단계로 이동한다.
+돌아갈 행동: 이 단계의 4. **미답변 기능 한 가지를 개인 사본에 추가하게 한다**.
+
+</details>
+
+### 34. 이번 작업에서 바뀐 파일 이름을 확인한다
+
+**묶음:** 저장 확인
+
+**사용할 화면:** PowerShell 명령 · VS Code → 명령 실행 터미널
+
+**시작 화면:** 명령 실행 탭의 PS 입력줄이 보이고, 개인 결과의 본문을 읽었습니다.
+
+아래 한 줄을 실행하세요. 이번 개인 결과·개인 HTML 외에 원본 CSV나 예시답안이 바뀌었는지 파일 이름을 읽습니다.
+
+**이 행동의 의미:** 기존 작업을 보존하면서 의도한 파일에만 내 결과가 남았는지 점검합니다.
+
+**명령 실행 터미널 · PowerShell**
+
+```powershell
+git status --short --untracked-files=all
+```
+
+**다음으로 가기 전에 확인:** 새 개인 파일 앞의 ??는 아직 Git이 추적하지 않는 파일이라는 뜻입니다. 새 파일은 git diff에 나오지 않아도 정상입니다. 기존 변경이 있다면 이번 작업과 구분하고 임의로 되돌리지 않습니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**원본 파일에도 M이 표시돼요.**
+
+새로 만든 개인 결과와 원래 있던 변경을 구분하세요. 원본을 고쳤다면 현재 내용을 보존하고 강사와 확인합니다. reset·clean 같은 일괄 복구 명령은 실행하지 않습니다.
+
+**한국어 파일 이름이 숫자와 역슬래시로 보여요.**
+
+Git의 경로 표시 방식일 수 있습니다. VS Code 왼쪽 소스 제어 화면에서 같은 파일 이름을 확인하세요.
+
+</details>
+
+### 이 단계에서 사용하는 자료
+
+- [운영 웹 요구명세](../03_개발/01_운영웹_요구명세.md) — 사용자 불편과 D01~D10 완료 기준.
+- [기본 화면](../03_개발/02_기본화면.html) — 전체 질문을 볼 수 있지만 미답변 필터는 없는 시작 화면.
+- [공통 화면 데이터](../03_개발/06_실습화면_데이터.js) — 명부와 질문의 고정 입력. HTML과 같은 폴더에 둔다.
+- [기능 추가 실습](../03_개발/03_기능추가_실습.md) — 실습A~D 수정 위치와 질문 처리 순서. 이 가이드에서는 내수정 사본만 고친다.
+- [브라우저 기능 점검표](../03_개발/05_기능확인_체크리스트.md) — 코드 검사와 실제 클릭·저장·다운로드 관찰을 분리한다.
+- [기존 Node 코드 검사](../03_개발/07_기능검증.mjs) — 00 준비에서 설치한 Node.js로 개인 사본의 실제 코드와 자료 계약을 검사한다.
+
+<details>
+<summary>내 초안 작성 후 비교할 예시답안</summary>
+
+- [비교용 완성 화면](../03_개발/04_완성화면.html) — 직접 만든 결과와 비교하거나 시연 검토 경로에서 사용한다.
+
+</details>
+
+### 완료 전 자기점검
+
+실제로 수행한 항목만 직접 확인한다. 안내를 넘기거나 파일이 존재한다는 사실만으로 완료 처리하지 않는다.
+
+- [ ] 같은03폴더의 내수정 사본을 사용하고 원본 HTML·데이터를 보존했다.
+- [ ] 실제 화면에서 질문5·과제1을 구분하고 미답변3→2→0·목록 갱신을 관찰했다.
+- [ ] 코드 자동 검사와 실제 브라우저 관찰·미검증을 구분했다.
+- [ ] 수정본 구현 또는 예시검토 범위를03_기능수정_내기록.md에 저장했다.
+
+### 기억할 점
+
+- 03_개발/02_기본화면_내수정.html은 원본과 같은 03 폴더에 둔다. 개발 기록 하나만 08_실습산출물에 저장한다.
+- 완성 예시를 관찰한 결과와 내수정 HTML의 구현 완료는 구분한다. 코드 검사·실제 브라우저 관찰·미검증을 각각 기록한다.
+- 브라우저의 질문 답변은 이 한 기기의 연습 상태다. 여러 학습자의 답변을 모으는 서버나 실제 학습관리시스템은 아니다.
+- 실제 특강에서는 개발 35분이 끝난 뒤 10분 휴식하고 운영 단계로 이동한다.
 
 ## 04 운영 · 인원과 질문 처리
 
-**목표:** 실제 참석과 수료의 분모를 확인하고, 질문 처리와 대상별 공지 초안을 운영일지 파일 1개에 저장한다.
-
 **시간:** 20분 · 인원 3분 + 화면·CSV 7분 + 운영일지 7분 + 저장 확인 3분
 
-**사례 시점:** 이제 가상 과정의8월 운영이 끝난 시점이다. 전체240명에서 초대·참석·수료를 각각 확인한다. 만든 미답변 기능을 운영자로 사용한다. 실습의 답변은 로컬 화면 기록이고 공지는 작성한 초안이다.
+**목표:** 실제 참석과 수료의 분모를 확인하고, 질문 처리와 대상별 공지 초안을 운영일지 파일 1개에 저장한다.
 
-**저장할 파일:** `08_실습산출물/04_운영일지_내결과.md`
+<details>
+<summary>사례와 진행 기준 보기</summary>
 
-### 1. 원본 CSV에서 인원과 분모를 확인한다
+이제 가상 과정의8월 운영이 끝난 시점이다. 전체240명에서 초대·참석·수료를 각각 확인한다. 만든 미답변 기능을 운영자로 사용한다. 실습의 답변은 로컬 화면 기록이고 공지는 작성한 초안이다.
 
-작업 위치: VS Code PowerShell, HRDLecture 저장소 루트. 아래 명령은 운영 파일을 읽어 집계만 한다. 출결 규칙과 실제 집계를 대조한다.
+</details>
 
-**VS Code 터미널 · PowerShell · 저장소 루트**
+**남길 실제 파일:** `08_실습산출물/04_운영일지_내결과.md`
 
-```powershell
-& {
-    $ErrorActionPreference = 'Stop'
-    if (-not (Test-Path -LiteralPath '00_시작하기.md' -PathType Leaf) -or -not (Test-Path -LiteralPath '.git')) {
-        throw 'STOP: Open the cloned HRDLecture repository root before continuing.'
-    }
-    function Assert-HrdFile([string]$hrdPathToCheck) {
-        if (-not (Test-Path -LiteralPath $hrdPathToCheck -PathType Leaf)) {
-            throw "STOP: Required file is missing: $hrdPathToCheck"
-        }
-        $hrdCheckedText = Get-Content -LiteralPath $hrdPathToCheck -Raw -Encoding UTF8 -ErrorAction Stop
-        if ([string]::IsNullOrWhiteSpace($hrdCheckedText)) {
-            throw "STOP: Required file is empty: $hrdPathToCheck"
-        }
-    }
-    Assert-HrdFile '04_운영/01_전체리더_참석현황.csv'
+### 1. 실제 출결과 세 가지 분모을 읽는다
 
-    $hrdLeaders = @(Import-Csv -LiteralPath "04_운영/01_전체리더_참석현황.csv" -Encoding UTF8 -ErrorAction Stop)
-    $hrdInvited = @($hrdLeaders | Where-Object invited_to_course -eq '1')
-    $hrdAttended = @($hrdLeaders | Where-Object attended -eq '1')
-    $hrdAbsent = @($hrdLeaders | Where-Object attended -eq '0')
-    $hrdCompleted = @($hrdAttended | Where-Object completed -eq '1')
-    [pscustomobject]@{Total=$hrdLeaders.Count; Invited=$hrdInvited.Count; Attended=$hrdAttended.Count; Absent=$hrdAbsent.Count; Completed=$hrdCompleted.Count; Partial=@($hrdAttended | Where-Object completed -eq '0').Count; InvitedAbsent=@($hrdAbsent | Where-Object invited_to_course -eq '1').Count; NotInvited=@($hrdLeaders | Where-Object invited_to_course -eq '0').Count} | Format-List
-    [pscustomobject]@{AttendanceOfAll=[math]::Round(100*$hrdAttended.Count/$hrdLeaders.Count,2); AttendanceOfInvited=[math]::Round(100*$hrdAttended.Count/$hrdInvited.Count,2); CompletionOfAttended=[math]::Round(100*$hrdCompleted.Count/$hrdAttended.Count,2)} | Format-List
-}
-```
+**묶음:** 근거 확인
 
-**확인할 결과:** 전체 240, 초대 96, 참석 90, 불참 150, 수료 74, 부분참석 16, 초대후불참 6, 미초대 144가 표시된다. 참석률 37.50%·초대자 참석률 93.75%·참석자 수료율 82.22%는 서로 다른 분모다.
+**사용할 화면:** PowerShell 명령 · VS Code → 명령 실행 터미널
 
-### 2. 운영 화면에서 질문 한 건을 처리한다
+**시작 화면:** 명령 실행 탭에 PS로 시작하는 입력줄이 보이고, 현재 폴더가 HRDLecture입니다. AI 대화 탭은 선택하지 않습니다.
 
-작업 위치: PowerShell에서 기본 경로 명령으로 내수정 HTML을 연다. 내수정 파일이 없거나 미완성이라면 기본 경로의 성공으로 진행하지 말고, 선택 경로에서 EXAMPLE을 입력해 완성 예시를 연다. Enter만 누르면 예시는 열리지 않는다. 두 경로 중 실제로 연 파일을 관찰 메모에 기록한다. 화면의 질문·과제 탭 → 답변 초기화 → 확인 후 한 건만 답하고, 명부 탭에서 참석 조건으로 조회해 CSV를 내려받는다.
+아래 한 줄을 붙여넣고 Enter를 누르세요. 출력이 끝나 PS 입력줄이 다시 나타날 때까지 기다립니다.
 
-**기본 경로 · PowerShell · 내수정 HTML만 열기**
+**이 행동의 의미:** 긴 집계 코드를 작성하는 대신, 허용된 원본을 실제로 읽고 해석할 근거를 확인합니다.
+
+**명령 실행 터미널 · PowerShell**
 
 ```powershell
-& {
-    $ErrorActionPreference = 'Stop'
-    if (-not (Test-Path -LiteralPath '00_시작하기.md' -PathType Leaf) -or -not (Test-Path -LiteralPath '.git')) {
-        throw 'STOP: Open the cloned HRDLecture repository root before continuing.'
-    }
-    function Assert-HrdFile([string]$hrdPathToCheck) {
-        if (-not (Test-Path -LiteralPath $hrdPathToCheck -PathType Leaf)) {
-            throw "STOP: Required file is missing: $hrdPathToCheck"
-        }
-        $hrdCheckedText = Get-Content -LiteralPath $hrdPathToCheck -Raw -Encoding UTF8 -ErrorAction Stop
-        if ([string]::IsNullOrWhiteSpace($hrdCheckedText)) {
-            throw "STOP: Required file is empty: $hrdPathToCheck"
-        }
-    }
-    Assert-HrdFile '03_개발/02_기본화면_내수정.html'
-
-    $hrdPreview = (Resolve-Path -LiteralPath '03_개발/02_기본화면_내수정.html' -ErrorAction Stop).Path
-    Write-Output "OPENING_CANDIDATE: $hrdPreview"
-    Start-Process -FilePath $hrdPreview -ErrorAction Stop
-}
+py -3.11 "09_실습가이드/13_실습도우미.py" inspect operations
 ```
 
-**브라우저에서 따라 하고 복사해 둘 관찰 양식**
+**출력 예시 · 입력하거나 복사하지 마세요**
 
-```text
-운영 화면 관찰 메모
-- 실제 연 파일: [내수정 / 완성 예시]
-- 질문·과제 탭에서 답변 초기화 → 확인
-- 답변한 질문 ID / 리더 ID: [화면의 값]
-- 질문 원문 요지 / 내 답변 / 다음 행동: [직접 입력한 내용]
-- 전체 질문 전→후: [관찰값]
-- 미답변 전→후: [관찰값]
-- 명부 탭 → 참석 선택 → 사업 맥락 전체·검색어 없음 → CSV 내보내기
-- 다운로드 파일 전체 경로: [실제 받은 경로]
-- 확인하지 못한 행동: [미검증으로 기록]
-```
+> 전체 리더 대비 참석 비율: 90 / 240 = 37.50%
+> 초대자 중 참석률: 90 / 96 = 93.75%
+> 참석자 중 수료율: 74 / 90 = 82.22%
 
-**선택 경로 · 미완성일 때만 EXAMPLE 입력 · 완성 예시 열기**
+**다음으로 가기 전에 확인:** 전체 240·초대 96·참석 90·불참 150·수료 74·부분참석 미수료 16·초대 후 불참 6·미초대 144가 나옵니다. 37.50%, 93.75%, 82.22%는 서로 분모가 다릅니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**[중단 · 확인 필요]가 나와요.**
+
+마지막 오류에 적힌 파일을 확인하세요. 앞 단계 개인 결과가 없거나 비어 있으면 해당 단계로 돌아가 먼저 저장합니다. 원본 수치를 예상값에 맞춰 고치지 않습니다.
+
+**파일을 찾지 못하거나 명령을 알아듣지 못해요.**
+
+VS Code에서 HRDLecture 폴더를 열었는지, 명령 실행 탭의 입력줄이 PS인지 확인하세요. Python 오류이면 00 준비의 Python 버전 확인으로 돌아갑니다.
+
+</details>
+
+### 2. 개인 수정 화면을 브라우저에서 연다
+
+**묶음:** 브라우저 관찰
+
+**사용할 화면:** PowerShell 명령 · VS Code → 명령 실행 터미널
+
+**시작 화면:** 명령 실행 탭의 PS 입력줄이 보입니다. 브라우저 관찰할 개인 파일 이름을 확인했습니다.
+
+아래 한 줄을 실행하세요. 열린 브라우저 주소의 파일 이름에 02_기본화면_내수정.html이 있는지 확인합니다.
+
+**이 행동의 의미:** 자동 검사와 별도로 실제 버튼·목록·다운로드의 동작을 관찰합니다.
+
+**명령 실행 터미널 · PowerShell**
 
 ```powershell
-& {
-    $ErrorActionPreference = 'Stop'
-    if (-not (Test-Path -LiteralPath '00_시작하기.md' -PathType Leaf) -or -not (Test-Path -LiteralPath '.git')) {
-        throw 'STOP: Open the cloned HRDLecture repository root before continuing.'
-    }
-    function Assert-HrdFile([string]$hrdPathToCheck) {
-        if (-not (Test-Path -LiteralPath $hrdPathToCheck -PathType Leaf)) {
-            throw "STOP: Required file is missing: $hrdPathToCheck"
-        }
-        $hrdCheckedText = Get-Content -LiteralPath $hrdPathToCheck -Raw -Encoding UTF8 -ErrorAction Stop
-        if ([string]::IsNullOrWhiteSpace($hrdCheckedText)) {
-            throw "STOP: Required file is empty: $hrdPathToCheck"
-        }
-    }
-
-    $hrdExampleChoice = Read-Host 'Type EXAMPLE only to review the provided example; press Enter to skip'
-    if ($hrdExampleChoice -cne 'EXAMPLE') {
-        Write-Output 'SKIPPED: The provided example was not opened.'
-        return
-    }
-    Assert-HrdFile '03_개발/04_완성화면.html'
-    $hrdExamplePreview = (Resolve-Path -LiteralPath '03_개발/04_완성화면.html' -ErrorAction Stop).Path
-    Write-Output "EXAMPLE_ONLY: $hrdExamplePreview"
-    Write-Output 'Record this as example-only observation. It does not validate your candidate HTML.'
-    Start-Process -FilePath $hrdExamplePreview -ErrorAction Stop
-}
+Start-Process -FilePath "./03_개발/02_기본화면_내수정.html"
 ```
 
-**확인할 결과:** 선택한 실제 화면의 파일 경로를 기록한다. 시작 미답변 3에서 한 건 답변 후 2, 전체 질문 5 유지 여부를 관찰하고 질문 ID·리더 ID·답변을 남긴다. 완성 예시를 사용했다면 예시검토로 표시하며 그 결과를 내수정 HTML의 통과로 기록하지 않는다.
+**다음으로 가기 전에 확인:** 개인 운영 화면이 나타납니다. 이 화면의 행동은 현재 기기에서 가상 자료로 수행하는 연습입니다.
 
-### 3. 다운로드한 CSV의 실제 자료 행 수를 확인한다
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
 
-작업 위치: 브라우저 다운로드를 끝낸 뒤 VS Code PowerShell, 저장소 루트. 다운로드 목록에서 실제 파일의 전체 경로를 복사하고 Read-Host 질문에 붙여넣는다. 파일을 받지 못했으면 Enter만 눌러 미검증으로 남긴다. 경로를 입력했는데 파일이 없거나 비어 있거나 DRM 때문에 읽지 못하면 오류에서 멈춘다. 해결 전에는 행 수를 미검증으로 기록한다.
+**파일이 없거나 기능 구현을 마치지 못했어요.**
 
-**VS Code 터미널 · PowerShell · 저장소 루트**
+내 구현 통과로 표시하지 말고 아래 선택 행동에서 완성 예시를 사용하세요. 실제 파일 경로와 예시검토·내 구현 미완료를 기록합니다.
+
+돌아갈 행동: 이 단계의 3. **선택 · 구현을 못 마쳤을 때만 완성 예시를 연다**.
+
+</details>
+
+### 3. 선택 · 구현을 못 마쳤을 때만 완성 예시를 연다
+
+**묶음:** 브라우저 관찰
+
+**선택 행동:** 이 상황에 해당할 때 진행한다.
+
+**개인 수정 화면이 정상이면 건너뛰기:** 4. 질문·과제 탭을 연다 행동으로 이동한다.
+
+**사용할 화면:** PowerShell 명령 · VS Code → 명령 실행 터미널
+
+**시작 화면:** 개인 구현을 마치지 못해 예시로 관찰을 이어가기로 한 경우입니다. 개인 화면이 정상이라면 이 행동을 건너뜁니다.
+
+예시를 사용할 경우에만 아래 한 줄을 실행하세요. 기록에는 03_개발/04_완성화면.html·EXAMPLE_ONLY·내수정 구현 미완료라고 남깁니다.
+
+**이 행동의 의미:** 시간 안에 구현을 끝내지 못해도 운영 흐름을 관찰하되 내 구현과 예시검토를 구분합니다.
+
+**명령 실행 터미널 · PowerShell**
 
 ```powershell
-& {
-    $ErrorActionPreference = 'Stop'
-    if (-not (Test-Path -LiteralPath '00_시작하기.md' -PathType Leaf) -or -not (Test-Path -LiteralPath '.git')) {
-        throw 'STOP: Open the cloned HRDLecture repository root before continuing.'
-    }
-    function Assert-HrdFile([string]$hrdPathToCheck) {
-        if (-not (Test-Path -LiteralPath $hrdPathToCheck -PathType Leaf)) {
-            throw "STOP: Required file is missing: $hrdPathToCheck"
-        }
-        $hrdCheckedText = Get-Content -LiteralPath $hrdPathToCheck -Raw -Encoding UTF8 -ErrorAction Stop
-        if ([string]::IsNullOrWhiteSpace($hrdCheckedText)) {
-            throw "STOP: Required file is empty: $hrdPathToCheck"
-        }
-    }
-
-    $hrdCsvPath = (Read-Host "다운로드한 참석 CSV의 전체 경로를 붙여넣으세요. 없으면 Enter").Trim().Trim('"')
-    if ([string]::IsNullOrWhiteSpace($hrdCsvPath)) {
-        Write-Output 'CSV download and row count: NOT VERIFIED'
-        return
-    }
-    Assert-HrdFile $hrdCsvPath
-    $hrdExportRows = @(Import-Csv -LiteralPath $hrdCsvPath -Encoding UTF8 -ErrorAction Stop)
-    if ($hrdExportRows.Count -eq 0) { throw 'STOP: The downloaded CSV has no data rows. Record it as not verified.' }
-    Write-Output "헤더를 제외한 자료 행 수: $($hrdExportRows.Count)"
-    $hrdExportRows | Select-Object -First 2 | Format-List
-}
+Start-Process -FilePath "./03_개발/04_완성화면.html"
 ```
 
-**확인할 결과:** 정해진 조건으로 받은 CSV는 헤더를 제외한 자료 90행이다. 다른 조건이면 실제 조건·행 수를 기록한다. Enter로 건너뛰면 NOT VERIFIED가 표시된다. 경로·읽기 오류가 나면 성공으로 기록하지 않고 미검증으로 남긴다.
+**다음으로 가기 전에 확인:** 완성 예시가 열립니다. 예시 관찰로 개인 HTML의 검사나 구현을 완료 처리하지 않습니다.
 
-### 4. Codex CLI를 연다
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
 
-작업 위치: HRDLecture 폴더를 연 VS Code의 PowerShell 터미널. 현재 경로 끝이 HRDLecture인지 확인한 다음 실행한다. 00 준비에서 Codex 로그인까지 완료한 상태를 전제로 한다. Codex 입력창이 나타나면 다음 행동의 요청문을 그 대화 입력창에 붙여넣는다. 저장소 루트와 필요한 앞 단계 결과가 없거나 비어 있거나 읽히지 않으면 Codex를 시작하지 않는다.
+**개인 수정 화면이 정상적으로 열려 있어요.**
 
-**VS Code 터미널 · PowerShell · 저장소 루트**
+이 선택 명령을 실행하지 말고 개인 화면의 질문·과제 탭으로 이동하세요.
+
+돌아갈 행동: 이 단계의 4. **질문·과제 탭을 연다**.
+
+</details>
+
+### 4. 질문·과제 탭을 연다
+
+**묶음:** 브라우저 관찰
+
+**사용할 화면:** 웹브라우저 · 브라우저 → 운영 실습 화면
+
+**시작 화면:** 관찰할 운영 화면이 열려 있고 사용한 파일을 구분했습니다.
+
+위쪽 탭에서 “03 질문·과제”를 클릭하세요.
+
+**이 행동의 의미:** 명부가 아닌 질문 응대 화면에서 같은 항목을 관찰합니다.
+
+**다음으로 가기 전에 확인:** 질문 목록과 질문 건수, 과제 영역, “답변 초기화” 버튼이 보입니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**안내한 화면이나 결과가 보이지 않아요.**
+
+현재 단계와 파일 이름을 먼저 확인하세요. 오류 문구를 그대로 남기고 강사에게 보여 주세요. 확인하지 못한 항목은 미검증으로 둡니다.
+
+</details>
+
+### 5. 답변 초기화 확인창을 연다
+
+**묶음:** 브라우저 관찰
+
+**사용할 화면:** 웹브라우저 · 브라우저 → 운영 실습 화면
+
+**시작 화면:** 질문·과제 탭이 열려 있습니다. 기존 답변 중 보관할 관찰 기록이 있다면 이미 내 기록에 남겼습니다.
+
+“답변 초기화”를 클릭하세요. 아직 확인 버튼은 누르지 않습니다.
+
+**이 행동의 의미:** 지금 연 연습 화면의 답변을 초기 상태로 돌릴지 확인합니다. 원본 CSV를 바꾸는 행동은 아닙니다.
+
+**다음으로 가기 전에 확인:** 초기화 여부를 묻는 확인창이 나타납니다. 바로 초기화되거나 확인창이 없으면 관찰 사실을 기록합니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**안내한 화면이나 결과가 보이지 않아요.**
+
+현재 단계와 파일 이름을 먼저 확인하세요. 오류 문구를 그대로 남기고 강사에게 보여 주세요. 확인하지 못한 항목은 미검증으로 둡니다.
+
+</details>
+
+### 6. 초기화를 확인한다
+
+**묶음:** 브라우저 관찰
+
+**사용할 화면:** 웹브라우저 · 브라우저 → 운영 실습 화면
+
+**시작 화면:** 답변 초기화 확인창이 열려 있습니다.
+
+확인창의 “확인”을 클릭하세요.
+
+**이 행동의 의미:** 비교할 출발 상태를 같게 만듭니다.
+
+**다음으로 가기 전에 확인:** 전체 질문 5건·미답변 3건·과제 1건이 보입니다. 다른 값이면 파일 이름과 초기화 결과를 확인하고 예상값을 관찰값으로 대신 쓰지 않습니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**미답변이 3이 아니에요.**
+
+현재 파일 이름과 필터, 초기화 확인 여부를 확인하세요. 기능 오류라면 실제 값을 기록하고 개인 구현을 보완하거나 예시를 선택합니다.
+
+돌아갈 행동: 이 단계의 3. **선택 · 구현을 못 마쳤을 때만 완성 예시를 연다**.
+
+</details>
+
+### 7. 미답변 질문만 표시한다
+
+**묶음:** 브라우저 관찰
+
+**사용할 화면:** 웹브라우저 · 브라우저 → 운영 실습 화면
+
+**시작 화면:** 초기화 후 전체 질문 5건·미답변 3건·과제 1건을 확인했습니다.
+
+“미답변 3” 버튼을 클릭하세요.
+
+**이 행동의 의미:** 답변이 필요한 질문과 별도 과제를 구분합니다.
+
+**다음으로 가기 전에 확인:** 미답변 질문 3건만 보이고 버튼의 선택 표시가 바뀝니다. 과제 1건은 질문 건수에 포함되지 않습니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**안내한 화면이나 결과가 보이지 않아요.**
+
+현재 단계와 파일 이름을 먼저 확인하세요. 오류 문구를 그대로 남기고 강사에게 보여 주세요. 확인하지 못한 항목은 미검증으로 둡니다.
+
+</details>
+
+### 8. 응대할 미답변 질문의 답변 입력칸을 연다
+
+**묶음:** 브라우저 관찰
+
+**사용할 화면:** 웹브라우저 · 브라우저 → 운영 실습 화면
+
+**시작 화면:** 미답변 목록이 보입니다.
+
+응대할 미답변 질문에서 “답변 작성”을 클릭하세요. 질문 위의 질문 ID(post_id)·리더 ID와 원문을 읽습니다.
+
+**이 행동의 의미:** 건수만 줄이는 대신 어떤 사람의 어떤 질문에 답했는지 연결합니다.
+
+**다음으로 가기 전에 확인:** 해당 질문의 답변 입력칸과 “답변 저장” 버튼이 보입니다. ID와 원문 요지를 기록할 수 있습니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**안내한 화면이나 결과가 보이지 않아요.**
+
+현재 단계와 파일 이름을 먼저 확인하세요. 오류 문구를 그대로 남기고 강사에게 보여 주세요. 확인하지 못한 항목은 미검증으로 둡니다.
+
+</details>
+
+### 9. 응대할 미답변 질문에 맞는 답변을 쓴다
+
+**묶음:** 브라우저 관찰
+
+**사용할 화면:** 웹브라우저 · 브라우저 → 운영 실습 화면
+
+**시작 화면:** 해당 질문의 답변 입력칸이 열려 있습니다.
+
+입력칸에 질문 원문에 맞는 답변과 다음 행동을 적으세요. 확정하지 않은 담당·시간·지원은 확정 필요로 남깁니다.
+
+**이 행동의 의미:** 실제 질문과 연결된 운영 응대를 연습합니다.
+
+**다음으로 가기 전에 확인:** 내가 작성한 답변이 입력칸에 보입니다. 아직 저장 전이므로 미답변 수는 변하지 않습니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**안내한 화면이나 결과가 보이지 않아요.**
+
+현재 단계와 파일 이름을 먼저 확인하세요. 오류 문구를 그대로 남기고 강사에게 보여 주세요. 확인하지 못한 항목은 미검증으로 둡니다.
+
+</details>
+
+### 10. 응대할 미답변 질문의 답변을 저장한다
+
+**묶음:** 브라우저 관찰
+
+**사용할 화면:** 웹브라우저 · 브라우저 → 운영 실습 화면
+
+**시작 화면:** 답변 입력칸에 내가 작성한 문장이 보입니다.
+
+그 질문의 “답변 저장” 버튼을 클릭하세요.
+
+**이 행동의 의미:** 답변 저장이 목록·버튼·요약을 함께 갱신하는지 봅니다.
+
+**다음으로 가기 전에 확인:** 해당 질문은 미답변 목록에서 사라지고 미답변 수가 2건이 됩니다. 버튼·요약·목록 수가 다르면 실제 관찰값을 기록합니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**버튼 수와 목록 수가 달라요.**
+
+기대값으로 기록을 채우지 말고 어느 값이 다른지 남기세요. 개인 구현이라면 같은 후보 파일의 갱신 기능을 보완하고 다시 검사합니다.
+
+</details>
+
+### 11. 전체 리더 명부를 연다
+
+**묶음:** 명부 내보내기
+
+**사용할 화면:** 웹브라우저 · 브라우저 → 운영 실습 화면
+
+**시작 화면:** 질문 한 건을 답하고 질문 ID·리더 ID·답변·전후 건수를 확인했습니다.
+
+위쪽의 “02 전체 리더” 탭을 클릭하세요.
+
+**이 행동의 의미:** 실제 참석 명부를 조건에 맞춰 내보내기 위해 명부 화면으로 이동합니다.
+
+**다음으로 가기 전에 확인:** 참석·수료 구분, 사업 맥락, 검색어 입력칸과 명부 표가 보입니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**안내한 화면이나 결과가 보이지 않아요.**
+
+현재 단계와 파일 이름을 먼저 확인하세요. 오류 문구를 그대로 남기고 강사에게 보여 주세요. 확인하지 못한 항목은 미검증으로 둡니다.
+
+</details>
+
+### 12. 참석한 리더 조건을 선택한다
+
+**묶음:** 명부 내보내기
+
+**사용할 화면:** 웹브라우저 · 브라우저 → 운영 실습 화면
+
+**시작 화면:** 전체 리더 탭의 참석·수료 구분 선택상자가 보입니다.
+
+참석·수료 구분에서 “교육 참석” 항목을 선택하세요. 다른 조건은 다음 행동에서 확인합니다.
+
+**이 행동의 의미:** 전체 240명이 아니라 참석 90명을 대상으로 내보냅니다.
+
+**다음으로 가기 전에 확인:** 참석 조건이 선택됩니다. 이전 검색어나 사업 맥락이 남아 있으면 아직 90명이 아닐 수 있습니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**안내한 화면이나 결과가 보이지 않아요.**
+
+현재 단계와 파일 이름을 먼저 확인하세요. 오류 문구를 그대로 남기고 강사에게 보여 주세요. 확인하지 못한 항목은 미검증으로 둡니다.
+
+</details>
+
+### 13. 사업 맥락을 전체로 맞춘다
+
+**묶음:** 명부 내보내기
+
+**사용할 화면:** 웹브라우저 · 브라우저 → 운영 실습 화면
+
+**시작 화면:** 교육 참석 조건을 선택한 명부 화면입니다.
+
+사업 맥락 선택상자를 “모든 사업 맥락”으로 맞추세요.
+
+**이 행동의 의미:** 특정 맥락으로 좁혀진 명부를 전체 참석 명부로 오해하지 않습니다.
+
+**다음으로 가기 전에 확인:** 사업 맥락 필터가 모든 사업 맥락을 가리킵니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**안내한 화면이나 결과가 보이지 않아요.**
+
+현재 단계와 파일 이름을 먼저 확인하세요. 오류 문구를 그대로 남기고 강사에게 보여 주세요. 확인하지 못한 항목은 미검증으로 둡니다.
+
+</details>
+
+### 14. 검색어를 비운다
+
+**묶음:** 명부 내보내기
+
+**사용할 화면:** 웹브라우저 · 브라우저 → 운영 실습 화면
+
+**시작 화면:** 교육 참석·모든 사업 맥락 조건이 선택되어 있습니다.
+
+검색어 입력칸의 내용을 지우세요. 이미 비어 있으면 그대로 둡니다.
+
+**이 행동의 의미:** 세 가지 조건을 모두 고정한 뒤 실제 행 수를 비교합니다.
+
+**다음으로 가기 전에 확인:** 조회 결과는 90명입니다. 화면은 한 쪽에 20명만 보여도 CSV에는 현재 조건의 전체 90행을 담아야 합니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**안내한 화면이나 결과가 보이지 않아요.**
+
+현재 단계와 파일 이름을 먼저 확인하세요. 오류 문구를 그대로 남기고 강사에게 보여 주세요. 확인하지 못한 항목은 미검증으로 둡니다.
+
+</details>
+
+### 15. 현재 조건의 CSV를 내려받는다
+
+**묶음:** 명부 내보내기
+
+**사용할 화면:** 웹브라우저 · 브라우저 → 운영 실습 화면
+
+**시작 화면:** 교육 참석·모든 사업 맥락·검색어 없음이며 조회 결과 90명을 확인했습니다.
+
+“현재 조건 CSV 내보내기”를 클릭하세요. 저장 위치를 묻는 창이 나오면 내 기기에서 사용할 폴더에 저장합니다.
+
+**이 행동의 의미:** 눈에 보이는 첫 쪽 20명이 아니라 조회 조건 전체를 파일로 받습니다.
+
+**다음으로 가기 전에 확인:** 브라우저 다운로드 목록에 CSV가 생깁니다. 이 버튼 클릭만으로 파일 읽기·행 수 확인이 끝난 것은 아닙니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**다운로드가 차단되거나 파일이 생기지 않아요.**
+
+브라우저가 표시한 차단 사유와 회사 저장 정책을 확인하세요. 정책을 우회하지 말고 다운로드·행 수를 미검증으로 기록합니다.
+
+</details>
+
+### 16. 방금 받은 CSV의 폴더를 연다
+
+**묶음:** 실제 CSV 확인
+
+**사용할 화면:** 웹브라우저 · 브라우저 → 운영 실습 화면
+
+**시작 화면:** CSV 내보내기를 누른 브라우저가 열려 있습니다.
+
+Ctrl+J로 다운로드 목록을 열고 방금 받은 CSV의 “폴더에서 표시”를 선택하세요. 브라우저에 따라 폴더 아이콘으로 표시됩니다.
+
+**이 행동의 의미:** 예시 파일 이름 대신 내가 실제로 받은 파일을 찾습니다.
+
+**다음으로 가기 전에 확인:** Windows 파일 탐색기에서 방금 다운로드한 CSV가 선택되어 있습니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**다운로드 목록에 CSV가 없어요.**
+
+내보내기 행동에서 실제 파일이 생겼는지 먼저 확인하세요. 받지 못한 파일을 원본 CSV로 대신 검사하지 않습니다.
+
+돌아갈 행동: 이 단계의 15. **현재 조건의 CSV를 내려받는다**.
+
+</details>
+
+### 17. CSV 경로를 입력받는 명령을 시작한다
+
+**묶음:** 실제 CSV 확인
+
+**사용할 화면:** PowerShell 명령 · VS Code → 명령 실행 터미널
+
+**시작 화면:** 방금 받은 CSV가 파일 탐색기에 보입니다. VS Code의 명령 실행 탭으로 돌아오면 PS 입력줄이 보입니다. 경로는 다음 행동에서 복사합니다.
+
+아래 한 줄을 먼저 복사해 명령 실행 탭에 붙여넣고 Enter를 누르세요. CSV file path:가 나타나면 입력을 기다리는 상태로 두고 다음 행동으로 이동합니다.
+
+**이 행동의 의미:** 도우미 명령을 먼저 복사·실행한 뒤 실제 경로를 복사하면 클립보드의 경로가 명령으로 덮이지 않습니다.
+
+**명령 실행 터미널 · PowerShell**
 
 ```powershell
-& {
-    $ErrorActionPreference = 'Stop'
-    if (-not (Test-Path -LiteralPath '00_시작하기.md' -PathType Leaf) -or -not (Test-Path -LiteralPath '.git')) {
-        throw 'STOP: Open the cloned HRDLecture repository root before continuing.'
-    }
-    function Assert-HrdFile([string]$hrdPathToCheck) {
-        if (-not (Test-Path -LiteralPath $hrdPathToCheck -PathType Leaf)) {
-            throw "STOP: Required file is missing: $hrdPathToCheck"
-        }
-        $hrdCheckedText = Get-Content -LiteralPath $hrdPathToCheck -Raw -Encoding UTF8 -ErrorAction Stop
-        if ([string]::IsNullOrWhiteSpace($hrdCheckedText)) {
-            throw "STOP: Required file is empty: $hrdPathToCheck"
-        }
-    }
-    Assert-HrdFile '08_실습산출물/03_기능수정_내기록.md'
-
-    Get-Location
-    codex.cmd --sandbox workspace-write --ask-for-approval on-request
-    if ($LASTEXITCODE -ne 0) { throw 'STOP: codex.cmd failed. Read the error before continuing.' }
-}
+py -3.11 "09_실습가이드/13_실습도우미.py" csv (Read-Host "CSV file path")
 ```
 
-**확인할 결과:** PowerShell의 PS ...> 대신 Codex 대화 입력창이 보인다. 로그인·설치 오류가 나면 00 준비의 실제 오류 해결 절차를 먼저 완료한다.
+**출력 예시 · 입력하거나 복사하지 마세요**
 
-### 5. 운영일지와 대상별 공지 초안을 저장한다
+> CSV file path:
 
-작업 위치: Codex 대화 입력창. 아래 요청을 붙여넣는다. 공지는 이 연습 파일의 초안으로 작성한다.
+**다음으로 가기 전에 확인:** CSV file path:가 나타나고 실제 경로 입력을 기다립니다. PS 입력줄로 돌아온 상태가 아닙니다. 이 대기 상태를 유지한 채 파일 탐색기로 이동합니다.
 
-**Codex 대화에 붙여넣기 · PowerShell 명령 아님**
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**CSV 파일을 실제로 받지 못했어요.**
+
+이 명령을 실행하지 않고 다운로드·행 수를 미검증으로 기록하세요. 명령을 시작했다면 명령 실행 탭에서 Ctrl+C로 입력을 취소합니다.
+
+**CSV file path:가 보이지 않고 오류가 나요.**
+
+명령 실행 탭이 PowerShell인지, 현재 폴더가 HRDLecture인지 확인하세요. 실제 오류를 해결한 뒤 이 명령을 다시 실행합니다.
+
+**CSV file path:가 이미 보여요.**
+
+명령을 다시 붙여넣지 말고 실제 CSV 경로를 복사하는 행동으로 이동하세요.
+
+돌아갈 행동: 이 단계의 18. **실제 CSV의 전체 경로를 복사한다**.
+
+</details>
+
+### 18. 실제 CSV의 전체 경로를 복사한다
+
+**묶음:** 실제 CSV 확인
+
+**사용할 화면:** Windows 화면 · Windows → 파일 탐색기
+
+**시작 화면:** 명령 실행 탭은 CSV file path:에서 기다리고 있습니다. 방금 받은 CSV를 선택했던 파일 탐색기도 열려 있습니다.
+
+열어 둔 파일 탐색기로 돌아가 실제 CSV에서 Shift+마우스 오른쪽 버튼을 누르고 “경로로 복사”를 선택하세요. Windows 11에서는 기본 메뉴에 바로 보일 수도 있습니다.
+
+**이 행동의 의미:** 폴더·확장자까지 포함한 실제 파일 경로를 오타 없이 전달합니다.
+
+**다음으로 가기 전에 확인:** 클립보드에 실제 CSV의 전체 경로가 복사됩니다. 큰따옴표가 앞뒤에 있어도 도우미가 처리합니다. 이제 가이드의 명령 복사 버튼을 다시 누르지 말고 다음 행동으로 이동합니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**선택한 파일이나 파일 탐색기가 안 보여요.**
+
+명령 실행 탭의 입력 대기는 그대로 두세요. 브라우저 다운로드 목록에서 방금 받은 CSV의 폴더를 다시 연 뒤 이 행동으로 돌아와 경로를 복사합니다. 도우미 명령을 다시 복사·실행하지 않습니다.
+
+**명령 실행 탭이 이미 PS 입력줄로 돌아왔어요.**
+
+경로를 PS 입력줄에 붙여넣지 마세요. 도우미 명령을 다시 시작한 뒤 경로를 다시 복사합니다.
+
+돌아갈 행동: 이 단계의 17. **CSV 경로를 입력받는 명령을 시작한다**.
+
+</details>
+
+### 19. 복사한 실제 경로를 넣고 행 수를 읽는다
+
+**묶음:** 실제 CSV 확인
+
+**사용할 화면:** PowerShell 명령 · VS Code → 명령 실행 터미널
+
+**시작 화면:** 실제 CSV 경로가 클립보드에 있고, 명령 실행 탭은 여전히 CSV file path:에서 기다립니다.
+
+명령 실행 탭으로 돌아와 CSV file path: 오른쪽에 Ctrl+V로 실제 경로를 붙여넣으세요. 파일 경로가 보이는지 읽은 뒤 Enter를 누릅니다. 이 행동에는 복사할 명령이 없습니다.
+
+**이 행동의 의미:** 내가 내려받은 파일을 읽었다는 근거와 자료 행 수를 함께 확인합니다.
+
+**출력 예시 · 입력하거나 복사하지 마세요**
+
+> 실제로 읽은 CSV: (내가 방금 받은 파일의 전체 경로)
+> 헤더를 제외한 자료 행 수: 90
+> 열 이름: …
+> [자료 확인 종료]
+
+**다음으로 가기 전에 확인:** “실제로 읽은 CSV”의 경로가 내가 받은 파일인지 확인하세요. “헤더를 제외한 자료 행 수: 90”이면 명부 조건과 맞습니다. 20이면 화면 한 쪽만, 다른 값이면 필터·파일을 다시 확인해야 합니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**경로 대신 py -3.11로 시작하는 명령이 붙었어요.**
+
+Enter를 누르지 말고 Ctrl+C로 입력을 취소하세요. 도우미 명령을 다시 실행한 뒤 파일 탐색기에서 경로를 새로 복사합니다.
+
+돌아갈 행동: 이 단계의 17. **CSV 경로를 입력받는 명령을 시작한다**.
+
+**[중단 · 확인 필요]가 나오고 PS 입력줄로 돌아왔어요.**
+
+오류의 파일 경로·존재·읽기 권한을 확인하세요. 해결 후 도우미 명령부터 다시 실행하고 실제 경로를 다시 복사합니다. 오류 상태에서는 행 수를 미검증으로 남깁니다.
+
+돌아갈 행동: 이 단계의 17. **CSV 경로를 입력받는 명령을 시작한다**.
+
+**행 수가 90이 아니에요.**
+
+실제로 읽은 경로와 교육 참석·모든 사업 맥락·검색어 없음 조건을 대조하세요. 파일 내용을 90행으로 고치지 않습니다.
+
+돌아갈 행동: 이 단계의 12. **참석한 리더 조건을 선택한다**.
+
+</details>
+
+### 20. 이번 단계의 새 AI 대화를 연다
+
+**묶음:** AI 초안
+
+**사용할 화면:** PowerShell 명령 · VS Code → AI 대화 터미널 → PowerShell
+
+**시작 화면:** AI 대화 탭을 선택한 상태입니다. 입력줄은 PS로 시작하고 현재 경로 끝은 HRDLecture입니다.
+
+아래 한 줄을 실행하세요. 앞 단계 대화를 이어 쓰지 않고 이번 단계의 새 Codex 대화를 시작합니다.
+
+**이 행동의 의미:** 단계별로 읽을 자료와 저장할 결과를 구분합니다.
+
+**AI 대화 터미널 · PowerShell**
+
+```powershell
+codex.cmd --sandbox workspace-write --ask-for-approval on-request
+```
+
+**다음으로 가기 전에 확인:** Codex의 요청 입력창이 나타납니다. 이후 요청문은 이 AI 대화 탭에 넣고, 일반 명령은 명령 실행 탭에 넣습니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**아직 앞 단계의 Codex 대화가 보여요.**
+
+진행 중인 저장이 끝난 뒤 이 AI 대화 입력창에서만 /exit를 입력하세요. PS가 다시 보이면 위 시작 명령을 실행합니다.
+
+**로그인 또는 권한 안내가 나와요.**
+
+00 준비에서 로그인 상태를 확인하세요. 표시되는 로그인·회사 SSO·권한 화면은 환경마다 다릅니다. 파일 수정 요청은 이번 개인 결과 경로에 해당하는지 읽고 판단합니다.
+
+</details>
+
+### 21. 운영일지와 대상별 공지 초안을 요청한다
+
+**묶음:** AI 초안
+
+**사용할 화면:** AI 대화 · Codex CLI · VS Code → AI 대화 터미널 → Codex 입력창
+
+**시작 화면:** 이번 단계의 새 Codex 대화 입력창이 열려 있습니다.
+
+아래 요청문을 AI 대화 입력창에 붙여넣어 보내세요. 응답의 “저장한 파일”과 검토할 쟁점을 읽습니다. 파일 수정 승인을 묻는 경우 요청문에 적힌 개인 파일인지 확인합니다.
+
+**이 행동의 의미:** AI에게 읽을 근거·판단 범위·저장 위치를 함께 줍니다. 대화에 글이 보이는 것만으로 파일 저장을 대신할 수 없습니다.
+
+**AI 대화 터미널 · Codex 요청 · PowerShell 명령 아님**
 
 ```text
 HRDLecture 저장소의 단일 가상 과정 SYN_COURSE_AI_LEADER_2026_01에 대한 운영일지를 작성해 주세요.
@@ -1041,13 +2480,61 @@ HRDLecture 저장소의 단일 가상 과정 SYN_COURSE_AI_LEADER_2026_01에 대
 앞 단계 결과 08_실습산출물/03_기능수정_내기록.md가 없거나 비어 있거나 읽기 오류가 나면 이 단계 초안을 만들지 말고 중단하라. 오류와 앞 단계에서 해결할 일을 알려라.
 ```
 
-**확인할 결과:** 08_실습산출물/04_운영일지_내결과.md가 저장되고 부분참석 16명과 초대 후 불참 6명의 안내 이유·문안이 구분된다. 실제 화면 관찰 칸은 확인한 값만 채운다.
+**다음으로 가기 전에 확인:** Codex가 허용된 입력을 읽고 08_실습산출물/04_운영일지_내결과.md에 초안을 저장했다고 보고합니다. 앞 단계 결과가 없으면 멈추어야 하며, 확인하지 못한 일은 미검증으로 남깁니다.
 
-### 6. 직접 관찰한 값으로 운영일지를 완성한다
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
 
-작업 위치: 같은 Codex 대화 입력창. 아래 대괄호를 앞의 실제 관찰값으로 바꾼 뒤 전송한다. 실행하지 못한 항목은 미검증이라고 입력한다. 기대값만 보고 실제 수행한 것처럼 채우지 않는다.
+**답변은 있지만 파일을 저장하지 않았어요.**
 
-**Codex 대화에 붙여넣기 · PowerShell 명령 아님**
+“요청문에 지정한 개인 결과 파일에 실제 저장하고 경로를 알려 주세요”라고 같은 대화에 요청하세요. 원본이나 앞 단계 결과를 덮어쓰는 제안은 채택하지 않습니다.
+
+**명령 오류처럼 빨간 글자가 나와요.**
+
+요청문을 명령 실행 탭에 넣었는지 확인하세요. 한국어 요청은 Codex 입력창에만 보냅니다.
+
+돌아갈 행동: 이 단계의 20. **이번 단계의 새 AI 대화를 연다**.
+
+</details>
+
+### 22. 관찰칸과 공지 대상이 구분되어 있는지 읽는다
+
+**묶음:** 사람의 검토
+
+**사용할 화면:** VS Code 화면 · VS Code → 파일 편집기
+
+**시작 화면:** VS Code 편집기가 보입니다. AI가 개인 결과 파일을 저장한 뒤입니다.
+
+Ctrl+P를 누르고 08_실습산출물/04_운영일지_내결과.md를 입력한 다음 Enter로 여세요. 내보내기·질문 처리 칸이 실제 관찰을 기다리는지 확인하세요. 부분참석 미수료 16명과 초대 후 불참 6명의 공지가 다른 목적을 갖는지도 읽습니다.
+
+**이 행동의 의미:** AI가 실제로 저장한 문장을 사람이 읽고 다음 판단을 고릅니다.
+
+**다음으로 가기 전에 확인:** 원본의 초기 수와 내 화면 관찰값을 구분할 위치가 보입니다. 공지는 미발송·문안 작성만으로 표시되어 있습니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**파일이 없거나 비어 있어요.**
+
+AI 대화에서 지정한 개인 경로에 저장했는지 확인하세요. 초안 저장 행동으로 돌아가 실제 파일을 먼저 만듭니다.
+
+돌아갈 행동: 이 단계의 21. **운영일지와 대상별 공지 초안을 요청한다**.
+
+</details>
+
+### 23. 내 화면 관찰값으로 일지를 보완한다
+
+**묶음:** 사람의 판단 반영
+
+**사용할 화면:** AI 대화 · Codex CLI · VS Code → AI 대화 터미널 → Codex 입력창
+
+**시작 화면:** 같은 AI 대화가 열려 있고, 방금 저장된 내 파일에서 검토할 부분을 읽었습니다.
+
+대괄호를 실제 파일·질문 ID·내 답변·전후 건수·다운로드 조건과 행 수로 바꿔 보내세요. 실행하지 못한 항목은 미검증이라고 씁니다. 예시 화면이면 EXAMPLE_ONLY·내 구현 미완료를 함께 남기세요.
+
+**이 행동의 의미:** 초안 생성에서 끝내지 않고 사람이 채택할 기준과 수정 이유를 남깁니다.
+
+**AI 대화 터미널 · Codex 요청 · PowerShell 명령 아님**
 
 ```text
 제 실제 운영 관찰을 반영해 08_실습산출물/04_운영일지_내결과.md를 저장해 주세요.
@@ -1062,197 +2549,325 @@ HRDLecture 저장소의 단일 가상 과정 SYN_COURSE_AI_LEADER_2026_01에 대
 제 관찰과 원본 CSV의 초기 상태를 구분하고, 기대값과 다르면 보완 필요로 남겨 주세요.
 ```
 
-**확인할 결과:** 질문 ID·리더 ID·답변·실제 전후 값·다운로드 행 수·사용 화면과 미검증 항목이 운영일지에 남는다.
+**다음으로 가기 전에 확인:** 같은 개인 결과 파일에 수정 전·후 또는 유지한 이유가 기록됩니다. 저장했다는 답변을 확인한 뒤 실제 파일에서도 읽습니다.
 
-### 7. Codex를 종료하고 PowerShell로 돌아온다
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
 
-작업 위치: 현재 실행 중인 Codex 대화 입력창. 요청한 저장이 끝난 것을 확인하고 아래 명령을 입력한다. 명령 실행 중이면 완료를 기다린다.
+**수정할 문제 문장이 없어요.**
 
-**Codex 대화의 종료 명령**
+확인한 문장과 유지 이유를 기록하게 하세요. 일부러 오류를 만들어 수정했다고 쓰지 않습니다.
+
+**AI가 앞 단계 파일이나 원본까지 바꾸려고 해요.**
+
+이번 개인 결과 파일의 허용 범위를 다시 알려 주세요. 다른 파일의 수정안을 적용하지 않고 원래 판단과 근거를 보존합니다.
+
+</details>
+
+### 24. 이번 AI 대화를 닫는다
+
+**묶음:** 저장 확인
+
+**사용할 화면:** AI 대화 · Codex CLI · VS Code → AI 대화 터미널 → Codex 입력창
+
+**시작 화면:** AI 대화 탭에 저장 완료 응답이 보이고 실행 중인 명령이 없습니다.
+
+AI 대화 입력창에 /exit를 입력하세요. 명령 실행 탭에는 입력하지 않습니다.
+
+**이 행동의 의미:** 다음 단계는 새로운 입력 범위로 새 대화를 시작합니다.
+
+**AI 대화 터미널 · Codex 요청 · PowerShell 명령 아님**
 
 ```text
 /exit
 ```
 
-**확인할 결과:** VS Code 터미널에 PS ...\HRDLecture> 프롬프트가 다시 보인다. 그때부터 다음 PowerShell 명령을 실행한다.
+**다음으로 가기 전에 확인:** 같은 AI 대화 탭에 PS로 시작하는 PowerShell 입력줄이 다시 나타납니다.
 
-### 8. 저장한 파일을 열고 변경 범위를 확인한다
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
 
-작업 위치: Codex를 종료한 뒤 VS Code의 PowerShell 터미널, HRDLecture 저장소 루트. 결과 파일의 존재·비어 있지 않음·실제 읽기를 검사한 뒤 편집기를 연다. 없거나 비어 있거나 DRM 때문에 읽을 수 없으면 블록이 멈추므로 저장·권한 문제를 해결한다. 읽힌 본문에서 이 단계의 실제 판단과 미검증 범위를 확인하고, 수정한 내용은 Ctrl+S로 저장한다. 새 파일은 Git 추적 전이라 diff가 비어도 정상이다. status의 ??와 실제 본문을 함께 확인한다.
+**저장 작업이 진행 중이에요.**
 
-**VS Code 터미널 · PowerShell · 저장소 루트**
+작업이 끝나고 저장 경로가 표시될 때까지 기다리세요. 처리 중인 작업을 임의로 종료하지 않습니다.
+
+**/exit가 명령으로 인식되지 않아요.**
+
+이미 PS 입력줄이라면 종료가 끝난 상태입니다. 다시 실행할 필요 없이 다음 행동으로 이동합니다.
+
+</details>
+
+### 25. 저장된 결과의 실제 본문을 읽는다
+
+**묶음:** 저장 확인
+
+**사용할 화면:** PowerShell 명령 · VS Code → 명령 실행 터미널
+
+**시작 화면:** 명령 실행 탭의 PS 입력줄이 보입니다. Codex 입력창이 아닙니다.
+
+아래 한 줄을 실행하고 파일 이름 아래의 실제 본문을 읽으세요. 나의 판단과 이유, 수행한 범위, 미검증 항목이 저장되어 있는지 확인합니다.
+
+**이 행동의 의미:** 파일 존재와 내용 읽기를 함께 확인합니다. 자동으로 학습 완료를 판정하는 명령은 아닙니다.
+
+**명령 실행 터미널 · PowerShell**
 
 ```powershell
-& {
-    $ErrorActionPreference = 'Stop'
-    if (-not (Test-Path -LiteralPath '00_시작하기.md' -PathType Leaf) -or -not (Test-Path -LiteralPath '.git')) {
-        throw 'STOP: Open the cloned HRDLecture repository root before continuing.'
-    }
-    function Assert-HrdFile([string]$hrdPathToCheck) {
-        if (-not (Test-Path -LiteralPath $hrdPathToCheck -PathType Leaf)) {
-            throw "STOP: Required file is missing: $hrdPathToCheck"
-        }
-        $hrdCheckedText = Get-Content -LiteralPath $hrdPathToCheck -Raw -Encoding UTF8 -ErrorAction Stop
-        if ([string]::IsNullOrWhiteSpace($hrdCheckedText)) {
-            throw "STOP: Required file is empty: $hrdPathToCheck"
-        }
-    }
-    Assert-HrdFile '08_실습산출물/04_운영일지_내결과.md'
-
-    Test-Path -LiteralPath "08_실습산출물/04_운영일지_내결과.md"
-    Get-Content -LiteralPath "08_실습산출물/04_운영일지_내결과.md" -Encoding UTF8 -ErrorAction Stop
-    code.cmd --reuse-window "08_실습산출물/04_운영일지_내결과.md"
-    if ($LASTEXITCODE -ne 0) { throw 'STOP: code.cmd failed. Read the error before continuing.' }
-    git status --short --untracked-files=all
-    if ($LASTEXITCODE -ne 0) { throw 'STOP: git failed. Read the error before continuing.' }
-    git diff -- "08_실습산출물/04_운영일지_내결과.md"
-    if ($LASTEXITCODE -ne 0) { throw 'STOP: git failed. Read the error before continuing.' }
-    git diff --cached -- "08_실습산출물/04_운영일지_내결과.md"
-    if ($LASTEXITCODE -ne 0) { throw 'STOP: git failed. Read the error before continuing.' }
-    git diff --name-only -- "04_운영" "05_평가"
-    if ($LASTEXITCODE -ne 0) { throw 'STOP: git failed. Read the error before continuing.' }
-}
+py -3.11 "09_실습가이드/13_실습도우미.py" result operations
 ```
 
-**확인할 결과:** 필수 결과 파일의 읽기 검사를 통과한 뒤 실제 본문이 보인다. 본문에 판단과 미검증 범위가 기록되어야 하며 파일이 있다는 사실만으로 완료 처리하지 않는다. 원본 변경이나 명령 오류가 발견되면 해결 전에는 다음 단계의 완료로 넘기지 않는다.
+**출력 예시 · 입력하거나 복사하지 마세요**
 
-### 단계 완료 기준
+> [읽기 확인 · 내용 검토 필요] 08_실습산출물/04_운영일지_내결과.md
+> (다음 줄부터 내 파일의 실제 본문)
 
-- 240/96/90/150/74/16/6/144의 관계와 참석·수료 규칙을 설명했다.
-- 비율의 분모와 참석 CSV90행을 직접 확인했거나 미검증으로 기록했다.
-- 질문ID·리더ID·답변·미답변3→2의 실제 관찰을 기록했다.
-- 대상별 공지·미발송 상태·후속 질문을04_운영일지_내결과.md에 저장했다.
+**다음으로 가기 전에 확인:** [읽기 확인 · 내용 검토 필요] 뒤에 08_실습산출물/04_운영일지_내결과.md와 본문이 나옵니다. 오류 또는 비어 있는 본문이면 완료 체크를 하지 않습니다.
 
-초대 96명, 참석 90명, 수료 74명은 서로 다른 집단이다. 부분참석 16명은 참석자에 포함되고 초대 후 불참 6명은 불참자에 포함된다.
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
 
-출결·수료는 운영 지표다. 교육의 효과는 다음 평가 단계에서 별도 자료와 비교 조건을 확인한다.
+**[중단 · 확인 필요] 또는 파일 읽기 오류가 나와요.**
 
-로컬 화면의 답변 저장은 원본 CSV 변경이나 다른 참여자와의 동기화를 뜻하지 않는다. 공지는 미발송 초안으로 남긴다.
+오류가 가리킨 파일을 편집기에서 확인하세요. 저장 누락이면 AI 초안 단계로 돌아가 같은 개인 파일에 저장합니다. DRM·권한 문제면 강사에게 실제 오류를 보여 주세요.
+
+돌아갈 행동: 이 단계의 21. **운영일지와 대상별 공지 초안을 요청한다**.
+
+</details>
+
+### 26. 이번 작업에서 바뀐 파일 이름을 확인한다
+
+**묶음:** 저장 확인
+
+**사용할 화면:** PowerShell 명령 · VS Code → 명령 실행 터미널
+
+**시작 화면:** 명령 실행 탭의 PS 입력줄이 보이고, 개인 결과의 본문을 읽었습니다.
+
+아래 한 줄을 실행하세요. 이번 개인 결과·개인 HTML 외에 원본 CSV나 예시답안이 바뀌었는지 파일 이름을 읽습니다.
+
+**이 행동의 의미:** 기존 작업을 보존하면서 의도한 파일에만 내 결과가 남았는지 점검합니다.
+
+**명령 실행 터미널 · PowerShell**
+
+```powershell
+git status --short --untracked-files=all
+```
+
+**다음으로 가기 전에 확인:** 새 개인 파일 앞의 ??는 아직 Git이 추적하지 않는 파일이라는 뜻입니다. 새 파일은 git diff에 나오지 않아도 정상입니다. 기존 변경이 있다면 이번 작업과 구분하고 임의로 되돌리지 않습니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**원본 파일에도 M이 표시돼요.**
+
+새로 만든 개인 결과와 원래 있던 변경을 구분하세요. 원본을 고쳤다면 현재 내용을 보존하고 강사와 확인합니다. reset·clean 같은 일괄 복구 명령은 실행하지 않습니다.
+
+**한국어 파일 이름이 숫자와 역슬래시로 보여요.**
+
+Git의 경로 표시 방식일 수 있습니다. VS Code 왼쪽 소스 제어 화면에서 같은 파일 이름을 확인하세요.
+
+</details>
+
+### 이 단계에서 사용하는 자료
+
+- [전체리더 참석현황](../04_운영/01_전체리더_참석현황.csv) — 240명의 초대·실제 참석·수료와 사전 특성 정본.
+- [교육참석자 명부](../04_운영/02_교육참석자_명부.csv) — 참석90명 안에 수료74명·부분참석16명이 포함된다.
+- [교육불참자 명부](../04_운영/03_교육불참자_명부.csv) — 불참150명=초대후불참6명+미초대144명.
+- [출결수료 기록](../04_운영/04_출결수료_기록.csv) — 실제 참석시간>0,수료≥9.6시간 규칙을 확인한다.
+- [차시별 출결](../04_운영/05_차시별출결_기록.csv) — 리더×4차시960행. 차시 시간 합과 전체 시간을 비교한다.
+- [최초 질문과 과제6건](../04_운영/09_질문과과제_운영기록.csv) — 원본은 초기 상태다. 화면에서 답변한 뒤의 CSV와 시점을 구분한다.
+- [안내·공지 초안](../04_운영/06_안내와공지_문안.md) — 부분참석16명·초대후불참6명 등 대상에 맞는 문안을 고른다.
+- [운영 점검표](../04_운영/10_운영점검표.md) — 명부·질문·공지·실제 수행 여부를 점검한다.
+- [운영에 사용할 완성 화면](../03_개발/04_완성화면.html) — 내 수정본이 준비되지 않았으면 이 화면에서 운영을 연습한다.
+
+<details>
+<summary>내 초안 작성 후 비교할 예시답안</summary>
+
+- [비교용 운영일지](../04_운영/08_운영일지_예시답안.md) — 기대값의 예시다. 실제 관찰 증거와 구분한다.
+
+</details>
+
+### 완료 전 자기점검
+
+실제로 수행한 항목만 직접 확인한다. 안내를 넘기거나 파일이 존재한다는 사실만으로 완료 처리하지 않는다.
+
+- [ ] 240/96/90/150/74/16/6/144의 관계와 참석·수료 규칙을 설명했다.
+- [ ] 비율의 분모와 참석 CSV90행을 직접 확인했거나 미검증으로 기록했다.
+- [ ] 질문ID·리더ID·답변·미답변3→2의 실제 관찰을 기록했다.
+- [ ] 대상별 공지·미발송 상태·후속 질문을04_운영일지_내결과.md에 저장했다.
+
+### 기억할 점
+
+- 초대 96명, 참석 90명, 수료 74명은 서로 다른 집단이다. 부분참석 16명은 참석자에 포함되고 초대 후 불참 6명은 불참자에 포함된다.
+- 출결·수료는 운영 지표다. 교육의 효과는 다음 평가 단계에서 별도 자료와 비교 조건을 확인한다.
+- 로컬 화면의 답변 저장은 원본 CSV 변경이나 다른 참여자와의 동기화를 뜻하지 않는다. 공지는 미발송 초안으로 남긴다.
 
 ## 05 평가 · 수치와 한계 보고
 
-**목표:** 제공된 R 분석 결과 CSV와 주관식 원문을 대조해 표본·점수·한계·실무 조치를 담은 평가보고 파일 1개를 저장한다.
-
 **시간:** 45분 · 결과표 10분 + 원문 8분 + 보고 15분 + 판단·확인 12분
 
-**사례 시점:** 이제11/2 추적 자료까지 확보했다. 실제 참석90명·불참150명을 출발점으로 하되 매칭·결측 뒤의 최종 분석대상을 구분한다. 준비된 결과표로 실습을 끝낼 수 있다. 평가를 위해 R을 새로 설치하거나 결과를 재계산할 필요는 없다.
+**목표:** 제공된 R 분석 결과 CSV와 주관식 원문을 대조해 표본·점수·한계·실무 조치를 담은 평가보고 파일 1개를 저장한다.
 
-**저장할 파일:** `08_실습산출물/05_평가보고_내결과.md`
+<details>
+<summary>사례와 진행 기준 보기</summary>
 
-### 1. 주 분석 표본과 점수 차이를 원본 결과표에서 읽는다
+이제11/2 추적 자료까지 확보했다. 실제 참석90명·불참150명을 출발점으로 하되 매칭·결측 뒤의 최종 분석대상을 구분한다. 준비된 결과표로 실습을 끝낼 수 있다. 평가를 위해 R을 새로 설치하거나 결과를 재계산할 필요는 없다.
 
-작업 위치: VS Code PowerShell, HRDLecture 저장소 루트. 제공된 결과를 읽는 단계이므로 R 설치나 실행 없이 진행한다. CSV 행 조건과 열 이름을 함께 읽는다.
+</details>
 
-**VS Code 터미널 · PowerShell · 저장소 루트**
+**남길 실제 파일:** `08_실습산출물/05_평가보고_내결과.md`
 
-```powershell
-& {
-    $ErrorActionPreference = 'Stop'
-    if (-not (Test-Path -LiteralPath '00_시작하기.md' -PathType Leaf) -or -not (Test-Path -LiteralPath '.git')) {
-        throw 'STOP: Open the cloned HRDLecture repository root before continuing.'
-    }
-    function Assert-HrdFile([string]$hrdPathToCheck) {
-        if (-not (Test-Path -LiteralPath $hrdPathToCheck -PathType Leaf)) {
-            throw "STOP: Required file is missing: $hrdPathToCheck"
-        }
-        $hrdCheckedText = Get-Content -LiteralPath $hrdPathToCheck -Raw -Encoding UTF8 -ErrorAction Stop
-        if ([string]::IsNullOrWhiteSpace($hrdCheckedText)) {
-            throw "STOP: Required file is empty: $hrdPathToCheck"
-        }
-    }
-    Assert-HrdFile '05_평가/01_평가설계_명세.md'
-    Assert-HrdFile '05_평가/06_분석결과/00_결과요약.md'
-    Assert-HrdFile '05_평가/06_분석결과/08_매칭요약.csv'
-    Assert-HrdFile '05_평가/06_분석결과/05_DID결과.csv'
+### 1. 분석 결과와 원문 연결을 읽는다
 
-    code.cmd --reuse-window "05_평가/01_평가설계_명세.md" "05_평가/06_분석결과/00_결과요약.md"
-    if ($LASTEXITCODE -ne 0) { throw 'STOP: code.cmd failed. Read the error before continuing.' }
-    Import-Csv -LiteralPath "05_평가/06_분석결과/08_매칭요약.csv" -Encoding UTF8 -ErrorAction Stop | Where-Object scope -eq 'global' | Format-List
-    $hrdDid = @(Import-Csv -LiteralPath "05_평가/06_분석결과/05_DID결과.csv" -Encoding UTF8 -ErrorAction Stop)
-    $hrdDid | Where-Object comparison_id -eq 'primary_post2' | Select-Object comparison_id,n_matched_pairs_fixed,n_complete_pairs,n_leaders_analyzed,n_unit_clusters,mean_change_attendee,mean_change_nonattendee,did_points,ci95_low,ci95_high | Format-List
-}
-```
+**묶음:** 근거 확인
 
-**확인할 결과:** scope=global에서 고정 33쌍, primary_post2에서 완전 26쌍·52명·19단위가 표시된다. 변화는 약 6.49점과 2.51점, 차이는 3.98점, 조건부 95% 구간은 1.94~6.02점이다.
+**사용할 화면:** PowerShell 명령 · VS Code → 명령 실행 터미널
 
-### 2. 진단표와 선정 의견 두 건의 원문을 대조한다
+**시작 화면:** 명령 실행 탭에 PS로 시작하는 입력줄이 보이고, 현재 폴더가 HRDLecture입니다. AI 대화 탭은 선택하지 않습니다.
 
-작업 위치: 같은 VS Code PowerShell, 저장소 루트. 아래 코드는 저장된 진단과 의견을 읽기만 한다. 출력된 의견 ID와 참석 여부를 나란히 확인한다.
+아래 한 줄을 붙여넣고 Enter를 누르세요. 출력이 끝나 PS 입력줄이 다시 나타날 때까지 기다립니다.
 
-**VS Code 터미널 · PowerShell · 저장소 루트**
+**이 행동의 의미:** 긴 집계 코드를 작성하는 대신, 허용된 원본을 실제로 읽고 해석할 근거를 확인합니다.
+
+**명령 실행 터미널 · PowerShell**
 
 ```powershell
-& {
-    $ErrorActionPreference = 'Stop'
-    if (-not (Test-Path -LiteralPath '00_시작하기.md' -PathType Leaf) -or -not (Test-Path -LiteralPath '.git')) {
-        throw 'STOP: Open the cloned HRDLecture repository root before continuing.'
-    }
-    function Assert-HrdFile([string]$hrdPathToCheck) {
-        if (-not (Test-Path -LiteralPath $hrdPathToCheck -PathType Leaf)) {
-            throw "STOP: Required file is missing: $hrdPathToCheck"
-        }
-        $hrdCheckedText = Get-Content -LiteralPath $hrdPathToCheck -Raw -Encoding UTF8 -ErrorAction Stop
-        if ([string]::IsNullOrWhiteSpace($hrdCheckedText)) {
-            throw "STOP: Required file is empty: $hrdPathToCheck"
-        }
-    }
-    Assert-HrdFile '05_평가/06_분석결과/03_공변량균형.csv'
-    Assert-HrdFile '05_평가/06_분석결과/09_최종표본균형.csv'
-    Assert-HrdFile '05_평가/06_분석결과/07_결측탈락.csv'
-    Assert-HrdFile '05_평가/06_분석결과/05_DID결과.csv'
-    Assert-HrdFile '05_평가/06_분석결과/11_주관식_코딩예시.csv'
-    Assert-HrdFile '05_평가/05_원자료/01_주관식의견.csv'
-
-    $hrdBalance = @(Import-Csv -LiteralPath "05_평가/06_분석결과/03_공변량균형.csv" -Encoding UTF8 -ErrorAction Stop | Where-Object variable_type -eq 'continuous')
-    $hrdFinalBalance = @(Import-Csv -LiteralPath "05_평가/06_분석결과/09_최종표본균형.csv" -Encoding UTF8 -ErrorAction Stop)
-    $hrdBalance | Select-Object variable,smd_before,smd_after,abs_smd_after_gt_0_10 | Format-Table -AutoSize
-    $hrdFinalBalance | Select-Object variable,smd_primary_complete,abs_smd_primary_gt_0_10 | Format-Table -AutoSize
-    Import-Csv -LiteralPath "05_평가/06_분석결과/07_결측탈락.csv" -Encoding UTF8 -ErrorAction Stop | Where-Object comparison_id -eq 'primary_post2' | Format-List
-    Import-Csv -LiteralPath "05_평가/06_분석결과/05_DID결과.csv" -Encoding UTF8 -ErrorAction Stop | Select-Object comparison_id,n_complete_pairs,did_points,ci95_low,ci95_high | Format-Table -AutoSize
-    $hrdCommentIds = @('SYN_COMMENT_00138','SYN_COMMENT_00014')
-    Import-Csv -LiteralPath "05_평가/06_분석결과/11_주관식_코딩예시.csv" -Encoding UTF8 -ErrorAction Stop | Where-Object { $_.comment_id -in $hrdCommentIds } | Select-Object comment_id,form_id,leader_id,attended,wave_id,evidence_excerpt,illustrative_code | Format-List
-    Import-Csv -LiteralPath "05_평가/05_원자료/01_주관식의견.csv" -Encoding UTF8 -ErrorAction Stop | Where-Object { $_.comment_id -in $hrdCommentIds } | Select-Object comment_id,form_id,leader_id,wave_id,comment_text | Format-List
-}
+py -3.11 "09_실습가이드/13_실습도우미.py" inspect evaluation
 ```
 
-**확인할 결과:** 연속형 7변수 중 |SMD|>0.10인 항목은 매칭 직후 1개, 최종표본 5개다. SYN_COMMENT_00138은 불참 리더에 관한 지원 요구이며 00014는 관찰 부족이다. 두 사례를 전체 의견 빈도로 일반화하지 않는다.
+**출력 예시 · 입력하거나 복사하지 마세요**
 
-### 3. Codex CLI를 연다
+> 고정 매칭 33쌍 → 완전 관측 26쌍·52명·19개 운영단위
+> did_points: 3.98점 | ci95_low~ci95_high: 1.94~6.02점
 
-작업 위치: HRDLecture 폴더를 연 VS Code의 PowerShell 터미널. 현재 경로 끝이 HRDLecture인지 확인한 다음 실행한다. 00 준비에서 Codex 로그인까지 완료한 상태를 전제로 한다. Codex 입력창이 나타나면 다음 행동의 요청문을 그 대화 입력창에 붙여넣는다. 저장소 루트와 필요한 앞 단계 결과가 없거나 비어 있거나 읽히지 않으면 Codex를 시작하지 않는다.
+**다음으로 가기 전에 확인:** 실제 결과표의 행·열과 함께 33쌍 → 완전 26쌍·52명·19개 운영단위, 3.98점, 조건부 구간 1.94~6.02점이 나옵니다. 뒤에는 균형·결측·민감도와 의견 원문 대조가 이어집니다.
 
-**VS Code 터미널 · PowerShell · 저장소 루트**
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**[중단 · 확인 필요]가 나와요.**
+
+마지막 오류에 적힌 파일을 확인하세요. 앞 단계 개인 결과가 없거나 비어 있으면 해당 단계로 돌아가 먼저 저장합니다. 원본 수치를 예상값에 맞춰 고치지 않습니다.
+
+**파일을 찾지 못하거나 명령을 알아듣지 못해요.**
+
+VS Code에서 HRDLecture 폴더를 열었는지, 명령 실행 탭의 입력줄이 PS인지 확인하세요. Python 오류이면 00 준비의 Python 버전 확인으로 돌아갑니다.
+
+</details>
+
+### 2. 주 결과의 표본과 단위를 읽는다
+
+**묶음:** 결과 읽기
+
+**사용할 화면:** PowerShell 명령 · VS Code → 명령 실행 터미널
+
+**시작 화면:** inspect evaluation의 출력이 명령 실행 탭에 남아 있습니다.
+
+출력을 위로 올려 comparison_id=primary_post2 부분을 읽으세요. 33쌍에서 26쌍·52명·19개 단위로 줄어든 표본과 did_points의 단위를 확인합니다.
+
+**이 행동의 의미:** 모든 리더 240명이나 수료자 74명을 최종 분석 표본으로 잘못 쓰지 않습니다.
+
+**다음으로 가기 전에 확인:** 참석자 변화 약 6.49점과 불참자 변화 약 2.51점의 차이가 3.98점입니다. 0~100 척도의 점수 차이이며 3.98% 증가가 아닙니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**안내한 화면이나 결과가 보이지 않아요.**
+
+현재 단계와 파일 이름을 먼저 확인하세요. 오류 문구를 그대로 남기고 강사에게 보여 주세요. 확인하지 못한 항목은 미검증으로 둡니다.
+
+</details>
+
+### 3. 균형·결측·민감도 결과를 구분한다
+
+**묶음:** 결과 읽기
+
+**사용할 화면:** PowerShell 명령 · VS Code → 명령 실행 터미널
+
+**시작 화면:** 같은 도우미 출력의 주 결과를 읽었습니다.
+
+출력에서 “매칭 직후”, “최종표본”, “민감도 확인 근거” 부분을 읽으세요. 최종 표본의 남은 차이를 한 가지 골라 봅니다.
+
+**이 행동의 의미:** 매칭했다는 사실만으로 비교 집단이 같아졌다고 단정하지 않습니다.
+
+**다음으로 가기 전에 확인:** 연속형 7개 중 |SMD|>0.10은 매칭 직후 1개에서 최종표본 5개입니다. 두 사전 비교의 비유의성은 평행추세의 증명이 아니고, 동일 22쌍의 평가자 민감도는 별도 비교입니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**안내한 화면이나 결과가 보이지 않아요.**
+
+현재 단계와 파일 이름을 먼저 확인하세요. 오류 문구를 그대로 남기고 강사에게 보여 주세요. 확인하지 못한 항목은 미검증으로 둡니다.
+
+</details>
+
+### 4. 두 의견의 원문과 실제 참석 여부를 읽는다
+
+**묶음:** 결과 읽기
+
+**사용할 화면:** PowerShell 명령 · VS Code → 명령 실행 터미널
+
+**시작 화면:** 도우미 출력 아래쪽에 의견 ID와 원문 대조가 표시되어 있습니다.
+
+SYN_COMMENT_00138과 SYN_COMMENT_00014의 원문·리더 ID·시점·attended 값을 읽으세요. 코딩 예시의 해석이 원문을 넘어서는지 확인합니다.
+
+**이 행동의 의미:** 불참 리더에 관한 지원 요구와 실제 수강 피드백을 혼동하지 않습니다.
+
+**다음으로 가기 전에 확인:** 00138은 불참 리더의 지원 요구이며, 00014는 관찰 부족을 말합니다. 관찰 부족은 부정평가나 무효과의 증거가 아닙니다. 선정 8건은 EDU 맥락·참석 관련 3건/불참 관련 5건이며 전체 빈도나 대표표본이 아닙니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**안내한 화면이나 결과가 보이지 않아요.**
+
+현재 단계와 파일 이름을 먼저 확인하세요. 오류 문구를 그대로 남기고 강사에게 보여 주세요. 확인하지 못한 항목은 미검증으로 둡니다.
+
+</details>
+
+### 5. 이번 단계의 새 AI 대화를 연다
+
+**묶음:** AI 초안
+
+**사용할 화면:** PowerShell 명령 · VS Code → AI 대화 터미널 → PowerShell
+
+**시작 화면:** AI 대화 탭을 선택한 상태입니다. 입력줄은 PS로 시작하고 현재 경로 끝은 HRDLecture입니다.
+
+아래 한 줄을 실행하세요. 앞 단계 대화를 이어 쓰지 않고 이번 단계의 새 Codex 대화를 시작합니다.
+
+**이 행동의 의미:** 단계별로 읽을 자료와 저장할 결과를 구분합니다.
+
+**AI 대화 터미널 · PowerShell**
 
 ```powershell
-& {
-    $ErrorActionPreference = 'Stop'
-    if (-not (Test-Path -LiteralPath '00_시작하기.md' -PathType Leaf) -or -not (Test-Path -LiteralPath '.git')) {
-        throw 'STOP: Open the cloned HRDLecture repository root before continuing.'
-    }
-    function Assert-HrdFile([string]$hrdPathToCheck) {
-        if (-not (Test-Path -LiteralPath $hrdPathToCheck -PathType Leaf)) {
-            throw "STOP: Required file is missing: $hrdPathToCheck"
-        }
-        $hrdCheckedText = Get-Content -LiteralPath $hrdPathToCheck -Raw -Encoding UTF8 -ErrorAction Stop
-        if ([string]::IsNullOrWhiteSpace($hrdCheckedText)) {
-            throw "STOP: Required file is empty: $hrdPathToCheck"
-        }
-    }
-    Assert-HrdFile '08_실습산출물/04_운영일지_내결과.md'
-
-    Get-Location
-    codex.cmd --sandbox workspace-write --ask-for-approval on-request
-    if ($LASTEXITCODE -ne 0) { throw 'STOP: codex.cmd failed. Read the error before continuing.' }
-}
+codex.cmd --sandbox workspace-write --ask-for-approval on-request
 ```
 
-**확인할 결과:** PowerShell의 PS ...> 대신 Codex 대화 입력창이 보인다. 로그인·설치 오류가 나면 00 준비의 실제 오류 해결 절차를 먼저 완료한다.
+**다음으로 가기 전에 확인:** Codex의 요청 입력창이 나타납니다. 이후 요청문은 이 AI 대화 탭에 넣고, 일반 명령은 명령 실행 탭에 넣습니다.
 
-### 4. 근거 파일을 지정해 평가보고 초안을 저장한다
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
 
-작업 위치: Codex 대화 입력창. 아래 요청으로 정량 결과와 주관식 근거를 한 보고서에 연결한다. 준비된 수치의 읽기와 설명에 집중한다.
+**아직 앞 단계의 Codex 대화가 보여요.**
 
-**Codex 대화에 붙여넣기 · PowerShell 명령 아님**
+진행 중인 저장이 끝난 뒤 이 AI 대화 입력창에서만 /exit를 입력하세요. PS가 다시 보이면 위 시작 명령을 실행합니다.
+
+**로그인 또는 권한 안내가 나와요.**
+
+00 준비에서 로그인 상태를 확인하세요. 표시되는 로그인·회사 SSO·권한 화면은 환경마다 다릅니다. 파일 수정 요청은 이번 개인 결과 경로에 해당하는지 읽고 판단합니다.
+
+</details>
+
+### 6. 준비된 분석 결과로 평가보고 초안을 요청한다
+
+**묶음:** AI 초안
+
+**사용할 화면:** AI 대화 · Codex CLI · VS Code → AI 대화 터미널 → Codex 입력창
+
+**시작 화면:** 이번 단계의 새 Codex 대화 입력창이 열려 있습니다.
+
+아래 요청문을 AI 대화 입력창에 붙여넣어 보내세요. 응답의 “저장한 파일”과 검토할 쟁점을 읽습니다. 파일 수정 승인을 묻는 경우 요청문에 적힌 개인 파일인지 확인합니다.
+
+**이 행동의 의미:** AI에게 읽을 근거·판단 범위·저장 위치를 함께 줍니다. 대화에 글이 보이는 것만으로 파일 저장을 대신할 수 없습니다.
+
+**AI 대화 터미널 · Codex 요청 · PowerShell 명령 아님**
 
 ```text
 HRDLecture 저장소의 준비된 R 분석 결과와 주관식 원문으로 한 장 평가보고를 작성하라.
@@ -1299,13 +2914,61 @@ comment_id·form_id·leader_id·wave_id·실제 참석 여부를 보존하라.
 앞 단계 결과 08_실습산출물/04_운영일지_내결과.md가 없거나 비어 있거나 읽기 오류가 나면 이 단계 초안을 만들지 말고 중단하라. 오류와 앞 단계에서 해결할 일을 알려라.
 ```
 
-**확인할 결과:** 08_실습산출물/05_평가보고_내결과.md에 수치·파일·행·열, 최종표본, 조건부 구간, 잔여 불균형과 결측, 원문 2건, 지원 제안과 추가 확인자료가 저장된다.
+**다음으로 가기 전에 확인:** Codex가 허용된 입력을 읽고 08_실습산출물/05_평가보고_내결과.md에 초안을 저장했다고 보고합니다. 앞 단계 결과가 없으면 멈추어야 하며, 확인하지 못한 일은 미검증으로 남깁니다.
 
-### 5. 인과효과와 백분율의 과장을 고친다
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
 
-작업 위치: 같은 Codex 대화 입력창. 3.98의 단위, 실제 분석대상, 구간의 조건을 원본 결과와 대조한 뒤 아래 검토 요청을 보낸다.
+**답변은 있지만 파일을 저장하지 않았어요.**
 
-**Codex 대화에 붙여넣기 · PowerShell 명령 아님**
+“요청문에 지정한 개인 결과 파일에 실제 저장하고 경로를 알려 주세요”라고 같은 대화에 요청하세요. 원본이나 앞 단계 결과를 덮어쓰는 제안은 채택하지 않습니다.
+
+**명령 오류처럼 빨간 글자가 나와요.**
+
+요청문을 명령 실행 탭에 넣었는지 확인하세요. 한국어 요청은 Codex 입력창에만 보냅니다.
+
+돌아갈 행동: 이 단계의 5. **이번 단계의 새 AI 대화를 연다**.
+
+</details>
+
+### 7. 내 보고서에서 과장된 해석을 찾는다
+
+**묶음:** 사람의 검토
+
+**사용할 화면:** VS Code 화면 · VS Code → 파일 편집기
+
+**시작 화면:** VS Code 편집기가 보입니다. AI가 개인 결과 파일을 저장한 뒤입니다.
+
+Ctrl+P를 누르고 08_실습산출물/05_평가보고_내결과.md를 입력한 다음 Enter로 여세요. 3.98의 단위, 최종 26쌍의 범위, 조건부 구간의 한계를 읽으세요. “교육효과가 입증됐다”처럼 원본이 뒷받침하지 않는 문장 한 가지를 고릅니다.
+
+**이 행동의 의미:** AI가 실제로 저장한 문장을 사람이 읽고 다음 판단을 고릅니다.
+
+**다음으로 가기 전에 확인:** 고칠 문장 또는 유지할 표현과 그 이유가 정해집니다. 보고서에는 원문 ID와 실제 참석 여부도 남아 있어야 합니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**파일이 없거나 비어 있어요.**
+
+AI 대화에서 지정한 개인 경로에 저장했는지 확인하세요. 초안 저장 행동으로 돌아가 실제 파일을 먼저 만듭니다.
+
+돌아갈 행동: 이 단계의 6. **준비된 분석 결과로 평가보고 초안을 요청한다**.
+
+</details>
+
+### 8. 수치와 원문의 범위에 맞게 해석을 보완한다
+
+**묶음:** 사람의 판단 반영
+
+**사용할 화면:** AI 대화 · Codex CLI · VS Code → AI 대화 터미널 → Codex 입력창
+
+**시작 화면:** 같은 AI 대화가 열려 있고, 방금 저장된 내 파일에서 검토할 부분을 읽었습니다.
+
+아래 판단이 내 검토와 맞는지 읽고 필요한 표현을 고친 뒤 같은 AI 대화로 보내세요. 초안을 다시 만들기보다 선택한 문장과 이유를 보완합니다.
+
+**이 행동의 의미:** 초안 생성에서 끝내지 않고 사람이 채택할 기준과 수정 이유를 남깁니다.
+
+**AI 대화 터미널 · Codex 요청 · PowerShell 명령 아님**
 
 ```text
 방금 평가보고를 다음 제 판단으로 다시 검토해 주세요.
@@ -1319,168 +2982,307 @@ comment_id·form_id·leader_id·wave_id·실제 참석 여부를 보존하라.
 이미 적절한 문장이면 확인한 표현과 유지 이유를 기록해 주세요.
 ```
 
-**확인할 결과:** 보고서는 3.98점이라는 변화 차이와 완전 26쌍의 분석범위를 유지한다. 확정적 인과효과·전체 240명 일반화·평행추세 증명·선정 의견의 전체 빈도라는 표현이 제거되거나 제한이 명시된다.
+**다음으로 가기 전에 확인:** 같은 개인 결과 파일에 수정 전·후 또는 유지한 이유가 기록됩니다. 저장했다는 답변을 확인한 뒤 실제 파일에서도 읽습니다.
 
-### 6. Codex를 종료하고 PowerShell로 돌아온다
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
 
-작업 위치: 현재 실행 중인 Codex 대화 입력창. 요청한 저장이 끝난 것을 확인하고 아래 명령을 입력한다. 명령 실행 중이면 완료를 기다린다.
+**수정할 문제 문장이 없어요.**
 
-**Codex 대화의 종료 명령**
+확인한 문장과 유지 이유를 기록하게 하세요. 일부러 오류를 만들어 수정했다고 쓰지 않습니다.
+
+**AI가 앞 단계 파일이나 원본까지 바꾸려고 해요.**
+
+이번 개인 결과 파일의 허용 범위를 다시 알려 주세요. 다른 파일의 수정안을 적용하지 않고 원래 판단과 근거를 보존합니다.
+
+</details>
+
+### 9. 이번 AI 대화를 닫는다
+
+**묶음:** 저장 확인
+
+**사용할 화면:** AI 대화 · Codex CLI · VS Code → AI 대화 터미널 → Codex 입력창
+
+**시작 화면:** AI 대화 탭에 저장 완료 응답이 보이고 실행 중인 명령이 없습니다.
+
+AI 대화 입력창에 /exit를 입력하세요. 명령 실행 탭에는 입력하지 않습니다.
+
+**이 행동의 의미:** 다음 단계는 새로운 입력 범위로 새 대화를 시작합니다.
+
+**AI 대화 터미널 · Codex 요청 · PowerShell 명령 아님**
 
 ```text
 /exit
 ```
 
-**확인할 결과:** VS Code 터미널에 PS ...\HRDLecture> 프롬프트가 다시 보인다. 그때부터 다음 PowerShell 명령을 실행한다.
+**다음으로 가기 전에 확인:** 같은 AI 대화 탭에 PS로 시작하는 PowerShell 입력줄이 다시 나타납니다.
 
-### 7. 저장한 파일을 열고 변경 범위를 확인한다
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
 
-작업 위치: Codex를 종료한 뒤 VS Code의 PowerShell 터미널, HRDLecture 저장소 루트. 결과 파일의 존재·비어 있지 않음·실제 읽기를 검사한 뒤 편집기를 연다. 없거나 비어 있거나 DRM 때문에 읽을 수 없으면 블록이 멈추므로 저장·권한 문제를 해결한다. 읽힌 본문에서 이 단계의 실제 판단과 미검증 범위를 확인하고, 수정한 내용은 Ctrl+S로 저장한다. 새 파일은 Git 추적 전이라 diff가 비어도 정상이다. status의 ??와 실제 본문을 함께 확인한다.
+**저장 작업이 진행 중이에요.**
 
-**VS Code 터미널 · PowerShell · 저장소 루트**
+작업이 끝나고 저장 경로가 표시될 때까지 기다리세요. 처리 중인 작업을 임의로 종료하지 않습니다.
+
+**/exit가 명령으로 인식되지 않아요.**
+
+이미 PS 입력줄이라면 종료가 끝난 상태입니다. 다시 실행할 필요 없이 다음 행동으로 이동합니다.
+
+</details>
+
+### 10. 저장된 결과의 실제 본문을 읽는다
+
+**묶음:** 저장 확인
+
+**사용할 화면:** PowerShell 명령 · VS Code → 명령 실행 터미널
+
+**시작 화면:** 명령 실행 탭의 PS 입력줄이 보입니다. Codex 입력창이 아닙니다.
+
+아래 한 줄을 실행하고 파일 이름 아래의 실제 본문을 읽으세요. 나의 판단과 이유, 수행한 범위, 미검증 항목이 저장되어 있는지 확인합니다.
+
+**이 행동의 의미:** 파일 존재와 내용 읽기를 함께 확인합니다. 자동으로 학습 완료를 판정하는 명령은 아닙니다.
+
+**명령 실행 터미널 · PowerShell**
 
 ```powershell
-& {
-    $ErrorActionPreference = 'Stop'
-    if (-not (Test-Path -LiteralPath '00_시작하기.md' -PathType Leaf) -or -not (Test-Path -LiteralPath '.git')) {
-        throw 'STOP: Open the cloned HRDLecture repository root before continuing.'
-    }
-    function Assert-HrdFile([string]$hrdPathToCheck) {
-        if (-not (Test-Path -LiteralPath $hrdPathToCheck -PathType Leaf)) {
-            throw "STOP: Required file is missing: $hrdPathToCheck"
-        }
-        $hrdCheckedText = Get-Content -LiteralPath $hrdPathToCheck -Raw -Encoding UTF8 -ErrorAction Stop
-        if ([string]::IsNullOrWhiteSpace($hrdCheckedText)) {
-            throw "STOP: Required file is empty: $hrdPathToCheck"
-        }
-    }
-    Assert-HrdFile '08_실습산출물/05_평가보고_내결과.md'
-
-    Test-Path -LiteralPath "08_실습산출물/05_평가보고_내결과.md"
-    Get-Content -LiteralPath "08_실습산출물/05_평가보고_내결과.md" -Encoding UTF8 -ErrorAction Stop
-    code.cmd --reuse-window "08_실습산출물/05_평가보고_내결과.md"
-    if ($LASTEXITCODE -ne 0) { throw 'STOP: code.cmd failed. Read the error before continuing.' }
-    git status --short --untracked-files=all
-    if ($LASTEXITCODE -ne 0) { throw 'STOP: git failed. Read the error before continuing.' }
-    git diff -- "08_실습산출물/05_평가보고_내결과.md"
-    if ($LASTEXITCODE -ne 0) { throw 'STOP: git failed. Read the error before continuing.' }
-    git diff --cached -- "08_실습산출물/05_평가보고_내결과.md"
-    if ($LASTEXITCODE -ne 0) { throw 'STOP: git failed. Read the error before continuing.' }
-    git diff --name-only -- "04_운영" "05_평가"
-    if ($LASTEXITCODE -ne 0) { throw 'STOP: git failed. Read the error before continuing.' }
-}
+py -3.11 "09_실습가이드/13_실습도우미.py" result evaluation
 ```
 
-**확인할 결과:** 필수 결과 파일의 읽기 검사를 통과한 뒤 실제 본문이 보인다. 본문에 판단과 미검증 범위가 기록되어야 하며 파일이 있다는 사실만으로 완료 처리하지 않는다. 원본 변경이나 명령 오류가 발견되면 해결 전에는 다음 단계의 완료로 넘기지 않는다.
+**출력 예시 · 입력하거나 복사하지 마세요**
 
-### 단계 완료 기준
+> [읽기 확인 · 내용 검토 필요] 08_실습산출물/05_평가보고_내결과.md
+> (다음 줄부터 내 파일의 실제 본문)
 
-- 참석90/불참150→매칭33쌍→완전26쌍·52명·19단위를 근거표로 확인했다.
-- 3.98점과 조건부95%구간1.94~6.02점을 파일·행·열로 확인했다.
-- 잔여 불균형·결측·사전 경로·평가자·조건부구간의 한계를 적었다.
-- 주관식2건의 원문ID·시점·참석 여부를 확인하고 선정8건을 전체 빈도로 일반화하지 않았다.
-- 지원 제안과 추가 확인자료를 포함해05_평가보고_내결과.md를 저장했다.
+**다음으로 가기 전에 확인:** [읽기 확인 · 내용 검토 필요] 뒤에 08_실습산출물/05_평가보고_내결과.md와 본문이 나옵니다. 오류 또는 비어 있는 본문이면 완료 체크를 하지 않습니다.
 
-이 45분 실습은 제공된 R 분석결과를 읽고 평가보고를 작성하는 과정이다. R은 필수가 아니며 기본 실습에서 통계를 재계산하지 않는다.
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
 
-수치 정본은 CSV이며 화면 설명은 소수 둘째 자리로 반올림한 값이다. 매칭 직후 균형과 결측 뒤 최종표본 균형은 별도로 확인한다.
+**[중단 · 확인 필요] 또는 파일 읽기 오류가 나와요.**
 
-리더 240명, 리더×시점 1,200행, 평가자 폼 10,800개를 구분한다. 점수 빈칸을 0점으로 바꾸지 않는다.
+오류가 가리킨 파일을 편집기에서 확인하세요. 저장 누락이면 AI 초안 단계로 돌아가 같은 개인 파일에 저장합니다. DRM·권한 문제면 강사에게 실제 오류를 보여 주세요.
 
-R 재현을 따로 원하는 경우는 Clone 후 단계별 실습 문서의 수업 밖 선택 절차를 사용한다. 미설치라면 결과표 읽기만으로 이 단계를 마칠 수 있다.
+돌아갈 행동: 이 단계의 6. **준비된 분석 결과로 평가보고 초안을 요청한다**.
+
+</details>
+
+### 11. 이번 작업에서 바뀐 파일 이름을 확인한다
+
+**묶음:** 저장 확인
+
+**사용할 화면:** PowerShell 명령 · VS Code → 명령 실행 터미널
+
+**시작 화면:** 명령 실행 탭의 PS 입력줄이 보이고, 개인 결과의 본문을 읽었습니다.
+
+아래 한 줄을 실행하세요. 이번 개인 결과·개인 HTML 외에 원본 CSV나 예시답안이 바뀌었는지 파일 이름을 읽습니다.
+
+**이 행동의 의미:** 기존 작업을 보존하면서 의도한 파일에만 내 결과가 남았는지 점검합니다.
+
+**명령 실행 터미널 · PowerShell**
+
+```powershell
+git status --short --untracked-files=all
+```
+
+**다음으로 가기 전에 확인:** 새 개인 파일 앞의 ??는 아직 Git이 추적하지 않는 파일이라는 뜻입니다. 새 파일은 git diff에 나오지 않아도 정상입니다. 기존 변경이 있다면 이번 작업과 구분하고 임의로 되돌리지 않습니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**원본 파일에도 M이 표시돼요.**
+
+새로 만든 개인 결과와 원래 있던 변경을 구분하세요. 원본을 고쳤다면 현재 내용을 보존하고 강사와 확인합니다. reset·clean 같은 일괄 복구 명령은 실행하지 않습니다.
+
+**한국어 파일 이름이 숫자와 역슬래시로 보여요.**
+
+Git의 경로 표시 방식일 수 있습니다. VS Code 왼쪽 소스 제어 화면에서 같은 파일 이름을 확인하세요.
+
+</details>
+
+### 12. 지원 제안과 추가 확인자료를 짝지어 읽는다
+
+**묶음:** 다음 단계 인계
+
+**사용할 화면:** VS Code 화면 · VS Code → 파일 편집기
+
+**시작 화면:** 내 평가보고 08_실습산출물/05_평가보고_내결과.md가 열려 있습니다.
+
+보고서의 지원 제안 한 가지가 어떤 정량 결과·의견 원문에 근거하고 어떤 추가 자료가 필요한지 읽으세요. 연결이 없으면 한 줄 보완해 Ctrl+S로 저장합니다.
+
+**이 행동의 의미:** 수치를 요약하는 데서 끝내지 않고 다음 의사결정과 확인 조건으로 연결합니다.
+
+**다음으로 가기 전에 확인:** 구체적인 지원 제안과 추가 확인자료가 함께 남고, 가상 사례의 수치를 실제 기업의 확정적 효과로 옮기지 않습니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**안내한 화면이나 결과가 보이지 않아요.**
+
+현재 단계와 파일 이름을 먼저 확인하세요. 오류 문구를 그대로 남기고 강사에게 보여 주세요. 확인하지 못한 항목은 미검증으로 둡니다.
+
+</details>
+
+### 이 단계에서 사용하는 자료
+
+- [평가설계 명세](../05_평가/01_평가설계_명세.md) — 점수·PSM·DID·결측·불확실성의 고정 규칙.
+- [전체리더 참석현황](../04_운영/01_전체리더_참석현황.csv) — 참석90·불참150의 정의와 사전 특성.
+- [참석·불참 기술통계](../05_평가/06_분석결과/10_참석불참_기술통계.csv) — 인원·유효점수·분모를 구분한다.
+- [주관식 원문](../05_평가/05_원자료/01_주관식의견.csv) — comment_id·form_id·leader_id·wave_id로 원문을 찾는다.
+- [선정된 주관식8개 사례](../05_평가/06_분석결과/11_주관식_코딩예시.csv) — 전수 빈도표가 아니다. 모든 예시는EDU맥락이며 참석 관련3건·불참 관련5건.
+- [매칭요약](../05_평가/06_분석결과/08_매칭요약.csv) — scope=global에서33쌍과 제외 범위를 읽는다.
+- [매칭 후 공변량균형](../05_평가/06_분석결과/03_공변량균형.csv) — 연속형7변수의 전후 SMD와 남은 차이.
+- [주 분석 최종표본 균형](../05_평가/06_분석결과/09_최종표본균형.csv) — 결측 후26쌍 표본에서의 잔여 불균형.
+- [DID와 민감도 결과](../05_평가/06_분석결과/05_DID결과.csv) — primary_post2와 사전·동일평가자 비교를 읽는다.
+- [결측과 탈락](../05_평가/06_분석결과/07_결측탈락.csv) — 내 점수·짝의 점수·공통표본 제한을 구분한다.
+- [평가보고 작성양식](../05_평가/04_결과보고_작성양식.md) — 최종 표본·점수 차이·진단·원문 근거·조치를 적는다.
+- [수치 정본 요약](../05_평가/06_분석결과/00_결과요약.md) — 보고 수치는 이 요약과 근거 CSV로 다시 확인한다.
+
+<details>
+<summary>내 초안 작성 후 비교할 예시답안</summary>
+
+- [평가보고 예시답안](../05_평가/06_분석결과/12_한장결과보고_예시답안.md) — 직접 쓴 보고 문장의 단위·표본·과장 여부를 비교한다.
+
+</details>
+
+### 완료 전 자기점검
+
+실제로 수행한 항목만 직접 확인한다. 안내를 넘기거나 파일이 존재한다는 사실만으로 완료 처리하지 않는다.
+
+- [ ] 참석90/불참150→매칭33쌍→완전26쌍·52명·19단위를 근거표로 확인했다.
+- [ ] 3.98점과 조건부95%구간1.94~6.02점을 파일·행·열로 확인했다.
+- [ ] 잔여 불균형·결측·사전 경로·평가자·조건부구간의 한계를 적었다.
+- [ ] 주관식2건의 원문ID·시점·참석 여부를 확인하고 선정8건을 전체 빈도로 일반화하지 않았다.
+- [ ] 지원 제안과 추가 확인자료를 포함해05_평가보고_내결과.md를 저장했다.
+
+### 기억할 점
+
+- 이 45분 실습은 제공된 R 분석결과를 읽고 평가보고를 작성하는 과정이다. R은 필수가 아니며 기본 실습에서 통계를 재계산하지 않는다.
+- 수치 정본은 CSV이며 화면 설명은 소수 둘째 자리로 반올림한 값이다. 매칭 직후 균형과 결측 뒤 최종표본 균형은 별도로 확인한다.
+- 리더 240명, 리더×시점 1,200행, 평가자 폼 10,800개를 구분한다. 점수 빈칸을 0점으로 바꾸지 않는다.
+- R 재현을 따로 원하는 경우는 Clone 후 단계별 실습 문서의 수업 밖 선택 절차를 사용한다. 미설치라면 결과표 읽기만으로 이 단계를 마칠 수 있다.
 
 ## 06 정리 · 현업 적용계획
 
-**목표:** 저장된 5개 결과의 인계 관계를 확인하고 내 업무에서 실행할 행동 하나를 적용계획 파일에 저장한다.
-
 **시간:** 15분 · 결과 연결 5분 + 적용계획 7분 + 최종 확인 3분
 
-**사례 시점:** ADDIE의 각 단계에서 AI가 만든 초안과 사람이 확인한 판단을 돌아본다. 실제 특강 학습자는 자신의 HRD 업무를 고르고,가상 리더240명의 결과와 자신의 조직에 관한 사실을 구분한다.
+**목표:** 저장된 5개 결과의 인계 관계를 확인하고 내 업무에서 실행할 행동 하나를 적용계획 파일에 저장한다.
 
-**저장할 파일:** `08_실습산출물/06_적용계획_내결과.md`
+<details>
+<summary>사례와 진행 기준 보기</summary>
 
-### 1. 결과 5개의 실제 존재와 본문을 확인한다
+ADDIE의 각 단계에서 AI가 만든 초안과 사람이 확인한 판단을 돌아본다. 실제 특강 학습자는 자신의 HRD 업무를 고르고,가상 리더240명의 결과와 자신의 조직에 관한 사실을 구분한다.
 
-작업 위치: VS Code PowerShell, HRDLecture 저장소 루트. 없는 결과가 보이면 해당 단계에서 이어서 작성하거나 적용계획에 미완료로 표시한다. 빈 파일을 만들어 완료 처리하지 않는다.
+</details>
 
-**VS Code 터미널 · PowerShell · 저장소 루트**
+**남길 실제 파일:** `08_실습산출물/06_적용계획_내결과.md`
 
-```powershell
-& {
-    $ErrorActionPreference = 'Stop'
-    if (-not (Test-Path -LiteralPath '00_시작하기.md' -PathType Leaf) -or -not (Test-Path -LiteralPath '.git')) {
-        throw 'STOP: Open the cloned HRDLecture repository root before continuing.'
-    }
-    function Assert-HrdFile([string]$hrdPathToCheck) {
-        if (-not (Test-Path -LiteralPath $hrdPathToCheck -PathType Leaf)) {
-            throw "STOP: Required file is missing: $hrdPathToCheck"
-        }
-        $hrdCheckedText = Get-Content -LiteralPath $hrdPathToCheck -Raw -Encoding UTF8 -ErrorAction Stop
-        if ([string]::IsNullOrWhiteSpace($hrdCheckedText)) {
-            throw "STOP: Required file is empty: $hrdPathToCheck"
-        }
-    }
+### 1. 내 결과 다섯 파일을 읽는다
 
-    $hrdStageFiles = @(
-        '08_실습산출물/01_요구분석_내결과.md',
-        '08_실습산출물/02_과정기획_내결과.md',
-        '08_실습산출물/03_기능수정_내기록.md',
-        '08_실습산출물/04_운영일지_내결과.md',
-        '08_실습산출물/05_평가보고_내결과.md'
-    )
-    foreach ($hrdStageFile in $hrdStageFiles) {
-        if (-not (Test-Path -LiteralPath $hrdStageFile -PathType Leaf)) {
-            [pscustomobject]@{Path=$hrdStageFile; State='INCOMPLETE_MISSING'}
-            continue
-        }
-        $hrdSavedBody = Get-Content -LiteralPath $hrdStageFile -Raw -Encoding UTF8 -ErrorAction Stop
-        if ([string]::IsNullOrWhiteSpace($hrdSavedBody)) {
-            [pscustomobject]@{Path=$hrdStageFile; State='INCOMPLETE_EMPTY'}
-            continue
-        }
-        [pscustomobject]@{Path=$hrdStageFile; State='READABLE_REVIEW_REQUIRED'}
-        $hrdSavedBody
-    }
-}
-```
+**묶음:** 근거 확인
 
-**확인할 결과:** 누락은 INCOMPLETE_MISSING, 빈 파일은 INCOMPLETE_EMPTY, 읽힌 본문은 READABLE_REVIEW_REQUIRED로 표시된다. 읽기 성공은 내용 완료 판정이 아니다. DRM 등 읽기 오류는 블록을 중단하므로 확인 전에는 해당 결과를 완료로 표시하지 않는다.
+**사용할 화면:** PowerShell 명령 · VS Code → 명령 실행 터미널
 
-### 2. Codex CLI를 연다
+**시작 화면:** 명령 실행 탭에 PS로 시작하는 입력줄이 보이고, 현재 폴더가 HRDLecture입니다. AI 대화 탭은 선택하지 않습니다.
 
-작업 위치: HRDLecture 폴더를 연 VS Code의 PowerShell 터미널. 현재 경로 끝이 HRDLecture인지 확인한 다음 실행한다. 00 준비에서 Codex 로그인까지 완료한 상태를 전제로 한다. Codex 입력창이 나타나면 다음 행동의 요청문을 그 대화 입력창에 붙여넣는다. 저장소 루트가 아니면 Codex를 시작하지 않는다.
+아래 한 줄을 붙여넣고 Enter를 누르세요. 출력이 끝나 PS 입력줄이 다시 나타날 때까지 기다립니다.
 
-**VS Code 터미널 · PowerShell · 저장소 루트**
+**이 행동의 의미:** 긴 집계 코드를 작성하는 대신, 허용된 원본을 실제로 읽고 해석할 근거를 확인합니다.
+
+**명령 실행 터미널 · PowerShell**
 
 ```powershell
-& {
-    $ErrorActionPreference = 'Stop'
-    if (-not (Test-Path -LiteralPath '00_시작하기.md' -PathType Leaf) -or -not (Test-Path -LiteralPath '.git')) {
-        throw 'STOP: Open the cloned HRDLecture repository root before continuing.'
-    }
-    function Assert-HrdFile([string]$hrdPathToCheck) {
-        if (-not (Test-Path -LiteralPath $hrdPathToCheck -PathType Leaf)) {
-            throw "STOP: Required file is missing: $hrdPathToCheck"
-        }
-        $hrdCheckedText = Get-Content -LiteralPath $hrdPathToCheck -Raw -Encoding UTF8 -ErrorAction Stop
-        if ([string]::IsNullOrWhiteSpace($hrdCheckedText)) {
-            throw "STOP: Required file is empty: $hrdPathToCheck"
-        }
-    }
-
-    Get-Location
-    codex.cmd --sandbox workspace-write --ask-for-approval on-request
-    if ($LASTEXITCODE -ne 0) { throw 'STOP: codex.cmd failed. Read the error before continuing.' }
-}
+py -3.11 "09_실습가이드/13_실습도우미.py" inspect finish
 ```
 
-**확인할 결과:** PowerShell의 PS ...> 대신 Codex 대화 입력창이 보인다. 로그인·설치 오류가 나면 00 준비의 실제 오류 해결 절차를 먼저 완료한다.
+**출력 예시 · 입력하거나 복사하지 마세요**
 
-### 3. 결과를 연결한 적용계획 초안을 저장한다
+> [읽기 확인 · 내용 검토 필요] 08_실습산출물/01_요구분석_내결과.md
+> (이 아래에 내 파일의 실제 본문이 표시됩니다.)
 
-작업 위치: Codex 대화 입력창. 아래 요청을 붙여넣는다. 앞의 5개 결과는 읽기만 하고 적용계획 파일 하나를 작성한다.
+**다음으로 가기 전에 확인:** 01부터 05까지 파일 이름과 실제 본문이 순서대로 나옵니다. 읽기 성공은 학습 완료 판정이 아니므로 내 판단과 미검증 기록을 직접 읽습니다.
 
-**Codex 대화에 붙여넣기 · PowerShell 명령 아님**
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**[중단 · 확인 필요]가 나와요.**
+
+마지막 오류에 적힌 파일을 확인하세요. 앞 단계 개인 결과가 없거나 비어 있으면 해당 단계로 돌아가 먼저 저장합니다. 원본 수치를 예상값에 맞춰 고치지 않습니다.
+
+**파일을 찾지 못하거나 명령을 알아듣지 못해요.**
+
+VS Code에서 HRDLecture 폴더를 열었는지, 명령 실행 탭의 입력줄이 PS인지 확인하세요. Python 오류이면 00 준비의 Python 버전 확인으로 돌아갑니다.
+
+</details>
+
+### 2. 구현·예시검토·미검증 범위를 읽는다
+
+**묶음:** 전체 결과 점검
+
+**사용할 화면:** PowerShell 명령 · VS Code → 명령 실행 터미널
+
+**시작 화면:** 내 결과 다섯 파일의 본문을 확인한 상태입니다.
+
+03_기능수정_내기록.md와 04_운영일지_내결과.md의 실제 수행 범위를 읽으세요. 직접 구현, 예시검토, 자동 검사, 브라우저 관찰이 구분되어 있는지 확인합니다.
+
+**이 행동의 의미:** 파일이 존재하는 것과 모든 행동을 완료한 것을 구분합니다.
+
+**다음으로 가기 전에 확인:** 미완료 항목과 이어서 할 일을 말할 수 있습니다. 파일이 없으면 해당 단계로 돌아가 저장하고, 예시검토를 내 구현 완료로 바꾸지 않습니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**안내한 화면이나 결과가 보이지 않아요.**
+
+현재 단계와 파일 이름을 먼저 확인하세요. 오류 문구를 그대로 남기고 강사에게 보여 주세요. 확인하지 못한 항목은 미검증으로 둡니다.
+
+</details>
+
+### 3. 이번 단계의 새 AI 대화를 연다
+
+**묶음:** AI 초안
+
+**사용할 화면:** PowerShell 명령 · VS Code → AI 대화 터미널 → PowerShell
+
+**시작 화면:** AI 대화 탭을 선택한 상태입니다. 입력줄은 PS로 시작하고 현재 경로 끝은 HRDLecture입니다.
+
+아래 한 줄을 실행하세요. 앞 단계 대화를 이어 쓰지 않고 이번 단계의 새 Codex 대화를 시작합니다.
+
+**이 행동의 의미:** 단계별로 읽을 자료와 저장할 결과를 구분합니다.
+
+**AI 대화 터미널 · PowerShell**
+
+```powershell
+codex.cmd --sandbox workspace-write --ask-for-approval on-request
+```
+
+**다음으로 가기 전에 확인:** Codex의 요청 입력창이 나타납니다. 이후 요청문은 이 AI 대화 탭에 넣고, 일반 명령은 명령 실행 탭에 넣습니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**아직 앞 단계의 Codex 대화가 보여요.**
+
+진행 중인 저장이 끝난 뒤 이 AI 대화 입력창에서만 /exit를 입력하세요. PS가 다시 보이면 위 시작 명령을 실행합니다.
+
+**로그인 또는 권한 안내가 나와요.**
+
+00 준비에서 로그인 상태를 확인하세요. 표시되는 로그인·회사 SSO·권한 화면은 환경마다 다릅니다. 파일 수정 요청은 이번 개인 결과 경로에 해당하는지 읽고 판단합니다.
+
+</details>
+
+### 4. 다섯 결과를 연결해 적용계획 초안을 요청한다
+
+**묶음:** AI 초안
+
+**사용할 화면:** AI 대화 · Codex CLI · VS Code → AI 대화 터미널 → Codex 입력창
+
+**시작 화면:** 이번 단계의 새 Codex 대화 입력창이 열려 있습니다.
+
+아래 요청문을 AI 대화 입력창에 붙여넣어 보내세요. 응답의 “저장한 파일”과 검토할 쟁점을 읽습니다. 파일 수정 승인을 묻는 경우 요청문에 적힌 개인 파일인지 확인합니다.
+
+**이 행동의 의미:** AI에게 읽을 근거·판단 범위·저장 위치를 함께 줍니다. 대화에 글이 보이는 것만으로 파일 저장을 대신할 수 없습니다.
+
+**AI 대화 터미널 · Codex 요청 · PowerShell 명령 아님**
 
 ```text
 HRDLecture 저장소에서 내가 작성한 결과 5개를 순서대로 검토하라.
@@ -1511,13 +3313,61 @@ HRDLecture 저장소에서 내가 작성한 결과 5개를 순서대로 검토�
 Git 커밋·외부 전송·메시지 발송·자동 일정 예약은 수행하지 마라.
 ```
 
-**확인할 결과:** 08_실습산출물/06_적용계획_내결과.md에 단계 간 인계 관계, 미완료·예시검토·미검증 범위와 적용계획 초안이 저장된다.
+**다음으로 가기 전에 확인:** Codex가 허용된 입력을 읽고 08_실습산출물/06_적용계획_내결과.md에 초안을 저장했다고 보고합니다. 앞 단계 결과가 없으면 멈추어야 하며, 확인하지 못한 일은 미검증으로 남깁니다.
 
-### 4. 내가 실행할 업무 하나와 완료 기준을 정한다
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
 
-작업 위치: 같은 Codex 대화 입력창. 대괄호를 자신의 업무 유형과 판단으로 바꾸어 보낸다. 실제 이름·연락처·고객정보 대신 익명 자료의 종류와 점검할 역할을 쓴다. 미정 날짜는 확인 필요로 남긴다.
+**답변은 있지만 파일을 저장하지 않았어요.**
 
-**Codex 대화에 붙여넣기 · PowerShell 명령 아님**
+“요청문에 지정한 개인 결과 파일에 실제 저장하고 경로를 알려 주세요”라고 같은 대화에 요청하세요. 원본이나 앞 단계 결과를 덮어쓰는 제안은 채택하지 않습니다.
+
+**명령 오류처럼 빨간 글자가 나와요.**
+
+요청문을 명령 실행 탭에 넣었는지 확인하세요. 한국어 요청은 Codex 입력창에만 보냅니다.
+
+돌아갈 행동: 이 단계의 3. **이번 단계의 새 AI 대화를 연다**.
+
+</details>
+
+### 5. 업무 적용계획의 빈칸을 읽는다
+
+**묶음:** 사람의 검토
+
+**사용할 화면:** VS Code 화면 · VS Code → 파일 편집기
+
+**시작 화면:** VS Code 편집기가 보입니다. AI가 개인 결과 파일을 저장한 뒤입니다.
+
+Ctrl+P를 누르고 08_실습산출물/06_적용계획_내결과.md를 입력한 다음 Enter로 여세요. 업무·입력 사용 범위·AI에 맡길 일·사람의 판단·산출물·완료 기준·첫 실행일·점검 역할을 읽으세요. 내 업무로 정할 한 가지를 고릅니다.
+
+**이 행동의 의미:** AI가 실제로 저장한 문장을 사람이 읽고 다음 판단을 고릅니다.
+
+**다음으로 가기 전에 확인:** AI가 임의로 정하지 않은 날짜·담당은 확인 필요로 남아 있습니다. 이 계획을 실제 업무 완료로 기록하지 않습니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**파일이 없거나 비어 있어요.**
+
+AI 대화에서 지정한 개인 경로에 저장했는지 확인하세요. 초안 저장 행동으로 돌아가 실제 파일을 먼저 만듭니다.
+
+돌아갈 행동: 이 단계의 4. **다섯 결과를 연결해 적용계획 초안을 요청한다**.
+
+</details>
+
+### 6. 내 업무 하나와 완료 기준을 정해 보낸다
+
+**묶음:** 사람의 판단 반영
+
+**사용할 화면:** AI 대화 · Codex CLI · VS Code → AI 대화 터미널 → Codex 입력창
+
+**시작 화면:** 같은 AI 대화가 열려 있고, 방금 저장된 내 파일에서 검토할 부분을 읽었습니다.
+
+대괄호를 실제로 적용할 업무 한 가지와 내 판단으로 바꿔 AI 대화에 보내세요. 사람 이름이나 실제 개인정보 대신 자료 종류와 역할을 씁니다. 정하지 못한 날짜는 확인 필요로 남겨도 됩니다.
+
+**이 행동의 의미:** 초안 생성에서 끝내지 않고 사람이 채택할 기준과 수정 이유를 남깁니다.
+
+**AI 대화 터미널 · Codex 요청 · PowerShell 명령 아님**
 
 ```text
 적용할 업무: [내 업무 유형 한 가지]
@@ -1533,263 +3383,173 @@ Codex CLI에 맡길 일: [초안 작성·분류·기능 수정 등 한 가지]
 미완료 단계와 추가 확인할 조건을 그대로 남겨 주세요.
 ```
 
-**확인할 결과:** 선택 업무 1개에 입력·Codex 요청·사람 판단·산출물·완료 기준·첫 행동·점검 역할이 연결된다. 계획 작성과 실제 실행은 구분된다.
+**다음으로 가기 전에 확인:** 같은 개인 결과 파일에 수정 전·후 또는 유지한 이유가 기록됩니다. 저장했다는 답변을 확인한 뒤 실제 파일에서도 읽습니다.
 
-### 5. Codex를 종료하고 PowerShell로 돌아온다
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
 
-작업 위치: 현재 실행 중인 Codex 대화 입력창. 요청한 저장이 끝난 것을 확인하고 아래 명령을 입력한다. 명령 실행 중이면 완료를 기다린다.
+**수정할 문제 문장이 없어요.**
 
-**Codex 대화의 종료 명령**
+확인한 문장과 유지 이유를 기록하게 하세요. 일부러 오류를 만들어 수정했다고 쓰지 않습니다.
+
+**AI가 앞 단계 파일이나 원본까지 바꾸려고 해요.**
+
+이번 개인 결과 파일의 허용 범위를 다시 알려 주세요. 다른 파일의 수정안을 적용하지 않고 원래 판단과 근거를 보존합니다.
+
+</details>
+
+### 7. 이번 AI 대화를 닫는다
+
+**묶음:** 저장 확인
+
+**사용할 화면:** AI 대화 · Codex CLI · VS Code → AI 대화 터미널 → Codex 입력창
+
+**시작 화면:** AI 대화 탭에 저장 완료 응답이 보이고 실행 중인 명령이 없습니다.
+
+AI 대화 입력창에 /exit를 입력하세요. 명령 실행 탭에는 입력하지 않습니다.
+
+**이 행동의 의미:** 다음 단계는 새로운 입력 범위로 새 대화를 시작합니다.
+
+**AI 대화 터미널 · Codex 요청 · PowerShell 명령 아님**
 
 ```text
 /exit
 ```
 
-**확인할 결과:** VS Code 터미널에 PS ...\HRDLecture> 프롬프트가 다시 보인다. 그때부터 다음 PowerShell 명령을 실행한다.
+**다음으로 가기 전에 확인:** 같은 AI 대화 탭에 PS로 시작하는 PowerShell 입력줄이 다시 나타납니다.
 
-### 6. 저장한 파일을 열고 변경 범위를 확인한다
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
 
-작업 위치: Codex를 종료한 뒤 VS Code의 PowerShell 터미널, HRDLecture 저장소 루트. 결과 파일의 존재·비어 있지 않음·실제 읽기를 검사한 뒤 편집기를 연다. 없거나 비어 있거나 DRM 때문에 읽을 수 없으면 블록이 멈추므로 저장·권한 문제를 해결한다. 읽힌 본문에서 이 단계의 실제 판단과 미검증 범위를 확인하고, 수정한 내용은 Ctrl+S로 저장한다. 새 파일은 Git 추적 전이라 diff가 비어도 정상이다. status의 ??와 실제 본문을 함께 확인한다.
+**저장 작업이 진행 중이에요.**
 
-**VS Code 터미널 · PowerShell · 저장소 루트**
+작업이 끝나고 저장 경로가 표시될 때까지 기다리세요. 처리 중인 작업을 임의로 종료하지 않습니다.
+
+**/exit가 명령으로 인식되지 않아요.**
+
+이미 PS 입력줄이라면 종료가 끝난 상태입니다. 다시 실행할 필요 없이 다음 행동으로 이동합니다.
+
+</details>
+
+### 8. 저장된 결과의 실제 본문을 읽는다
+
+**묶음:** 저장 확인
+
+**사용할 화면:** PowerShell 명령 · VS Code → 명령 실행 터미널
+
+**시작 화면:** 명령 실행 탭의 PS 입력줄이 보입니다. Codex 입력창이 아닙니다.
+
+아래 한 줄을 실행하고 파일 이름 아래의 실제 본문을 읽으세요. 나의 판단과 이유, 수행한 범위, 미검증 항목이 저장되어 있는지 확인합니다.
+
+**이 행동의 의미:** 파일 존재와 내용 읽기를 함께 확인합니다. 자동으로 학습 완료를 판정하는 명령은 아닙니다.
+
+**명령 실행 터미널 · PowerShell**
 
 ```powershell
-& {
-    $ErrorActionPreference = 'Stop'
-    if (-not (Test-Path -LiteralPath '00_시작하기.md' -PathType Leaf) -or -not (Test-Path -LiteralPath '.git')) {
-        throw 'STOP: Open the cloned HRDLecture repository root before continuing.'
-    }
-    function Assert-HrdFile([string]$hrdPathToCheck) {
-        if (-not (Test-Path -LiteralPath $hrdPathToCheck -PathType Leaf)) {
-            throw "STOP: Required file is missing: $hrdPathToCheck"
-        }
-        $hrdCheckedText = Get-Content -LiteralPath $hrdPathToCheck -Raw -Encoding UTF8 -ErrorAction Stop
-        if ([string]::IsNullOrWhiteSpace($hrdCheckedText)) {
-            throw "STOP: Required file is empty: $hrdPathToCheck"
-        }
-    }
-    Assert-HrdFile '08_실습산출물/06_적용계획_내결과.md'
-
-    Test-Path -LiteralPath "08_실습산출물/06_적용계획_내결과.md"
-    Get-Content -LiteralPath "08_실습산출물/06_적용계획_내결과.md" -Encoding UTF8 -ErrorAction Stop
-    code.cmd --reuse-window "08_실습산출물/06_적용계획_내결과.md"
-    if ($LASTEXITCODE -ne 0) { throw 'STOP: code.cmd failed. Read the error before continuing.' }
-    git status --short --untracked-files=all
-    if ($LASTEXITCODE -ne 0) { throw 'STOP: git failed. Read the error before continuing.' }
-    git diff -- "08_실습산출물/06_적용계획_내결과.md"
-    if ($LASTEXITCODE -ne 0) { throw 'STOP: git failed. Read the error before continuing.' }
-    git diff --cached -- "08_실습산출물/06_적용계획_내결과.md"
-    if ($LASTEXITCODE -ne 0) { throw 'STOP: git failed. Read the error before continuing.' }
-    Get-ChildItem -LiteralPath "08_실습산출물" -File | Select-Object Name,Length,LastWriteTime
-    if (Test-Path -LiteralPath '03_개발/02_기본화면_내수정.html' -PathType Leaf) {
-        Assert-HrdFile '03_개발/02_기본화면_내수정.html'
-        Write-Output 'CANDIDATE_PRESENT: Check whether the record says implemented or example-only.'
-    } elseif (Test-Path -LiteralPath '08_실습산출물/03_기능수정_내기록.md' -PathType Leaf) {
-        Assert-HrdFile '08_실습산출물/03_기능수정_내기록.md'
-        Write-Output 'NO_CANDIDATE: Confirm explicit example-only / not-implemented status in the development record.'
-        Get-Content -LiteralPath '08_실습산출물/03_기능수정_내기록.md' -Encoding UTF8 -ErrorAction Stop
-    } else {
-        Write-Output 'INCOMPLETE_DEVELOPMENT: Neither candidate nor development record exists. Keep this stage incomplete in the plan.'
-    }
-}
+py -3.11 "09_실습가이드/13_실습도우미.py" result finish
 ```
 
-**확인할 결과:** 필수 결과 파일의 읽기 검사를 통과한 뒤 실제 본문이 보인다. 본문에 판단과 미검증 범위가 기록되어야 하며 파일이 있다는 사실만으로 완료 처리하지 않는다. 원본 변경이나 명령 오류가 발견되면 해결 전에는 다음 단계의 완료로 넘기지 않는다.
+**출력 예시 · 입력하거나 복사하지 마세요**
 
-### 단계 완료 기준
+> [읽기 확인 · 내용 검토 필요] 08_실습산출물/06_적용계획_내결과.md
+> (다음 줄부터 내 파일의 실제 본문)
 
-- 다섯 결과의 인계 관계와 미완료·예시검토 범위를 확인했다.
-- 업무1개의 입력·AI 요청·사람 판단·산출물·완료기준·첫 행동을 적었다.
-- 작성한 결과의 본문과 구현 사본 또는 예시검토·미구현 기록을 확인하고 적용계획을 파일로 저장했다.
-- 본인 체크·코드 검사·브라우저 관찰·미검증을 분리해 남겼다.
+**다음으로 가기 전에 확인:** [읽기 확인 · 내용 검토 필요] 뒤에 08_실습산출물/06_적용계획_내결과.md와 본문이 나옵니다. 오류 또는 비어 있는 본문이면 완료 체크를 하지 않습니다.
 
-최종 확인은 작성한 결과의 실제 본문과 수행 경로를 기준으로 한다. 구현한 경우 내수정 HTML을 확인하고, 완성 화면만 본 경우 예시검토·내수정 미구현을 기록한다. 파일이 없는 단계는 미완료로 남기며 빈 파일을 만들어 맞추지 않는다.
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
 
-가이드의 완료 체크는 학습자의 진행 기록이다. 자동 채점·파일 제출·외부 게시가 이루어진 것으로 해석하지 않는다.
+**[중단 · 확인 필요] 또는 파일 읽기 오류가 나와요.**
 
-재개할 때는 같은 HRDLecture 폴더를 VS Code로 열고 08 결과의 마지막 작성 내용을 먼저 읽는다. 개인 결과의 로컬 Git 커밋은 문서의 선택 절차다.
+오류가 가리킨 파일을 편집기에서 확인하세요. 저장 누락이면 AI 초안 단계로 돌아가 같은 개인 파일에 저장합니다. DRM·권한 문제면 강사에게 실제 오류를 보여 주세요.
+
+돌아갈 행동: 이 단계의 4. **다섯 결과를 연결해 적용계획 초안을 요청한다**.
+
+</details>
+
+### 9. 이번 작업에서 바뀐 파일 이름을 확인한다
+
+**묶음:** 저장 확인
+
+**사용할 화면:** PowerShell 명령 · VS Code → 명령 실행 터미널
+
+**시작 화면:** 명령 실행 탭의 PS 입력줄이 보이고, 개인 결과의 본문을 읽었습니다.
+
+아래 한 줄을 실행하세요. 이번 개인 결과·개인 HTML 외에 원본 CSV나 예시답안이 바뀌었는지 파일 이름을 읽습니다.
+
+**이 행동의 의미:** 기존 작업을 보존하면서 의도한 파일에만 내 결과가 남았는지 점검합니다.
+
+**명령 실행 터미널 · PowerShell**
+
+```powershell
+git status --short --untracked-files=all
+```
+
+**다음으로 가기 전에 확인:** 새 개인 파일 앞의 ??는 아직 Git이 추적하지 않는 파일이라는 뜻입니다. 새 파일은 git diff에 나오지 않아도 정상입니다. 기존 변경이 있다면 이번 작업과 구분하고 임의로 되돌리지 않습니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**원본 파일에도 M이 표시돼요.**
+
+새로 만든 개인 결과와 원래 있던 변경을 구분하세요. 원본을 고쳤다면 현재 내용을 보존하고 강사와 확인합니다. reset·clean 같은 일괄 복구 명령은 실행하지 않습니다.
+
+**한국어 파일 이름이 숫자와 역슬래시로 보여요.**
+
+Git의 경로 표시 방식일 수 있습니다. VS Code 왼쪽 소스 제어 화면에서 같은 파일 이름을 확인하세요.
+
+</details>
+
+### 10. 첫 행동과 미완료 항목을 최종 확인한다
+
+**묶음:** 마무리
+
+**사용할 화면:** VS Code 화면 · VS Code → 파일 편집기
+
+**시작 화면:** 08_실습산출물/06_적용계획_내결과.md가 저장된 상태로 열려 있습니다.
+
+내가 다음에 할 첫 행동과 그 행동을 마쳤다고 판단할 기준을 읽으세요. 빠진 내용만 보완하고 Ctrl+S로 저장합니다.
+
+**이 행동의 의미:** 튜토리얼을 마친 뒤에도 실제 업무로 옮길 실행 단위를 남깁니다.
+
+**다음으로 가기 전에 확인:** 개인 결과 여섯 파일과 개발 구현 또는 예시검토·미구현 기록이 구분됩니다. 화면 체크는 본인의 확인이며 자동 검사·다운로드·업무 실행을 대신 증명하지 않습니다.
+
+<details>
+<summary>막혔을 때 · 화면이 다르거나 이미 완료한 경우</summary>
+
+**안내한 화면이나 결과가 보이지 않아요.**
+
+현재 단계와 파일 이름을 먼저 확인하세요. 오류 문구를 그대로 남기고 강사에게 보여 주세요. 확인하지 못한 항목은 미검증으로 둡니다.
+
+</details>
+
+### 이 단계에서 사용하는 자료
+
+- [참고: 요구분석 예시](../01_요구분석/06_요구분석_예시답안.md) — 근거·가정·추가 질문을 다시 확인할 때만 사용.
+- [참고: 기획안 예시](../02_설계/07_한장기획안_예시답안.md) — 요구에서 목표·평가·개발로 연결되는지 확인.
+- [참고: 개발 점검 기준](../03_개발/05_기능확인_체크리스트.md) — 자동 코드 검사와 브라우저 관찰의 차이를 확인.
+- [참고: 운영 점검 기준](../04_운영/10_운영점검표.md) — 실제 수행·초안·미검증의 구분을 확인.
+- [참고: 결과보고 예시](../05_평가/06_분석결과/12_한장결과보고_예시답안.md) — 최종표본·수치·한계와 다음 조치의 연결을 확인.
+
+### 완료 전 자기점검
+
+실제로 수행한 항목만 직접 확인한다. 안내를 넘기거나 파일이 존재한다는 사실만으로 완료 처리하지 않는다.
+
+- [ ] 다섯 결과의 인계 관계와 미완료·예시검토 범위를 확인했다.
+- [ ] 업무1개의 입력·AI 요청·사람 판단·산출물·완료기준·첫 행동을 적었다.
+- [ ] 작성한 결과의 본문과 구현 사본 또는 예시검토·미구현 기록을 확인하고 적용계획을 파일로 저장했다.
+- [ ] 본인 체크·코드 검사·브라우저 관찰·미검증을 분리해 남겼다.
+
+### 기억할 점
+
+- 최종 확인은 작성한 결과의 실제 본문과 수행 경로를 기준으로 한다. 구현한 경우 내수정 HTML을 확인하고, 완성 화면만 본 경우 예시검토·내수정 미구현을 기록한다. 파일이 없는 단계는 미완료로 남기며 빈 파일을 만들어 맞추지 않는다.
+- 가이드의 완료 체크는 학습자의 진행 기록이다. 자동 채점·파일 제출·외부 게시가 이루어진 것으로 해석하지 않는다.
+- 재개할 때는 같은 HRDLecture 폴더를 VS Code로 열고 08 결과의 마지막 작성 내용을 먼저 읽는다. 개인 결과의 로컬 Git 커밋은 문서의 선택 절차다.
 
 ## 중단했다가 이어가기
 
-**작업 위치:** VS Code에서 같은 `HRDLecture` 폴더를 열고 PowerShell 터미널을 연다. 브라우저 체크보다 실제 결과 파일을 먼저 확인한다.
+VS Code에서 같은 HRDLecture 폴더를 열고 마지막으로 작업하던 단계로 이동한다. 그 단계의 실제 결과 파일을 열어 본문을 확인한다. 결과가 없거나 빈 파일이면 저장 행동으로 돌아간다.
 
-```powershell
-& {
-    $ErrorActionPreference = 'Stop'
-    if (-not (Test-Path -LiteralPath '00_시작하기.md' -PathType Leaf) -or -not (Test-Path -LiteralPath '.git')) {
-        throw 'STOP: Open the cloned HRDLecture repository root before continuing.'
-    }
-    function Assert-HrdFile([string]$hrdPathToCheck) {
-        if (-not (Test-Path -LiteralPath $hrdPathToCheck -PathType Leaf)) {
-            throw "STOP: Required file is missing: $hrdPathToCheck"
-        }
-        $hrdCheckedText = Get-Content -LiteralPath $hrdPathToCheck -Raw -Encoding UTF8 -ErrorAction Stop
-        if ([string]::IsNullOrWhiteSpace($hrdCheckedText)) {
-            throw "STOP: Required file is empty: $hrdPathToCheck"
-        }
-    }
-    Assert-HrdFile '09_실습가이드/01_실습페이지.html'
+브라우저를 바꾸거나 웹 주소와 로컬 파일 사이를 이동하면 진도·메모 저장공간이 달라진다. 계속 같은 가이드를 사용하거나 전체 기록을 내려받아 보관한다. 이전 버전의 같은 브라우저 기록은 메모·자기점검을 보존하면서 새 행동의 시작 위치로 연결한다.
 
-    Get-Location
-    git status --short --branch
-    if ($LASTEXITCODE -ne 0) { throw 'STOP: git failed. Read the error before continuing.' }
-    Get-ChildItem -LiteralPath "08_실습산출물" -File | Select-Object Name,Length,LastWriteTime
-    Start-Process (Resolve-Path -LiteralPath "09_실습가이드/01_실습페이지.html").Path
-}
-```
-
-**기대 결과:** 개인 브랜치와 결과 파일 목록이 보이고 가이드가 열린다. 마지막 결과의 본문을 읽고 그다음 단계부터 계속한다. 결과가 존재해도 내용이 비어 있거나 확인되지 않은 상태라면 그 단계에서 이어간다.
-
-| 마지막으로 확인한 상태 | 이어갈 작업 |
-|---|---|
-| 환경·Clone·Codex 로그인 완료 | 01 요구분석 |
-| 요구분석 파일 본문 저장 | 02 설계에서 그 파일 읽기 |
-| 기획안 저장 | 03 개발 사본 만들기 |
-| 기능 추가가 미완성 | 03에서 수정 계속 또는 완성 예시 관찰 범위 기록 |
-| 기능 기록 완료 | 04에서 답변 초기화 후 새 운영 관찰 |
-| R이 설치되어 있지 않음 | 05의 준비된 결과표 읽기 그대로 진행 |
-| 01~05 결과 저장 | 06 적용계획 |
-
-가이드의 메모와 체크는 해당 브라우저의 기록이다. 주소·브라우저·기기가 달라지면 이어지지 않을 수 있다. Codex가 저장한 결과 파일을 실제 산출물로 확인한다. 브라우저 메모를 내려받아 사용할 때는 기존 결과를 덮어쓰기 전에 내용을 비교한다.
-
-## 선택: 개인 결과를 로컬 Git 커밋으로 남기기
-
-수업의 필수 완료 기준은 결과 파일과 실제 관찰 기록이다. Git 이력을 남기고 싶다면 **작성한 파일 하나**부터 검토한다. 아래 예시는 요구분석 결과다.
-
-**작업 위치:** Codex가 종료된 VS Code PowerShell, `HRDLecture` 저장소 루트.
-
-```powershell
-& {
-    $ErrorActionPreference = 'Stop'
-    if (-not (Test-Path -LiteralPath '00_시작하기.md' -PathType Leaf) -or -not (Test-Path -LiteralPath '.git')) {
-        throw 'STOP: Open the cloned HRDLecture repository root before continuing.'
-    }
-    function Assert-HrdFile([string]$hrdPathToCheck) {
-        if (-not (Test-Path -LiteralPath $hrdPathToCheck -PathType Leaf)) {
-            throw "STOP: Required file is missing: $hrdPathToCheck"
-        }
-        $hrdCheckedText = Get-Content -LiteralPath $hrdPathToCheck -Raw -Encoding UTF8 -ErrorAction Stop
-        if ([string]::IsNullOrWhiteSpace($hrdCheckedText)) {
-            throw "STOP: Required file is empty: $hrdPathToCheck"
-        }
-    }
-    Assert-HrdFile '08_실습산출물/01_요구분석_내결과.md'
-
-    Get-Content -LiteralPath "08_실습산출물/01_요구분석_내결과.md" -Encoding UTF8 -ErrorAction Stop
-    git status --short --untracked-files=all
-    if ($LASTEXITCODE -ne 0) { throw 'STOP: git failed. Read the error before continuing.' }
-    git add -- "08_실습산출물/01_요구분석_내결과.md"
-    if ($LASTEXITCODE -ne 0) { throw 'STOP: git failed. Read the error before continuing.' }
-    git diff --cached -- "08_실습산출물/01_요구분석_내결과.md"
-    if ($LASTEXITCODE -ne 0) { throw 'STOP: git failed. Read the error before continuing.' }
-}
-```
-
-**기대 결과:** 가상 사례와 내 판단을 쓴 해당 파일만 검토할 수 있다. 실제 이름·연락처·내부 자료를 추가하지 않았는지 본문을 확인한다. 검토한 뒤 아래 명령을 별도로 실행한다.
-
-```powershell
-& {
-    $ErrorActionPreference = 'Stop'
-    if (-not (Test-Path -LiteralPath '00_시작하기.md' -PathType Leaf) -or -not (Test-Path -LiteralPath '.git')) {
-        throw 'STOP: Open the cloned HRDLecture repository root before continuing.'
-    }
-    function Assert-HrdFile([string]$hrdPathToCheck) {
-        if (-not (Test-Path -LiteralPath $hrdPathToCheck -PathType Leaf)) {
-            throw "STOP: Required file is missing: $hrdPathToCheck"
-        }
-        $hrdCheckedText = Get-Content -LiteralPath $hrdPathToCheck -Raw -Encoding UTF8 -ErrorAction Stop
-        if ([string]::IsNullOrWhiteSpace($hrdCheckedText)) {
-            throw "STOP: Required file is empty: $hrdPathToCheck"
-        }
-    }
-    Assert-HrdFile '08_실습산출물/01_요구분석_내결과.md'
-
-    git commit -m "practice: 요구분석 결과 기록" -- "08_실습산출물/01_요구분석_내결과.md"
-    if ($LASTEXITCODE -ne 0) { throw 'STOP: git failed. Read the error before continuing.' }
-    git log -1 --oneline
-    if ($LASTEXITCODE -ne 0) { throw 'STOP: git failed. Read the error before continuing.' }
-}
-```
-
-**기대 결과:** 이 컴퓨터의 개인 브랜치에 해당 결과 파일의 커밋이 생성된다. 다른 결과는 실제 저장한 파일 경로와 커밋 설명을 바꾸어 같은 방식으로 기록한다. 커밋이 실패하면 블록이 멈추고 기존 로그를 성공 증거처럼 출력하지 않는다. 작성자 정보가 없다는 오류가 나오면 자신의 Git 작성자 설정을 확인한 뒤 진행한다.
-
-## 수업 밖 선택: 설치된 R로 별도 폴더에 재현하기
-
-**이 절차는 05 평가 45분에 포함되지 않는다.** 제공된 결과표를 읽어 보고서를 작성했다면 평가 실습을 완료할 수 있다. R이 이미 설치된 학습자가 별도로 재현을 원할 때만 실행한다. 기존 분석 코드는 base R로 실행하며 이 안내는 패키지를 자동 설치하지 않는다.
-
-### 1. 설치 여부만 확인
-
-**작업 위치:** VS Code PowerShell, `HRDLecture` 저장소 루트.
-
-```powershell
-& {
-    $ErrorActionPreference = 'Stop'
-    if (-not (Test-Path -LiteralPath '00_시작하기.md' -PathType Leaf) -or -not (Test-Path -LiteralPath '.git')) {
-        throw 'STOP: Open the cloned HRDLecture repository root before continuing.'
-    }
-    function Assert-HrdFile([string]$hrdPathToCheck) {
-        if (-not (Test-Path -LiteralPath $hrdPathToCheck -PathType Leaf)) {
-            throw "STOP: Required file is missing: $hrdPathToCheck"
-        }
-        $hrdCheckedText = Get-Content -LiteralPath $hrdPathToCheck -Raw -Encoding UTF8 -ErrorAction Stop
-        if ([string]::IsNullOrWhiteSpace($hrdCheckedText)) {
-            throw "STOP: Required file is empty: $hrdPathToCheck"
-        }
-    }
-
-    $hrdRscript = Get-Command Rscript.exe -ErrorAction SilentlyContinue | Select-Object -First 1
-    if ($null -eq $hrdRscript) {
-        Write-Output 'Rscript is not available. Continue with the provided evaluation tables.'
-        return
-    }
-    & $hrdRscript.Source --version
-    if ($LASTEXITCODE -ne 0) { throw 'STOP: Rscript version check failed. Continue with the provided evaluation tables.' }
-}
-```
-
-**기대 결과:** Rscript 버전 또는 미설치 안내가 표시된다. 미설치 상태는 기본 실습의 실패가 아니다. 설치되어 있어도 PATH에서 찾지 못한다면 설치 환경을 별도로 확인한 뒤 진행한다.
-
-### 2. 재현을 선택했을 때만 별도 결과 경로로 실행
-
-**작업 위치:** VS Code의 PowerShell, 저장소 루트. 아래 블록도 Rscript 위치를 새로 확인하므로 이전 블록의 변수에 의존하지 않는다. `08_실습산출물/07_선택_R재현`이 이미 있으면 아래 명령은 보존하고 재실행하지 않는다. 분석 모형·seed·caliper·원자료를 바꾸지 않는다.
-
-```powershell
-& {
-    $ErrorActionPreference = 'Stop'
-    if (-not (Test-Path -LiteralPath '00_시작하기.md' -PathType Leaf) -or -not (Test-Path -LiteralPath '.git')) {
-        throw 'STOP: Open the cloned HRDLecture repository root before continuing.'
-    }
-    function Assert-HrdFile([string]$hrdPathToCheck) {
-        if (-not (Test-Path -LiteralPath $hrdPathToCheck -PathType Leaf)) {
-            throw "STOP: Required file is missing: $hrdPathToCheck"
-        }
-        $hrdCheckedText = Get-Content -LiteralPath $hrdPathToCheck -Raw -Encoding UTF8 -ErrorAction Stop
-        if ([string]::IsNullOrWhiteSpace($hrdCheckedText)) {
-            throw "STOP: Required file is empty: $hrdPathToCheck"
-        }
-    }
-
-    $hrdRscript = Get-Command Rscript.exe -ErrorAction SilentlyContinue | Select-Object -First 1
-    if ($null -eq $hrdRscript) {
-        Write-Output 'SKIPPED: Rscript is unavailable; use the provided evaluation tables.'
-        return
-    }
-    $hrdROutput = '08_실습산출물/07_선택_R재현'
-    if (Test-Path -LiteralPath $hrdROutput) {
-        Write-Output 'SKIPPED: The existing optional R output folder is preserved. Inspect it before any rerun.'
-        return
-    }
-    Assert-HrdFile '05_평가/03_PSM_DID_분석.R'
-    Assert-HrdFile '04_운영/01_전체리더_참석현황.csv'
-    Assert-HrdFile '05_평가/05_원자료/02_리더시점_패널.csv'
-    & $hrdRscript.Source '05_평가/03_PSM_DID_분석.R' '.' $hrdROutput
-    if ($LASTEXITCODE -ne 0) { throw 'STOP: Optional R reproduction failed. Record the error; use the provided tables.' }
-    $hrdRResult = Join-Path $hrdROutput '05_DID결과.csv'
-    Assert-HrdFile $hrdRResult
-    $hrdRPrimary = @(Import-Csv -LiteralPath $hrdRResult -Encoding UTF8 -ErrorAction Stop | Where-Object comparison_id -eq 'primary_post2')
-    if ($hrdRPrimary.Count -ne 1) { throw 'STOP: The optional R output does not contain exactly one primary result.' }
-    $hrdRPrimary | Format-List
-}
-```
-
-**기대 결과:** 성공 시 별도 폴더에 분석 CSV가 생기고 고정 33쌍·완전 26쌍·19단위의 주 결과를 읽을 수 있다. 기본 실습의 `05_평가/06_분석결과`는 그대로 유지된다. 재현 실행과 결과표를 읽어 작성한 해석을 기록에서 구분한다.
+선택 Git 커밋·R 재현·IT 지원 절차는 [선택 설정·문제 해결·수업 밖 재현](08_선택설정과재현.md)을 참고한다. 기본 평가 실습은 제공된 결과표를 읽어 해석하는 과정이다.
