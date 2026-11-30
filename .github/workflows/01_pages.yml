@@ -21,7 +21,8 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # Python 3.11.9 has a published binary for Ubuntu 24.04.
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
       pages: read
@@ -72,7 +73,13 @@ jobs:
           package-manager-cache: false
       - name: Parse Windows PowerShell snippets and read synthetic CSV
         shell: powershell
-        run: '& "./09_실습가이드/09_Windows구문_검증.ps1"'
+        # The runner writes this temporary script without a UTF-8 BOM.
+        # Keep the invocation ASCII; the checked-in PowerShell script has a BOM.
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $hrdScripts = @(Get-ChildItem -Path './09_*/09_Windows*.ps1' -File)
+          if ($hrdScripts.Count -ne 1) { throw 'Expected one Windows validation script.' }
+          & $hrdScripts[0].FullName
 
   deploy:
     if: github.event_name == 'workflow_dispatch' && inputs.publish
