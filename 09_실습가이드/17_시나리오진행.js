@@ -9,7 +9,7 @@
   const key = 'hrd-enterprise-v1:' + data.courseId;
 
   function validPath(path) {
-    return typeof path === 'string' && /^(10_시나리오실습|08_실습산출물)\//.test(path) && !/[\\\x00\r\n?#:%]/.test(path) && path.split('/').every(part => part && part !== '..' && part !== '.' && !part.startsWith('.'));
+    return typeof path === 'string' && /^(10_시나리오실습|11_시연강의|08_실습산출물)\//.test(path) && !/[\\\x00\r\n?#:%]/.test(path) && path.split('/').every(part => part && part !== '..' && part !== '.' && !part.startsWith('.'));
   }
   function resourceHref(path, mode, read) {
     if (!validPath(path) || path.startsWith('08_실습산출물/')) return '';

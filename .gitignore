@@ -9,3 +9,6 @@ private/
 _site/
 _learner/
 *.pyc
+.text-venv/
+.model-cache/
+.r-library/

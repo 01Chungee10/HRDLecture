@@ -111,6 +111,10 @@ test('개인 파일 링크 금지·경로 이탈 차단·web/file 경로',()=>{
   const p=workflow.stages[1].provided[0],encoded=p.split('/').map(encodeURIComponent).join('/');
   assert.equal(U.resourceHref(p,'web',true),'reading/'+encoded+'.html');assert.equal(U.resourceHref(p,'web',false),'materials/'+encoded);assert.equal(U.resourceHref(p,'local',true),'../'+encoded);
   const csv=workflow.stages[0].provided[0],encodedCsv=csv.split('/').map(encodeURIComponent).join('/');assert.equal(U.resourceHref(csv,'web',true),'materials/'+encodedCsv);
+  const lecture='11_시연강의/01_발표/01_시연슬라이드.html';publicFile(lecture);
+  assert.equal(decodeURIComponent(U.resourceHref(lecture,'web',false)),'materials/'+lecture,'첫 화면의 새 강의 버튼은 빈 주소가 아니어야 함');
+  assert.equal(decodeURIComponent(U.resourceHref(lecture,'local',false)),'../'+lecture,'Clone한 안내에서도 같은 강의로 이동');
+  assert.equal(U.resourceHref('11_시연강의/../private/a','web',false),'');
   for(const mode of ['web','local'])for(const readMode of [true,false])assert.equal(U.resourceHref('08_실습산출물/01_Enterprise/01_요구분석_내결과.md',mode,readMode),'');
 });
 test('HTML로 표시할 때의 이스케이프와 원래 학습자 메모의 구분',()=>{
