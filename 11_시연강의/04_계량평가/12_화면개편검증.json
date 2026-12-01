@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "scope": "report copy and chart/theme rendering",
+  "quantitative": {
+    "started_utc": "2026-12-01T14:28:29.688436+00:00",
+    "elapsed_seconds": 35.331525542307645,
+    "exit_code": 0,
+    "numeric_comparisons": 298,
+    "maximum_numeric_difference": 3.7192471324942744e-14,
+    "calculation_functions_ast_unchanged": [
+      "linear_fit",
+      "cluster_average",
+      "rd_fit"
+    ],
+    "script_sha256": "2b35bf373b66c7b674eb745eec71a4e382281a0f4c0988f5f3a895841eb01caa"
+  },
+  "text_view": {
+    "started_utc": "2026-12-01T14:30:09.147347+00:00",
+    "elapsed_seconds": 32.53587591694668,
+    "exit_code": 0,
+    "prior_attempt": {
+      "runtime_kind": "text model environment",
+      "exit_code": 1,
+      "reason": "matplotlib was not installed; no model was run"
+    },
+    "script_sha256": "133b7a050997282b705e67245332327e150bf1ffdcd4e028c8622074e2aa250c"
+  },
+  "runtime_versions": {
+    "python": "3.12.13",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "matplotlib": "3.10.8",
+    "fontTools": "4.69.1"
+  },
+  "runtime_used_for_both": "existing project quant-runtime Python environment",
+  "protected_files_count": 117,
+  "protected_files_unchanged": true,
+  "text_model_refit_performed": false,
+  "font_source_sha256": "194018e6b2b293a7964f037b25c0249ce1418bc9ab3c971060a03aa57861e252",
+  "font_weights": [
+    400,
+    700
+  ],
+  "generated_files_sha256": {
+    "11_시연강의/04_계량평가/08_결과/10_반응분포.png": "98a6b9beddf89dd731f0f3e05e28737d2316f1168c41927d0673e27fc312e772",
+    "11_시연강의/04_계량평가/08_결과/14_RDD대역폭.png": "eeed9da0291ae56e235b58a29da08a032b2cd6e18bf6e16a30e5a847d3c8ddf1",
+    "11_시연강의/04_계량평가/08_결과/11_매칭균형.png": "a37d003cd3e24163b5123af28acb096b841751724e71ebe40c440642596726ee",
+    "11_시연강의/04_계량평가/08_결과/12_DID변화.png": "035fadd8c7fb6ddbbdc1df1810f48d2db3b1bae036b99cd5f47bf6dc1813b7c5",
+    "11_시연강의/04_계량평가/08_결과/13_RDD기준점.png": "48e1f474a8adc514dc4ddeef510f1c46d44157e7840cac8cb4c9e40ef6ca0b43",
+    "11_시연강의/04_계량평가/08_결과/10_반응분포.svg": "f8f900df0f5d3061482b96f8d8d7a35c8267c74bcedafd242712f458f9c6f3a7",
+    "11_시연강의/04_계량평가/08_결과/13_RDD기준점.svg": "3baa3744b6de7f5841504f8fbc8d15a9686985a8682ea5dafcc7659f3aef1d48",
+    "11_시연강의/04_계량평가/08_결과/12_DID변화.svg": "e757b9db2cb0b91af97b51c88fa2358c4d7171dd2772254df24a73cd43686752",
+    "11_시연강의/04_계량평가/08_결과/11_매칭균형.svg": "ed238a972825bcc5258bde349a4d3194a1e06bf5a26d87c98d532fd6b20c44ae",
+    "11_시연강의/04_계량평가/08_결과/14_RDD대역폭.svg": "22338e9f0cf44425dcf0bdd9e80c8aaa3292ee1619d8bdb1000d09b6ce76984c",
+    "11_시연강의/05_텍스트분석/07_실행결과/04_차트/02_STM_사전경험차이.png": "20478f7a047c5b71d97642b43eb64685aa6c71311db848a9b55de552936b6a07",
+    "11_시연강의/05_텍스트분석/07_실행결과/04_차트/01_KOTE_상위정서.png": "9a22bb4fbc3e118b87f24c340eff6445df4995ec157c088cff3379cd0b595707",
+    "11_시연강의/05_텍스트분석/07_실행결과/04_차트/02_STM_사전경험차이.svg": "06ee91f4126aa72d7cc8a2a4f71fea3adf9780363ee248c687630c7c1c6691ad",
+    "11_시연강의/05_텍스트분석/07_실행결과/04_차트/01_KOTE_상위정서.svg": "b3327d98bae16578a360cf867441dc7f1e42fd6d570eeafbe9cc5c3b441a33ab",
+    "11_시연강의/04_계량평가/08_결과/18_결과둘러보기.html": "28102bb8a916ce8668edfcc87b0336742234263544c00d4656f455db9b981901",
+    "11_시연강의/04_계량평가/08_결과/16_결과읽기.md": "a65868ca9d5b8fc81f2f3f9d4577282cfcf05ede6d4de78d3d0b640bee558c8b",
+    "11_시연강의/05_텍스트분석/10_텍스트결과보기.html": "84896f83583917f01f0139fa0120271f10574f49ce053ff9dd9d4d2685f2496e"
+  },
+  "artifacts_verification": {
+    "html": [
+      {
+        "html": "11_시연강의/04_계량평가/08_결과/18_결과둘러보기.html",
+        "ids": 6,
+        "duplicate_ids": 0,
+        "local_links_exist": true
+      },
+      {
+        "html": "11_시연강의/05_텍스트분석/10_텍스트결과보기.html",
+        "ids": 269,
+        "duplicate_ids": 0,
+        "local_links_exist": true
+      }
+    ],
+    "public_protected_files_unchanged": 53,
+    "source_syntax": "passed",
+    "javascript_syntax": "node --check passed",
+    "visual_review": "seven regenerated PNG charts inspected; Korean titles, axes, legends, and intervals visible without clipping",
+    "browser_interaction": "not part of this verification",
+    "quant_numeric_count_note": "298 numeric JSON entries including schema_version; 297 calculation/data entries"
+  }
+}

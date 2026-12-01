@@ -1,11 +1,11 @@
 {
   "01_시연슬라이드.html": {
-    "sha256": "c8c89dfa8b6d495977d97873dac529889ca13aec4c267565d5aeb423e079ddfb",
-    "bytes": 640847,
+    "sha256": "1f47f16fa894bf5083dfa5945ad8960419f6a4faa7eb9d7b57432dce46680fd8",
+    "bytes": 721110,
     "slides": 34,
     "prompt_buttons": 12,
     "embedded_prompts": 12,
-    "unique_ids": 829,
+    "unique_ids": 837,
     "duplicate_ids": {},
     "missing_local_files": [],
     "missing_fragments": [],
@@ -14,13 +14,17 @@
       {
         "exit_code": 0,
         "error": ""
+      },
+      {
+        "exit_code": 0,
+        "error": ""
       }
     ],
     "radio_questions": {}
   },
   "05_학습구간.html": {
-    "sha256": "64db50b383883cd81c7d9bb978fa5b7873f7e357e146407691b44dcc9e98ae9b",
-    "bytes": 22520,
+    "sha256": "967f01643b84af2b789f7b8c49af1178d60afd9ac8d7c2a6ee1c5319e5ee95bc",
+    "bytes": 21256,
     "slides": 0,
     "prompt_buttons": 0,
     "embedded_prompts": 0,
@@ -30,6 +34,10 @@
     "missing_fragments": [],
     "external_runtime_assets": 0,
     "javascript_syntax": [
+      {
+        "exit_code": 0,
+        "error": ""
+      },
       {
         "exit_code": 0,
         "error": ""
@@ -44,11 +52,10 @@
   },
   "verification_scope": {
     "kind": "static_only",
-    "checked_utc": "2026-12-01T12:29:07.525506+00:00",
+    "checked_utc": "2026-12-01T14:43:46.004093+00:00",
     "browser_observed": false,
     "actual_graph_source_hashes_match": true,
-    "notes": "브라우저 렌더링·키보드·대화상자·학습 피드백 동작 관찰은 별도 확인합니다.",
-    "wording_rechecked_utc": "2026-12-01T12:45:37.456451+00:00",
-    "browser_record": "../../07_제작관리/25_시연강의_검증기록.md"
+    "notes": "문구·브랜드·Astryx 개편 후 파일·ID·구문·요청문 연결 검증. 그래프 5개의 출처 경로·id_prefix 유지 및 현재 원본 해시 대조. 실제 수치 보존 검증은 04_계량평가/12_화면개편검증.json 참조. 브라우저 동작은 별도 기록.",
+    "browser_record": "../../07_제작관리/26_브랜드와공개스킬_검증기록.md"
   }
 }

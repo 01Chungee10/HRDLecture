@@ -1,0 +1,95 @@
+{
+  "verified_date": "2026-12-01",
+  "skill": {
+    "name": "literature-review",
+    "version": "1.11",
+    "upstream_commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+    "original_files_unchanged": true,
+    "original_files_including_license": 13
+  },
+  "codex": {
+    "started_utc": "2026-12-01T14:08:24.973882+00:00",
+    "seconds": 124.751,
+    "exit_code": 0,
+    "protected_count": 16,
+    "protected_unchanged": true,
+    "outputs": [
+      {
+        "path": "results/02_DOI검증.json",
+        "bytes": 1165,
+        "sha256": "5b3e7c0bee25b45baeebfd6d32e779640c2c8fb9e428bfb933debfcbac20517b"
+      },
+      {
+        "path": "results/01_근거검토.md",
+        "bytes": 8028,
+        "sha256": "56d48bcbef8206036137264c9d1e224724db9f9fab1be3af362d13e7274860b3"
+      }
+    ],
+    "version": "0.166.0"
+  },
+  "terminal_doi": {
+    "started_utc": "2026-12-01T14:13:06.300457+00:00",
+    "seconds": 3.674,
+    "exit_code": 0,
+    "total_dois": 2,
+    "registered": 2,
+    "inconclusive": 0,
+    "metadata_unavailable": 0,
+    "results": [
+      {
+        "doi": "10.54394/hetp0387",
+        "title": "Generative AI and jobs",
+        "metadata_status": "retrieved"
+      },
+      {
+        "doi": "10.1787/66d0702e-en",
+        "title": "Bridging the AI skills gap",
+        "metadata_status": "retrieved"
+      }
+    ]
+  },
+  "source_scope": "Two supplied licensed excerpts plus official ILO/OECD publication introductions/abstracts; no full systematic review",
+  "observed": {
+    "explicit_skill_mention": "$literature-review",
+    "project_skill_read": ".agents/skills/literature-review/SKILL.md",
+    "workflow_read": ".agents/skills/literature-review/references/core_workflow.md",
+    "official_pages_opened": 2,
+    "interactive_skills_selector_observed": false,
+    "herdr_session_control_observed": false
+  },
+  "codex_shell_doi": {
+    "exit_code": 1,
+    "inconclusive": 2,
+    "reason": "DNS resolution unavailable inside Codex workspace-write shell; no sandbox relaxation"
+  },
+  "installer_local_checks": {
+    "fresh_install": "PASS",
+    "repeat_verification": "PASS",
+    "modified_skill_preserved": "PASS"
+  },
+  "pinned_upstream_download": {
+    "exit_code": 0,
+    "seconds": 3.082,
+    "result": {
+      "status": "INSTALLED",
+      "skill": "literature-review",
+      "version": "1.11",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "verified_files": 13
+    }
+  },
+  "published_results": [
+    {
+      "path": "05_근거검토_실제결과.md",
+      "sha256": "56d48bcbef8206036137264c9d1e224724db9f9fab1be3af362d13e7274860b3"
+    },
+    {
+      "path": "09_DOI검증_실제결과.json",
+      "sha256": "50f63b974acc3b9bed0b6bedd53a0c70a83dd2945a5a2d37be6c8fd39f33c05b"
+    },
+    {
+      "path": "10_Codex셸_DOI점검.json",
+      "sha256": "5b3e7c0bee25b45baeebfd6d32e779640c2c8fb9e428bfb933debfcbac20517b"
+    }
+  ]
+}

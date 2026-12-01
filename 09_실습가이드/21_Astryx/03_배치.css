@@ -2,7 +2,7 @@
    Component colors, spacing, radii and elevation come from neutral theme tokens. */
 html { scroll-behavior: smooth; scroll-padding-top: 0; }
 body { margin: 0; }
-.course-page { min-height: 100vh; color: var(--color-text-primary); background: var(--color-background-surface); }
+.course-page { min-height: 100vh; color: var(--color-text-primary); background: #fff; }
 .site-header { padding: var(--spacing-5) var(--spacing-8); border-bottom: var(--border-width) solid var(--color-border); }
 .brand { text-decoration: none; color: inherit; font-size: var(--text-body-size); font-weight: var(--font-weight-semibold); letter-spacing: -.02em; }
 .brand span { color: var(--color-text-secondary); }
@@ -96,3 +96,31 @@ body { margin: 0; }
 }
 
 .prompt-source pre, .detail-action pre { white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; }
+
+/* Kyowon corporate-site reference. The shared font file is linked by the HTML. */
+html, body, .course-page { background: #fff; color: #333; }
+.course-page {
+  --font-family-body: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-family-heading: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --color-background-body: #fff;
+  --color-background-surface: #fff;
+  --color-background-muted: #f7f7f7;
+  --color-text-primary: #333;
+  --color-text-secondary: #666;
+  --color-text-accent: #9a4200;
+  --color-accent: #ff7200;
+  --color-accent-muted: #fff3e8;
+  --color-on-accent: #1a1818;
+  --color-border: #e5e5e5;
+  --color-border-emphasized: #bcbcbc;
+  font-family: var(--font-family-body);
+}
+.course-page .site-header { background: #fff; border-top: .25rem solid #ff7200; }
+.course-page .brand { color: #1a1818; }
+.course-page .brand span, .course-page .repo-link { color: #666; }
+.course-page .stage-number { color: #9a4200; }
+.course-page .stage-result { border-inline-start-color: #ff7200; background: #fff3e8; }
+.course-page .astryx-button[data-variant='primary'] { color: #1a1818; background-color: #ff7200; }
+.course-page .astryx-button[data-variant='secondary'] { color: #333; background-color: #fff; box-shadow: inset 0 0 0 1px #bcbcbc; }
+.course-page .astryx-outline-item[aria-current], .course-page .mobile-toc a[aria-current] { color: #333; background: #fff3e8; }
+.course-page :focus-visible { outline-color: #9a4200; }

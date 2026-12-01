@@ -12,3 +12,5 @@ _learner/
 .text-venv/
 .model-cache/
 .r-library/
+
+.research-venv/

@@ -112,7 +112,7 @@ function App() {
     try {
       if(!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
       await navigator.clipboard.writeText(text);
-      notify('복사했어요. 안내한 곳에 붙여넣어 주세요.');
+      notify('복사 완료. 지정된 입력창에 붙여넣기.');
     } catch (_) { setCopyValue(text); }
   },[notify]);
   useEffect(()=>{
@@ -126,23 +126,23 @@ function App() {
     const url=URL.createObjectURL(new Blob([U.exportNotes(state)],{type:'text/markdown;charset=utf-8'}));
     const link=document.createElement('a');link.href=url;link.download='HRD_내확인과메모.md';
     document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
-    notify('메모 파일의 다운로드를 요청했어요. 다운로드 폴더에서 확인해 주세요.');
+    notify('메모 다운로드 요청 완료. 다운로드 폴더에서 파일 확인.');
   };
   const count=Object.values(state.checks).filter(Boolean).length;
-  const startLabel=resumeStage.current==='setup'?'직접 따라 해보기':'마지막으로 본 단계';
+  const startLabel=resumeStage.current==='setup'?'사후 실습 시작':'최근 열람 단계';
   const lectureHref=U.resourceHref('11_시연강의/01_발표/01_시연슬라이드.html',window.HRD_SITE_CONFIG?.mode||'local',false);
 
   const records=<Collapsible trigger="내 기록" defaultIsOpen={false} className="records">
     <VStack gap={3}>
       <Text as="p">직접 확인한 항목 {count}개</Text>
-      <Text as="p" color="secondary">체크와 메모는 이 브라우저에 남아요. 결과 파일은 PC에 따로 저장해 주세요.</Text>
+      <Text as="p" color="secondary">체크·메모는 현재 브라우저에 저장. 결과 파일은 PC에 별도 보관.</Text>
       <Button label="메모 내려받기" variant="secondary" onClick={exportNotes}/>
       <Button ref={resetTrigger} label="기록 초기화" variant="ghost" onClick={()=>setShowReset(true)}/>
       {showReset&&<VStack gap={2} className="reset-confirm">
-        <Text as="p">이 안내에 남긴 체크와 메모를 모두 지울까요?</Text>
+        <Text as="p">현재 안내의 체크·메모를 모두 삭제하시겠습니까?</Text>
         <HStack gap={2} wrap="wrap">
           <Button label="돌아가기" onClick={()=>{setShowReset(false);resetTrigger.current?.focus();}}/>
-          <Button label="기록 지우기" variant="destructive" onClick={()=>{resumeStage.current='setup';setState(U.initialState());setShowReset(false);resetTrigger.current?.focus();notify('이 안내의 기록을 초기화했어요.');}}/>
+          <Button label="기록 지우기" variant="destructive" onClick={()=>{resumeStage.current='setup';setState(U.initialState());setShowReset(false);resetTrigger.current?.focus();notify('현재 안내의 기록 초기화 완료.');}}/>
         </HStack>
       </VStack>}
     </VStack>
@@ -174,30 +174,30 @@ function App() {
             <VStack as="header" gap={4} className="course-hero" id="top">
               <Text type="label" color="secondary">HRD 실무를 하나의 흐름으로</Text>
               <Heading level={1} type="display-1" textWrap="balance">자료에서<br/>결과보고서까지.</Heading>
-              <Text as="p" type="large" color="secondary">자료를 첨부하고, 내 결과를 다음 단계로 이어가요.</Text>
+              <Text as="p" type="large" color="secondary">자료 첨부·근거 검토·산출물 저장을 단계별로 연결</Text>
               <HStack gap={4} wrap="wrap" vAlign="center">
                 <Button href={lectureHref} label="150분 강의 화면 열기" variant="primary"/>
                 <Button href={'#'+resumeStage.current} label={startLabel} variant="secondary" onClick={e=>{e.preventDefault();navigate(resumeStage.current);}}/>
                 <Text color="secondary">자율 실습 · 약 180분</Text>
               </HStack>
             </VStack>
-            <Collapsible trigger="시작 전에, 이것만 알아두세요" defaultIsOpen={false} className="orientation">
+            <Collapsible trigger="실습 방식과 자료의 범위" defaultIsOpen={false} className="orientation">
               <VStack gap={4}>
-                <Text as="p">현장 강의는 150분 동안 시연을 함께 봅니다. 이 페이지는 강의 후 직접 따라 해보는 약 180분 분량의 실습 안내예요. 사례 속 리더 교육은 240명을 대상으로 한 가상 4차시·12시간 과정이에요.</Text>
-                <ol className="file-flow"><li>제공 자료를 첨부해요</li><li>요청문을 보내요</li><li>내 결과를 저장해요</li><li>다음 대화에 다시 첨부해요</li></ol>
-                <Text as="p">파일 이름만 붙여넣으면 내용이 전달되지 않아요. ChatGPT의 첨부 메뉴에서 실제 파일을 골라 주세요.</Text>
-                <Text as="p" color="secondary">외부 환경자료는 2026년 12월 1일까지 확인한 실제 자료예요. 2027년 니즈·운영·평가는 수업을 위해 만든 가상 기록이에요.</Text>
+                <Text as="p">현장 강의: 150분 시연. 이 페이지: 강의 후 재현하는 약 180분 실습. 사례의 교육과정: 가상 리더 240명 대상 4차시·12시간.</Text>
+                <ol className="file-flow"><li>제공 자료 첨부</li><li>요청문 입력</li><li>산출물 저장</li><li>다음 단계에 결과 첨부</li></ol>
+                <Text as="p">ChatGPT 첨부 메뉴에서 실제 파일 선택. 파일명 입력만으로는 본문이 전달되지 않음.</Text>
+                <Text as="p" color="secondary">외부 자료: 2026년 12월 1일까지 확인한 실제 자료. 2027년 니즈·운영·평가: 학습용 가상 기록.</Text>
                 <Text as="p"><a href="19_이전실습페이지.html#setup">Git·VS Code 설치 안내</a></Text>
                 <table className="schedule"><caption>직접 따라 할 때의 권장 시간</caption><tbody>{data.stages.map(s=><React.Fragment key={s.id}><tr><th scope="row">{s.label}</th><td>{s.minutes}분</td></tr>{s.breakAfterMinutes>0&&<tr><th scope="row">쉬는 시간</th><td>{s.breakAfterMinutes}분</td></tr>}</React.Fragment>)}</tbody></table>
               </VStack>
             </Collapsible>
-            {storageBlocked&&<Text as="p" role="status" className="storage-warning">이 브라우저에서는 기록을 저장하지 못했어요. 페이지를 닫기 전에 ‘메모 내려받기’를 눌러 주세요.</Text>}
+            {storageBlocked&&<Text as="p" role="status" className="storage-warning">브라우저 기록 저장 실패. 페이지 종료 전 ‘메모 내려받기’로 보관.</Text>}
             {data.stages.map(stage=><Stage key={stage.id} stage={stage} state={state} update={update} copy={copy}/>)}
             <VStack as="footer" gap={3} className="site-footer">
               {compact&&records}
-              <Text as="p" color="secondary">오늘 만든 파일을 한 폴더에 모아 두세요. 다음 업무에서도 이 흐름을 다시 꺼내 쓰실 수 있어요.</Text>
+              <Text as="p" color="secondary">단계별 산출물을 한 폴더에 보관. 후속 업무에서 입력 자료와 검토 기준 재사용.</Text>
               <HStack gap={4} wrap="wrap"><Button label="내 메모 내려받기" onClick={exportNotes}/><a href="#setup" onClick={e=>{e.preventDefault();navigate('setup');}}>처음으로 ↑</a></HStack>
-              <Text type="supporting" color="secondary">가상 자료로 연습해요. 체크는 내가 직접 남기는 확인 기록이에요.</Text>
+              <Text type="supporting" color="secondary">가상 자료 기반 실습. 체크 항목은 학습자가 직접 확인한 기록.</Text>
               <a className="license-link" href="24_오픈소스_고지.txt">오픈소스 안내</a>
             </VStack>
           </VStack>
@@ -205,8 +205,8 @@ function App() {
       <Text as="p" className="toast" role="status" aria-live="polite" hidden={!toast}>{toast}</Text>
       <dialog ref={copyDialog} className="copy-dialog" aria-labelledby="copy-title" onClose={()=>setCopyValue('')}>
         <VStack gap={4}>
-          <Heading level={2} id="copy-title">여기에서 복사해 주세요</Heading>
-          <Text as="p">전체 선택 후 Ctrl+C 또는 ⌘C를 눌러 주세요.</Text>
+          <Heading level={2} id="copy-title">요청문 수동 복사</Heading>
+          <Text as="p">전체 선택 후 Ctrl+C 또는 ⌘C로 복사.</Text>
           <label htmlFor="copy-text">복사할 내용</label>
           <textarea id="copy-text" ref={copyField} value={copyValue} readOnly rows={12}/>
           <HStack gap={2} wrap="wrap"><Button label="전체 선택" onClick={()=>{copyField.current?.focus();copyField.current?.select();}}/><Button label="닫기" variant="primary" onClick={()=>copyDialog.current?.close()}/></HStack>

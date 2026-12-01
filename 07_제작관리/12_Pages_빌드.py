@@ -35,7 +35,7 @@ PUBLIC_SUPPORT = {
     "00_강의안내/09_이전Codex_작업지침.md", "00_강의안내/10_Enterprise_강의운영.md",
 }
 SOURCE_SUFFIXES = {".py", ".ps1", ".js", ".mjs", ".r", ".json", ".html", ".txt", ".sql", ".css"}
-KINDS = {"markdown", "csv", "html", "javascript", "code", "json", "text", "pdf", "image"}
+KINDS = {"markdown", "csv", "html", "javascript", "code", "json", "text", "pdf", "image", "font"}
 ASSETS = {
     "index.html": f"{GUIDE}/01_실습페이지.html",
     "16_시나리오콘텐츠.js": f"{GUIDE}/16_시나리오콘텐츠.js",
@@ -128,7 +128,7 @@ def public_text(text, origin, allowed):
                 r"(?<!\d)\d{2,3}[가-힣]\d{4}(?!\d)")
     if any(re.search(pattern, text) for pattern in patterns):
         raise ValueError(f"공개 문서에서 연락처·차량번호 형식을 발견했습니다: {origin}")
-    notice = "> 실제 외부 자료의 출처·제공 범위 안내입니다. 가상 니즈·운영·평가와 구분해 읽어 주세요.\n\n" if origin.startswith("10_시나리오실습/01_외부환경/") else NOTICE
+    notice = "> 실제 외부 자료의 출처·제공 범위 안내입니다. 가상 니즈·운영·평가와 구분.\n\n" if origin.startswith("10_시나리오실습/01_외부환경/") else NOTICE
     return notice + text
 
 
@@ -305,7 +305,7 @@ def render_markdown(text, origin, allowed):
 def render_source(text, origin):
     suffix = Path(origin).suffix.lower()
     language = {".py": "python", ".ps1": "powershell", ".js": "javascript", ".mjs": "javascript", ".r": "r"}.get(suffix, suffix.lstrip("."))
-    body = '<h1>' + html.escape(Path(origin).name) + '</h1><p>파일 전체를 복사할 수 있습니다. 저장 위치와 수정 범위는 해당 실습 단계에서 확인하세요.</p>'
+    body = '<h1>' + html.escape(Path(origin).name) + '</h1><p>파일 전체 복사 지원. 저장 위치와 수정 범위는 해당 실습 단계에서 확인.</p>'
     body += code_block(text, language, 1)
     return render_document(Path(origin).name, body, origin, "원본 파일 내려받기")
 
@@ -315,16 +315,17 @@ def render_document(title, body, origin, download_label):
     back = url_path(posixpath.relpath("index.html", posixpath.dirname(destination)))
     raw = url_path(posixpath.relpath("materials/" + origin, posixpath.dirname(destination)))
     copy_script = url_path(posixpath.relpath("10_문서복사.js", posixpath.dirname(destination)))
-    footer = "실제 외부 자료입니다. 출처·발표일·라이선스·제공 범위를 확인해 주세요." if origin.startswith("10_시나리오실습/01_외부환경/") else "가상 사례의 학습용 자료입니다. 결과를 실제 조직의 교육효과로 해석하지 않습니다."
+    brand_css = url_path(posixpath.relpath("materials/11_시연강의/08_디자인/01_교원테마.css", posixpath.dirname(destination)))
+    footer = "실제 외부 자료. 출처·발표일·라이선스·제공 범위 확인." if origin.startswith("10_시나리오실습/01_외부환경/") else "가상 사례의 학습용 자료. 실제 조직의 교육 효과와 구분."
     return f'''<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)} · HRD AI 실습실</title>
 <style>
-:root{{color-scheme:light;font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#163246;background:#f5f8fa}}body{{margin:0;font-size:17px;line-height:1.8}}main{{max-width:900px;margin:32px auto;padding:30px 36px;background:white;border:1px solid #d9e4e8;border-radius:12px}}nav{{display:flex;flex-wrap:wrap;gap:18px;padding-bottom:20px;border-bottom:1px solid #d9e4e8;font-size:15px}}a{{color:#076b70;text-underline-offset:4px}}h1{{font-size:30px;line-height:1.4}}h2{{font-size:24px;margin-top:42px}}h3{{font-size:20px;margin-top:30px}}code{{font-size:.88em;background:#eef3f5;border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}}pre{{background:#102a3b;color:#edf7f8;padding:18px;overflow:auto;border-radius:8px;line-height:1.6}}pre code{{background:none;padding:0;color:inherit;white-space:pre;overflow-wrap:normal}}blockquote{{margin:20px 0;padding:4px 18px;border-left:3px solid #198183;background:#eef8f7;font-size:15px}}.table-wrap{{overflow:auto;margin:20px 0}}table{{border-collapse:collapse;width:100%;font-size:15px}}th,td{{border:1px solid #d9e4e8;padding:10px 12px;text-align:left;vertical-align:top}}th{{background:#eef5f6}}li{{margin:7px 0}}footer{{margin-top:40px;padding-top:20px;border-top:1px solid #d9e4e8;font-size:14px}}@media(max-width:650px){{main{{margin:0;padding:22px 18px;border:0;border-radius:0}}h1{{font-size:26px}}}}
-.code-snippet{{margin:20px 0;border:1px solid #c8dadd;border-radius:9px;overflow:hidden}}.code-header{{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 14px;background:#eaf2f4;font-size:14px;font-weight:600}}.code-snippet pre{{margin:0;border-radius:0;max-height:70vh}}button{{font:inherit;color:#fff;background:#076b70;border:1px solid #076b70;border-radius:5px;padding:7px 12px;cursor:pointer}}button:focus-visible,a:focus-visible{{outline:3px solid #cb580b;outline-offset:3px}}.copy-status{{min-height:1.8em;font-size:14px;color:#07575b}}pre:focus-visible{{outline:3px solid #cb580b}}
-.document-image{{display:block;max-width:100%;height:auto;border:1px solid #d9e4e8;border-radius:8px}}
-</style></head><body><main><nav aria-label="자료 이동"><a href="{back}">실습 안내로 돌아가기</a><a href="{raw}" download>{html.escape(download_label)}</a></nav>
-<p class="copy-status" id="copy-status" role="status" aria-live="polite">코드 블록 오른쪽의 복사 버튼을 사용하세요.</p>
+:root{{color-scheme:light;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#333333;background:#ffffff}}body{{margin:0;font-size:17px;line-height:1.8}}main{{max-width:900px;margin:32px auto;padding:30px 36px;background:white;border:1px solid #e5e5e5;border-radius:12px}}nav{{display:flex;flex-wrap:wrap;gap:18px;padding-bottom:20px;border-bottom:1px solid #e5e5e5;font-size:15px}}a{{color:#a43f00;text-underline-offset:4px}}h1{{font-size:30px;line-height:1.4}}h2{{font-size:24px;margin-top:42px}}h3{{font-size:20px;margin-top:30px}}code{{font-size:.88em;background:#f7f7f7;border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}}pre{{background:#f7f7f7;color:#333333;padding:18px;overflow:auto;border-radius:8px;line-height:1.6}}pre code{{background:none;padding:0;color:inherit;white-space:pre;overflow-wrap:normal}}blockquote{{margin:20px 0;padding:4px 18px;border-left:3px solid #ff7200;background:#fafafa;font-size:15px}}.table-wrap{{overflow:auto;margin:20px 0}}table{{border-collapse:collapse;width:100%;font-size:15px}}th,td{{border:1px solid #e5e5e5;padding:10px 12px;text-align:left;vertical-align:top}}th{{background:#f7f7f7}}li{{margin:7px 0}}footer{{margin-top:40px;padding-top:20px;border-top:1px solid #e5e5e5;font-size:14px}}@media(max-width:650px){{main{{margin:0;padding:22px 18px;border:0;border-radius:0}}h1{{font-size:26px}}}}
+.code-snippet{{margin:20px 0;border:1px solid #e5e5e5;border-radius:9px;overflow:hidden}}.code-header{{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 14px;background:#f7f7f7;font-size:14px;font-weight:600}}.code-snippet pre{{margin:0;border-radius:0;max-height:70vh}}button{{font:inherit;color:#fff;background:#a43f00;border:1px solid #a43f00;border-radius:5px;padding:7px 12px;cursor:pointer}}button:focus-visible,a:focus-visible{{outline:3px solid #cb580b;outline-offset:3px}}.copy-status{{min-height:1.8em;font-size:14px;color:#555555}}pre:focus-visible{{outline:3px solid #cb580b}}
+.document-image{{display:block;max-width:100%;height:auto;border:1px solid #e5e5e5;border-radius:8px}}
+</style><link rel="stylesheet" href="{brand_css}"></head><body><main><nav aria-label="자료 이동"><a href="{back}">실습 안내로 돌아가기</a><a href="{raw}" download>{html.escape(download_label)}</a></nav>
+<p class="copy-status" id="copy-status" role="status" aria-live="polite">코드 블록별 복사 버튼 제공.</p>
 {body}
 <footer>{html.escape(footer)}</footer></main><script src="{copy_script}"></script></body></html>'''
 
@@ -385,6 +386,9 @@ def build(output, source_revision):
                     raise ValueError("소스 HTML의 Pages 설정 marker는 정확히 하나여야 합니다.")
                 value = text.replace(MARKER, "<script>window.HRD_SITE_CONFIG=" + json.dumps(SITE_CONFIG, ensure_ascii=False, separators=(",", ":")) + ";</script>")
                 transforms = ["site_config"]
+                if destination == "index.html":
+                    value = value.replace('href="../11_시연강의/08_디자인/01_교원테마.css"', 'href="materials/11_시연강의/08_디자인/01_교원테마.css"')
+                    transforms.append("brand_navigation")
                 if destination == "19_이전실습페이지.html":
                     value = value.replace('href="01_실습페이지.html"', 'href="index.html"')
                     transforms.append("legacy_navigation")

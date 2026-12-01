@@ -35,15 +35,15 @@ function showPrompt(id,trigger){const p=prompts[id];if(!p)return;$('prompt-title
  const box=$('prompt-inputs');box.replaceChildren();
  (p.groups||[]).forEach(group=>{const section=document.createElement('section');section.className='input-group';const title=document.createElement('h3');title.textContent=group.label;const list=document.createElement('ul');group.items.forEach(item=>{const li=document.createElement('li');if(item.href){const a=document.createElement('a');a.href=item.href;a.target='_blank';a.rel='noopener';a.textContent=item.name;li.append(a);}else{li.textContent=item.name;li.className='my-result';}list.append(li);});section.append(title,list);box.append(section);});
  $('prompt-handoff').textContent=p.handoff||'';$('prompt-handoff').hidden=!p.handoff;
- $('prompt-status').textContent='파일을 먼저 첨부한 뒤, 아래 요청문을 복사해 넣어 주세요.';showDialog('prompt-dialog',trigger);}
+ $('prompt-status').textContent='입력 파일 첨부 후 아래 요청문 복사·입력.';showDialog('prompt-dialog',trigger);}
 document.querySelectorAll('[data-prompt]').forEach(b=>b.addEventListener('click',()=>showPrompt(b.dataset.prompt,b)));
-$('copy-prompt').addEventListener('click',async()=>{const text=$('prompt-text').value;try{if(!navigator.clipboard?.writeText)throw Error('clipboard unavailable');await navigator.clipboard.writeText(text);$('prompt-status').textContent='복사했어요. 준비한 파일과 함께 붙여 넣어 주세요.';toast('전체 요청문을 복사했어요.');}catch{$('prompt-text').focus();$('prompt-text').select();$('prompt-status').textContent='본문을 모두 선택했어요. Ctrl+C 또는 Command+C로 복사해 주세요.';}});
-$('select-prompt').addEventListener('click',()=>{$('prompt-text').focus();$('prompt-text').select();$('prompt-status').textContent='선택한 본문을 Ctrl+C 또는 Command+C로 복사해 주세요.';});
-$('prev-btn').onclick=()=>update(current-1,{scroll:true});$('next-btn').onclick=()=>update(current+1,{scroll:true});
-$('notes-btn').onclick=e=>showNotes(e.currentTarget);$('toc-btn').onclick=e=>showToc(e.currentTarget);
-$('reading-btn').onclick=()=>{userModeChosen=true;setReading(!reading);};
-async function fullscreen(){try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else throw Error('unsupported');}catch{toast('이 브라우저에서는 전체 화면 전환을 사용할 수 없어요.');}}
-$('fullscreen-btn').onclick=fullscreen;
+$('copy-prompt').addEventListener('click',async()=>{const text=$('prompt-text').value;try{if(!navigator.clipboard?.writeText)throw Error('clipboard unavailable');await navigator.clipboard.writeText(text);$('prompt-status').textContent='복사 완료. 준비한 파일과 함께 입력.';toast('전체 요청문 복사 완료.');}catch{$('prompt-text').focus();$('prompt-text').select();$('prompt-status').textContent='본문 전체 선택 완료. Ctrl+C 또는 Command+C로 복사.';}});
+$('select-prompt').addEventListener('click',()=>{$('prompt-text').focus();$('prompt-text').select();$('prompt-status').textContent='Ctrl+C 또는 Command+C로 선택한 본문 복사.';});
+$('prev-btn').addEventListener('click',()=>update(current-1,{scroll:true}));$('next-btn').addEventListener('click',()=>update(current+1,{scroll:true}));
+$('notes-btn').addEventListener('click',e=>showNotes(e.currentTarget));$('toc-btn').addEventListener('click',e=>showToc(e.currentTarget));
+$('reading-btn').addEventListener('click',()=>{userModeChosen=true;setReading(!reading);});
+async function fullscreen(){try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else throw Error('unsupported');}catch{toast('현재 브라우저에서 전체 화면 전환을 지원하지 않음.');}}
+$('fullscreen-btn').addEventListener('click',fullscreen);
 document.addEventListener('fullscreenchange',()=>{$('fullscreen-btn').textContent=document.fullscreenElement?'전체 화면 닫기':'전체 화면';});
 slides.forEach((s,i)=>{const b=document.createElement('button');b.type='button';const n=document.createElement('span');n.textContent=String(i+1).padStart(2,'0');b.append(n,document.createTextNode(s.dataset.title));b.onclick=()=>{returnFocus=null;$('toc-dialog').close();update(i,{scroll:true,focus:true});};$('toc-list').append(b);});
 document.addEventListener('keydown',e=>{

@@ -60,7 +60,7 @@ ASSETS = {
     "12_설명용이미지/04_VSCode_터미널목록.png": f"{GUIDE_DIR}/12_설명용이미지/04_VSCode_터미널목록.png",
     "15_화면출처.json": f"{GUIDE_DIR}/15_화면출처.json",
 }
-KINDS = {"markdown", "csv", "html", "javascript", "code", "json", "text", "pdf", "image"}
+KINDS = {"markdown", "csv", "html", "javascript", "code", "json", "text", "pdf", "image", "font"}
 STEP_ROUTES = {"setup", "analysis", "design", "development", "operations", "evaluation", "finish", "report"}
 SKIP_SOURCE_DIRS = {".git", ".dual-brain", "__pycache__", "node_modules", "_site", "_learner", "private"}
 
@@ -218,6 +218,9 @@ def verify_links(site, inventory):
                         f"없는 HTML 앵커: {relative}: {value}")
             links += 1
     for relative in inventory:
+        if relative.endswith(".woff2"):
+            font = (site / relative).read_bytes()
+            require(48 <= len(font) <= 6000000 and font[:4] == b"wOF2" and int.from_bytes(font[8:12], "big") == len(font), f"웹폰트 WOFF2 헤더 오류: {relative}")
         if not relative.endswith(".css"):
             continue
         text = (site / relative).read_text(encoding="utf-8")
@@ -225,10 +228,10 @@ def verify_links(site, inventory):
         for match in re.finditer(r"url\(\s*(['\"]?)(.*?)\1\s*\)", text, re.I):
             value = match.group(2)
             if value.startswith("data:"):
-                # Astryx's bundled Figtree fonts remain usable offline. Permit only
+                # Astryx's bundled fallback fonts remain usable offline. Permit only
                 # bounded, structurally valid WOFF2 data in this verified asset.
                 prefix = "data:font/woff2;base64,"
-                require(relative == "23_스크롤앱.css" and value.startswith(prefix),
+                require(relative in {"23_스크롤앱.css", "materials/11_시연강의/08_디자인/07_AstryxUI.css"} and value.startswith(prefix),
                         f"허용되지 않는 내장 CSS 자산: {relative}")
                 encoded = value[len(prefix):]
                 require(len(encoded) <= 350000, f"내장 글꼴 크기 초과: {relative}")
@@ -339,7 +342,10 @@ def verify_site(root, site):
             continue
         if relative in ASSETS:
             source = ASSETS[relative]
-            transforms = ["site_config"] if relative == "index.html" else ["site_config", "legacy_navigation"] if relative == "19_이전실습페이지.html" else []
+            transforms = ["site_config", "brand_navigation"] if relative == "index.html" else ["site_config", "legacy_navigation"] if relative == "19_이전실습페이지.html" else []
+            if relative == "index.html":
+                expected_index = source_file(root, source).read_text(encoding="utf-8").replace('<!-- HRD_SITE_CONFIG -->', '<script>window.HRD_SITE_CONFIG=' + json.dumps({"mode":"web","resourceBase":"materials/","documentBase":"reading/"},ensure_ascii=False,separators=(",", ":")) + ';</script>').replace('href="../11_시연강의/08_디자인/01_교원테마.css"', 'href="materials/11_시연강의/08_디자인/01_교원테마.css"')
+                require((site / relative).read_text(encoding="utf-8") == expected_index, "메인 설정·브랜드 링크 외 HTML 변경")
         elif relative.startswith("materials/"):
             source = relative[len("materials/"):]
             transforms = ["public_text"] if source.endswith(".md") else []

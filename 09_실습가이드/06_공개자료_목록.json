@@ -1109,6 +1109,94 @@
     {
       "path": "AGENTS.md",
       "kind": "markdown"
+    },
+    {
+      "path": "11_시연강의/03_운영시연/11_학습활동지.md",
+      "kind": "markdown"
+    },
+    {
+      "path": "11_시연강의/06_공개리서치스킬/00_프로젝트적용안내.md",
+      "kind": "markdown"
+    },
+    {
+      "path": "11_시연강의/06_공개리서치스킬/01_프로젝트스킬_준비.py",
+      "kind": "code"
+    },
+    {
+      "path": "11_시연강의/06_공개리서치스킬/02_고정원본_목록.json",
+      "kind": "json"
+    },
+    {
+      "path": "11_시연강의/06_공개리서치스킬/03_시연프롬프트.md",
+      "kind": "markdown"
+    },
+    {
+      "path": "11_시연강의/06_공개리서치스킬/04_실행검증.json",
+      "kind": "json"
+    },
+    {
+      "path": "11_시연강의/06_공개리서치스킬/05_근거검토_실제결과.md",
+      "kind": "markdown"
+    },
+    {
+      "path": "11_시연강의/06_공개리서치스킬/06_검증결과_요약.md",
+      "kind": "markdown"
+    },
+    {
+      "path": "11_시연강의/06_공개리서치스킬/07_의존성.txt",
+      "kind": "text"
+    },
+    {
+      "path": "11_시연강의/06_공개리서치스킬/08_DOI확인대상.md",
+      "kind": "markdown"
+    },
+    {
+      "path": "11_시연강의/06_공개리서치스킬/09_DOI검증_실제결과.json",
+      "kind": "json"
+    },
+    {
+      "path": "11_시연강의/06_공개리서치스킬/10_Codex셸_DOI점검.json",
+      "kind": "json"
+    },
+    {
+      "path": "11_시연강의/06_공개리서치스킬/11_강사시연환경.md",
+      "kind": "markdown"
+    },
+    {
+      "path": "11_시연강의/08_디자인/00_디자인적용기준.md",
+      "kind": "markdown"
+    },
+    {
+      "path": "11_시연강의/08_디자인/01_교원테마.css",
+      "kind": "code"
+    },
+    {
+      "path": "11_시연강의/08_디자인/02_NotoSansKR.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "11_시연강의/08_디자인/03_OFL.txt",
+      "kind": "text"
+    },
+    {
+      "path": "11_시연강의/08_디자인/04_서체재현.py",
+      "kind": "code"
+    },
+    {
+      "path": "11_시연강의/08_디자인/05_Astryx보완.css",
+      "kind": "code"
+    },
+    {
+      "path": "11_시연강의/08_디자인/06_AstryxUI.js",
+      "kind": "javascript"
+    },
+    {
+      "path": "11_시연강의/08_디자인/07_AstryxUI.css",
+      "kind": "code"
+    },
+    {
+      "path": "11_시연강의/04_계량평가/12_화면개편검증.json",
+      "kind": "json"
     }
   ]
 }
