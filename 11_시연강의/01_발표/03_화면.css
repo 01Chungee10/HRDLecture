@@ -12,3 +12,29 @@ body.reading{background:#ffffff}body.reading .toolbar{position:sticky;top:0;z-in
 
 /* White presentation theme; verified Kyowon web palette. */
 .deck{box-shadow:0 8px 32px #00000008;border:1px solid #e5e5e5;border-radius:4px}.toolbar{border-top:4px solid #ff7200}.brand{letter-spacing:.02em}.artifact{background:#fafafa;border-top-color:#ff7200}.artifact h3{color:#333}.slide h1{font-weight:800}.slide h2{font-weight:750}.slide footer{font-size:1.1cqw}.notes-list{margin:0;padding-left:1.2em}.notes-list li{margin:.55em 0}.modal-body .notes-list li{font-size:17px;line-height:1.7}.controls button{font-family:var(--font)}.controls .astryx-button-slot{display:inline-flex}.slide.navy .notes-inline,.slide.navy .notes-inline summary{color:#626262}
+
+/* Workshop identity and compact instructor introduction. */
+.cover .eyebrow{font-size:1.65cqw;letter-spacing:0;color:var(--teal);margin-bottom:1.1cqw}
+.cover .cover-body{display:flex;flex-direction:column;gap:2.7cqw}
+.cover .lead{font-size:2.15cqw;max-width:100%}
+.cover-event{border-inline-start:.35cqw solid var(--accent);padding-inline-start:1.6cqw}
+.slide .cover-date{font-size:2.75cqw;font-weight:750;line-height:1.4}
+.slide .cover-time{font-size:1.85cqw;color:var(--muted);margin-top:.4cqw}
+.slide .cover-speaker{font-size:1.85cqw;margin-top:1cqw;font-weight:650}
+.cover-flow{display:flex;align-items:center;gap:1.3cqw;color:var(--muted);font-size:1.45cqw}
+.cover-flow span+span::before{content:'→';margin-inline-end:1.3cqw;color:var(--muted)}
+.instructor-layout{display:grid;grid-template-columns:21cqw minmax(0,1fr);gap:4cqw;align-items:center}
+.instructor-portrait{display:block;width:21cqw;height:auto;aspect-ratio:953/1280;object-fit:cover;border-radius:.6cqw;background:var(--soft)}
+.instructor-summary{display:flex;flex-direction:column;gap:1.6cqw;min-width:0}
+.slide .instructor-focus{font-size:2.2cqw;font-weight:750;letter-spacing:-.035em}
+.slide .instructor-education{font-size:1.75cqw;line-height:1.55}
+.instructor-activities{display:grid;grid-template-columns:1fr 1fr;gap:2.2cqw;margin-block:.5cqw}
+.slide .instructor-activities h3{font-size:1.3cqw;color:var(--muted);font-weight:650;margin-bottom:.7cqw}
+.instructor-activities ul{list-style:none;margin:0;padding:0;display:grid;gap:.5cqw}
+.slide .instructor-activities li{font-size:1.65cqw;line-height:1.5}
+.instructor-github{font-size:1.35cqw;margin-inline-start:.8cqw}
+@media(max-width:760px){
+ .slide footer{font-size:max(12px,3.1cqw)}
+ .cover .eyebrow{font-size:3.6cqw;margin-bottom:3cqw}.cover .cover-body{gap:6cqw}.cover .lead{font-size:4.7cqw}.cover-event{border-inline-start-width:1cqw;padding-inline-start:4cqw}.slide .cover-date{font-size:6cqw}.slide .cover-time,.slide .cover-speaker{font-size:4.4cqw;margin-top:2cqw}.cover-flow{gap:2cqw;font-size:3.1cqw;flex-wrap:wrap}.cover-flow span+span::before{margin-inline-end:2cqw}
+ .instructor-layout{grid-template-columns:1fr;gap:5cqw}.instructor-portrait{width:42cqw;border-radius:2cqw}.instructor-summary{gap:4cqw}.slide .instructor-focus{font-size:5cqw}.slide .instructor-education{font-size:4.1cqw}.instructor-activities{grid-template-columns:1fr;gap:5cqw;margin-block:1cqw}.slide .instructor-activities h3{font-size:3.5cqw;margin-bottom:2cqw}.instructor-activities ul{gap:1.3cqw}.slide .instructor-activities li{font-size:4.1cqw}.instructor-github{font-size:3.6cqw;margin-inline-start:0}.instructor .actions{gap:4cqw}
+}

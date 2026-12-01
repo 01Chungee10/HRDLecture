@@ -1,11 +1,11 @@
 {
   "01_시연슬라이드.html": {
-    "sha256": "1f47f16fa894bf5083dfa5945ad8960419f6a4faa7eb9d7b57432dce46680fd8",
-    "bytes": 721110,
-    "slides": 34,
+    "sha256": "f88bcb520353cb9934ddc8b2f10af236af1c451c4fec46d2aa7a1421617b95bd",
+    "bytes": 728323,
+    "slides": 35,
     "prompt_buttons": 12,
     "embedded_prompts": 12,
-    "unique_ids": 837,
+    "unique_ids": 839,
     "duplicate_ids": {},
     "missing_local_files": [],
     "missing_fragments": [],
@@ -52,10 +52,10 @@
   },
   "verification_scope": {
     "kind": "static_only",
-    "checked_utc": "2026-12-01T14:43:46.004093+00:00",
+    "checked_utc": "2026-12-01T20:48:55.934221+00:00",
     "browser_observed": false,
     "actual_graph_source_hashes_match": true,
-    "notes": "문구·브랜드·Astryx 개편 후 파일·ID·구문·요청문 연결 검증. 그래프 5개의 출처 경로·id_prefix 유지 및 현재 원본 해시 대조. 실제 수치 보존 검증은 04_계량평가/12_화면개편검증.json 참조. 브라우저 동작은 별도 기록.",
-    "browser_record": "../../07_제작관리/26_브랜드와공개스킬_검증기록.md"
+    "notes": "표지·강사 소개 추가 후35장,파일·ID·구문·요청문 연결 검증. 그래프5개원본해시일치. 기존학습구간은변경없음. 브라우저관찰은별도기록.",
+    "browser_record": "../../07_제작관리/27_강사소개와HCS_검증기록.md"
   }
 }

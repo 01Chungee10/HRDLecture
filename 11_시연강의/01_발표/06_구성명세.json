@@ -1,11 +1,17 @@
 {
-  "slide_count": 34,
+  "slide_count": 35,
   "slides": [
     {
       "id": "opening",
       "section": "도입",
       "title": "AI를 활용한 HRD 업무 설계와 실행",
-      "state": "150분 시연"
+      "state": "2026.12.09"
+    },
+    {
+      "id": "instructor",
+      "section": "도입",
+      "title": "한충석",
+      "state": "연구 · 강의 · 실무"
     },
     {
       "id": "today",
@@ -283,7 +289,7 @@
       "id_prefix": "stm-effect"
     }
   ],
-  "html_bytes": 721110,
+  "html_bytes": 728323,
   "static_assets_embedded": true,
   "validation_scope": "정적 소스 생성. 브라우저 관찰은 별도 검증 기록을 따릅니다.",
   "browser_validation_record": "../../07_제작관리/25_시연강의_검증기록.md"
