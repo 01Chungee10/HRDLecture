@@ -1,0 +1,231 @@
+{
+  "course_id": "SYN_COURSE_AI_LEADER_2027_01",
+  "scenario_id": "FAKE_HRD_LEADER_AI_2027_V1",
+  "is_synthetic": true,
+  "created_for": "2026-12-01 Enterprise workflow revision",
+  "seed": 20261201,
+  "original_files_modified": false,
+  "original_hidden_truth_read": false,
+  "derivatives": [
+    {
+      "source": "01_요구분석/02_전체리더_사전명부.csv",
+      "source_sha256": "ae4fce3fbd7d3569c7ac88e20382ff83e96089cf423150d58177436ece5a69ed",
+      "destination": "10_시나리오실습/02_가상니즈/01_전체리더_사전명부.csv",
+      "sha256": "244249c2bbdae4ced251d1c26c48b48d77febefa2ae8718f5ab6d63e78689850",
+      "rows": 240,
+      "transforms": [
+        "course_id to 2027",
+        "scenario_id to FAKE_HRD_LEADER_AI_2027_V1",
+        "explicit 2026 calendar dates +1 year; all other cells preserved"
+      ]
+    },
+    {
+      "source": "01_요구분석/03_교육요구_요청.csv",
+      "source_sha256": "8bf8fa42f2c0c7161915bff1e9bd9390060192235e55130b4389868040c7f6db",
+      "destination": "10_시나리오실습/02_가상니즈/02_교육요구_요청.csv",
+      "sha256": "2b44c50a7938c8391a2ec0170088dde5cc68433913d85c349f137c6362602cf0",
+      "rows": 8,
+      "transforms": [
+        "course_id to 2027",
+        "scenario_id to FAKE_HRD_LEADER_AI_2027_V1",
+        "explicit 2026 calendar dates +1 year; all other cells preserved"
+      ]
+    },
+    {
+      "source": "04_운영/01_전체리더_참석현황.csv",
+      "source_sha256": "5b086ccc81dd35d3d9463a147a0446f2e289f23ae37db7766eeb541d92650ae4",
+      "destination": "10_시나리오실습/04_운영데이터/01_전체리더_참석현황.csv",
+      "sha256": "a668c121347d77e052e1a2379e88dbade988869db5913976bbd7ccdeb62055a1",
+      "rows": 240,
+      "transforms": [
+        "course_id to 2027",
+        "scenario_id to FAKE_HRD_LEADER_AI_2027_V1",
+        "explicit 2026 calendar dates +1 year; all other cells preserved"
+      ]
+    },
+    {
+      "source": "04_운영/02_교육참석자_명부.csv",
+      "source_sha256": "daf68172f43f01b5d4e2331ecce993a06948b5c1d6b8e89b8511b3e6a352c31a",
+      "destination": "10_시나리오실습/04_운영데이터/02_교육참석자_명부.csv",
+      "sha256": "f9ce207f7d4757833da2ef50895170b312da198a94fb8eb1260643e214a03563",
+      "rows": 90,
+      "transforms": [
+        "course_id to 2027",
+        "scenario_id to FAKE_HRD_LEADER_AI_2027_V1",
+        "explicit 2026 calendar dates +1 year; all other cells preserved"
+      ]
+    },
+    {
+      "source": "04_운영/03_교육불참자_명부.csv",
+      "source_sha256": "c600aeb54272f02ee60177f3e5eefa0fc90e1160f8ef518a9ae691483c31ec68",
+      "destination": "10_시나리오실습/04_운영데이터/03_교육불참자_명부.csv",
+      "sha256": "cd88b9c12a8433d158a7adb957ef376d9456b58d60c72631cfb9ffc436600b42",
+      "rows": 150,
+      "transforms": [
+        "course_id to 2027",
+        "scenario_id to FAKE_HRD_LEADER_AI_2027_V1",
+        "explicit 2026 calendar dates +1 year; all other cells preserved"
+      ]
+    },
+    {
+      "source": "04_운영/04_출결수료_기록.csv",
+      "source_sha256": "705ad8cbc97952f33a1ef352f6423bb1fa484ca9032f6b87470a12d485226c90",
+      "destination": "10_시나리오실습/04_운영데이터/04_출결수료_기록.csv",
+      "sha256": "6a830194b7ffa6d6a6227e76621ebb3a392da1476af3f30a0e779d46b79be8a7",
+      "rows": 240,
+      "transforms": [
+        "course_id to 2027",
+        "scenario_id to FAKE_HRD_LEADER_AI_2027_V1",
+        "explicit 2026 calendar dates +1 year; all other cells preserved"
+      ]
+    },
+    {
+      "source": "04_운영/05_차시별출결_기록.csv",
+      "source_sha256": "ce005ea6c7145d52ba6c8b6d1170077b30c4b1e54e7eaa9a6f31ee295575e824",
+      "destination": "10_시나리오실습/04_운영데이터/05_차시별출결_기록.csv",
+      "sha256": "8cefcd23dc645c1b19d177fe7b081eed98d0ce024d6e4442cce00dc26dfb0c43",
+      "rows": 960,
+      "transforms": [
+        "course_id to 2027",
+        "scenario_id to FAKE_HRD_LEADER_AI_2027_V1",
+        "explicit 2026 calendar dates +1 year; all other cells preserved"
+      ]
+    },
+    {
+      "source": "04_운영/09_질문과과제_운영기록.csv",
+      "source_sha256": "93408c27e3c7c6087d618318a8740106dfd03fdc27c6ac603921cfd112e3acb8",
+      "destination": "10_시나리오실습/04_운영데이터/06_질문과과제_운영기록.csv",
+      "sha256": "212c530aae940e0769c1141859a22e8de2c6ffd8e207d9586fc9254d9dc9b42f",
+      "rows": 6,
+      "transforms": [
+        "course_id to 2027",
+        "scenario_id to FAKE_HRD_LEADER_AI_2027_V1",
+        "explicit 2026 calendar dates +1 year; all other cells preserved"
+      ]
+    },
+    {
+      "source": "05_평가/05_원자료/00_다면평가_원자료.csv",
+      "source_sha256": "200c26f4c07b35caaf5dc1fb60f6ec02e262efb5340dfcc8bbc860bb8f04087b",
+      "destination": "10_시나리오실습/05_평가/02_다면평가_원자료.csv",
+      "sha256": "f3a84231254b158057a90e2f18ae8bea0b121a61710d32a61ec784ef933b93fa",
+      "rows": 10800,
+      "transforms": [
+        "course_id to 2027",
+        "scenario_id to FAKE_HRD_LEADER_AI_2027_V1",
+        "explicit 2026 calendar dates +1 year; all other cells preserved"
+      ]
+    },
+    {
+      "source": "05_평가/05_원자료/02_리더시점_패널.csv",
+      "source_sha256": "16a988df7458f708a5a1b2403f8bb3adbbe465d3a145b1cc4679fefc9e659f47",
+      "destination": "10_시나리오실습/05_평가/03_리더시점_패널.csv",
+      "sha256": "d61243daa2294f7f80da0813f7e9986122b6510a5294f6da87551227efe57c14",
+      "rows": 1200,
+      "transforms": [
+        "course_id to 2027",
+        "scenario_id to FAKE_HRD_LEADER_AI_2027_V1",
+        "explicit 2026 calendar dates +1 year; all other cells preserved"
+      ]
+    },
+    {
+      "source": "05_평가/05_원자료/01_주관식의견.csv",
+      "source_sha256": "bc01cd85570fb1ca4b0b3670ede01cfcb3d39b7436cb7d0d3994bed863a136f9",
+      "destination": "10_시나리오실습/05_평가/04_주관식의견.csv",
+      "sha256": "8f5a6cd207a97528bfda6d73babefd198bb562cfcefe64eef8b9a9420e8ebccd",
+      "rows": 1613,
+      "transforms": [
+        "course_id to 2027",
+        "scenario_id to FAKE_HRD_LEADER_AI_2027_V1",
+        "explicit 2026 calendar dates +1 year; all other cells preserved"
+      ]
+    },
+    {
+      "source": "02_설계/03_다면평가_문항.csv",
+      "source_sha256": "0c294f3e216b72968b585e908fa1ca33c8791b734c396f37d5db506602a0ef31",
+      "destination": "10_시나리오실습/05_평가/11_다면평가_문항.csv",
+      "sha256": "fb7bc959b859e1524afe6a7c51bc45d4e3a6fc219e53dc2d59eb0b64e5d0ef1b",
+      "rows": 8,
+      "transforms": [
+        "course_id to 2027",
+        "scenario_id to FAKE_HRD_LEADER_AI_2027_V1",
+        "explicit 2026 calendar dates +1 year; all other cells preserved"
+      ]
+    },
+    {
+      "source": "02_설계/04_측정시점_계획.csv",
+      "source_sha256": "3520a8977895afd5d20a521433dd05f69ecaadf67b56cc167b22846e27e6bc2e",
+      "destination": "10_시나리오실습/05_평가/12_측정시점_계획.csv",
+      "sha256": "faaff28b82a17aa0c3eab041f4b0b89cc9a8f3602f2a1d1551f20f8814ab9ccf",
+      "rows": 5,
+      "transforms": [
+        "course_id to 2027",
+        "scenario_id to FAKE_HRD_LEADER_AI_2027_V1",
+        "explicit 2026 calendar dates +1 year; all other cells preserved"
+      ]
+    }
+  ],
+  "new_files": [
+    {
+      "path": "10_시나리오실습/02_가상니즈/03_학습자니즈_설문.csv",
+      "sha256": "7a372af4a81841efef552cdcac81775d8c343a65e84c2064fcadd7827083a0f4",
+      "rows": 120
+    },
+    {
+      "path": "10_시나리오실습/02_가상니즈/04_인터뷰.csv",
+      "sha256": "f1c984b6397b49f67e2670238a77462b425434c1ea1d0af1faece8190f7dd25b",
+      "rows": 8
+    },
+    {
+      "path": "10_시나리오실습/05_평가/01_반응설문.csv",
+      "sha256": "780ebb859a8cb51450ae0baf4000b03b96c59f6e95f7773859172adb23f82363",
+      "rows": 72
+    },
+    {
+      "path": "10_시나리오실습/04_운영데이터/07_운영종료_스냅샷.csv",
+      "sha256": "b016308bba144d969cae67beb93fb5dead1250a5b248891b4cee08d803ec0a31",
+      "rows": 240
+    }
+  ],
+  "operation_snapshot": {
+    "source": "04_운영데이터/01_전체리더_참석현황.csv",
+    "included_columns": [
+      "is_synthetic",
+      "scenario_id",
+      "course_id",
+      "leader_id",
+      "leader_label",
+      "business_context_code",
+      "unit_id",
+      "invited_to_course",
+      "invitation_date",
+      "planned_start_date",
+      "planned_end_date",
+      "scheduled_hours",
+      "attendance_hours",
+      "attended",
+      "attendance_status",
+      "completed",
+      "completion_status",
+      "absence_category",
+      "absence_reason"
+    ],
+    "added_column": "snapshot_date=2027-08-07",
+    "excluded": "November follow-up, post quiz and post-course use variables"
+  },
+  "synthetic_needs": {
+    "frame": 240,
+    "responses": 120,
+    "nonresponses": 120,
+    "selection": "seeded stratified sample:15 percontext; whollyfictional"
+  },
+  "synthetic_reaction": {
+    "frame_actual_attendees": 90,
+    "responses": 72,
+    "nonresponses": 18,
+    "responding_completed": 60,
+    "responding_partial": 12,
+    "selection": "seeded fictional stratum sample; not a representative real survey",
+    "content_version": "SCENARIO_V1"
+  },
+  "interpretation": "Future dates are a preconstructed teaching story, not predictions. The fixed fictional evaluation data are not caused by the learner's newly created content or live board."
+}

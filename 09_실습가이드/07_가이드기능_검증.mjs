@@ -511,7 +511,7 @@ try {
   assert.equal(allowlist.size, manifest.files.length);
   const content = read('09_실습가이드/04_단계콘텐츠.js');
   const app = read('09_실습가이드/03_실습진행.js');
-  const html = read('09_실습가이드/01_실습페이지.html');
+  const html = read('09_실습가이드/19_이전실습페이지.html');
   const allChecks = guide.steps.flatMap(step => step.checks.map(item => item.id));
   const allActionIds = guide.steps.flatMap(step => step.actions.map(action => action.id));
   const imageSources = JSON.parse(read('09_실습가이드/15_화면출처.json'));
@@ -811,7 +811,7 @@ try {
         assert.ok(new RegExp(variable + '\\s*=\\s*Join-Path[^\\n]+["\']HRDLecture["\']').test(sequence.slice(0, clone.index)), 'Clone 목적 변수는 HRDLecture 폴더로 설정되어야 합니다.');
       } else assert.equal(destination, 'HRDLecture');
     }
-    assert.ok(setupText.includes('09_실습가이드/01_실습페이지.html'), '복제 후 열 가이드 경로가 필요합니다.');
+    assert.ok(setupText.includes('09_실습가이드/19_이전실습페이지.html'), '복제 후 열 가이드 경로가 필요합니다.');
     assert.doesNotMatch(content + app + html, /(?:github_pat_|ghp_|gho_|ghu_|ghs_)[a-zA-Z0-9_]{10,}/);
     const developmentStep = guide.steps.find(step => step.id === 'development');
     const development = JSON.stringify(developmentStep);
@@ -1416,7 +1416,7 @@ try {
       assert.deepEqual(built.guide, guide);
       assert.equal(fs.readFileSync(path.join(siteDirectory, '03_실습진행.js'), 'utf8'), app, '공개 묶음이 최신 실행 순서 UI와 같아야 합니다.');
       assert.equal(fs.readFileSync(path.join(siteDirectory, '02_화면.css'), 'utf8'), read('09_실습가이드/02_화면.css'), '공개 묶음이 최신 화면 스타일과 같아야 합니다.');
-      const published = fs.readFileSync(path.join(siteDirectory, 'index.html'), 'utf8');
+      const published = fs.readFileSync(path.join(siteDirectory, '19_이전실습페이지.html'), 'utf8');
       staticPage(published, fs.readFileSync(path.join(siteDirectory, '03_실습진행.js'), 'utf8'));
       const configContext = vm.createContext({window: {}});
       for (const match of published.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {

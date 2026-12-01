@@ -32,7 +32,7 @@ foreach ($hrdStep in $hrdGuide.steps) {
 }
 
 $hrdDocsParsed = 0
-foreach ($hrdDirectory in @('00_강의안내', '01_요구분석', '02_설계', '03_개발', '04_운영', '05_평가', '07_제작관리', '09_실습가이드')) {
+foreach ($hrdDirectory in @('00_강의안내', '01_요구분석', '02_설계', '03_개발', '04_운영', '05_평가', '07_제작관리', '09_실습가이드', '10_시나리오실습')) {
     foreach ($hrdDoc in Get-ChildItem -LiteralPath (Join-Path $hrdRoot $hrdDirectory) -Filter '*.md' -Recurse -File) {
         $hrdText = Get-Content -LiteralPath $hrdDoc.FullName -Raw -Encoding UTF8
         foreach ($hrdBlock in [regex]::Matches($hrdText, '(?s)```powershell\r?\n(.*?)```')) {

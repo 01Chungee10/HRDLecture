@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="하나의 가상 교육과정으로 요구분석부터 평가와 적용계획까지 완성하는 HRD AI 실습 가이드">
+  <title>이전 Codex 상세 안내 · HRD AI 실습실</title>
+  <link rel="stylesheet" href="02_화면.css">
+  <!-- HRD_SITE_CONFIG -->
+  <script src="04_단계콘텐츠.js" defer></script>
+  <script src="03_실습진행.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">실습 내용으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#setup" aria-label="HRD AI 실습실 첫 단계">
+        <span class="brand-symbol" aria-hidden="true">H<span>·</span></span>
+        <span class="brand-copy"><span class="brand-kicker">HRD × AI WORKSHOP</span><span class="brand-title" id="site-title">HRD AI 실습실</span></span>
+      </a>
+      <div class="header-tools"><a class="repository-link" href="01_실습페이지.html">새 Enterprise 실습으로 가기</a>
+        <span class="environment-label" id="environment-label">내 PC에서 보는 안내</span>
+        <span class="repository-status" id="repository-status" hidden>저장소 주소 확인</span>
+        <a class="repository-link" id="repository-link" href="https://github.com/01chungee10/HRDLecture" target="_blank" rel="noopener noreferrer">교육자료 모두 보기 <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-wrap">
+    <details class="case-overview">
+      <summary>오늘은 어떤 교육과정으로 연습하나요?</summary>
+      <div class="case-overview-inner">
+      <div class="case-copy">
+        <p class="eyebrow">함께 다룰 가상 사례예요</p>
+        <h2 id="case-heading">하나의 교육과정을 처음부터 끝까지</h2>
+        <p id="case-description">교육 요청을 읽고, 내 판단을 고쳐 보고, 결과 파일을 함께 확인할 거예요.</p>
+      </div>
+      <dl class="case-numbers" aria-label="가상 교육과정의 학습 모집단">
+        <div><dt>교육대상</dt><dd><strong id="population-count">—</strong><span>명</span></dd></div>
+        <div><dt id="case-second-label">과정 구성</dt><dd><strong id="attended-count">—</strong><span id="case-second-unit">차시</span></dd></div>
+        <div><dt id="case-third-label">계획 시간</dt><dd><strong id="absent-count">—</strong><span id="case-third-unit">시간</span></dd></div>
+      </dl>
+      </div>
+    </details>
+
+    <div class="storage-warning" id="storage-warning" role="status" hidden></div>
+
+    <div class="workspace">
+      <aside class="step-sidebar" aria-label="실습 단계와 기록">
+        <div class="sidebar-heading"><h2>이렇게 이어갈게요</h2><span id="step-count">7단계</span></div>
+        <label class="mobile-nav-label" for="step-select">지금 함께 볼 단계</label>
+        <select id="step-select" class="mobile-step-select" aria-label="실습 단계 선택"></select>
+        <nav aria-label="실습 단계" class="step-navigation"><ol id="step-nav"></ol></nav>
+        <p class="sidebar-guide">처음이라면 준비부터 시작해 주세요. 강의 중에는 함께 보고 있는 단계를 선택하면 돼요.</p>
+        <details class="sidebar-record-panel">
+          <summary>내가 확인한 것과 메모 보기</summary>
+        <section class="progress-panel" aria-labelledby="progress-heading">
+          <div class="progress-heading"><h3 id="progress-heading">직접 확인한 항목</h3><strong id="progress-count">0 / 0</strong></div>
+          <progress id="overall-progress" value="0" max="1" aria-label="확인한 자기점검 항목"></progress>
+          <p id="progress-description">내 화면에서 확인한 것에 표시해 주세요.</p>
+        </section>
+        <div class="sidebar-records">
+          <span class="save-status" id="save-status"><span aria-hidden="true" class="status-dot"></span>이 브라우저에 저장</span>
+          <button type="button" id="export-all" class="button button-secondary">생각과 메모를 보관할게요 <span aria-hidden="true">↓</span></button>
+          <details class="record-options"><summary>기록은 어디에 남나요?</summary><p>안내 위치와 적어 둔 생각, 메모, 체크는 지금 쓰는 브라우저에 남아요. 실습 결과 파일은 VS Code에서 따로 확인해 주세요.</p><button type="button" id="reset-progress" class="text-button danger">이 브라우저의 기록 처음부터 시작하기</button></details>
+        </div>
+        </details>
+      </aside>
+
+      <main id="main-content" class="main-content" tabindex="-1">
+        <div id="loading-state" class="loading-state"><p>실습 내용을 불러오고 있어요.</p><noscript><p>단계를 옮기고 기록을 남기려면 JavaScript가 필요해요. 브라우저에서 JavaScript를 허용한 뒤 이 파일을 다시 열어 주세요.</p></noscript></div>
+        <article id="step-content" hidden>
+          <header class="step-header">
+            <div class="step-meta"><span class="step-number" id="step-number">STEP 00</span><span class="duration" id="step-duration"></span><span class="current-position" id="current-position"></span></div>
+            <h1 id="step-title" tabindex="-1"></h1>
+            <p class="goal-label">이번에는 이렇게 해볼 거예요</p>
+            <p class="step-goal" id="step-goal"></p>
+            <p class="decision-question" id="step-question" hidden></p>
+            <details class="step-background"><summary>이 단계의 배경과 시간을 더 볼까요?</summary><p class="step-context" id="step-context"></p></details>
+            <div class="step-outcome" id="step-outcome"></div>
+          </header>
+          <div id="step-body"></div>
+          <footer class="step-footer">
+            <button type="button" id="previous-step" class="button button-secondary"><span aria-hidden="true">←</span> 이전 단계</button>
+            <span class="footer-progress" id="footer-progress"></span>
+            <button type="button" id="next-step" class="button button-secondary">다음 단계 <span aria-hidden="true">→</span></button>
+          </footer>
+        </article>
+      </main>
+    </div>
+    <footer class="site-footer"><p>이곳에서는 가상 자료로 연습해요.</p><p>생각과 메모, 체크는 이 브라우저에 보관돼요. 서버로 보내지 않아요.</p></footer>
+  </div>
+
+  <div id="feedback" class="feedback" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+  <dialog id="manual-copy-dialog" class="copy-dialog" aria-labelledby="copy-dialog-title" aria-describedby="copy-dialog-description">
+    <div class="dialog-heading"><h2 id="copy-dialog-title">내용을 직접 복사해 주세요</h2><button type="button" id="close-copy-dialog" class="button button-secondary">닫기</button></div>
+    <p id="copy-dialog-description">지금은 자동 복사를 사용할 수 없어요. 아래 내용을 선택한 뒤 Ctrl+C 또는 ⌘C를 눌러 주세요. 모바일에서는 길게 눌러 복사하면 돼요.</p>
+    <label for="manual-copy-text" class="visually-hidden">복사할 내용</label><textarea id="manual-copy-text" spellcheck="false" readonly></textarea>
+    <button type="button" id="select-copy-text" class="button button-secondary">내용 전체 선택</button>
+  </dialog>
+</body>
+</html>

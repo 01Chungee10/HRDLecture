@@ -1,0 +1,7 @@
+﻿is_synthetic,scenario_id,course_id,post_id,type,leader_id,body,answered,answer
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_POST_001,question,SYN_L001,AI가 제시한 고객 안내문을 검토할 때 어떤 근거부터 확인하면 좋을까요?,0,
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_POST_002,question,SYN_L002,현장 구성원의 어려움을 AI 코칭 질문으로 바꾸는 예시가 궁금합니다.,0,
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_POST_003,question,SYN_L004,협업 과제를 위임할 때 담당자와 완료 기준을 어떻게 함께 적을까요?,0,
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_POST_004,question,SYN_L005,실습에 실제 고객 정보를 넣어도 되나요?,1,이번 실습은 제공된 가상 자료만 사용합니다. 현업 적용 전에는 조직의 자료 입력 기준을 확인하세요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_POST_005,question,SYN_L012,출석과 과제 제출 중 어느 것으로 수료를 판단하나요?,1,이 가상 사례의 수료는 12시간 중 9.6시간 이상 출석으로 판단합니다. 과제 루브릭은 별도의 학습평가에 사용합니다.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_POST_006,assignment,SYN_L013,[가상 과제] 회의록을 바탕으로 역할·완료 기준·점검일이 포함된 위임안을 작성했습니다.,0,

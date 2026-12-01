@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "scenario_course_id": "SYN_COURSE_AI_LEADER_2027_01",
+  "source_cutoff": "2026-12-01",
+  "sources_are_real": true,
+  "learner_needs_and_course_outcomes_are_synthetic": true,
+  "readme": {
+    "path": "10_시나리오실습/01_외부환경/00_자료읽기안내.md",
+    "kind": "author_created_reading_guide",
+    "bytes": 8746,
+    "sha256": "9ffe44dc50e1fd0691583fb3971a69ec11595ed3ee8792a5352178598ed0f3d3"
+  },
+  "sources": [
+    {
+      "source_id": "EXT01",
+      "title": "Generative AI and Jobs: A Refined Global Index of Occupational Exposure",
+      "publisher": "International Labour Organization",
+      "authors": [
+        "Pawel Gmyrek",
+        "Janine Berg",
+        "Karol Kamiński",
+        "Filip Konopczyński",
+        "Agnieszka Ładna",
+        "Balint Nafradi",
+        "Konrad Rosłaniec",
+        "Marek Troszyński"
+      ],
+      "publication_date": "2025-05-20",
+      "access_date": "2026-12-01",
+      "source_url": "https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure",
+      "original_pdf_url": "https://www.ilo.org/sites/default/files/2025-05/WP140_web.pdf",
+      "doi": "https://doi.org/10.54394/HETP0387",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_evidence": "Original PDF page 2: Attribution 4.0 International (CC BY 4.0).",
+      "attribution": "Gmyrek, P., Berg, J., Kamiński, K., Konopczyński, F., Ładna, A., Nafradi, B., Rosłaniec, K., Troszyński, M. (2025). Generative AI and Jobs: A Refined Global Index of Occupational Exposure. ILO Working Paper 140. Geneva: International Labour Office. © ILO.",
+      "excerpt_scope": [
+        {
+          "id": "EXT01-A",
+          "section": "Abstract",
+          "pdf_page": 4,
+          "pdf_page_count": 76,
+          "printed_page": "01"
+        }
+      ],
+      "transformation": "Only Abstract reproduced from the official PDF text view. PDF extraction control characters removed; vocabulary, values and source wording retained. Korean attribution and scope notice added. Not a translation. Original complete PDF not included.",
+      "original_complete_pdf_included": false,
+      "verification": "Official publication date, DOI, licensed PDF page and Abstract read. Direct original PDF retrieval returned HTTP 403; no access bypass attempted.",
+      "supports": [
+        "Potential GenAI occupational exposure measured at task and occupation level",
+        "Need to distinguish transformed tasks from whole-job disappearance"
+      ],
+      "does_not_support": [
+        "Actual capability gaps of the fictional company",
+        "Observed 2027 labor-market outcomes",
+        "A measured effect of this course"
+      ],
+      "files": [
+        {
+          "path": "10_시나리오실습/01_외부환경/01_ILO_생성형AI와일자리_2025_원문발췌.txt",
+          "kind": "licensed_original_text_excerpt",
+          "bytes": 3456,
+          "sha256": "1c86469ed728927801188c02368e32be199db326102b667bbe31c704f96243a6"
+        }
+      ]
+    },
+    {
+      "source_id": "EXT02",
+      "title": "Bridging the AI skills gap: Is training keeping up?",
+      "publisher": "OECD",
+      "authors": [
+        "OECD"
+      ],
+      "publication_date": "2025-04-24",
+      "access_date": "2026-12-01",
+      "source_url": "https://www.oecd.org/en/publications/bridging-the-ai-skills-gap_66d0702e-en.html",
+      "original_pdf_url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/04/bridging-the-ai-skills-gap_b43c7c4a/66d0702e-en.pdf",
+      "doi": "https://doi.org/10.1787/66d0702e-en",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_evidence": "Original PDF page 6: Attribution 4.0 International (CC BY 4.0).",
+      "attribution": "OECD (2025), Bridging the AI skills gap: Is training keeping up?, OECD Publishing, Paris, https://doi.org/10.1787/66d0702e-en. © OECD 2025.",
+      "excerpt_scope": [
+        {
+          "id": "EXT02-A",
+          "section": "Key messages",
+          "pdf_page": 1,
+          "pdf_page_count": 6
+        },
+        {
+          "id": "EXT02-B",
+          "section": "General AI literacy and analysis scope, two paragraphs beginning However, the vast majority and A new OECD report",
+          "pdf_page": 2,
+          "pdf_page_count": 6
+        }
+      ],
+      "transformation": "Selected original paragraphs reproduced from official PDF text view; source line breaks retained. Korean attribution and excerpt labels added. Not a translation. Original complete PDF not included.",
+      "original_complete_pdf_included": false,
+      "verification": "Official publication date, DOI, licensed PDF page and selected source sections read. Direct original PDF retrieval returned HTTP 403; no access bypass attempted.",
+      "supports": [
+        "Distinction between specialized AI skills and general AI literacy",
+        "Accessible entry-level learning pathways",
+        "Policy analysis covers 21 countries; catalog analysis covers Australia, Germany, Singapore and United States"
+      ],
+      "does_not_support": [
+        "All Korean companies have the same training gap",
+        "Every employee needs advanced model-development training",
+        "Direct measurement of the fictional learners"
+      ],
+      "files": [
+        {
+          "path": "10_시나리오실습/01_외부환경/02_OECD_AI역량과훈련_2025_원문발췌.txt",
+          "kind": "licensed_original_text_excerpt",
+          "bytes": 3917,
+          "sha256": "cc6f387cf5c7bcbfd1a1b4a2312072798ef52054fbad7113497431568e7f9159"
+        }
+      ]
+    },
+    {
+      "source_id": "EXT03",
+      "title": "인공지능(AI) 직업훈련 수강생을 위한 인공지능(AI) 활용 기초역량 가이드북 발간",
+      "publisher": "고용노동부",
+      "publication_date": "2026-04-20",
+      "access_date": "2026-12-01",
+      "source_url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=19265",
+      "republication_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156756516",
+      "original_pdf_url": "https://www.korea.kr/common/download.do?fileId=198432141&tblKey=GMN",
+      "license": "공공누리 제1유형(출처표시)",
+      "license_url": "https://www.kogl.or.kr/info/license.do",
+      "license_evidence": "Policy Briefing page expressly permits text reuse with attribution. Original downloaded 7-page press-release PDF page 4 bears OPEN 공공누리 출처표시 mark, visually verified.",
+      "attribution": "고용노동부, 2026-04-20 보도자료. 자료 출처: 대한민국 정책브리핑(www.korea.kr).",
+      "excerpt_scope": [
+        {
+          "id": "EXT03-P01..P16",
+          "section": "Official web press-release body excluding contact footer, menu and separate attachments"
+        }
+      ],
+      "transformation": "TXT: HTML tags removed, whitespace normalized, paragraph locators and attribution added, contact footer omitted. No semantic changes to the body. PDF supplement: original bytes unchanged. The TXT and PDF are two representations of one source, not independent sources.",
+      "original_complete_pdf_included": true,
+      "original_pdf_pages": 7,
+      "verification": "Official HTML retrieved and selected body extracted; original PDF downloaded anonymously, local bytes equal downloaded SHA-256; all 7 pages rendered and visually checked, no password or text extraction failure.",
+      "supports": [
+        "Existence and stated educational scope of the 2026 government guidebook",
+        "Human verification, strategic prompting and data literacy as educational considerations"
+      ],
+      "does_not_support": [
+        "Evidence that the published guidebook improved performance",
+        "Actual enterprise workspace terms or settings",
+        "A diagnosis of the fictional learners or their course outcomes"
+      ],
+      "files": [
+        {
+          "path": "10_시나리오실습/01_외부환경/03_고용노동부_AI기초역량_2026.txt",
+          "kind": "licensed_original_text_excerpt",
+          "bytes": 6008,
+          "sha256": "6acd6a1f2bdc92d1415a7fab634744a9b5efed46ce68f9eb45614ff3c0e87f46"
+        },
+        {
+          "path": "10_시나리오실습/01_외부환경/04_고용노동부_AI기초역량_2026_보도자료원본.pdf",
+          "kind": "unmodified_official_pdf",
+          "bytes": 513375,
+          "sha256": "d74da4b81a7078b154adbae8a9c295e088b4975b8db99bac774abada6dac17d6"
+        }
+      ]
+    }
+  ]
+}

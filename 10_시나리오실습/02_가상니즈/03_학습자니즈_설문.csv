@@ -1,0 +1,121 @@
+﻿is_synthetic,scenario_id,course_id,need_id,leader_id,baseline_date,business_context_code,priority_domain,importance_1to5,current_confidence_1to5,digital_confidence_1to5,weekly_time_minutes,main_barrier,request_text
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_001,SYN_L002,2027-07-27,EDU,responsible_ai,4,3,3,30,다른 부서의 자료를 볼 수 없어 업무를 멈추게 돼요.,업로드 가능한 자료를 고르고 결과를 확인하는 기준을 익히고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_002,SYN_L003,2027-07-27,EDU,decision,3,3,1,60,실제 대화를 연습할 시간이 필요해요.,대안별 근거와 불확실성을 비교하는 연습을 하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_003,SYN_L005,2027-07-27,EDU,decision,5,3,3,60,허용되는 입력자료와 승인 담당자를 모르겠어요.,대안별 근거와 불확실성을 비교하는 연습을 하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_004,SYN_L006,2027-07-27,EDU,responsible_ai,4,3,1,30,다른 부서의 자료를 볼 수 없어 업무를 멈추게 돼요.,업로드 가능한 자료를 고르고 결과를 확인하는 기준을 익히고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_005,SYN_L007,2027-07-27,EDU,responsible_ai,4,3,2,45,다른 부서의 자료를 볼 수 없어 업무를 멈추게 돼요.,업로드 가능한 자료를 고르고 결과를 확인하는 기준을 익히고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_006,SYN_L008,2027-07-27,EDU,collaboration,4,2,2,20,실제 대화를 연습할 시간이 필요해요.,누가 무엇을 언제까지 하는지 보이는 업무 안내를 만들고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_007,SYN_L011,2027-07-27,EDU,decision,4,2,1,60,다른 부서의 자료를 볼 수 없어 업무를 멈추게 돼요.,대안별 근거와 불확실성을 비교하는 연습을 하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_008,SYN_L015,2027-07-27,EDU,collaboration,4,3,4,20,검토 기준이 모호해 다시 확인하는 시간이 길어요.,누가 무엇을 언제까지 하는지 보이는 업무 안내를 만들고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_009,SYN_L023,2027-07-27,EDU,coaching,3,2,4,90,실제 대화를 연습할 시간이 필요해요.,AI가 쓴 피드백을 제 말로 고치고 상대의 반응까지 연습하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_010,SYN_L024,2027-07-27,EDU,collaboration,5,3,1,90,실제 대화를 연습할 시간이 필요해요.,누가 무엇을 언제까지 하는지 보이는 업무 안내를 만들고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_011,SYN_L026,2027-07-27,EDU,responsible_ai,5,3,2,90,담당자마다 완료 기준을 다르게 이해해요.,업로드 가능한 자료를 고르고 결과를 확인하는 기준을 익히고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_012,SYN_L027,2027-07-27,EDU,responsible_ai,5,2,3,20,검토 기준이 모호해 다시 확인하는 시간이 길어요.,업로드 가능한 자료를 고르고 결과를 확인하는 기준을 익히고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_013,SYN_L028,2027-07-27,EDU,decision,4,3,2,45,허용되는 입력자료와 승인 담당자를 모르겠어요.,대안별 근거와 불확실성을 비교하는 연습을 하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_014,SYN_L029,2027-07-27,EDU,decision,5,3,1,60,실제 대화를 연습할 시간이 필요해요.,대안별 근거와 불확실성을 비교하는 연습을 하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_015,SYN_L030,2027-07-27,EDU,responsible_ai,4,2,3,30,검토 기준이 모호해 다시 확인하는 시간이 길어요.,업로드 가능한 자료를 고르고 결과를 확인하는 기준을 익히고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_016,SYN_L031,2027-07-27,KUMON,decision,5,2,2,60,허용되는 입력자료와 승인 담당자를 모르겠어요.,대안별 근거와 불확실성을 비교하는 연습을 하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_017,SYN_L032,2027-07-27,KUMON,responsible_ai,5,3,2,30,허용되는 입력자료와 승인 담당자를 모르겠어요.,업로드 가능한 자료를 고르고 결과를 확인하는 기준을 익히고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_018,SYN_L034,2027-07-27,KUMON,collaboration,4,3,3,45,실제 대화를 연습할 시간이 필요해요.,누가 무엇을 언제까지 하는지 보이는 업무 안내를 만들고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_019,SYN_L036,2027-07-27,KUMON,collaboration,3,1,4,45,허용되는 입력자료와 승인 담당자를 모르겠어요.,누가 무엇을 언제까지 하는지 보이는 업무 안내를 만들고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_020,SYN_L039,2027-07-27,KUMON,coaching,3,2,2,60,업무량 때문에 적용할 시간을 확보하기 어려워요.,AI가 쓴 피드백을 제 말로 고치고 상대의 반응까지 연습하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_021,SYN_L040,2027-07-27,KUMON,coaching,4,2,1,30,담당자마다 완료 기준을 다르게 이해해요.,AI가 쓴 피드백을 제 말로 고치고 상대의 반응까지 연습하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_022,SYN_L042,2027-07-27,KUMON,decision,5,3,3,90,실제 대화를 연습할 시간이 필요해요.,대안별 근거와 불확실성을 비교하는 연습을 하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_023,SYN_L043,2027-07-27,KUMON,coaching,5,2,3,20,허용되는 입력자료와 승인 담당자를 모르겠어요.,AI가 쓴 피드백을 제 말로 고치고 상대의 반응까지 연습하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_024,SYN_L044,2027-07-27,KUMON,decision,3,2,1,45,다른 부서의 자료를 볼 수 없어 업무를 멈추게 돼요.,대안별 근거와 불확실성을 비교하는 연습을 하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_025,SYN_L045,2027-07-27,KUMON,coaching,4,2,1,90,허용되는 입력자료와 승인 담당자를 모르겠어요.,AI가 쓴 피드백을 제 말로 고치고 상대의 반응까지 연습하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_026,SYN_L047,2027-07-27,KUMON,responsible_ai,4,2,3,30,다른 부서의 자료를 볼 수 없어 업무를 멈추게 돼요.,업로드 가능한 자료를 고르고 결과를 확인하는 기준을 익히고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_027,SYN_L048,2027-07-27,KUMON,collaboration,4,3,1,30,허용되는 입력자료와 승인 담당자를 모르겠어요.,누가 무엇을 언제까지 하는지 보이는 업무 안내를 만들고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_028,SYN_L049,2027-07-27,KUMON,collaboration,3,2,3,30,업무량 때문에 적용할 시간을 확보하기 어려워요.,누가 무엇을 언제까지 하는지 보이는 업무 안내를 만들고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_029,SYN_L050,2027-07-27,KUMON,coaching,5,3,2,45,실제 대화를 연습할 시간이 필요해요.,AI가 쓴 피드백을 제 말로 고치고 상대의 반응까지 연습하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_030,SYN_L059,2027-07-27,KUMON,decision,5,2,3,90,실제 대화를 연습할 시간이 필요해요.,대안별 근거와 불확실성을 비교하는 연습을 하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_031,SYN_L061,2027-07-27,WELLS,responsible_ai,5,3,2,90,업무량 때문에 적용할 시간을 확보하기 어려워요.,업로드 가능한 자료를 고르고 결과를 확인하는 기준을 익히고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_032,SYN_L063,2027-07-27,WELLS,decision,5,3,3,60,업무량 때문에 적용할 시간을 확보하기 어려워요.,대안별 근거와 불확실성을 비교하는 연습을 하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_033,SYN_L064,2027-07-27,WELLS,collaboration,3,3,4,30,허용되는 입력자료와 승인 담당자를 모르겠어요.,누가 무엇을 언제까지 하는지 보이는 업무 안내를 만들고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_034,SYN_L066,2027-07-27,WELLS,collaboration,4,4,3,30,허용되는 입력자료와 승인 담당자를 모르겠어요.,누가 무엇을 언제까지 하는지 보이는 업무 안내를 만들고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_035,SYN_L067,2027-07-27,WELLS,collaboration,3,3,3,60,다른 부서의 자료를 볼 수 없어 업무를 멈추게 돼요.,누가 무엇을 언제까지 하는지 보이는 업무 안내를 만들고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_036,SYN_L071,2027-07-27,WELLS,decision,3,2,1,45,업무량 때문에 적용할 시간을 확보하기 어려워요.,대안별 근거와 불확실성을 비교하는 연습을 하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_037,SYN_L074,2027-07-27,WELLS,collaboration,5,3,5,90,담당자마다 완료 기준을 다르게 이해해요.,누가 무엇을 언제까지 하는지 보이는 업무 안내를 만들고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_038,SYN_L076,2027-07-27,WELLS,responsible_ai,5,4,3,90,다른 부서의 자료를 볼 수 없어 업무를 멈추게 돼요.,업로드 가능한 자료를 고르고 결과를 확인하는 기준을 익히고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_039,SYN_L078,2027-07-27,WELLS,coaching,4,3,2,45,허용되는 입력자료와 승인 담당자를 모르겠어요.,AI가 쓴 피드백을 제 말로 고치고 상대의 반응까지 연습하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_040,SYN_L079,2027-07-27,WELLS,coaching,5,4,3,30,실제 대화를 연습할 시간이 필요해요.,AI가 쓴 피드백을 제 말로 고치고 상대의 반응까지 연습하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_041,SYN_L080,2027-07-27,WELLS,decision,5,1,1,90,업무량 때문에 적용할 시간을 확보하기 어려워요.,대안별 근거와 불확실성을 비교하는 연습을 하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_042,SYN_L081,2027-07-27,WELLS,responsible_ai,3,2,1,45,담당자마다 완료 기준을 다르게 이해해요.,업로드 가능한 자료를 고르고 결과를 확인하는 기준을 익히고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_043,SYN_L082,2027-07-27,WELLS,coaching,5,2,3,60,다른 부서의 자료를 볼 수 없어 업무를 멈추게 돼요.,AI가 쓴 피드백을 제 말로 고치고 상대의 반응까지 연습하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_044,SYN_L086,2027-07-27,WELLS,decision,3,2,3,20,담당자마다 완료 기준을 다르게 이해해요.,대안별 근거와 불확실성을 비교하는 연습을 하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_045,SYN_L088,2027-07-27,WELLS,coaching,4,2,2,60,검토 기준이 모호해 다시 확인하는 시간이 길어요.,AI가 쓴 피드백을 제 말로 고치고 상대의 반응까지 연습하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_046,SYN_L094,2027-07-27,LIFE,collaboration,5,3,2,20,업무량 때문에 적용할 시간을 확보하기 어려워요.,누가 무엇을 언제까지 하는지 보이는 업무 안내를 만들고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_047,SYN_L095,2027-07-27,LIFE,decision,3,2,3,90,허용되는 입력자료와 승인 담당자를 모르겠어요.,대안별 근거와 불확실성을 비교하는 연습을 하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_048,SYN_L096,2027-07-27,LIFE,responsible_ai,5,1,4,60,실제 대화를 연습할 시간이 필요해요.,업로드 가능한 자료를 고르고 결과를 확인하는 기준을 익히고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_049,SYN_L097,2027-07-27,LIFE,decision,4,2,3,60,업무량 때문에 적용할 시간을 확보하기 어려워요.,대안별 근거와 불확실성을 비교하는 연습을 하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_050,SYN_L100,2027-07-27,LIFE,decision,5,2,3,45,실제 대화를 연습할 시간이 필요해요.,대안별 근거와 불확실성을 비교하는 연습을 하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_051,SYN_L101,2027-07-27,LIFE,decision,3,2,2,30,다른 부서의 자료를 볼 수 없어 업무를 멈추게 돼요.,대안별 근거와 불확실성을 비교하는 연습을 하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_052,SYN_L103,2027-07-27,LIFE,responsible_ai,4,1,2,60,다른 부서의 자료를 볼 수 없어 업무를 멈추게 돼요.,업로드 가능한 자료를 고르고 결과를 확인하는 기준을 익히고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_053,SYN_L106,2027-07-27,LIFE,coaching,5,1,3,90,다른 부서의 자료를 볼 수 없어 업무를 멈추게 돼요.,AI가 쓴 피드백을 제 말로 고치고 상대의 반응까지 연습하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_054,SYN_L107,2027-07-27,LIFE,coaching,5,3,2,45,검토 기준이 모호해 다시 확인하는 시간이 길어요.,AI가 쓴 피드백을 제 말로 고치고 상대의 반응까지 연습하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_055,SYN_L108,2027-07-27,LIFE,decision,4,3,3,60,허용되는 입력자료와 승인 담당자를 모르겠어요.,대안별 근거와 불확실성을 비교하는 연습을 하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_056,SYN_L110,2027-07-27,LIFE,responsible_ai,5,2,3,30,담당자마다 완료 기준을 다르게 이해해요.,업로드 가능한 자료를 고르고 결과를 확인하는 기준을 익히고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_057,SYN_L111,2027-07-27,LIFE,decision,4,3,3,20,담당자마다 완료 기준을 다르게 이해해요.,대안별 근거와 불확실성을 비교하는 연습을 하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_058,SYN_L112,2027-07-27,LIFE,responsible_ai,5,2,4,90,실제 대화를 연습할 시간이 필요해요.,업로드 가능한 자료를 고르고 결과를 확인하는 기준을 익히고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_059,SYN_L118,2027-07-27,LIFE,coaching,5,3,3,90,검토 기준이 모호해 다시 확인하는 시간이 길어요.,AI가 쓴 피드백을 제 말로 고치고 상대의 반응까지 연습하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_060,SYN_L119,2027-07-27,LIFE,responsible_ai,5,2,2,45,검토 기준이 모호해 다시 확인하는 시간이 길어요.,업로드 가능한 자료를 고르고 결과를 확인하는 기준을 익히고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_061,SYN_L124,2027-07-27,HOTEL,responsible_ai,3,2,3,45,검토 기준이 모호해 다시 확인하는 시간이 길어요.,업로드 가능한 자료를 고르고 결과를 확인하는 기준을 익히고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_062,SYN_L126,2027-07-27,HOTEL,decision,4,2,4,90,담당자마다 완료 기준을 다르게 이해해요.,대안별 근거와 불확실성을 비교하는 연습을 하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_063,SYN_L129,2027-07-27,HOTEL,collaboration,5,4,1,60,허용되는 입력자료와 승인 담당자를 모르겠어요.,누가 무엇을 언제까지 하는지 보이는 업무 안내를 만들고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_064,SYN_L130,2027-07-27,HOTEL,responsible_ai,5,2,2,60,업무량 때문에 적용할 시간을 확보하기 어려워요.,업로드 가능한 자료를 고르고 결과를 확인하는 기준을 익히고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_065,SYN_L131,2027-07-27,HOTEL,responsible_ai,5,2,3,45,허용되는 입력자료와 승인 담당자를 모르겠어요.,업로드 가능한 자료를 고르고 결과를 확인하는 기준을 익히고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_066,SYN_L133,2027-07-27,HOTEL,responsible_ai,3,3,2,60,실제 대화를 연습할 시간이 필요해요.,업로드 가능한 자료를 고르고 결과를 확인하는 기준을 익히고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_067,SYN_L135,2027-07-27,HOTEL,decision,5,3,2,45,다른 부서의 자료를 볼 수 없어 업무를 멈추게 돼요.,대안별 근거와 불확실성을 비교하는 연습을 하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_068,SYN_L138,2027-07-27,HOTEL,decision,5,2,3,90,검토 기준이 모호해 다시 확인하는 시간이 길어요.,대안별 근거와 불확실성을 비교하는 연습을 하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_069,SYN_L140,2027-07-27,HOTEL,coaching,3,3,4,45,업무량 때문에 적용할 시간을 확보하기 어려워요.,AI가 쓴 피드백을 제 말로 고치고 상대의 반응까지 연습하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_070,SYN_L141,2027-07-27,HOTEL,responsible_ai,5,2,3,60,담당자마다 완료 기준을 다르게 이해해요.,업로드 가능한 자료를 고르고 결과를 확인하는 기준을 익히고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_071,SYN_L142,2027-07-27,HOTEL,coaching,5,2,3,45,담당자마다 완료 기준을 다르게 이해해요.,AI가 쓴 피드백을 제 말로 고치고 상대의 반응까지 연습하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_072,SYN_L144,2027-07-27,HOTEL,coaching,3,2,2,30,다른 부서의 자료를 볼 수 없어 업무를 멈추게 돼요.,AI가 쓴 피드백을 제 말로 고치고 상대의 반응까지 연습하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_073,SYN_L146,2027-07-27,HOTEL,responsible_ai,5,3,1,20,실제 대화를 연습할 시간이 필요해요.,업로드 가능한 자료를 고르고 결과를 확인하는 기준을 익히고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_074,SYN_L149,2027-07-27,HOTEL,responsible_ai,5,1,3,30,실제 대화를 연습할 시간이 필요해요.,업로드 가능한 자료를 고르고 결과를 확인하는 기준을 익히고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_075,SYN_L150,2027-07-27,HOTEL,coaching,4,2,3,20,담당자마다 완료 기준을 다르게 이해해요.,AI가 쓴 피드백을 제 말로 고치고 상대의 반응까지 연습하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_076,SYN_L154,2027-07-27,TOUR,collaboration,5,4,3,60,다른 부서의 자료를 볼 수 없어 업무를 멈추게 돼요.,누가 무엇을 언제까지 하는지 보이는 업무 안내를 만들고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_077,SYN_L157,2027-07-27,TOUR,collaboration,5,2,3,20,다른 부서의 자료를 볼 수 없어 업무를 멈추게 돼요.,누가 무엇을 언제까지 하는지 보이는 업무 안내를 만들고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_078,SYN_L158,2027-07-27,TOUR,decision,5,3,2,20,다른 부서의 자료를 볼 수 없어 업무를 멈추게 돼요.,대안별 근거와 불확실성을 비교하는 연습을 하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_079,SYN_L159,2027-07-27,TOUR,collaboration,4,2,4,30,다른 부서의 자료를 볼 수 없어 업무를 멈추게 돼요.,누가 무엇을 언제까지 하는지 보이는 업무 안내를 만들고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_080,SYN_L165,2027-07-27,TOUR,responsible_ai,3,1,2,45,검토 기준이 모호해 다시 확인하는 시간이 길어요.,업로드 가능한 자료를 고르고 결과를 확인하는 기준을 익히고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_081,SYN_L166,2027-07-27,TOUR,decision,3,4,4,90,허용되는 입력자료와 승인 담당자를 모르겠어요.,대안별 근거와 불확실성을 비교하는 연습을 하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_082,SYN_L167,2027-07-27,TOUR,decision,4,3,3,45,업무량 때문에 적용할 시간을 확보하기 어려워요.,대안별 근거와 불확실성을 비교하는 연습을 하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_083,SYN_L169,2027-07-27,TOUR,responsible_ai,3,4,3,45,허용되는 입력자료와 승인 담당자를 모르겠어요.,업로드 가능한 자료를 고르고 결과를 확인하는 기준을 익히고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_084,SYN_L171,2027-07-27,TOUR,coaching,4,3,3,20,다른 부서의 자료를 볼 수 없어 업무를 멈추게 돼요.,AI가 쓴 피드백을 제 말로 고치고 상대의 반응까지 연습하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_085,SYN_L173,2027-07-27,TOUR,coaching,5,3,2,45,다른 부서의 자료를 볼 수 없어 업무를 멈추게 돼요.,AI가 쓴 피드백을 제 말로 고치고 상대의 반응까지 연습하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_086,SYN_L174,2027-07-27,TOUR,coaching,4,3,3,60,다른 부서의 자료를 볼 수 없어 업무를 멈추게 돼요.,AI가 쓴 피드백을 제 말로 고치고 상대의 반응까지 연습하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_087,SYN_L175,2027-07-27,TOUR,responsible_ai,5,3,3,45,허용되는 입력자료와 승인 담당자를 모르겠어요.,업로드 가능한 자료를 고르고 결과를 확인하는 기준을 익히고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_088,SYN_L176,2027-07-27,TOUR,decision,4,1,4,20,허용되는 입력자료와 승인 담당자를 모르겠어요.,대안별 근거와 불확실성을 비교하는 연습을 하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_089,SYN_L177,2027-07-27,TOUR,collaboration,4,3,2,20,다른 부서의 자료를 볼 수 없어 업무를 멈추게 돼요.,누가 무엇을 언제까지 하는지 보이는 업무 안내를 만들고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_090,SYN_L178,2027-07-27,TOUR,decision,5,1,1,60,실제 대화를 연습할 시간이 필요해요.,대안별 근거와 불확실성을 비교하는 연습을 하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_091,SYN_L182,2027-07-27,LOGISTICS,decision,3,3,3,90,다른 부서의 자료를 볼 수 없어 업무를 멈추게 돼요.,대안별 근거와 불확실성을 비교하는 연습을 하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_092,SYN_L185,2027-07-27,LOGISTICS,decision,4,2,3,20,허용되는 입력자료와 승인 담당자를 모르겠어요.,대안별 근거와 불확실성을 비교하는 연습을 하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_093,SYN_L188,2027-07-27,LOGISTICS,responsible_ai,3,4,1,60,다른 부서의 자료를 볼 수 없어 업무를 멈추게 돼요.,업로드 가능한 자료를 고르고 결과를 확인하는 기준을 익히고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_094,SYN_L189,2027-07-27,LOGISTICS,decision,3,1,3,30,다른 부서의 자료를 볼 수 없어 업무를 멈추게 돼요.,대안별 근거와 불확실성을 비교하는 연습을 하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_095,SYN_L190,2027-07-27,LOGISTICS,decision,5,2,3,30,다른 부서의 자료를 볼 수 없어 업무를 멈추게 돼요.,대안별 근거와 불확실성을 비교하는 연습을 하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_096,SYN_L193,2027-07-27,LOGISTICS,coaching,5,2,4,60,실제 대화를 연습할 시간이 필요해요.,AI가 쓴 피드백을 제 말로 고치고 상대의 반응까지 연습하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_097,SYN_L194,2027-07-27,LOGISTICS,coaching,3,1,4,60,담당자마다 완료 기준을 다르게 이해해요.,AI가 쓴 피드백을 제 말로 고치고 상대의 반응까지 연습하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_098,SYN_L195,2027-07-27,LOGISTICS,responsible_ai,5,4,4,30,실제 대화를 연습할 시간이 필요해요.,업로드 가능한 자료를 고르고 결과를 확인하는 기준을 익히고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_099,SYN_L198,2027-07-27,LOGISTICS,collaboration,4,4,3,30,실제 대화를 연습할 시간이 필요해요.,누가 무엇을 언제까지 하는지 보이는 업무 안내를 만들고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_100,SYN_L199,2027-07-27,LOGISTICS,collaboration,3,2,2,60,다른 부서의 자료를 볼 수 없어 업무를 멈추게 돼요.,누가 무엇을 언제까지 하는지 보이는 업무 안내를 만들고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_101,SYN_L201,2027-07-27,LOGISTICS,decision,4,2,2,60,실제 대화를 연습할 시간이 필요해요.,대안별 근거와 불확실성을 비교하는 연습을 하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_102,SYN_L202,2027-07-27,LOGISTICS,collaboration,5,3,4,30,다른 부서의 자료를 볼 수 없어 업무를 멈추게 돼요.,누가 무엇을 언제까지 하는지 보이는 업무 안내를 만들고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_103,SYN_L203,2027-07-27,LOGISTICS,decision,3,2,4,30,업무량 때문에 적용할 시간을 확보하기 어려워요.,대안별 근거와 불확실성을 비교하는 연습을 하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_104,SYN_L204,2027-07-27,LOGISTICS,responsible_ai,5,3,3,45,허용되는 입력자료와 승인 담당자를 모르겠어요.,업로드 가능한 자료를 고르고 결과를 확인하는 기준을 익히고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_105,SYN_L209,2027-07-27,LOGISTICS,coaching,4,3,1,60,검토 기준이 모호해 다시 확인하는 시간이 길어요.,AI가 쓴 피드백을 제 말로 고치고 상대의 반응까지 연습하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_106,SYN_L213,2027-07-27,SHARED,collaboration,3,2,3,60,다른 부서의 자료를 볼 수 없어 업무를 멈추게 돼요.,누가 무엇을 언제까지 하는지 보이는 업무 안내를 만들고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_107,SYN_L214,2027-07-27,SHARED,coaching,3,3,2,45,검토 기준이 모호해 다시 확인하는 시간이 길어요.,AI가 쓴 피드백을 제 말로 고치고 상대의 반응까지 연습하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_108,SYN_L217,2027-07-27,SHARED,decision,5,2,3,60,실제 대화를 연습할 시간이 필요해요.,대안별 근거와 불확실성을 비교하는 연습을 하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_109,SYN_L221,2027-07-27,SHARED,collaboration,5,3,3,20,검토 기준이 모호해 다시 확인하는 시간이 길어요.,누가 무엇을 언제까지 하는지 보이는 업무 안내를 만들고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_110,SYN_L227,2027-07-27,SHARED,responsible_ai,3,2,4,20,검토 기준이 모호해 다시 확인하는 시간이 길어요.,업로드 가능한 자료를 고르고 결과를 확인하는 기준을 익히고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_111,SYN_L228,2027-07-27,SHARED,decision,5,2,4,60,허용되는 입력자료와 승인 담당자를 모르겠어요.,대안별 근거와 불확실성을 비교하는 연습을 하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_112,SYN_L229,2027-07-27,SHARED,coaching,5,3,3,20,다른 부서의 자료를 볼 수 없어 업무를 멈추게 돼요.,AI가 쓴 피드백을 제 말로 고치고 상대의 반응까지 연습하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_113,SYN_L230,2027-07-27,SHARED,decision,4,3,2,30,검토 기준이 모호해 다시 확인하는 시간이 길어요.,대안별 근거와 불확실성을 비교하는 연습을 하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_114,SYN_L231,2027-07-27,SHARED,responsible_ai,5,2,1,90,업무량 때문에 적용할 시간을 확보하기 어려워요.,업로드 가능한 자료를 고르고 결과를 확인하는 기준을 익히고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_115,SYN_L232,2027-07-27,SHARED,decision,5,1,1,30,업무량 때문에 적용할 시간을 확보하기 어려워요.,대안별 근거와 불확실성을 비교하는 연습을 하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_116,SYN_L233,2027-07-27,SHARED,coaching,4,1,2,45,허용되는 입력자료와 승인 담당자를 모르겠어요.,AI가 쓴 피드백을 제 말로 고치고 상대의 반응까지 연습하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_117,SYN_L235,2027-07-27,SHARED,coaching,4,3,3,20,검토 기준이 모호해 다시 확인하는 시간이 길어요.,AI가 쓴 피드백을 제 말로 고치고 상대의 반응까지 연습하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_118,SYN_L237,2027-07-27,SHARED,collaboration,5,4,3,90,담당자마다 완료 기준을 다르게 이해해요.,누가 무엇을 언제까지 하는지 보이는 업무 안내를 만들고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_119,SYN_L239,2027-07-27,SHARED,coaching,4,2,3,20,다른 부서의 자료를 볼 수 없어 업무를 멈추게 돼요.,AI가 쓴 피드백을 제 말로 고치고 상대의 반응까지 연습하고 싶어요.
+1,FAKE_HRD_LEADER_AI_2027_V1,SYN_COURSE_AI_LEADER_2027_01,SYN_NEED_120,SYN_L240,2027-07-27,SHARED,responsible_ai,3,2,1,90,검토 기준이 모호해 다시 확인하는 시간이 길어요.,업로드 가능한 자료를 고르고 결과를 확인하는 기준을 익히고 싶어요.

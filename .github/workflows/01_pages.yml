@@ -38,6 +38,16 @@ jobs:
         with:
           node-version: '26.13.1'
           package-manager-cache: false
+      - name: Prepare the reproducible analysis environment
+        run: python -m pip install numpy==2.3.5 pandas==2.2.3 scipy==1.17.0
+      - name: Verify Enterprise screen content matches prompt files
+        run: python3 07_제작관리/20_Enterprise가이드_생성.py --check
+      - name: Reproduce statistics from attachment files
+        run: python3 10_시나리오실습/05_평가/07_자료검증.py
+      - name: Verify real shared-board HTTP and SSE
+        run: python3 10_시나리오실습/08_실시간게시판/03_동기화검증.py
+      - name: Verify unsent board replies survive updates
+        run: node 10_시나리오실습/08_실시간게시판/04_답변상태_검증.mjs
       - name: Build selected learning materials
         run: python3 07_제작관리/12_Pages_빌드.py --source-revision "$GITHUB_SHA"
       - name: Verify tutorial documents match the screen guide
@@ -50,6 +60,8 @@ jobs:
         run: python3 07_제작관리/13_Pages_검증.py --site-dir _site
       - name: Verify step guide behavior
         run: node 09_실습가이드/07_가이드기능_검증.mjs --site-dir _site
+      - name: Verify Enterprise flow and rendered event logic
+        run: node 09_실습가이드/20_시나리오검증.mjs --site-dir _site
       - name: Verify source-copy behavior
         run: node 09_실습가이드/11_문서복사_검증.mjs
       - name: Verify environment diagnostic logic

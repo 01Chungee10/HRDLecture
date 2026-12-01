@@ -3034,7 +3034,7 @@ window.HRD_GUIDE = {
             {
               "label": "가이드 서버 터미널 · PowerShell",
               "language": "powershell",
-              "code": "py -3.11 \"09_실습가이드/05_로컬실행.py\""
+              "code": "py -3.11 \"09_실습가이드/05_로컬실행.py\" --legacy"
             }
           ],
           "group": "필요할 때만 · 오프라인 가이드",
@@ -3119,7 +3119,7 @@ window.HRD_GUIDE = {
           ]
         }
       ],
-      "prompt": "Windows PowerShell 5.1에서 HRDLecture 실습 준비를 도와 주세요.\n기준은 Windows 11 x64, Python 3.11.9 정확한 버전, Node.js 26.13.1 LTS,\nGit for Windows, VS Code, Codex CLI 0.166.0입니다.\n먼저 내가 완료한 단계와 실제 오류·버전 출력·현재 작업 폴더를 확인해 주세요.\n회사 PC의 관리자 승인, Enterprise 로컬 Codex 권한, SSO, 네트워크, DRM/DLP가\n확인되었는지는 추정하지 말고 미확인으로 구분해 주세요.\n다른 Python 3.11 패치를 자동 제거하거나 다운그레이드하지 마세요.\n셸 명령은 Windows PowerShell용으로 제시하고 npm.cmd와 codex.cmd를 사용해 주세요.\n셸에 입력할 명령과 Codex에 보낼 요청문을 구분해 주세요.\n저장소는 교육용 공개 원본이며 URL은 https://github.com/01chungee10/HRDLecture.git 입니다.\nGitHub 초대·로그인·토큰 없이 파일 조회와 Clone을 안내해 주세요.\n404나 연결 오류가 나면 주소·회사 네트워크·실제 오류를 확인해 주세요.\n기본 작업 폴더는 사용자 폴더 아래 Github/HRDLecture이며 브랜치는 practice/my-hrd입니다.\n기존 폴더·파일·브랜치를 지우지 말고 다음 행동 하나씩, 실행 장소와 기대 결과를 설명해 주세요.\n실행 정책·TLS 검사·Windows 샌드박스·회사 정책을 해제하지 마세요.\nCodex 로그인과 상태 확인, 가상자료 읽기, 08_실습산출물/00_환경확인_FAKE.txt 쓰기를 확인한 뒤\n09_실습가이드/01_실습페이지.html을 열어 01 요구분석으로 안내해 주세요.\n기본 경로는 Python 표준라이브러리를 쓰며 venv·pip·R 설치를 선행조건으로 두지 마세요.\n실제로 확인된 성공과 아직 확인하지 못한 항목을 나누어 알려 주세요.",
+      "prompt": "Windows PowerShell 5.1에서 HRDLecture 실습 준비를 도와 주세요.\n기준은 Windows 11 x64, Python 3.11.9 정확한 버전, Node.js 26.13.1 LTS,\nGit for Windows, VS Code, Codex CLI 0.166.0입니다.\n먼저 내가 완료한 단계와 실제 오류·버전 출력·현재 작업 폴더를 확인해 주세요.\n회사 PC의 관리자 승인, Enterprise 로컬 Codex 권한, SSO, 네트워크, DRM/DLP가\n확인되었는지는 추정하지 말고 미확인으로 구분해 주세요.\n다른 Python 3.11 패치를 자동 제거하거나 다운그레이드하지 마세요.\n셸 명령은 Windows PowerShell용으로 제시하고 npm.cmd와 codex.cmd를 사용해 주세요.\n셸에 입력할 명령과 Codex에 보낼 요청문을 구분해 주세요.\n저장소는 교육용 공개 원본이며 URL은 https://github.com/01chungee10/HRDLecture.git 입니다.\nGitHub 초대·로그인·토큰 없이 파일 조회와 Clone을 안내해 주세요.\n404나 연결 오류가 나면 주소·회사 네트워크·실제 오류를 확인해 주세요.\n기본 작업 폴더는 사용자 폴더 아래 Github/HRDLecture이며 브랜치는 practice/my-hrd입니다.\n기존 폴더·파일·브랜치를 지우지 말고 다음 행동 하나씩, 실행 장소와 기대 결과를 설명해 주세요.\n실행 정책·TLS 검사·Windows 샌드박스·회사 정책을 해제하지 마세요.\nCodex 로그인과 상태 확인, 가상자료 읽기, 08_실습산출물/00_환경확인_FAKE.txt 쓰기를 확인한 뒤\n09_실습가이드/19_이전실습페이지.html을 열어 01 요구분석으로 안내해 주세요.\n기본 경로는 Python 표준라이브러리를 쓰며 venv·pip·R 설치를 선행조건으로 두지 마세요.\n실제로 확인된 성공과 아직 확인하지 못한 항목을 나누어 알려 주세요.",
       "output": {
         "path": "",
         "templatePath": "",

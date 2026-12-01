@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>함께 질문하고 답하는 교실 · HRD</title>
+<style>
+:root{font-family:system-ui,"Malgun Gothic",sans-serif;color:#173542;background:#f3f5f2;font-size:17px}*{box-sizing:border-box}body{margin:0}main{max-width:900px;margin:auto;padding:28px 20px 60px}h1{font-size:clamp(27px,4vw,38px);line-height:1.35}h2{font-size:23px}p{line-height:1.75}section,article{background:white;border:1px solid #d4dfdc;border-radius:14px;padding:22px;margin:18px 0}label{display:block;font-weight:650;margin:14px 0 7px}input,textarea,select{width:100%;font:inherit;padding:12px;border:1px solid #8fa6a4;border-radius:7px;color:inherit;background:white}textarea{min-height:110px;resize:vertical}button{font:inherit;padding:11px 18px;min-height:44px;border:1px solid #135d58;background:#135d58;color:white;border-radius:7px;cursor:pointer;margin:10px 8px 0 0}button:disabled{opacity:.55;cursor:wait}.quiet{background:white;color:#135d58}.status{border-left:4px solid #c08023;background:#fff9e8;padding:14px}.status.live{border-color:#247a58;background:#edf8f0}.meta{font-size:14px;color:#49656b}.text{white-space:pre-wrap;overflow-wrap:anywhere}.reply{border-left:3px solid #79a5a0;padding:12px;background:#f1f8f7}.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}[hidden]{display:none!important}:focus-visible{outline:3px solid #ce7b25;outline-offset:3px}summary{cursor:pointer;padding:10px 0}footer{font-size:14px;line-height:1.7;color:#4a6468}@media(max-width:500px){.row{grid-template-columns:1fr}main{padding:16px 14px}section,article{padding:18px}}
+</style></head><body><main>
+<p class="meta">HRD 실습 교실 · 가상 별칭으로 참여해요</p><h1>막힌 곳을 묻고,<br>서로의 답을 함께 볼게요.</h1>
+<p id="connection" class="status" role="status" aria-live="polite">아직 공유 서버에 연결하지 않았어요. 강사가 알려 준 주소에서 입장 코드를 입력해 주세요.</p>
+<section id="login"><h2>먼저 교실에 들어와 주세요</h2><form id="login-form"><label for="code">강사가 알려 준 입장 코드</label><input id="code" type="password" required autocomplete="off"><button type="submit">이 교실에 들어갈게요</button></form><p class="meta">이 화면 파일만 열면 질문이 공유되지 않아요. 실행 중인 게시판 서버의 주소로 들어와야 해요.</p></section>
+<section id="compose" hidden><h2>질문이나 과제를 남겨 볼까요?</h2><form id="post-form"><div class="row"><div><label for="alias">가상 별칭</label><input id="alias" required maxlength="24" placeholder="예: 실습자 A"></div><div><label for="session">몇 차시의 내용인가요?</label><select id="session"><option value="1">1차시 · 책임 있게 활용하기</option><option value="2">2차시 · AI로 판단하기</option><option value="3">3차시 · 코칭하기</option><option value="4">4차시 · 협업과 검토</option></select></div></div><label for="kind">무엇을 남기실 건가요?</label><select id="kind"><option value="question">질문</option><option value="submission">과제에서 생각한 점</option></select><label for="body">함께 볼 내용</label><textarea id="body" maxlength="2000" required placeholder="예: AI가 제시한 근거 중 무엇을 먼저 확인하면 좋을까요?"></textarea><button type="submit">함께 볼 수 있게 올릴게요</button></form><p class="meta">여기에 올린 내용은 같은 교실에 들어온 사람에게 보여요. 실제 이름·회사 자료 대신 가상 사례로 연습해 주세요.</p></section>
+<section id="feed-controls" hidden><div class="row"><h2>우리 교실의 질문과 과제</h2><div><button id="export" class="quiet" type="button">현재 기록을 CSV로 받을게요</button></div></div><label><input type="checkbox" id="unanswered" style="width:auto"> 아직 답변이 없는 질문만 볼게요</label><p id="count" class="meta"></p></section><div id="posts" aria-live="polite"></div>
+<footer>이 교실의 직접 작성 기록은 제공된 240명 가상 리더 자료와 별개예요. 다른 PC에 새 글과 답변이 나타나는지 확인한 뒤 운영일지에 관찰을 남겨 주세요. 서버를 종료하면 실시간 연결도 멈춰요.</footer>
+</main><script>
+(function () {
+  'use strict';
+  const postKey = post => String(post.id) + '|' + post.created_at;
+  function mergeReplyDraft(post, saved) {
+    const key = postKey(post);
+    const draft = saved && saved.key === key ? {...saved} : {
+      key, value:post.reply, baseReply:post.reply, dirty:false, open:false,
+      selectionStart:0, selectionEnd:0, selectionDirection:'none', scrollTop:0,
+      sending:false, pendingValue:null
+    };
+    // An acknowledgement of our own submission is not a conflicting edit.
+    if (draft.pendingValue !== null && post.reply === draft.pendingValue) {
+      draft.baseReply = post.reply;
+      draft.dirty = draft.value !== post.reply;
+      draft.pendingValue = null;
+      draft.sending = false;
+    } else if (!draft.dirty && !draft.sending) {
+      draft.baseReply = post.reply;
+      draft.value = post.reply;
+    }
+    draft.conflict = draft.dirty && draft.baseReply !== post.reply;
+    return draft;
+  }
+  function confirmReplyBase(post, draft) {
+    return {...draft, baseReply:post.reply, dirty:draft.value !== post.reply, conflict:false};
+  }
+  window.HRD_BOARD_UTILS = {postKey, mergeReplyDraft, confirmReplyBase};
+  if (!window.document || !document.getElementById('login-form')) return;
+
+  const $ = id => document.getElementById(id);
+  const drafts = new Map();
+  let stream = null, posts = [], observedVersion = -1;
+  function status(message, live=false) {
+    $('connection').textContent=message;
+    $('connection').classList.toggle('live',live);
+  }
+  function showLogin(message) {
+    if (stream) stream.close();
+    stream=null;
+    $('login').hidden=false;
+    $('compose').hidden=true;
+    $('feed-controls').hidden=true;
+    $('posts').hidden=true;
+    status(message + ' 작성 중인 내용은 이 창에 남아 있어요. 입장 코드를 입력해 다시 연결해 주세요.');
+    $('code').focus();
+  }
+  async function api(path, body) {
+    const response=await fetch(path, body===undefined ? {credentials:'same-origin'} : {
+      method:'POST', credentials:'same-origin', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)
+    });
+    let result;
+    try { result=await response.json(); }
+    catch (_) { throw new Error('서버 응답을 읽지 못했어요. 게시판 주소와 서버 실행 상태를 확인해 주세요.'); }
+    if (!response.ok) {
+      const error=new Error(result.error || '서버가 요청을 받지 못했어요.');
+      error.status=response.status;
+      error.currentReply=result.current_reply;
+      if (response.status===401 && path!=='/api/session') showLogin('교실 연결을 다시 확인할게요.');
+      throw error;
+    }
+    return result;
+  }
+  function captureReplyView() {
+    let focusedKey=null;
+    for (const details of $('posts').querySelectorAll('details[data-post-key]')) {
+      const key=details.dataset.postKey, input=details.querySelector('textarea');
+      const draft=drafts.get(key);
+      if (!draft || !input) continue;
+      draft.value=input.value;
+      draft.dirty=draft.value!==draft.baseReply;
+      draft.open=details.open;
+      draft.selectionStart=input.selectionStart;
+      draft.selectionEnd=input.selectionEnd;
+      draft.selectionDirection=input.selectionDirection;
+      draft.scrollTop=input.scrollTop;
+      if (document.activeElement===input) focusedKey=key;
+    }
+    return focusedKey;
+  }
+  function render() {
+    const focusedKey=captureReplyView();
+    for (const post of posts) drafts.set(postKey(post), mergeReplyDraft(post,drafts.get(postKey(post))));
+    // Keep an edited answer on screen even when another participant answers it.
+    const visible=posts.filter(post => !$('unanswered').checked ||
+      (post.kind==='question' && !post.reply) || drafts.get(postKey(post)).dirty);
+    $('posts').replaceChildren();
+    $('count').textContent='전체 '+posts.length+'건 중 '+visible.length+'건을 보고 있어요. 작성 중인 답변이 있는 글은 목록에 남겨 둘게요.';
+    if (!visible.length) {
+      const empty=document.createElement('p');
+      empty.textContent='아직 표시할 글이 없어요. 첫 질문을 남겨 보세요.';
+      $('posts').append(empty);
+    }
+    for (const post of visible) {
+      const key=postKey(post), draft=drafts.get(key);
+      const card=document.createElement('article'), meta=document.createElement('p'), body=document.createElement('p');
+      meta.className='meta';
+      meta.textContent='#'+post.id+' · '+post.session+'차시 · '+(post.kind==='question'?'질문':'과제')+' · '+post.alias+' · '+new Date(post.created_at).toLocaleString();
+      body.className='text'; body.textContent=post.body;
+      card.append(meta,body);
+      if (post.reply) {
+        const answer=document.createElement('p');
+        answer.className='text reply'; answer.textContent='현재 공유된 답변\n'+post.reply;
+        card.append(answer);
+      }
+      const details=document.createElement('details'), summary=document.createElement('summary');
+      details.dataset.postKey=key; details.open=draft.open;
+      summary.textContent=post.reply?'답변을 보완해 볼게요':'답변을 남겨 볼게요';
+      const form=document.createElement('form'), label=document.createElement('label');
+      const input=document.createElement('textarea'), button=document.createElement('button');
+      const conflict=document.createElement('div'), conflictText=document.createElement('p'), confirm=document.createElement('button');
+      conflict.className='status'; conflict.hidden=!draft.conflict;
+      conflictText.textContent='다른 참여자가 먼저 답변을 바꿨어요. 위의 현재 답변과 아래의 작성 중인 내용을 비교해 주세요. 필요한 내용을 합쳐 다듬은 뒤 확인 버튼을 눌러 다시 공유해요.';
+      confirm.type='button'; confirm.className='quiet'; confirm.textContent='현재 답변과 내 초안을 비교했어요';
+      conflict.append(conflictText,confirm);
+      input.id='reply-'+post.id; input.maxLength=2000; input.required=true;
+      input.value=draft.value; input.disabled=draft.sending; input.scrollTop=draft.scrollTop;
+      label.htmlFor=input.id; label.textContent='글 #'+post.id+'에 남길 답변';
+      button.type='submit'; button.textContent=draft.sending?'답변을 보내고 있어요':'이 답변을 공유할게요';
+      button.disabled=draft.sending || draft.conflict;
+      form.append(label,conflict,input,button);
+      input.addEventListener('input', () => {
+        const current=drafts.get(key);
+        current.value=input.value; current.dirty=current.value!==current.baseReply;
+        current.conflict=current.dirty && current.baseReply!==post.reply;
+        conflict.hidden=!current.conflict; button.disabled=current.sending || current.conflict;
+      });
+      details.addEventListener('toggle', () => {
+        if (details.isConnected && drafts.has(key)) drafts.get(key).open=details.open;
+      });
+      confirm.addEventListener('click', () => {
+        captureReplyView();
+        drafts.set(key,confirmReplyBase(post,drafts.get(key)));
+        render();
+        const restored=document.getElementById('reply-'+post.id);
+        if (restored) {
+          restored.focus({preventScroll:true});
+          const saved=drafts.get(key);
+          restored.setSelectionRange(saved.selectionStart,saved.selectionEnd,saved.selectionDirection);
+        }
+        status('작성 중인 내용은 그대로예요. 다듬은 내용을 확인하고 공유 버튼을 눌러 주세요.');
+      });
+      form.addEventListener('submit', async event => {
+        event.preventDefault();
+        const current=drafts.get(key);
+        if (current.conflict || current.sending) return;
+        const value=input.value.trim();
+        if (!value) { status('답변 내용을 입력해 주세요.'); input.focus(); return; }
+        current.value=value; input.value=value; current.dirty=value!==current.baseReply;
+        current.sending=true; current.pendingValue=value;
+        const expected=current.baseReply;
+        button.disabled=true; input.disabled=true;
+        try {
+          const result=await api('/api/reply',{id:post.id,reply:value,expected_reply:expected});
+          if (result.version>=observedVersion) {
+            posts=posts.map(item=>postKey(item)===key ? {...item,reply:value} : item);
+            observedVersion=result.version;
+          }
+          const latest=drafts.get(key);
+          if (latest && latest.pendingValue===value) {
+            latest.baseReply=value; latest.dirty=latest.value!==value; latest.pendingValue=null;
+          }
+          status('답변을 서버에 저장했어요. 다른 참여자 화면에서도 확인해 주세요.',true);
+        } catch (error) {
+          if (error.status===409 && typeof error.currentReply==='string') {
+            posts=posts.map(item=>postKey(item)===key ? {...item,reply:error.currentReply} : item);
+          }
+          if (error.status!==401) status(error.message);
+        } finally {
+          const latest=drafts.get(key);
+          if (latest) { latest.sending=false; latest.pendingValue=null; }
+          render();
+        }
+      });
+      details.append(summary,form); card.append(details); $('posts').append(card);
+      if (key===focusedKey && !input.disabled) {
+        input.focus({preventScroll:true});
+        input.setSelectionRange(draft.selectionStart,draft.selectionEnd,draft.selectionDirection);
+        input.scrollTop=draft.scrollTop;
+      }
+    }
+  }
+  function connect() {
+    if (stream) stream.close();
+    observedVersion=-1;
+    stream=new EventSource('/api/events');
+    stream.onopen=()=>status('공유 서버에 연결됐어요. 새 글과 답변을 자동으로 받고 있어요.',true);
+    stream.onmessage=event=>{
+      try {
+        const data=JSON.parse(event.data);
+        if (!Array.isArray(data.posts) || !Number.isInteger(data.version)) throw new Error('invalid posts');
+        if (data.version<observedVersion) return;
+        observedVersion=data.version;
+        posts=data.posts; render();
+        status('공유 서버에서 '+posts.length+'건을 받았어요. 새 글과 답변은 자동으로 나타나요.',true);
+      } catch (_) { status('서버 응답을 읽지 못했어요. 작성 중인 내용을 보관하고 서버 상태를 확인해 주세요.'); }
+    };
+    stream.onerror=()=>{
+      status('연결이 끊겼어요. 서버가 켜져 있으면 다시 연결을 시도해요.');
+      // EventSource hides HTTP status; a small authenticated read distinguishes
+      // a network outage from a restarted server or expired classroom session.
+      api('/api/posts').catch(error=>{ if (error.status!==401 && stream) status('서버에 연결하지 못했어요. 작성 중인 내용은 두고 강사에게 서버 상태를 확인해 주세요.'); });
+    };
+    $('login').hidden=true; $('compose').hidden=false; $('feed-controls').hidden=false; $('posts').hidden=false;
+  }
+  $('login-form').addEventListener('submit',async event=>{
+    event.preventDefault();
+    try { await api('/api/session',{code:$('code').value}); $('code').value=''; connect(); }
+    catch(error) { status(error.message); }
+  });
+  $('post-form').addEventListener('submit',async event=>{
+    event.preventDefault(); const button=event.target.querySelector('button'); button.disabled=true;
+    try {
+      await api('/api/posts',{alias:$('alias').value,session:Number($('session').value),kind:$('kind').value,body:$('body').value});
+      $('body').value=''; status('글을 서버에 저장했어요. 다른 참여자의 화면에서도 확인해 주세요.',true);
+    } catch(error) { if (error.status!==401) status(error.message); }
+    finally { button.disabled=false; }
+  });
+  $('unanswered').addEventListener('change',render);
+  $('export').addEventListener('click',async()=>{
+    try {
+      const response=await fetch('/api/export.csv');
+      if (!response.ok) {
+        if (response.status===401) showLogin('기록을 받으려면 다시 입장해야 해요.');
+        throw new Error('기록을 받지 못했어요. 입장 상태와 서버를 확인해 주세요.');
+      }
+      const url=URL.createObjectURL(await response.blob()), link=document.createElement('a');
+      link.href=url; link.download='04_실시간게시판_내보내기.csv'; link.click();
+      setTimeout(()=>URL.revokeObjectURL(url),1000);
+      status('CSV 다운로드를 요청했어요. 다운로드 폴더에서 파일을 확인해 주세요.',true);
+    } catch(error) { if (!$('login').hidden) return; status(error.message); }
+  });
+  if (location.protocol==='file:') status('지금은 화면 파일만 보고 있어요. 00_실행안내.md를 따라 서버를 실행한 뒤 그 주소로 들어와 주세요.');
+  else api('/api/posts').then(()=>connect()).catch(()=>{});
+})();
+</script></body></html>

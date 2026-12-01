@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>두 대안을 같은 기준으로 비교해 볼까요? · 제공 학습콘텐츠 예시</title>
+<style>
+:root{color-scheme:light;--ink:#173c43;--muted:#52666b;--line:#cbdcdd;--paper:#fff;--soft:#eef5f5;--accent:#0b6765;--tint:#e1f2ef;--warn:#fff5dc}*{box-sizing:border-box}body{margin:0;background:var(--soft);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Malgun Gothic",sans-serif}button,input,textarea{font:inherit}a{color:#075d68;text-underline-offset:.2em}button,.button{min-height:46px;padding:.65rem 1rem;border:1px solid var(--accent);border-radius:10px;background:var(--accent);color:#fff;cursor:pointer;display:inline-flex;justify-content:center;align-items:center;gap:.5rem;text-decoration:none;font-weight:700}button.secondary,.button.secondary{background:#fff;color:var(--accent)}button:disabled{opacity:.5;cursor:not-allowed}button:hover:not(:disabled),.button:hover{filter:brightness(.94)}:focus-visible{outline:3px solid #d18800;outline-offset:4px}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.28;letter-spacing:-.04em;max-width:22ch}h2{font-size:clamp(1.4rem,4vw,2rem);line-height:1.35;letter-spacing:-.02em}h3{font-size:1.1rem}p,li,td,th,label,code,a{overflow-wrap:anywhere}header,main,footer{max-width:1060px;margin:auto;padding:24px}.banner{background:#173c43;color:#fff;padding:10px 24px;font-size:.9rem;text-align:center}.eyebrow{color:var(--accent);font-size:.9rem;font-weight:750;letter-spacing:.05em}.meta{color:var(--muted);font-size:.95rem}.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:24px 0 0;padding:0;list-style:none}.steps button{width:100%;padding:.65rem .4rem;background:#fff;color:var(--ink);border-color:var(--line);font-size:.95rem}.steps button[aria-current="step"]{background:var(--accent);color:#fff;border-color:var(--accent)}.panel{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,4vw,40px);box-shadow:0 8px 30px #173c4307}.panel[hidden]{display:none}.section-top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}.time{background:var(--tint);border-radius:99px;padding:4px 12px;white-space:nowrap;font-size:.9rem;font-weight:700}.columns{display:grid;grid-template-columns:1fr 1fr;gap:24px}.box{background:#f6f9f9;border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:20px}.box:last-child{margin-bottom:0}.notice{background:var(--warn);border-left:4px solid #bd8425;padding:16px 20px;border-radius:10px;margin:24px 0}.callout{background:var(--tint);border-left:4px solid var(--accent);padding:18px 22px;border-radius:10px;margin:22px 0}.tag{display:inline-block;border:1px solid #91bdb8;padding:1px 8px;border-radius:6px;font-size:.8rem;font-weight:700;vertical-align:middle;margin-right:6px}.tag.assumption{border-color:#bfac76;background:#fff8e9}.tag.missing{border-color:#b9bdc5;background:#f3f4f6}table{border-collapse:collapse;width:100%;table-layout:fixed;margin:16px 0 24px;font-size:.95rem}caption{text-align:left;font-weight:700;margin-bottom:8px}td,th{border-bottom:1px solid var(--line);padding:12px 10px;vertical-align:top;text-align:left}th{background:#eef5f5}td:first-child,th:first-child{font-weight:650}.compare th:first-child{width:20%}.next{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid var(--line);margin-top:28px;padding-top:24px}.next small{flex:1 1 100%;color:var(--muted)}label{display:block;font-weight:700;margin-bottom:8px}textarea{width:100%;min-height:270px;border:1px solid #7b999e;border-radius:10px;padding:15px;background:#fff;color:var(--ink);resize:vertical}textarea::placeholder{color:#65787d;font-size:.95rem}.input-note{font-size:.9rem;color:var(--muted);margin:6px 0 18px}.rubric{list-style:none;padding:0;margin:20px 0}.rubric li{border-bottom:1px solid var(--line);padding:12px 0}.rubric label{display:flex;align-items:flex-start;gap:12px;font-weight:500;margin:0}.rubric input{width:22px;height:22px;flex:0 0 auto;margin-top:3px;accent-color:var(--accent)}details{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:18px}summary{cursor:pointer;font-weight:700}details[open] summary{margin-bottom:16px}.draft{white-space:pre-wrap;overflow-wrap:anywhere;max-height:430px;overflow:auto;font:inherit;background:#f7faf9;border:1px dashed #9ab9b7;border-radius:10px;padding:18px}.status{min-height:1.6em;color:var(--accent);margin-top:12px}.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;background:#fff;padding:12px;z-index:10}footer{font-size:.85rem;color:var(--muted);padding-bottom:40px}.file{font-family:ui-monospace,monospace;font-size:.8rem}.actions{display:flex;gap:12px;flex-wrap:wrap}@media(max-width:650px){header,main,footer{padding:18px 14px}.columns{grid-template-columns:1fr;gap:16px}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.section-top{flex-direction:column;gap:6px}.compare th:first-child{width:21%}td,th{padding:10px 7px;font-size:.86rem}.next button{flex:1}.panel{border-radius:16px}.banner{padding:10px 14px;font-size:.8rem}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}@media print{.banner{color:#000;background:#fff}.steps,.next,.actions,footer a,.skip{display:none}.panel[hidden]{display:block}.panel{break-before:page;border:0;box-shadow:none;padding:10px}header,main,footer{padding:0}.draft{max-height:none}body{background:#fff;font-size:12pt}}
+</style>
+</head>
+<body>
+<a class="skip" href="#lesson">학습 내용으로 바로 가기</a>
+<div class="banner">제공된 완성 예시입니다 · 상황과 수치는 모두 가상입니다 · 여러분이 만든 콘텐츠와 구분해 주세요</div>
+<header>
+<p class="eyebrow">2차시 · O1 판단 · CASE02</p>
+<h1>두 대안을 같은 기준으로 비교해 볼까요?</h1>
+<p>회의를 더 짧게 하고 싶어요. AI를 쓰는 방법과 회의 전에 준비하는 방법 중, 무엇부터 해보면 좋을까요?</p>
+<p class="meta">약 12분 · 상황 2분 → 예시 3분 → 직접 비교 4분 → 확인과 수정 3분</p>
+<nav aria-label="학습 장면">
+<ol class="steps"><li><button type="button" data-go="0" aria-current="step">1. 상황을 읽어요</button></li><li><button type="button" data-go="1">2. 예시를 봐요</button></li><li><button type="button" data-go="2">3. 직접 비교해요</button></li><li><button type="button" data-go="3">4. 확인하고 고쳐요</button></li></ol>
+</nav>
+</header>
+<main id="lesson">
+<section class="panel" data-panel="0" aria-labelledby="scene-1">
+<div class="section-top"><p class="eyebrow">장면 1 / 4</p><span class="time">2분</span></div>
+<h2 id="scene-1" tabindex="-1">먼저, 우리가 아는 사실부터 읽어볼게요.</h2>
+<div class="columns">
+<div><p>가상 팀은 월간 업무 공유 시간을 줄이고 싶어 합니다. 최근 네 번의 회의 기록은 아래와 같아요.</p>
+<table><caption>제공된 가상 회의 기록</caption><thead><tr><th scope="col">회의</th><th scope="col">걸린 시간</th><th scope="col">뒤늦은 확인 질문</th></tr></thead><tbody><tr><th scope="row">1회</th><td>70분</td><td>6건</td></tr><tr><th scope="row">2회</th><td>65분</td><td>4건</td></tr><tr><th scope="row">3회</th><td>80분</td><td>7건</td></tr><tr><th scope="row">4회</th><td>75분</td><td>5건</td></tr></tbody></table>
+<p class="meta">자료: <span class="file">05_학습용업무사례.md</span>의 CASE02. 네 번의 기록만으로 문제의 원인을 확정할 수는 없어요.</p></div>
+<div><div class="box"><h3>대안 A</h3><p>AI로 회의록 초안을 만든 뒤, 담당자가 검토해요.</p></div><div class="box"><h3>대안 B</h3><p>회의 전에 한 장 요약과 결정할 질문을 공유해요.</p></div><div class="notice"><strong>아직 정하지 않은 것도 있어요.</strong><br>어떤 자료를 AI에 넣어도 되는지, 누가 최종 결정을 책임질지는 합의하지 않았습니다.</div></div>
+</div>
+<div class="callout"><strong>이번에 할 행동</strong><br>두 대안을 같은 기준 세 가지 이상으로 비교하고, 선택 이유와 다음 확인 행동을 설명해 봅시다.</div>
+<div class="next"><small>장면을 넘기는 것은 학습 완료나 정답 판정이 아니에요. 필요한 장면으로 자유롭게 돌아오세요.</small><button type="button" data-go="1">비교 예시를 볼게요 →</button></div>
+</section>
+<section class="panel" data-panel="1" aria-labelledby="scene-2" hidden>
+<div class="section-top"><p class="eyebrow">장면 2 / 4</p><span class="time">3분</span></div>
+<h2 id="scene-2" tabindex="-1">같은 질문으로 두 대안을 나란히 볼게요.</h2>
+<p><span class="tag">확인한 사실</span>회의 시간의 평균은 <strong>72.5분</strong>, 확인 질문은 평균 <strong>5.5건</strong>이에요. 제공된 네 번의 기록을 각각 더한 뒤 4로 나눈 값입니다.</p>
+<p>아래 표의 효과 설명은 <strong>아직 시험하지 않은 가정</strong>입니다. 좋아 보이는 설명과 확인한 결과를 나누어 읽어 주세요.</p>
+<table class="compare"><caption>강의자가 작성한 비교 예시 · 하나의 가능한 판단입니다</caption><thead><tr><th scope="col">같은 기준</th><th scope="col">대안 A · AI 회의록</th><th scope="col">대안 B · 사전 요약</th></tr></thead><tbody>
+<tr><th scope="row">회의 시간</th><td><span class="tag assumption">가정</span>회의 뒤 정리 시간이 줄 수 있어요. 회의 자체가 짧아질지는 따로 확인해야 해요.</td><td><span class="tag assumption">가정</span>미리 읽으면 회의 중 설명이 줄 수 있어요. 실제로 읽는지도 확인해야 해요.</td></tr>
+<tr><th scope="row">결정의 전달</th><td><span class="tag assumption">가정</span>결정 사항을 정리하기 쉬울 수 있어요. 누락·잘못된 요약은 사람이 확인해야 해요.</td><td><span class="tag assumption">가정</span>결정할 질문이 또렷해질 수 있어요. 회의 뒤 남는 질문도 세어봐야 해요.</td></tr>
+<tr><th scope="row">시작할 조건</th><td><span class="tag missing">확인 필요</span>입력 가능한 자료와 검토 담당자를 먼저 정해야 해요.</td><td><span class="tag missing">확인 필요</span>요약을 쓸 담당자와 공유 시점, 최종 결정자를 정해야 해요.</td></tr>
+</tbody></table>
+<div class="callout"><h3>비교한 뒤에도 확인할 일이 남아요.</h3><p>표만 보고 어느 대안이 항상 더 좋다고 확정할 수는 없어요. 다음 장면에서 내가 먼저 시험할 방법과 이유를 적어봅시다. 선택 이유의 예시는 직접 작성한 뒤 마지막 장면에서 펼쳐볼 수 있습니다.</p></div>
+<div class="next"><button type="button" class="secondary" data-go="0">← 상황으로 돌아갈게요</button><button type="button" data-go="2">이제 제가 비교해 볼게요 →</button></div>
+</section>
+<section class="panel" data-panel="2" aria-labelledby="scene-3" hidden>
+<div class="section-top"><p class="eyebrow">장면 3 / 4</p><span class="time">4분</span></div>
+<h2 id="scene-3" tabindex="-1">내 비교와 선택 이유를 짧게 적어보세요.</h2>
+<p>대안 A와 B를 같은 기준 <strong>세 가지 이상</strong>으로 비교해 주세요. 사실과 가정, 추가로 확인할 내용을 나누고, 무엇부터 해볼지 적습니다.</p>
+<div class="box"><strong>생각을 여는 질문</strong><p>시간이 줄어도 확인 질문이 늘어난다면 성공이라고 볼 수 있을까요? 효과가 아직 확인되지 않았다면 다음 회의에서 무엇을 기록해야 할까요?</p></div>
+<label for="decision-note">내 대안 비교 메모</label>
+<textarea id="decision-note" maxlength="4000" aria-describedby="note-help note-count" placeholder="비교 기준 1: A는 … / B는 …&#10;비교 기준 2: A는 … / B는 …&#10;비교 기준 3: A는 … / B는 …&#10;&#10;숫자로 확인한 사실:&#10;아직 확인하지 않은 가정:&#10;추가로 확인할 사항:&#10;&#10;내 선택과 이유:&#10;다음 확인 행동:"></textarea>
+<p class="input-note" id="note-help">이 메모는 현재 화면에만 있어요. 마지막 장면에서 파일로 저장할 수 있습니다. 새로고침하거나 창을 닫으면 사라집니다.</p>
+<p class="input-note" id="note-count">0 / 4,000자</p>
+<details><summary>막히면, 이 틀을 참고해 보세요.</summary><p>“회의 시간·결정 전달·시작 조건을 기준으로 비교했습니다. 확인한 사실은 …이고, 기대하는 효과 …는 아직 가정입니다. …을 먼저 해보되, …을 기록해 다음 결정을 내리겠습니다.”</p><p>이 문장을 그대로 채택하지 않아도 됩니다. 선택을 보류하고 필요한 확인을 적는 것도 가능해요.</p></details>
+<div class="next"><button type="button" class="secondary" data-go="1">← 예시를 다시 볼게요</button><button type="button" data-go="3">확인 기준으로 살펴볼게요 →</button></div>
+</section>
+<section class="panel" data-panel="3" aria-labelledby="scene-4" hidden>
+<div class="section-top"><p class="eyebrow">장면 4 / 4</p><span class="time">3분</span></div>
+<h2 id="scene-4" tabindex="-1">선택보다, 선택의 근거를 확인해 볼게요.</h2>
+<p>아래 항목은 스스로 점검하는 기준입니다. 자동 채점이나 교수자의 평가 결과가 아니에요. 비어 있는 항목을 하나 골라 메모를 고쳐보세요.</p>
+<ul class="rubric"><li><label><input type="checkbox" data-rubric="대안 A와 B를 모두 다뤘어요.">대안 A와 B를 모두 다뤘어요.</label></li><li><label><input type="checkbox" data-rubric="같은 기준 세 가지 이상으로 비교했어요.">같은 기준 세 가지 이상으로 비교했어요.</label></li><li><label><input type="checkbox" data-rubric="확인한 사실·가정·추가 확인을 구분했어요.">확인한 사실·가정·추가 확인을 구분했어요.</label></li><li><label><input type="checkbox" data-rubric="선택 이유와 다음에 확인할 행동을 적었어요.">선택 이유와 다음에 확인할 행동을 적었어요.</label></li></ul>
+<h3>내가 작성한 메모</h3><div class="draft" id="note-preview">아직 작성한 메모가 없어요. 앞 장면에서 직접 적어 주세요.</div>
+<details><summary>직접 작성한 뒤, 선택 이유의 예시와 비교해 볼게요.</summary><p>“우선 B를 두 번의 회의에서 작게 시험하겠습니다. 회의 전에 결정할 질문을 정리하는 것이 목적에 맞는지 살펴보려 합니다. 회의 시간과 뒤늦은 확인 질문을 함께 기록하겠습니다. A는 입력 가능한 자료와 검토 책임을 합의한 뒤 시험하겠습니다.”</p><p class="meta">두 번의 시험은 예시에서 새로 제안한 계획입니다. 이미 시행했거나 효과가 확인된 사실이 아니에요. 근거가 충분하면 A·병행·보류를 선택해도 됩니다.</p></details>
+<details><summary>흔한 오류와 수정 방향을 볼게요.</summary><ul><li>“AI를 쓰면 무조건 시간이 준다” → 아직 확인하지 않은 가정으로 표시하고, 시험 뒤 측정할 항목을 적어요.</li><li>A는 속도, B는 편의성만 설명했다면 → 같은 기준으로 두 대안을 각각 설명해요.</li><li>평균 시간만 보고 성공을 정했다면 → 확인 질문, 요약의 정확성, 준비 부담도 살펴봐요.</li><li>권한과 책임 문제를 교육으로 해결했다고 적었다면 → 실제 합의가 필요한 별도 조치로 남겨요.</li></ul></details>
+<div class="next"><button type="button" class="secondary" data-go="2">← 메모를 고칠게요</button><button type="button" id="save-note" disabled>내 메모를 파일로 받을게요</button><small>저장 파일: O1_대안비교_연습메모.md · 파일을 받은 뒤 직접 열어 본문을 확인해 주세요.</small></div>
+<p class="status" id="save-status" role="status" aria-live="polite"></p>
+<p><a href="02_운영페이지_예시.html">제공된 운영 페이지로 돌아가기</a></p>
+</section>
+</main>
+<footer><p>과정: <span class="file">SYN_COURSE_AI_LEADER_2027_01</span> · 목표: O1 · 요구 예시: N01 · SCENARIO_V1</p><p>자료: <a href="../03_설계개발/05_학습용업무사례.md">05_학습용업무사례.md · CASE02</a>, <a href="../03_설계개발/01_공통운영가정.md">공통 운영 가정</a>. 이 활동의 선택·메모·체크는 제공된 출결이나 다면평가 수치를 바꾸지 않습니다.</p><p>화면 설계 예시이며 실제 제품 화면 캡처가 아닙니다. 입력 내용을 외부로 보내는 기능은 없습니다.</p></footer>
+<noscript><style>.panel[hidden]{display:block;margin-top:24px}.steps,.next{display:none}</style><p>JavaScript가 꺼져 있어 네 장면을 차례로 보여드립니다. 메모의 파일 저장은 지원되지 않습니다.</p></noscript>
+<script>
+"use strict";
+(() => {
+ const panels = [...document.querySelectorAll("[data-panel]")];
+ const stepButtons = [...document.querySelectorAll(".steps [data-go]")];
+ const input = document.getElementById("decision-note");
+ const preview = document.getElementById("note-preview");
+ const save = document.getElementById("save-note");
+ function updateNote() {
+  const value = input.value.trim();
+  document.getElementById("note-count").textContent = `${input.value.length.toLocaleString("ko-KR")} / 4,000자`;
+  preview.textContent = value || "아직 작성한 메모가 없어요. 앞 장면에서 직접 적어 주세요.";
+  save.disabled = !value;
+  document.getElementById("save-status").textContent = "";
+ }
+ function show(index) {
+  if (!Number.isInteger(index) || index < 0 || index >= panels.length) return;
+  panels.forEach((panel, i) => { panel.hidden = i !== index; });
+  stepButtons.forEach((button, i) => { if(i === index) button.setAttribute("aria-current", "step"); else button.removeAttribute("aria-current"); });
+  updateNote();
+  const heading = panels[index].querySelector("h2");
+  heading.focus({preventScroll:true});
+  heading.scrollIntoView({block:"start",behavior:"auto"});
+ }
+ document.querySelectorAll("[data-go]").forEach(button => button.addEventListener("click", () => show(Number(button.dataset.go))));
+ input.addEventListener("input", updateNote);
+ save.addEventListener("click", () => {
+  const note = input.value.trim();
+  if (!note) return;
+  const checks = [...document.querySelectorAll("[data-rubric]")].map(box => `- [${box.checked ? "x" : " "}] ${box.dataset.rubric}`).join("\n");
+  const body = `# O1 대안 비교 연습 메모\n\n제공 학습콘텐츠 CASE02에서 사용자가 직접 작성한 메모입니다.\n과정: SYN_COURSE_AI_LEADER_2027_01 / 2차시 / O1 / 가상 사례\n\n## 내 메모\n\n${note}\n\n## 나의 확인 표시\n\n${checks}\n\n체크는 자기 점검이며 자동 채점이나 교수자 평가 결과가 아닙니다. 제공 출결·다면평가와 별개입니다.\n`;
+  const url = URL.createObjectURL(new Blob([body], {type:"text/markdown;charset=utf-8"}));
+  const link = document.createElement("a"); link.href = url; link.download = "O1_대안비교_연습메모.md"; document.body.appendChild(link); link.click(); link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 3000);
+  document.getElementById("save-status").textContent = "파일 다운로드를 요청했어요. 받은 파일을 직접 열어 메모가 들어 있는지 확인해 주세요.";
+ });
+ updateNote();
+})();
+</script>
+</body>
+</html>

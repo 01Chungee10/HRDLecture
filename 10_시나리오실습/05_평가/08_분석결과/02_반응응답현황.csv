@@ -1,0 +1,4 @@
+﻿group,n_eligible,n_respondents,n_nonrespondents,response_percent,course_id,is_synthetic
+all_attendees,90,72,18,80.0000000000,SYN_COURSE_AI_LEADER_2027_01,True
+completed,74,60,14,81.0810810811,SYN_COURSE_AI_LEADER_2027_01,True
+partial,16,12,4,75.0000000000,SYN_COURSE_AI_LEADER_2027_01,True
