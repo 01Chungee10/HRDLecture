@@ -1,0 +1,16 @@
+{
+  "name": "hrd-demo-supabase-bundle",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "@supabase/supabase-js": "2.120.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  },
+  "scripts": {
+    "build": "node 02_\ube4c\ub4dc.mjs",
+    "check": "node 02_\ube4c\ub4dc.mjs --check"
+  }
+}

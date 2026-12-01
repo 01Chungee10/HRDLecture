@@ -129,7 +129,8 @@ function App() {
     notify('메모 파일의 다운로드를 요청했어요. 다운로드 폴더에서 확인해 주세요.');
   };
   const count=Object.values(state.checks).filter(Boolean).length;
-  const startLabel=resumeStage.current==='setup'?'실습 시작하기 ↓':'마지막으로 본 단계 ↓';
+  const startLabel=resumeStage.current==='setup'?'직접 따라 해보기':'마지막으로 본 단계';
+  const lectureHref=U.resourceHref('11_시연강의/01_발표/01_시연슬라이드.html',window.HRD_SITE_CONFIG?.mode||'local',false);
 
   const records=<Collapsible trigger="내 기록" defaultIsOpen={false} className="records">
     <VStack gap={3}>
@@ -152,7 +153,8 @@ function App() {
       <a className="skip-link" href="#setup" onClick={e=>{e.preventDefault();navigate('setup');}}>실습 본문으로 건너뛰기</a>
       <HStack as="header" className="site-header" gap={4} wrap="wrap" vAlign="center">
         <a href="#top" className="brand" aria-label="HRD AI 실습실 처음으로">HRD / AI 실습실</a>
-        <Text type="supporting" color="secondary">CHATGPT ENTERPRISE</Text>
+        <Text type="supporting" color="secondary">강의 후 다시 따라하기</Text>
+        <a className="repo-link" href={lectureHref}>150분 강의 화면</a>
         <a className="repo-link" href="https://github.com/01Chungee10/HRDLecture" target="_blank" rel="noopener noreferrer">교육자료 ↗</a>
       </HStack>
       {compact&&<nav className="mobile-toc" aria-label="고정 강의 목차">
@@ -161,9 +163,9 @@ function App() {
       <Layout height="auto" contentWidth={960} className="learning-layout"
         start={!compact&&<LayoutPanel width={208} padding={4} isScrollable={false} role="complementary" label="강의 목차" className="toc-rail">
           <VStack gap={6}>
-            <Text type="label" color="secondary">오늘의 순서</Text>
+            <Text type="label" color="secondary">실습 순서</Text>
             <Outline items={items} activeId={active} onActiveIdChange={navigate} hasScrollOnClick={false} label="강의 단계로 이동"/>
-            <Text type="supporting" color="secondary">7단계 · 180분</Text>
+            <Text type="supporting" color="secondary">자율 실습 · 약 180분</Text>
             {records}
           </VStack>
         </LayoutPanel>}
@@ -174,18 +176,19 @@ function App() {
               <Heading level={1} type="display-1" textWrap="balance">자료에서<br/>결과보고서까지.</Heading>
               <Text as="p" type="large" color="secondary">자료를 첨부하고, 내 결과를 다음 단계로 이어가요.</Text>
               <HStack gap={4} wrap="wrap" vAlign="center">
-                <Button href={'#'+resumeStage.current} label={startLabel} variant="primary" onClick={e=>{e.preventDefault();navigate(resumeStage.current);}}/>
-                <Text color="secondary">7단계 · 180분</Text>
+                <Button href={lectureHref} label="150분 강의 화면 열기" variant="primary"/>
+                <Button href={'#'+resumeStage.current} label={startLabel} variant="secondary" onClick={e=>{e.preventDefault();navigate(resumeStage.current);}}/>
+                <Text color="secondary">자율 실습 · 약 180분</Text>
               </HStack>
             </VStack>
             <Collapsible trigger="시작 전에, 이것만 알아두세요" defaultIsOpen={false} className="orientation">
               <VStack gap={4}>
-                <Text as="p">오늘은 HRD 실무자 6명이 180분 동안 실습해요. 사례 속 리더 교육은 240명을 대상으로 한 가상 4차시·12시간 과정이에요.</Text>
+                <Text as="p">현장 강의는 150분 동안 시연을 함께 봅니다. 이 페이지는 강의 후 직접 따라 해보는 약 180분 분량의 실습 안내예요. 사례 속 리더 교육은 240명을 대상으로 한 가상 4차시·12시간 과정이에요.</Text>
                 <ol className="file-flow"><li>제공 자료를 첨부해요</li><li>요청문을 보내요</li><li>내 결과를 저장해요</li><li>다음 대화에 다시 첨부해요</li></ol>
                 <Text as="p">파일 이름만 붙여넣으면 내용이 전달되지 않아요. ChatGPT의 첨부 메뉴에서 실제 파일을 골라 주세요.</Text>
                 <Text as="p" color="secondary">외부 환경자료는 2026년 12월 1일까지 확인한 실제 자료예요. 2027년 니즈·운영·평가는 수업을 위해 만든 가상 기록이에요.</Text>
                 <Text as="p"><a href="19_이전실습페이지.html#setup">Git·VS Code 설치 안내</a></Text>
-                <table className="schedule"><caption>오늘의 시간표</caption><tbody>{data.stages.map(s=><React.Fragment key={s.id}><tr><th scope="row">{s.label}</th><td>{s.minutes}분</td></tr>{s.breakAfterMinutes>0&&<tr><th scope="row">쉬는 시간</th><td>{s.breakAfterMinutes}분</td></tr>}</React.Fragment>)}</tbody></table>
+                <table className="schedule"><caption>직접 따라 할 때의 권장 시간</caption><tbody>{data.stages.map(s=><React.Fragment key={s.id}><tr><th scope="row">{s.label}</th><td>{s.minutes}분</td></tr>{s.breakAfterMinutes>0&&<tr><th scope="row">쉬는 시간</th><td>{s.breakAfterMinutes}분</td></tr>}</React.Fragment>)}</tbody></table>
               </VStack>
             </Collapsible>
             {storageBlocked&&<Text as="p" role="status" className="storage-warning">이 브라우저에서는 기록을 저장하지 못했어요. 페이지를 닫기 전에 ‘메모 내려받기’를 눌러 주세요.</Text>}

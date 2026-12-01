@@ -1,0 +1,11 @@
+﻿kind,code,count,n_all_records,n_nonempty_text,percent_of_all_records,note,course_id,is_synthetic
+draft_sentiment,positive,16,72,68,22.2222222222,키워드 규칙의 검토 전 초안; 사람이 판정한 정답이나 효과 증거가 아님,SYN_COURSE_AI_LEADER_2027_01,True
+draft_sentiment,negative,12,72,68,16.6666666667,키워드 규칙의 검토 전 초안; 사람이 판정한 정답이나 효과 증거가 아님,SYN_COURSE_AI_LEADER_2027_01,True
+draft_sentiment,mixed,18,72,68,25.0000000000,키워드 규칙의 검토 전 초안; 사람이 판정한 정답이나 효과 증거가 아님,SYN_COURSE_AI_LEADER_2027_01,True
+draft_sentiment,neutral,12,72,68,16.6666666667,키워드 규칙의 검토 전 초안; 사람이 판정한 정답이나 효과 증거가 아님,SYN_COURSE_AI_LEADER_2027_01,True
+draft_sentiment,uncertain,10,72,68,13.8888888889,키워드 규칙의 검토 전 초안; 사람이 판정한 정답이나 효과 증거가 아님,SYN_COURSE_AI_LEADER_2027_01,True
+draft_sentiment,missing,4,72,68,5.5555555556,키워드 규칙의 검토 전 초안; 사람이 판정한 정답이나 효과 증거가 아님,SYN_COURSE_AI_LEADER_2027_01,True
+draft_topic_multiple_allowed,pace_practice,22,72,68,30.5555555556,복수 코드 허용; 주제 비율의 합은 100%를 넘을 수 있음,SYN_COURSE_AI_LEADER_2027_01,True
+draft_topic_multiple_allowed,evidence_review,16,72,68,22.2222222222,복수 코드 허용; 주제 비율의 합은 100%를 넘을 수 있음,SYN_COURSE_AI_LEADER_2027_01,True
+draft_topic_multiple_allowed,coaching,16,72,68,22.2222222222,복수 코드 허용; 주제 비율의 합은 100%를 넘을 수 있음,SYN_COURSE_AI_LEADER_2027_01,True
+draft_topic_multiple_allowed,work_transfer_support,34,72,68,47.2222222222,복수 코드 허용; 주제 비율의 합은 100%를 넘을 수 있음,SYN_COURSE_AI_LEADER_2027_01,True

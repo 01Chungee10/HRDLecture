@@ -46,6 +46,14 @@ jobs:
       - name: Verify compiled Astryx assets match their source
         working-directory: 09_실습가이드/21_Astryx
         run: npm run check
+      - name: Install pinned Supabase browser bundle dependencies
+        working-directory: 11_시연강의/03_운영시연/05_클라이언트제작
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify compiled Supabase client matches its source
+        working-directory: 11_시연강의/03_운영시연/05_클라이언트제작
+        run: npm run check
+      - name: Verify lecture deck matches prompts and executed results
+        run: python3 11_시연강의/01_발표/02_강의화면_생성.py --check
       - name: Verify Enterprise screen content matches prompt files
         run: python3 07_제작관리/20_Enterprise가이드_생성.py --check
       - name: Reproduce statistics from attachment files

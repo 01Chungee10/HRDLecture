@@ -1,0 +1,13 @@
+﻿comparison_id,arm,n_fixed_matched_leaders,n_own_endpoints_complete,n_own_endpoint_missing,n_lost_only_partner_missing,n_lost_for_common_outcome_sample,n_retained_in_complete_pairs,imputation_or_rematching,course_id,is_synthetic
+primary_post2,attendee,33,31,2,5,0,26,none,SYN_COURSE_AI_LEADER_2027_01,True
+primary_post2,nonattendee,33,28,5,2,0,26,none,SYN_COURSE_AI_LEADER_2027_01,True
+secondary_post1,attendee,33,28,5,4,0,24,none,SYN_COURSE_AI_LEADER_2027_01,True
+secondary_post1,nonattendee,33,29,4,5,0,24,none,SYN_COURSE_AI_LEADER_2027_01,True
+placebo_pre1_pre2,attendee,33,30,3,1,0,29,none,SYN_COURSE_AI_LEADER_2027_01,True
+placebo_pre1_pre2,nonattendee,33,32,1,3,0,29,none,SYN_COURSE_AI_LEADER_2027_01,True
+placebo_pre2_pre3,attendee,33,30,3,2,0,28,none,SYN_COURSE_AI_LEADER_2027_01,True
+placebo_pre2_pre3,nonattendee,33,30,3,2,0,28,none,SYN_COURSE_AI_LEADER_2027_01,True
+sensitivity_stable_post2,attendee,33,26,7,4,0,22,none,SYN_COURSE_AI_LEADER_2027_01,True
+sensitivity_stable_post2,nonattendee,33,26,7,4,0,22,none,SYN_COURSE_AI_LEADER_2027_01,True
+sensitivity_all_same_sample_post2,attendee,33,31,2,5,4,22,none,SYN_COURSE_AI_LEADER_2027_01,True
+sensitivity_all_same_sample_post2,nonattendee,33,28,5,2,4,22,none,SYN_COURSE_AI_LEADER_2027_01,True

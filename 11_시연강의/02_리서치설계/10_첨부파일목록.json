@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "path_base": "repository_root",
+  "course_id": "SYN_COURSE_AI_LEADER_2027_01",
+  "internal_data_are_synthetic": true,
+  "external_source_cutoff": "2026-12-01",
+  "internal_needs_date": "2027-07-27",
+  "research": [
+    "11_시연강의/02_리서치설계/01_출처카드.md",
+    "10_시나리오실습/01_외부환경/01_ILO_생성형AI와일자리_2025_원문발췌.txt",
+    "10_시나리오실습/01_외부환경/02_OECD_AI역량과훈련_2025_원문발췌.txt",
+    "10_시나리오실습/01_외부환경/03_고용노동부_AI기초역량_2026.txt"
+  ],
+  "internal_needs": [
+    "10_시나리오실습/02_가상니즈/01_전체리더_사전명부.csv",
+    "10_시나리오실습/02_가상니즈/02_교육요구_요청.csv",
+    "10_시나리오실습/02_가상니즈/03_학습자니즈_설문.csv",
+    "10_시나리오실습/02_가상니즈/04_인터뷰.csv"
+  ],
+  "design": [
+    "10_시나리오실습/03_설계개발/01_공통운영가정.md",
+    "10_시나리오실습/03_설계개발/02_교수학습설계_조건.md"
+  ],
+  "sequential_outputs_to_save_and_attach": [
+    "01_외부리서치_시연결과.md",
+    "02_HRD시사점_시연결과.md",
+    "03_개입선정_시연결과.md",
+    "04_교수설계_시연결과.md",
+    "05_학습콘텐츠.html"
+  ],
+  "instructor_example": "11_시연강의/02_리서치설계/06_시연결과_검토예시.md",
+  "excluded_at_analysis_and_design": ["10_시나리오실습/04_운영데이터/", "10_시나리오실습/05_평가/"],
+  "notes": [
+    "Files in sequential_outputs_to_save_and_attach are intended names, not proof that ChatGPT generated them.",
+    "The 150-minute instructor demonstration is distinct from the synthetic 12-hour leader course.",
+    "Legacy design source still refers to the previous 180-minute workshop; use only its synthetic course constraints here."
+  ]
+}

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>반응을 평균과 분포로 읽기</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:#17283c;font:16px/1.65 system-ui,sans-serif}
+main{max-width:1040px;margin:auto;padding:32px 24px 64px}h1{font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.3;margin:12px 0}h2{font-size:1.25rem;margin:0 0 16px}h3{font-size:1rem;margin:0}
+.badge{display:inline-block;background:#dce9ef;padding:4px 12px;border-radius:16px;font-size:.85rem;font-weight:700}
+section,figure{margin:24px 0;background:white;padding:24px;border:1px solid #d9e0e8;border-radius:16px}figure section{padding:0;border:0;margin:24px 0}
+p{margin:12px 0}.muted,figcaption{color:#46596b;font-size:.9rem}.legend{display:flex;flex-wrap:wrap;gap:10px 20px;margin:16px 0}.key{display:inline-block;width:14px;height:14px;vertical-align:middle;margin-right:6px}
+.score-1{background:#8b3038;color:white}.score-2{background:#b65a29;color:white}.score-3{background:#e2dbc5;color:#17283c}.score-4{background:#236d91;color:white}.score-5{background:#173c65;color:white}
+.stack{display:flex;height:36px;width:100%;background:#edf1f5}.stack-segment{display:flex;justify-content:center;align-items:center;overflow:hidden;font-size:13px;flex:none}
+.axis{display:flex;justify-content:space-between;font-size:12px;color:#46596b}.row-heading{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 6px}.row-heading p{margin:0}code{font-size:.8rem;overflow-wrap:anywhere}
+.table-scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.9rem}caption{text-align:left;font-weight:700;margin-bottom:12px}th,td{padding:10px;border-bottom:1px solid #d9e0e8;text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}thead{background:#f3f5f8}
+.question{border-left:5px solid #236d91}.question p:last-child{margin-bottom:0}svg{display:block;width:100%;height:auto}svg text{font-family:system-ui,sans-serif;fill:#17283c}.plot-scroll{overflow-x:auto}.plot-scroll svg{min-width:620px}.plot-scroll:focus-visible,.table-scroll:focus-visible{outline:3px solid #236d91;outline-offset:4px}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}.metric{padding:16px;background:#f3f5f8;border-radius:10px}.metric strong{display:block;font-size:1.5rem}
+@media(max-width:520px){main{padding:20px 14px 40px}section,figure{padding:16px}.stack-segment{font-size:0}}
+@media print{body{background:white}main{max-width:none;padding:0}section,figure{break-inside:avoid}}
+</style></head><body><main>
+<span class="badge">가상 자료 · SCENARIO_V1</span><h1>반응을 평균과 분포로 읽기</h1><p>점수마다 몇 명이 응답했는지 살펴보고, 다음 운영에서 확인할 질문을 정해 보세요.</p>
+<section><h2>응답 범위를 먼저 확인해요</h2><p>참석 90명 중 72명 응답 · 설문 미응답 18명 · 응답률 80.0%</p><p class="muted">막대는 각 문항의 유효 응답만 100%로 놓았습니다. 문항 결측은 별도로 세며, 설문 미응답자와 구분합니다.</p></section>
+<figure aria-labelledby="distribution-title"><h2 id="distribution-title">다섯 문항의 1~5점 분포</h2><p>가로축: 문항별 유효 응답 중 비율(%) · 구간 안 숫자: 응답자 수(명)</p><div class="legend" aria-label="점수 범례"><span><i class="key score-1" aria-hidden="true"></i>1점</span><span><i class="key score-2" aria-hidden="true"></i>2점</span><span><i class="key score-3" aria-hidden="true"></i>3점</span><span><i class="key score-4" aria-hidden="true"></i>4점</span><span><i class="key score-5" aria-hidden="true"></i>5점</span></div><p class="muted">1점 = 전혀 그렇지 않다 · 5점 = 매우 그렇다</p><p id="reaction-scroll-help" class="muted">좁은 화면에서는 막대 안 숫자가 생략돼요. 정확한 인원과 비율은 아래 표에서 확인해 주세요. 표가 잘리면 좌우로 움직이거나, Tab으로 선택한 뒤 ←·→ 키를 눌러 보세요.</p><section aria-labelledby="relevance_1to5"><div class="row-heading"><div><h3 id="relevance_1to5">업무 관련성</h3><code>relevance_1to5</code></div><p>유효 N=72명 · 문항 결측 0명</p></div><div class="stack"><span class="stack-segment score-1" data-mark="reaction-segment" data-item="relevance_1to5" data-score="1" data-count="2" data-valid="72" style="width:2.7777777778%" aria-label="1점: 2명, 유효 응답의 2.8%">2</span><span class="stack-segment score-2" data-mark="reaction-segment" data-item="relevance_1to5" data-score="2" data-count="6" data-valid="72" style="width:8.3333333333%" aria-label="2점: 6명, 유효 응답의 8.3%">6</span><span class="stack-segment score-3" data-mark="reaction-segment" data-item="relevance_1to5" data-score="3" data-count="12" data-valid="72" style="width:16.6666666667%" aria-label="3점: 12명, 유효 응답의 16.7%">12</span><span class="stack-segment score-4" data-mark="reaction-segment" data-item="relevance_1to5" data-score="4" data-count="31" data-valid="72" style="width:43.0555555556%" aria-label="4점: 31명, 유효 응답의 43.1%">31</span><span class="stack-segment score-5" data-mark="reaction-segment" data-item="relevance_1to5" data-score="5" data-count="21" data-valid="72" style="width:29.1666666667%" aria-label="5점: 21명, 유효 응답의 29.2%">21</span></div><div class="axis" aria-hidden="true"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div></section><section aria-labelledby="practice_1to5"><div class="row-heading"><div><h3 id="practice_1to5">실습의 도움</h3><code>practice_1to5</code></div><p>유효 N=72명 · 문항 결측 0명</p></div><div class="stack"><span class="stack-segment score-1" data-mark="reaction-segment" data-item="practice_1to5" data-score="1" data-count="4" data-valid="72" style="width:5.5555555556%" aria-label="1점: 4명, 유효 응답의 5.6%">4</span><span class="stack-segment score-2" data-mark="reaction-segment" data-item="practice_1to5" data-score="2" data-count="9" data-valid="72" style="width:12.5000000000%" aria-label="2점: 9명, 유효 응답의 12.5%">9</span><span class="stack-segment score-3" data-mark="reaction-segment" data-item="practice_1to5" data-score="3" data-count="14" data-valid="72" style="width:19.4444444444%" aria-label="3점: 14명, 유효 응답의 19.4%">14</span><span class="stack-segment score-4" data-mark="reaction-segment" data-item="practice_1to5" data-score="4" data-count="30" data-valid="72" style="width:41.6666666667%" aria-label="4점: 30명, 유효 응답의 41.7%">30</span><span class="stack-segment score-5" data-mark="reaction-segment" data-item="practice_1to5" data-score="5" data-count="15" data-valid="72" style="width:20.8333333333%" aria-label="5점: 15명, 유효 응답의 20.8%">15</span></div><div class="axis" aria-hidden="true"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div></section><section aria-labelledby="pace_1to5"><div class="row-heading"><div><h3 id="pace_1to5">진행 속도의 적절성</h3><code>pace_1to5</code></div><p>유효 N=67명 · 문항 결측 5명</p></div><div class="stack"><span class="stack-segment score-1" data-mark="reaction-segment" data-item="pace_1to5" data-score="1" data-count="4" data-valid="67" style="width:5.9701492537%" aria-label="1점: 4명, 유효 응답의 6.0%">4</span><span class="stack-segment score-2" data-mark="reaction-segment" data-item="pace_1to5" data-score="2" data-count="9" data-valid="67" style="width:13.4328358209%" aria-label="2점: 9명, 유효 응답의 13.4%">9</span><span class="stack-segment score-3" data-mark="reaction-segment" data-item="pace_1to5" data-score="3" data-count="16" data-valid="67" style="width:23.8805970149%" aria-label="3점: 16명, 유효 응답의 23.9%">16</span><span class="stack-segment score-4" data-mark="reaction-segment" data-item="pace_1to5" data-score="4" data-count="24" data-valid="67" style="width:35.8208955224%" aria-label="4점: 24명, 유효 응답의 35.8%">24</span><span class="stack-segment score-5" data-mark="reaction-segment" data-item="pace_1to5" data-score="5" data-count="14" data-valid="67" style="width:20.8955223881%" aria-label="5점: 14명, 유효 응답의 20.9%">14</span></div><div class="axis" aria-hidden="true"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div></section><section aria-labelledby="clarity_1to5"><div class="row-heading"><div><h3 id="clarity_1to5">설명의 이해 용이성</h3><code>clarity_1to5</code></div><p>유효 N=72명 · 문항 결측 0명</p></div><div class="stack"><span class="stack-segment score-1" data-mark="reaction-segment" data-item="clarity_1to5" data-score="1" data-count="7" data-valid="72" style="width:9.7222222222%" aria-label="1점: 7명, 유효 응답의 9.7%">7</span><span class="stack-segment score-2" data-mark="reaction-segment" data-item="clarity_1to5" data-score="2" data-count="4" data-valid="72" style="width:5.5555555556%" aria-label="2점: 4명, 유효 응답의 5.6%">4</span><span class="stack-segment score-3" data-mark="reaction-segment" data-item="clarity_1to5" data-score="3" data-count="16" data-valid="72" style="width:22.2222222222%" aria-label="3점: 16명, 유효 응답의 22.2%">16</span><span class="stack-segment score-4" data-mark="reaction-segment" data-item="clarity_1to5" data-score="4" data-count="31" data-valid="72" style="width:43.0555555556%" aria-label="4점: 31명, 유효 응답의 43.1%">31</span><span class="stack-segment score-5" data-mark="reaction-segment" data-item="clarity_1to5" data-score="5" data-count="14" data-valid="72" style="width:19.4444444444%" aria-label="5점: 14명, 유효 응답의 19.4%">14</span></div><div class="axis" aria-hidden="true"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div></section><section aria-labelledby="transfer_intent_1to5"><div class="row-heading"><div><h3 id="transfer_intent_1to5">현업 적용 의향</h3><code>transfer_intent_1to5</code></div><p>유효 N=68명 · 문항 결측 4명</p></div><div class="stack"><span class="stack-segment score-1" data-mark="reaction-segment" data-item="transfer_intent_1to5" data-score="1" data-count="4" data-valid="68" style="width:5.8823529412%" aria-label="1점: 4명, 유효 응답의 5.9%">4</span><span class="stack-segment score-2" data-mark="reaction-segment" data-item="transfer_intent_1to5" data-score="2" data-count="5" data-valid="68" style="width:7.3529411765%" aria-label="2점: 5명, 유효 응답의 7.4%">5</span><span class="stack-segment score-3" data-mark="reaction-segment" data-item="transfer_intent_1to5" data-score="3" data-count="17" data-valid="68" style="width:25.0000000000%" aria-label="3점: 17명, 유효 응답의 25.0%">17</span><span class="stack-segment score-4" data-mark="reaction-segment" data-item="transfer_intent_1to5" data-score="4" data-count="31" data-valid="68" style="width:45.5882352941%" aria-label="4점: 31명, 유효 응답의 45.6%">31</span><span class="stack-segment score-5" data-mark="reaction-segment" data-item="transfer_intent_1to5" data-score="5" data-count="11" data-valid="68" style="width:16.1764705882%" aria-label="5점: 11명, 유효 응답의 16.2%">11</span></div><div class="axis" aria-hidden="true"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div></section><figcaption>출처: 01_반응기술통계.csv, 02_반응응답현황.csv (원자료: 01_반응설문.csv). 실습용 가상 자료이며 색과 함께 점수·인원·분모를 표시합니다.</figcaption></figure>
+<section><div class="table-scroll" tabindex="0" role="region" aria-label="반응 문항별 점수 분포 표" aria-describedby="reaction-scroll-help"><table><caption>도표와 같은 데이터 — 점수별 인원과 유효 응답 대비 비율</caption><thead><tr><th scope="col">문항</th><th scope="col">1점</th><th scope="col">2점</th><th scope="col">3점</th><th scope="col">4점</th><th scope="col">5점</th><th scope="col">유효 N(명)</th><th scope="col">문항 결측(명)</th></tr></thead><tbody><tr><th scope="row">업무 관련성<br><code>relevance_1to5</code></th><td>2명 (2.8%)</td><td>6명 (8.3%)</td><td>12명 (16.7%)</td><td>31명 (43.1%)</td><td>21명 (29.2%)</td><td>72</td><td>0</td></tr><tr><th scope="row">실습의 도움<br><code>practice_1to5</code></th><td>4명 (5.6%)</td><td>9명 (12.5%)</td><td>14명 (19.4%)</td><td>30명 (41.7%)</td><td>15명 (20.8%)</td><td>72</td><td>0</td></tr><tr><th scope="row">진행 속도의 적절성<br><code>pace_1to5</code></th><td>4명 (6.0%)</td><td>9명 (13.4%)</td><td>16명 (23.9%)</td><td>24명 (35.8%)</td><td>14명 (20.9%)</td><td>67</td><td>5</td></tr><tr><th scope="row">설명의 이해 용이성<br><code>clarity_1to5</code></th><td>7명 (9.7%)</td><td>4명 (5.6%)</td><td>16명 (22.2%)</td><td>31명 (43.1%)</td><td>14명 (19.4%)</td><td>72</td><td>0</td></tr><tr><th scope="row">현업 적용 의향<br><code>transfer_intent_1to5</code></th><td>4명 (5.9%)</td><td>5명 (7.4%)</td><td>17명 (25.0%)</td><td>31명 (45.6%)</td><td>11명 (16.2%)</td><td>68</td><td>4</td></tr></tbody></table></div></section>
+<section class="question"><h2>읽고 판단해 볼까요?</h2><p>진행 속도의 1~2점 분포와 문항 결측을 함께 보면 어떤 추가 질문이 필요할까요? 속도 문항은 ‘빠르다’의 정도가 아니라 ‘적절했다’는 동의 정도입니다.</p><p>현업 적용 의향을 실제 적용 행동으로 해석할 수 있을까요? 미응답자의 반응이 응답자와 같다고 가정하지 말고, 콘텐츠 개선과 업무 지원을 나누어 적어 보세요. 만족도만으로 행동 변화나 인과효과를 판단하지 않습니다.</p></section>
+<footer class="muted"><p>SYN_COURSE_AI_LEADER_2027_01 · 실제 교육 성과나 미래 예측이 아닌 실습용 가상 자료입니다. 도표·표의 표시값은 반올림되며, 계산값은 아래 HTML의 chart-data와 출처 CSV에서 대조할 수 있습니다.</p></footer>
+<script id="chart-data" type="application/json">{
+  "chart": "reaction_distribution",
+  "is_synthetic": true,
+  "sources": [
+    "01_반응기술통계.csv",
+    "02_반응응답현황.csv"
+  ],
+  "eligible_attendees": 90,
+  "respondents": 72,
+  "nonrespondents": 18,
+  "x_unit": "percent_of_valid_item_responses",
+  "items": [
+    {
+      "item": "relevance_1to5",
+      "label": "업무 관련성",
+      "n_valid": 72,
+      "n_item_missing": 0,
+      "counts_1to5": [
+        2,
+        6,
+        12,
+        31,
+        21
+      ],
+      "percentages_1to5": [
+        2.7777777777777777,
+        8.333333333333334,
+        16.666666666666668,
+        43.05555555555556,
+        29.166666666666668
+      ]
+    },
+    {
+      "item": "practice_1to5",
+      "label": "실습의 도움",
+      "n_valid": 72,
+      "n_item_missing": 0,
+      "counts_1to5": [
+        4,
+        9,
+        14,
+        30,
+        15
+      ],
+      "percentages_1to5": [
+        5.555555555555555,
+        12.5,
+        19.444444444444443,
+        41.666666666666664,
+        20.833333333333332
+      ]
+    },
+    {
+      "item": "pace_1to5",
+      "label": "진행 속도의 적절성",
+      "n_valid": 67,
+      "n_item_missing": 5,
+      "counts_1to5": [
+        4,
+        9,
+        16,
+        24,
+        14
+      ],
+      "percentages_1to5": [
+        5.970149253731344,
+        13.432835820895523,
+        23.880597014925375,
+        35.82089552238806,
+        20.895522388059703
+      ]
+    },
+    {
+      "item": "clarity_1to5",
+      "label": "설명의 이해 용이성",
+      "n_valid": 72,
+      "n_item_missing": 0,
+      "counts_1to5": [
+        7,
+        4,
+        16,
+        31,
+        14
+      ],
+      "percentages_1to5": [
+        9.722222222222221,
+        5.555555555555555,
+        22.22222222222222,
+        43.05555555555556,
+        19.444444444444443
+      ]
+    },
+    {
+      "item": "transfer_intent_1to5",
+      "label": "현업 적용 의향",
+      "n_valid": 68,
+      "n_item_missing": 4,
+      "counts_1to5": [
+        4,
+        5,
+        17,
+        31,
+        11
+      ],
+      "percentages_1to5": [
+        5.882352941176471,
+        7.352941176470588,
+        25.0,
+        45.588235294117645,
+        16.176470588235293
+      ]
+    }
+  ]
+}</script>
+</main></body></html>

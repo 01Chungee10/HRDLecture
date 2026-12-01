@@ -26,7 +26,7 @@ GUIDE = "09_실습가이드"
 COURSE_ID = "SYN_COURSE_AI_LEADER_2027_01"
 LEGACY_COURSE_ID = "SYN_COURSE_AI_LEADER_2026_01"
 MANIFEST = "00_build-manifest.json"
-PUBLIC_DIRS = {"01_요구분석", "02_설계", "03_개발", "04_운영", "05_평가", "06_공통자료", "10_시나리오실습"}
+PUBLIC_DIRS = {"01_요구분석", "02_설계", "03_개발", "04_운영", "05_평가", "06_공통자료", "10_시나리오실습", "11_시연강의"}
 PUBLIC_SUPPORT = {
     "00_강의안내/07_Windows_환경설정.md", "00_강의안내/06_Clone후_단계별실습.md",
     "00_강의안내/08_선택설정과재현.md", "09_실습가이드/08_환경점검.py",
@@ -34,8 +34,8 @@ PUBLIC_SUPPORT = {
     "08_실습산출물/01_Enterprise/00_저장안내.md", "00_시작하기.md",
     "00_강의안내/09_이전Codex_작업지침.md", "00_강의안내/10_Enterprise_강의운영.md",
 }
-SOURCE_SUFFIXES = {".py", ".ps1", ".js", ".mjs", ".r", ".json", ".html", ".txt"}
-KINDS = {"markdown", "csv", "html", "javascript", "code", "json", "text", "pdf"}
+SOURCE_SUFFIXES = {".py", ".ps1", ".js", ".mjs", ".r", ".json", ".html", ".txt", ".sql", ".css"}
+KINDS = {"markdown", "csv", "html", "javascript", "code", "json", "text", "pdf", "image"}
 ASSETS = {
     "index.html": f"{GUIDE}/01_실습페이지.html",
     "16_시나리오콘텐츠.js": f"{GUIDE}/16_시나리오콘텐츠.js",
@@ -134,6 +134,31 @@ def public_text(text, origin, allowed):
 
 def url_path(value):
     return "/".join(quote(part, safe="") for part in value.split("/"))
+
+
+def public_html(text, origin, allowed):
+    """원본 HTML의 안내·문서 링크만 공개 묶음의 실제 위치로 옮긴다."""
+    destination = "materials/" + origin
+    def replace(match):
+        start, delimiter, href = match.groups()
+        resolved = link_target(origin, href, allowed)
+        if not resolved:
+            return match.group(0)
+        kind, target = resolved
+        parsed = urlsplit(html.unescape(href))
+        if kind == "asset":
+            public_target = target
+        elif kind == "internal" and target.endswith(".md"):
+            public_target = "reading/" + target + ".html"
+        else:
+            return match.group(0)
+        relative = url_path(posixpath.relpath(public_target, posixpath.dirname(destination)))
+        if parsed.query:
+            relative += "?" + parsed.query
+        if parsed.fragment:
+            relative += "#" + parsed.fragment
+        return start + delimiter + html.escape(relative, quote=True) + delimiter
+    return re.sub(r'''(<a\b[^>]*?\bhref\s*=\s*)(["'])(.*?)\2''', replace, text, flags=re.I)
 
 
 def inline(text, origin, destination, allowed):
@@ -372,7 +397,8 @@ def build(output, source_revision):
                 emit("materials/" + source, text, source, ["public_text"])
                 emit("reading/" + source + ".html", render_markdown(text, source, allowed), source, ["public_text", "markdown_render"])
             else:
-                emit("materials/" + source, original, source)
+                value = public_html(original.decode("utf-8-sig"), source, allowed).encode("utf-8") if source.endswith(".html") else original
+                emit("materials/" + source, value, source, ["public_navigation"] if value != original else [])
                 if Path(source).suffix.lower() in SOURCE_SUFFIXES:
                     emit("reading/" + source + ".html", render_source(original.decode("utf-8-sig"), source), source, ["source_render"])
         manifest = {"version": 1, "course_id": COURSE_ID, "legacy_course_id": LEGACY_COURSE_ID, "source_revision": source_revision,

@@ -1,0 +1,54 @@
+{
+  "01_시연슬라이드.html": {
+    "sha256": "c8c89dfa8b6d495977d97873dac529889ca13aec4c267565d5aeb423e079ddfb",
+    "bytes": 640847,
+    "slides": 34,
+    "prompt_buttons": 12,
+    "embedded_prompts": 12,
+    "unique_ids": 829,
+    "duplicate_ids": {},
+    "missing_local_files": [],
+    "missing_fragments": [],
+    "external_runtime_assets": 0,
+    "javascript_syntax": [
+      {
+        "exit_code": 0,
+        "error": ""
+      }
+    ],
+    "radio_questions": {}
+  },
+  "05_학습구간.html": {
+    "sha256": "64db50b383883cd81c7d9bb978fa5b7873f7e357e146407691b44dcc9e98ae9b",
+    "bytes": 22520,
+    "slides": 0,
+    "prompt_buttons": 0,
+    "embedded_prompts": 0,
+    "unique_ids": 24,
+    "duplicate_ids": {},
+    "missing_local_files": [],
+    "missing_fragments": [],
+    "external_runtime_assets": 0,
+    "javascript_syntax": [
+      {
+        "exit_code": 0,
+        "error": ""
+      }
+    ],
+    "radio_questions": {
+      "claim1": 3,
+      "claim2": 3,
+      "claim3": 3,
+      "claim4": 3
+    }
+  },
+  "verification_scope": {
+    "kind": "static_only",
+    "checked_utc": "2026-12-01T12:29:07.525506+00:00",
+    "browser_observed": false,
+    "actual_graph_source_hashes_match": true,
+    "notes": "브라우저 렌더링·키보드·대화상자·학습 피드백 동작 관찰은 별도 확인합니다.",
+    "wording_rechecked_utc": "2026-12-01T12:45:37.456451+00:00",
+    "browser_record": "../../07_제작관리/25_시연강의_검증기록.md"
+  }
+}

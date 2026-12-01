@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "kind": "executed_descriptive_summary_of_synthetic_inputs",
+  "course_id": "SYN_COURSE_AI_LEADER_2027_01",
+  "synthetic": true,
+  "baseline_date": "2027-07-27",
+  "calculation": "Node.js standard library; no language model used for these counts",
+  "inputs": [
+    {
+      "name": "01_전체리더_사전명부.csv",
+      "path": "10_시나리오실습/02_가상니즈/01_전체리더_사전명부.csv",
+      "sha256": "244249c2bbdae4ced251d1c26c48b48d77febefa2ae8718f5ab6d63e78689850",
+      "rows": 240
+    },
+    {
+      "name": "02_교육요구_요청.csv",
+      "path": "10_시나리오실습/02_가상니즈/02_교육요구_요청.csv",
+      "sha256": "2b44c50a7938c8391a2ec0170088dde5cc68433913d85c349f137c6362602cf0",
+      "rows": 8
+    },
+    {
+      "name": "03_학습자니즈_설문.csv",
+      "path": "10_시나리오실습/02_가상니즈/03_학습자니즈_설문.csv",
+      "sha256": "7a372af4a81841efef552cdcac81775d8c343a65e84c2064fcadd7827083a0f4",
+      "rows": 120
+    },
+    {
+      "name": "04_인터뷰.csv",
+      "path": "10_시나리오실습/02_가상니즈/04_인터뷰.csv",
+      "sha256": "f1c984b6397b49f67e2670238a77462b425434c1ea1d0af1faece8190f7dd25b",
+      "rows": 8
+    }
+  ],
+  "counts": {
+    "roster": 240,
+    "respondents": 120,
+    "nonrespondents": 120,
+    "requests": 8,
+    "interviews": 8
+  },
+  "response_percent": 50,
+  "domains": [
+    {
+      "domain": "coaching",
+      "n": 28,
+      "denominator": 120,
+      "percent": 23.33,
+      "mean_importance": 4.179,
+      "mean_self_confidence": 2.393
+    },
+    {
+      "domain": "collaboration",
+      "n": 23,
+      "denominator": 120,
+      "percent": 19.17,
+      "mean_importance": 4.13,
+      "mean_self_confidence": 2.87
+    },
+    {
+      "domain": "decision",
+      "n": 37,
+      "denominator": 120,
+      "percent": 30.83,
+      "mean_importance": 4.162,
+      "mean_self_confidence": 2.27
+    },
+    {
+      "domain": "responsible_ai",
+      "n": 32,
+      "denominator": 120,
+      "percent": 26.67,
+      "mean_importance": 4.313,
+      "mean_self_confidence": 2.438
+    }
+  ],
+  "barriers": {
+    "검토 기준이 모호해 다시 확인하는 시간이 길어요.": 17,
+    "다른 부서의 자료를 볼 수 없어 업무를 멈추게 돼요.": 31,
+    "담당자마다 완료 기준을 다르게 이해해요.": 13,
+    "실제 대화를 연습할 시간이 필요해요.": 22,
+    "업무량 때문에 적용할 시간을 확보하기 어려워요.": 14,
+    "허용되는 입력자료와 승인 담당자를 모르겠어요.": 23
+  },
+  "weekly_time_minutes": {
+    "20": 20,
+    "30": 24,
+    "45": 25,
+    "60": 30,
+    "90": 21
+  },
+  "digital_self_confidence": {
+    "1": 20,
+    "2": 29,
+    "3": 52,
+    "4": 18,
+    "5": 1
+  },
+  "missing": {
+    "is_synthetic": 0,
+    "scenario_id": 0,
+    "course_id": 0,
+    "need_id": 0,
+    "leader_id": 0,
+    "baseline_date": 0,
+    "business_context_code": 0,
+    "priority_domain": 0,
+    "importance_1to5": 0,
+    "current_confidence_1to5": 0,
+    "digital_confidence_1to5": 0,
+    "weekly_time_minutes": 0,
+    "main_barrier": 0,
+    "request_text": 0
+  },
+  "limits": [
+    "Synthetic examples; no actual company or participant diagnosis",
+    "Self-confidence is not an objective ability score",
+    "Survey has 120 respondents out of a roster of 240",
+    "Interview statements are not verified behavioral observations",
+    "External sources do not establish individual internal skill gaps"
+  ]
+}

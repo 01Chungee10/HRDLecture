@@ -12,15 +12,17 @@ from __future__ import annotations
 import argparse
 import base64
 import hashlib
+import html
 from html.parser import HTMLParser
 import json
 import os
 from pathlib import Path, PurePosixPath
+import posixpath
 import re
 import subprocess
 import sys
 import tempfile
-from urllib.parse import unquote, urlsplit
+from urllib.parse import quote, unquote, urlsplit
 
 
 COURSE_ID = "SYN_COURSE_AI_LEADER_2027_01"
@@ -30,7 +32,7 @@ ALLOWLIST = f"{GUIDE_DIR}/06_공개자료_목록.json"
 BUILDER = "07_제작관리/12_Pages_빌드.py"
 MANIFEST = "00_build-manifest.json"
 PUBLIC_DIRS = {
-    "01_요구분석", "02_설계", "03_개발", "04_운영", "05_평가", "06_공통자료", "10_시나리오실습"
+    "01_요구분석", "02_설계", "03_개발", "04_운영", "05_평가", "06_공통자료", "10_시나리오실습", "11_시연강의"
 }
 PUBLIC_SUPPORT = {
     "00_강의안내/07_Windows_환경설정.md", "00_강의안내/06_Clone후_단계별실습.md",
@@ -39,7 +41,7 @@ PUBLIC_SUPPORT = {
     "08_실습산출물/01_Enterprise/00_저장안내.md", "00_시작하기.md",
     "00_강의안내/09_이전Codex_작업지침.md", "00_강의안내/10_Enterprise_강의운영.md",
 }
-SOURCE_SUFFIXES = {".py", ".ps1", ".js", ".mjs", ".r", ".json", ".html", ".txt"}
+SOURCE_SUFFIXES = {".py", ".ps1", ".js", ".mjs", ".r", ".json", ".html", ".txt", ".sql", ".css"}
 ASSETS = {
     "index.html": f"{GUIDE_DIR}/01_실습페이지.html",
     "16_시나리오콘텐츠.js": f"{GUIDE_DIR}/16_시나리오콘텐츠.js",
@@ -58,7 +60,7 @@ ASSETS = {
     "12_설명용이미지/04_VSCode_터미널목록.png": f"{GUIDE_DIR}/12_설명용이미지/04_VSCode_터미널목록.png",
     "15_화면출처.json": f"{GUIDE_DIR}/15_화면출처.json",
 }
-KINDS = {"markdown", "csv", "html", "javascript", "code", "json", "text", "pdf"}
+KINDS = {"markdown", "csv", "html", "javascript", "code", "json", "text", "pdf", "image"}
 STEP_ROUTES = {"setup", "analysis", "design", "development", "operations", "evaluation", "finish", "report"}
 SKIP_SOURCE_DIRS = {".git", ".dual-brain", "__pycache__", "node_modules", "_site", "_learner", "private"}
 
@@ -249,17 +251,39 @@ def verify_public_text(site, inventory):
         "휴대전화 연락처": re.compile(r"(?<![\w.])(?:\+82[-. ]?1[016789]|01[016789])[-. ]?\d{3,4}[-. ]?\d{4}(?![\w.])"),
         "차량번호": re.compile(r"(?<!\d)\d{2,3}[가-힣]\d{4}(?!\d)"),
         "GitHub 인증 토큰": re.compile(r"(?:github_pat_|gh[pousr]_)[A-Za-z0-9_]{12,}"),
+        "Supabase 비공개 키": re.compile(r"sb_secret_[A-Za-z0-9_-]{16,}"),
         "비공개 키": re.compile(r"-----BEGIN (?:RSA |OPENSSH |EC )?PRIVATE KEY-----"),
     }
     scanned = 0
     for relative in inventory:
-        if Path(relative).suffix.lower() not in {".html", ".md", ".js", ".mjs", ".json", ".csv", ".r", ".py", ".txt"}:
+        if Path(relative).suffix.lower() not in {".html", ".md", ".js", ".mjs", ".json", ".csv", ".r", ".py", ".txt", ".sql", ".css", ".svg"}:
             continue
         content = (site / relative).read_text(encoding="utf-8-sig")
         for label, pattern in patterns.items():
             require(not pattern.search(content), f"공개 배포에서 제외할 {label} 발견: {relative}")
         scanned += 1
     return scanned
+
+
+def expected_public_html(original, source, allowed):
+    assets = {value: key for key, value in ASSETS.items()}
+    def replace(match):
+        start, delimiter, href = match.groups()
+        value = urlsplit(html.unescape(href))
+        if value.scheme or value.netloc or value.path.startswith("/") or "\\" in value.path:
+            return match.group(0)
+        target = posixpath.normpath(posixpath.join(posixpath.dirname(source), unquote(value.path))) if value.path else source
+        if target in assets:
+            target = assets[target]
+        elif target in allowed and target.endswith(".md"):
+            target = "reading/" + target + ".html"
+        else:
+            return match.group(0)
+        relative = posixpath.relpath(target, posixpath.dirname("materials/" + source))
+        result = "/".join(quote(part, safe="") for part in relative.split("/"))
+        result += ("?" + value.query if value.query else "") + ("#" + value.fragment if value.fragment else "")
+        return start + delimiter + html.escape(result, quote=True) + delimiter
+    return re.sub(r'''(<a\b[^>]*?\bhref\s*=\s*)(["'])(.*?)\2''', replace, original.decode("utf-8-sig"), flags=re.I).encode("utf-8")
 
 
 def verify_copyable_sources(root, site, allowed):
@@ -319,6 +343,11 @@ def verify_site(root, site):
         elif relative.startswith("materials/"):
             source = relative[len("materials/"):]
             transforms = ["public_text"] if source.endswith(".md") else []
+            if source.endswith(".html"):
+                original_html = source_file(root, source).read_bytes()
+                expected_html = expected_public_html(original_html, source, allowed)
+                transforms = ["public_navigation"] if expected_html != original_html else []
+                require((site / relative).read_bytes() == expected_html, f"HTML 안내 링크 외 변경: {relative}")
         else:
             source = relative[len("reading/"):-len(".html")]
             transforms = ["public_text", "markdown_render"] if source.endswith(".md") else ["source_render"]
