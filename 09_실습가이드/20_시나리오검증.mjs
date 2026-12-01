@@ -1,26 +1,51 @@
 #!/usr/bin/env node
-/** Enterprise 파일 연결·원문 프롬프트·실제 이벤트 로직 검사. 실제 브라우저/계정 검사는 별개. */
+/** Enterprise 콘텐츠·파일·상태 코어와 스크롤 앱 연결 계약. React 이벤트와 실제 브라우저 검사는 별개. */
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
+
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const sha=p=>createHash('sha256').update(fs.readFileSync(path.join(root,p))).digest('hex');
 const normal=x=>JSON.parse(JSON.stringify(x));
 const content=read('09_실습가이드/16_시나리오콘텐츠.js');
-const app=read('09_실습가이드/17_시나리오진행.js');
+const core=read('09_실습가이드/17_시나리오진행.js');
 const html=read('09_실습가이드/01_실습페이지.html');
 const context=vm.createContext({window:{}});
 new vm.Script(content).runInContext(context);
-new vm.Script(app).runInContext(context);
+new vm.Script(core).runInContext(context);
 const data=context.window.HRD_ENTERPRISE,U=context.window.HRD_ENTERPRISE_UTILS;
 const workflow=JSON.parse(read(data.sourceManifest));
 const allowed=new Set(JSON.parse(read('09_실습가이드/06_공개자료_목록.json')).files.map(f=>f.path));
+const args=process.argv.slice(2);
+let coreOnly=false,siteDir=null;
+while(args.length){
+  const option=args.shift();
+  if(option==='--core-only'){assert.equal(coreOnly,false,'중복 --core-only');coreOnly=true;}
+  else if(option==='--site-dir'){assert.equal(siteDir,null,'중복 --site-dir');assert.ok(args.length&& !args[0].startsWith('--'),'--site-dir 다음에 빌드 경로가 필요합니다.');siteDir=path.resolve(args.shift());}
+  else assert.fail('알 수 없는 옵션: '+option);
+}
+assert.ok(!(coreOnly&&siteDir),'--site-dir 검사는 --core-only와 함께 생략할 수 없습니다.');
+
+// D13 정본 4d982eb5c50baf47e0e5ce0ef3a1c7d7c3834ff2의 저장된 action ID 계약.
+// UI 표현을 바꾸어도 기존 ID·단계 소속·순서를 바꾸지 않는다.
+const D13_ACTION_IDS={
+  setup:'setup-workspace setup-open-vscode setup-palette setup-clone-choice setup-clone-url setup-clone-folder setup-clone-open setup-find-file setup-path setup-attach-menu setup-attach-file setup-setup-prompt setup-read-answer setup-result-folder setup-handoff'.split(' '),
+  analysis:'analysis-analysis-start analysis-analysis-input-1 analysis-analysis-input-2 analysis-analysis-input-3 analysis-analysis-input-4 analysis-analysis-input-5 analysis-analysis-input-6 analysis-analysis-input-7 analysis-analysis-input-8 analysis-analysis-input-9 analysis-analysis-prompt analysis-analysis-review analysis-analysis-save-1 analysis-handoff'.split(' '),
+  design:'design-design-start design-design-own-1 design-design-input-1 design-design-input-2 design-design-prompt design-design-review design-design-save-1 design-handoff'.split(' '),
+  development:'development-development-start development-development-own-1 development-development-input-1 development-development-input-2 development-development-prompt development-development-review development-development-save-1 development-development-save-choice-1 development-revise-content development-reopen-content development-handoff'.split(' '),
+  operations:'operations-operations-start operations-operations-own-1 operations-operations-own-2 operations-operations-choice-1 operations-operations-input-1 operations-operations-input-2 operations-operations-input-3 operations-operations-input-4 operations-operations-input-5 operations-operations-prompt operations-operations-review operations-operations-save-1 operations-operations-save-2 operations-open-page operations-open-content operations-board-structure operations-live-check operations-handoff'.split(' '),
+  evaluation:'evaluation-reaction-start evaluation-reaction-own-1 evaluation-reaction-input-1 evaluation-reaction-input-2 evaluation-reaction-input-3 evaluation-reaction-input-4 evaluation-reaction-prompt evaluation-reaction-review evaluation-reaction-chart evaluation-reaction-save-1 evaluation-psm_did-start evaluation-compare-meaning evaluation-psm_did-own-1 evaluation-psm_did-own-2 evaluation-psm_did-input-1 evaluation-psm_did-input-2 evaluation-psm_did-input-3 evaluation-psm_did-input-4 evaluation-psm_did-input-5 evaluation-psm_did-input-6 evaluation-psm_did-prompt evaluation-psm_did-review evaluation-psm_did-chart evaluation-psm_did-save-1 evaluation-handoff'.split(' '),
+  report:'report-report-start report-report-own-1 report-report-own-2 report-report-own-3 report-report-own-4 report-report-own-5 report-report-input-1 report-report-input-2 report-report-prompt report-report-review report-report-save-1 report-handoff'.split(' ')
+};
+const originalIds=Object.values(D13_ACTION_IDS).flat();
 let passed=0;
 function test(name,fn){fn();passed++;console.log('PASS '+name)}
+function publicFile(p){assert.ok(U.validPath(p),p);assert.ok(fs.statSync(path.join(root,p)).isFile(),p);assert.ok(allowed.has(p),'공개 입력 누락 '+p);}
+function ownFile(p){assert.match(p,/^08_실습산출물\/01_Enterprise\/\d{2}_/);assert.ok(!allowed.has(p),'개인 결과를 공개 목록에 넣음');}
 
 test('일곱 단계와 180분, 원본 명세 해시',()=>{
   assert.deepEqual(normal(data.stages.map(s=>s.id)),['setup','analysis','design','development','operations','evaluation','report']);
@@ -28,31 +53,38 @@ test('일곱 단계와 180분, 원본 명세 해시',()=>{
   assert.equal(data.workflowSha256,sha(data.sourceManifest));
   assert.equal(data.stages.reduce((n,s)=>n+s.minutes,0)+data.breakMinutes,180);
   assert.equal(data.stages.find(s=>s.id==='development').breakAfterMinutes,data.breakMinutes);
-  const ids=data.stages.flatMap(s=>s.actions.map(a=>a.id));assert.equal(ids.length,new Set(ids).size);
   for(const s of data.stages)for(const a of s.actions)for(const k of ['id','title','body','location','expected'])assert.ok(typeof a[k]==='string'&&a[k].trim(),s.id+'/'+a.id+'/'+k);
 });
-test('모든 제공 파일 존재·공개 범위·개인 결과의 순방향 연결',()=>{
+test('D13의 103개 action ID·단계 소속·기존 순서 보존',()=>{
+  assert.equal(originalIds.length,103);assert.equal(new Set(originalIds).size,103);
+  const currentIds=data.stages.flatMap(s=>s.actions.map(a=>a.id));assert.equal(currentIds.length,103);assert.equal(new Set(currentIds).size,103);
+  for(const stage of data.stages)assert.deepEqual(normal(stage.actions.map(a=>a.id)),D13_ACTION_IDS[stage.id],stage.id);
+});
+test('모든 제공 파일·개인 산출물의 순방향 연결과 선택 산출물 구분',()=>{
   const created=new Set();
   for(const s of workflow.stages){
     const phases=s.promptSteps||[s];
     for(const phase of phases){
-      for(const p of phase.provided||[]){assert.ok(fs.statSync(path.join(root,p)).isFile(),p);assert.ok(allowed.has(p),'공개 입력 누락 '+p);}
+      for(const p of [...(phase.provided||[]),...(phase.optionalProvided||[])])publicFile(p);
       for(const p of phase.previousOutputs||[])assert.ok(created.has(p),'선행 산출물 없음 '+p);
       for(const choice of phase.previousOutputChoices||[])for(const p of choice.oneOf)assert.ok(created.has(p),'선행 형식 없음 '+p);
-      for(const p of phase.outputs||[]){assert.match(p,/^08_실습산출물\/01_Enterprise\/\d{2}_/);assert.ok(!allowed.has(p),'개인 결과를 공개 목록에 넣음');created.add(p);}
-      for(const choice of phase.outputChoices||[])for(const p of choice.oneOf)created.add(p);
+      for(const p of phase.outputs||[]){ownFile(p);created.add(p);}
+      for(const choice of phase.outputChoices||[])for(const p of choice.oneOf){ownFile(p);created.add(p);}
     }
+    for(const p of s.optionalPreviousOutputs||[])assert.ok(created.has(p),'선행 선택 산출물 없음 '+p);
+    for(const p of s.optionalOutputs||[]){ownFile(p);created.add(p);}
   }
   assert.ok(created.has('08_실습산출물/01_Enterprise/06_최종결과보고서.md'));
 });
-test('실제 프롬프트 원문과 화면 복사 내용 일치',()=>{
+test('실제 프롬프트 원문·수정문·해시와 선택 형식의 정확한 복사 계약',()=>{
   for(const [p,record] of Object.entries(data.prompts)){
     const blocks=[...read(p).matchAll(/```text\s*\n([\s\S]*?)\n```/g)].map(m=>m[1]);
-    assert.equal(record.text,blocks[0]);assert.equal(record.revision,blocks[1]||'');assert.equal(record.sourceSha256,sha(p));assert.ok(allowed.has(p));
+    assert.equal(record.text,blocks[0]);assert.equal(record.revision,blocks[1]||'');assert.equal(record.sourceSha256,sha(p));publicFile(p);
+    assert.equal(U.promptText(p,'HTML'),record.text);
+    assert.equal(U.promptText(p,'PowerPoint'),record.text.replace(/^선택 형식: HTML/,'선택 형식: PowerPoint'));
   }
-  const p='10_시나리오실습/06_프롬프트/03_콘텐츠제작.md';
-  assert.match(U.promptText(p,'PowerPoint'),/^선택 형식: PowerPoint/);
-  assert.equal(U.promptText(p,'HTML'),data.prompts[p].text);
+  const p='10_시나리오실습/06_프롬프트/03_콘텐츠제작.md';assert.match(U.promptText(p,'PowerPoint'),/^선택 형식: PowerPoint/);
+  assert.equal(U.promptText('없는 요청문','HTML'),'');
 });
 test('단계별 필수 첨부 누락 방지와 평가의 두 대화 분리',()=>{
   for(const s of data.stages){
@@ -61,153 +93,99 @@ test('단계별 필수 첨부 누락 방지와 평가의 두 대화 분리',()=>
     assert.equal(promptActions.length,phases.length);
     phases.forEach((phase,i)=>{assert.equal(promptActions[i].promptPath,phase.path);assert.deepEqual(normal(promptActions[i].provided),normal(phase.provided));assert.deepEqual(normal(promptActions[i].previousOutputs),normal(phase.previousOutputs||[]));});
   }
-  const s=data.stages.find(s=>s.id==='evaluation'), phases=s.promptSteps;
+  const s=data.stages.find(s=>s.id==='evaluation'),phases=s.promptSteps;
   assert.equal(phases.length,2);assert.ok(phases[1].previousOutputs.includes(phases[0].outputs[0]));
   for(const phase of phases)assert.ok(phase.provided.length+phase.previousOutputs.length<=10);
-  const reaction=s.actions.find(a=>a.id==='evaluation-reaction-review');assert.doesNotMatch(reaction.checks.join(' '),/DID|매칭/);
+  assert.doesNotMatch(s.actions.find(a=>a.id==='evaluation-reaction-review').checks.join(' '),/DID|매칭/);
 });
 test('사전·운영·평가 시점 경계와 외부 실제 자료 구분',()=>{
   const analysis=data.stages.find(s=>s.id==='analysis');
   assert.ok(analysis.provided.some(p=>p.includes('01_외부환경')));
   assert.ok(!analysis.provided.some(p=>/04_운영데이터|05_평가|07_예시결과/.test(p)));
-  const ops=data.stages.find(s=>s.id==='operations');
-  assert.ok(ops.provided.some(p=>p.endsWith('07_운영종료_스냅샷.csv')));
-  assert.ok(!ops.provided.some(p=>p.endsWith('01_전체리더_참석현황.csv')));
-  const source=JSON.parse(read('10_시나리오실습/01_외부환경/05_출처목록.json'));
-  assert.equal(source.sources_are_real,true);
+  const ops=data.stages.find(s=>s.id==='operations');assert.ok(ops.provided.some(p=>p.endsWith('07_운영종료_스냅샷.csv')));assert.ok(!ops.provided.some(p=>p.endsWith('01_전체리더_참석현황.csv')));
+  const source=JSON.parse(read('10_시나리오실습/01_외부환경/05_출처목록.json'));assert.equal(source.sources_are_real,true);
   for(const item of source.sources)for(const f of item.files){assert.equal(sha(f.path),f.sha256);assert.equal(fs.statSync(path.join(root,f.path)).size,f.bytes);}
 });
 test('개인 파일 링크 금지·경로 이탈 차단·web/file 경로',()=>{
-  for(const p of ['../x','/etc/passwd','10_시나리오실습/../x','10_시나리오실습/%2e/x','10_시나리오실습/a?x','https://x.invalid/a','10_시나리오실습/.x','10_시나리오실습/a\\b'])assert.equal(U.validPath(p),false,p);
+  for(const p of [undefined,null,'../x','/etc/passwd','10_시나리오실습/../x','10_시나리오실습/%2e/x','10_시나리오실습/a?x','10_시나리오실습/a#x','https://x.invalid/a','10_시나리오실습/.x','10_시나리오실습/a\\b']){assert.equal(U.validPath(p),false,String(p));assert.equal(U.resourceHref(p,'web',true),'');}
   const p=workflow.stages[1].provided[0],encoded=p.split('/').map(encodeURIComponent).join('/');
-  assert.equal(U.resourceHref(p,'web',true),'reading/'+encoded+'.html');assert.equal(U.resourceHref(p,'local',true),'../'+encoded);
-  assert.equal(U.resourceHref('08_실습산출물/01_Enterprise/01_요구분석_내결과.md','web',false),'');
+  assert.equal(U.resourceHref(p,'web',true),'reading/'+encoded+'.html');assert.equal(U.resourceHref(p,'web',false),'materials/'+encoded);assert.equal(U.resourceHref(p,'local',true),'../'+encoded);
+  const csv=workflow.stages[0].provided[0],encodedCsv=csv.split('/').map(encodeURIComponent).join('/');assert.equal(U.resourceHref(csv,'web',true),'materials/'+encodedCsv);
+  for(const mode of ['web','local'])for(const readMode of [true,false])assert.equal(U.resourceHref('08_실습산출물/01_Enterprise/01_요구분석_내결과.md',mode,readMode),'');
 });
-test('저장 상태 복원·잘못된 상태 정리·이전 v3 기록과 분리',()=>{
-  assert.notEqual(U.storageKey,'hrd-guide-v3:SYN_COURSE_AI_LEADER_2026_01');
-  const first=data.stages[1].actions[0].id;
-  const state=U.normalizeState({...normal(U.initialState()),stage:'analysis',checks:{[first]:true,bogus:true},notes:{analysis:'내 근거'},decisions:{analysis:'hold'},actionIds:{analysis:first},contentFormat:'PowerPoint'});
-  assert.equal(state.notes.analysis,'내 근거');assert.equal(state.decisions.analysis,'hold');assert.equal(state.checks[first],true);assert.equal(state.checks.bogus,undefined);
-  const moved=U.changeLocation(state,'design');assert.equal(moved.stage,'design');assert.deepEqual(normal(moved.checks),normal(state.checks));assert.equal(moved.notes.analysis,'내 근거');
-  for(const invalid of ['{broken',null,[],{version:3},{version:1,courseId:'OTHER'}])assert.deepEqual(normal(U.normalizeState(invalid)),normal(U.initialState()));
-  const exportText=U.exportNotes(state);assert.match(exportText,/실행 증거와 별개/);assert.match(exportText,/내 근거/);assert.match(exportText,/보류/);
+test('HTML로 표시할 때의 이스케이프와 원래 학습자 메모의 구분',()=>{
+  const text='<img src=x onerror="alert(1)"> & \'인용\'';
+  assert.equal(U.escape(text),'&lt;img src=x onerror=&quot;alert(1)&quot;&gt; &amp; &#39;인용&#39;');assert.equal(U.escape(null),'');assert.equal(U.escape(undefined),'');
+  const state=U.normalizeState({...normal(U.initialState()),notes:{analysis:text}});assert.equal(state.notes.analysis,text,'저장할 메모 원문은 바꾸지 않음');assert.doesNotMatch(U.escape(state.notes.analysis),/<img/);
 });
-test('정적 HTML 연결점·오프라인 실행 자산·설명 그림 표기',()=>{
-  const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(ids.length,new Set(ids).size);
-  const bindings=[...app.matchAll(/\$\('([^']+)'\)/g)].map(m=>m[1]);for(const id of bindings)assert.ok(ids.includes(id),id);
-  assert.match(html,/<html lang="ko"/);assert.match(html,/<noscript>/);assert.match(html,/19_이전실습페이지.html/);
-  assert.doesNotMatch(app,/\bfetch\s*\(|XMLHttpRequest|WebSocket/);
-  assert.match(app,/실제 ChatGPT 화면 캡처가 아니에요/);
-  const css=read('09_실습가이드/18_시나리오화면.css');assert.doesNotMatch(css,/@import|url\(\s*["']?https?:/);
-});
-
-function memoryUI(seed,blockedStorage=false,uiData=data){
-  const nodes=new Map(),records=new Map(seed?[[U.storageKey,JSON.stringify(seed)]]:[]),copied=[],downloads=[];
-  class Node{
-    constructor(id='',tag='div'){this.id=id;this.tagName=tag.toUpperCase();this.listeners={};this.dataset={};this.value='';this.checked=false;this.hidden=false;this.open=false;this.disabled=false;this.textContent='';this.innerHTML='';}
-    addEventListener(type,fn){(this.listeners[type]||=[]).push(fn)}
-    async dispatch(type,target=this){for(const fn of this.listeners[type]||[])await fn({target,preventDefault(){}})}
-    click(){if(this.tagName==='A')downloads.push({href:this.href,name:this.download});else if(!this.disabled)return this.dispatch('click')}
-    focus(){document.activeElement=this}select(){this.selected=true}showModal(){this.open=true}close(){this.open=false;this.dispatch('close')}closest(tag){return tag==='button'&&this.tagName==='BUTTON'?this:null}setAttribute(k,v){this[k]=v}removeAttribute(k){this[k]=false}append(){}remove(){}
+test('예시 재개는 명시된 공개 원본과 개인 사본 경로를 사용',()=>{
+  assert.equal(data.recoveryGuide,workflow.recovery_guide);publicFile(data.recoveryGuide);
+  for(const stage of data.stages){
+    for(const p of stage.recoveryExamples||[])publicFile(p);
+    const outputs=new Set([...(stage.outputs||[]),...(stage.outputChoices||[]).flatMap(choice=>choice.oneOf)]);
+    for(const item of stage.recoveryCopies||[]){publicFile(item.source);ownFile(item.target);assert.ok(outputs.has(item.target),'이 단계에서 만들지 않는 사본 '+item.target);}
+    for(const item of stage.milestones||[])assert.ok(stage.actions.some(action=>action.id===item.actionId),'같은 단계에 없는 바로가기 '+item.actionId);
   }
-  for(const id of [...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]))nodes.set(id,new Node(id,/button/.test(id)?'button':'div'));
-  for(const id of ['previous-action','next-action','previous-stage','next-stage','export-notes','reset-notes','close-copy','select-copy','start-lesson','open-overview'])nodes.get(id).tagName='BUTTON';
-  const document={getElementById:id=>nodes.get(id)||null,body:new Node('body'),activeElement:null,createElement:tag=>new Node('',tag)};
-  const location={hash:''},events={};
-  const localStorage={getItem:k=>{if(blockedStorage)throw Error('blocked');return records.get(k)||null},setItem:(k,v)=>{if(blockedStorage)throw Error('blocked');records.set(k,v)}};
-  const window={HRD_ENTERPRISE:normal(uiData),document,isSecureContext:true,HRD_SITE_CONFIG:{mode:'local'},confirm:()=>false,addEventListener:(type,fn)=>events[type]=fn};
-  const history={replaceState:(_a,_b,hash)=>location.hash=hash};
-  const navigator={clipboard:{writeText:async text=>copied.push(text)}};
-  const url={createObjectURL:()=> 'blob:test-export',revokeObjectURL:()=>{}};
-  const c=vm.createContext({window,document,location,history,localStorage,navigator,URL:url,Blob,setTimeout:()=>1,clearTimeout:()=>{}});
-  new vm.Script(app).runInContext(c,{timeout:3000});
-  return {get:id=>nodes.get(id),window,records,copied,downloads,focusedId:()=>document.activeElement?.id||null,state:()=>JSON.parse(records.get(U.storageKey)||'null'),go:async id=>{location.hash='#'+id;await events.hashchange()},target:(dataset)=>{const n=new Node('','button');n.dataset=dataset;return n}};
-}
-const ui=memoryUI();
-await ui.get('next-action').click();
-test('실제 다음 행동 이벤트가 완료를 만들지 않음',()=>{assert.equal(Object.keys(ui.state().checks).length,0);assert.equal(ui.state().actionIds.setup,'setup-open-vscode');});
-await ui.get('action-content').dispatch('click',ui.target({jump:'setup-find-file'}));
-test('이미 Clone한 사람의 파일 찾기 이동',()=>{const setup=data.stages.find(s=>s.id==='setup');assert.equal(ui.state().actionIds.setup,'setup-find-file');assert.equal(ui.get('action-count').textContent,(setup.actions.findIndex(a=>a.id==='setup-find-file')+1)+' / '+setup.actions.length+' 행동');});
-ui.get('action-check').checked=true;await ui.get('action-check').dispatch('change');
-await ui.go('design');ui.get('note').value='가상 인터뷰 I03을 보고 보류';await ui.get('note').dispatch('input');ui.get('decision').value='hold';await ui.get('decision').dispatch('change');
-test('체크·판단·메모의 이벤트 저장과 복원',()=>{const restored=memoryUI(ui.state());assert.equal(restored.get('note').value,'가상 인터뷰 I03을 보고 보류');assert.equal(restored.get('decision').value,'hold');assert.equal(ui.state().checks['setup-find-file'],true);});
-await ui.get('action-content').dispatch('click',ui.target({copyPrompt:'10_시나리오실습/06_프롬프트/01_요구분석.md',revision:'0'}));
-test('실제 복사 이벤트는 원문을 전달',()=>{assert.equal(ui.copied.at(-1),data.prompts['10_시나리오실습/06_프롬프트/01_요구분석.md'].text)});
-ui.window.isSecureContext=false;await ui.get('action-content').dispatch('click',ui.target({copyPath:'10_시나리오실습/02_가상니즈/02_교육요구_요청.csv'}));
-test('자동 복사 불가 시 수동 선택 대화상자',()=>{assert.equal(ui.get('copy-dialog').open,true);assert.equal(ui.get('copy-text').value,'10_시나리오실습/02_가상니즈/02_교육요구_요청.csv');});
-await ui.get('export-notes').click();
-test('메모 다운로드 요청과 저장 차단 시 안내',()=>{assert.equal(ui.downloads.at(-1).name,'00_Enterprise_내확인과메모.md');const blocked=memoryUI(null,true);assert.equal(blocked.get('storage-warning').hidden,false);assert.equal(blocked.get('lesson').hidden,false);});
-test('모든 실제 화면 행동이 메모리 DOM에서 렌더링됨',()=>{
-  for(const stage of data.stages)for(const action of stage.actions){const seed=normal(U.initialState());seed.stage=stage.id;seed.actionIds[stage.id]=action.id;const page=memoryUI(seed);assert.equal(page.get('action-title').textContent,action.title);assert.ok(page.get('action-content').innerHTML.includes('action-copy'));assert.equal(page.get('action-check').checked,false);}
+});
+test('분석 그림의 실제 결과 파일명과 제공 예시 출처 구분',()=>{
+  const charts=data.stages.find(s=>s.id==='evaluation').actions.filter(a=>a.type==='visualization');assert.equal(charts.length,2);
+  assert.deepEqual(normal(charts.map(a=>a.resultFile)),['18_반응분포_시각화.html','19_DID변화_시각화.html']);
+  for(const chart of charts){assert.equal(chart.path,undefined,'제공 예시를 내 결과 path로 쓰지 않음');assert.equal(chart.examplePath,'10_시나리오실습/05_평가/08_분석결과/'+chart.resultFile);publicFile(chart.examplePath);assert.ok(chart.questions.length>=2);}
+});
+test('Enterprise v1 저장 키·초기 상태·이전 Codex 기록 분리',()=>{
+  assert.equal(U.storageKey,'hrd-enterprise-v1:SYN_COURSE_AI_LEADER_2027_01');assert.notEqual(U.storageKey,'hrd-guide-v3:SYN_COURSE_AI_LEADER_2026_01');
+  assert.deepEqual(normal(U.initialState()),{version:1,courseId:'SYN_COURSE_AI_LEADER_2027_01',stage:'setup',actionIds:{},checks:{},notes:{},decisions:{},contentFormat:'HTML'});
+});
+test('103개 기존 위치의 체크·메모·판단·형식 복원 및 이동의 비완료 의미',()=>{
+  const seed=normal(U.initialState());seed.contentFormat='PowerPoint';seed.checks=Object.fromEntries(originalIds.map(id=>[id,true]));
+  data.stages.forEach((s,index)=>{seed.actionIds[s.id]=s.actions.at(-1).id;seed.notes[s.id]='기존 메모 '+s.id+' · 근거 I03과 보류 이유';seed.decisions[s.id]=['accept','revise','hold'][index%3];});
+  for(const stage of data.stages)for(const action of stage.actions){
+    const existing=normal(seed);existing.stage=stage.id;existing.actionIds[stage.id]=action.id;
+    assert.deepEqual(normal(U.normalizeState(JSON.stringify(existing))),existing,action.id);
+    const before=JSON.stringify(existing),moved=normal(U.changeLocation(existing,stage.id,action.id));assert.deepEqual(moved,existing);assert.equal(JSON.stringify(existing),before,'이전 객체를 변경하지 않음');
+    const fresh=normal(U.changeLocation(U.initialState(),stage.id,action.id));assert.deepEqual(fresh.checks,{});assert.deepEqual(fresh.notes,{});assert.deepEqual(fresh.decisions,{});assert.equal(fresh.actionIds[stage.id],action.id);
+  }
+});
+test('손상되거나 다른 과정의 상태 정리와 알 수 없는 행동 제외',()=>{
+  for(const invalid of ['{broken',null,[],{version:3},{version:1,courseId:'OTHER'}])assert.deepEqual(normal(U.normalizeState(invalid)),normal(U.initialState()));
+  const first=data.stages.find(s=>s.id==='analysis').actions[0].id;
+  const state=normal(U.normalizeState({...normal(U.initialState()),stage:'analysis',checks:{[first]:true,bogus:true,'setup-workspace':'true'},actionIds:{analysis:first,setup:first},notes:{analysis:'a'.repeat(20001),setup:3},decisions:{analysis:'hold',setup:'done'},contentFormat:'unknown'}));
+  assert.deepEqual(state.checks,{[first]:true});assert.deepEqual(state.actionIds,{analysis:first});assert.equal(state.notes.analysis.length,20000);assert.equal(state.notes.setup,undefined);assert.deepEqual(state.decisions,{analysis:'hold'});assert.equal(state.contentFormat,'HTML');
+  assert.deepEqual(normal(U.changeLocation(state,'없는 단계')),state);assert.deepEqual(normal(U.changeLocation(state,'analysis','setup-workspace')),state);
+});
+test('메모 내보내기는 학습자가 남긴 확인과 판단만 포함',()=>{
+  const state=normal(U.initialState());state.checks['setup-find-file']=true;state.notes.analysis='가상 인터뷰 I03을 보고 보류';state.decisions.analysis='hold';
+  const exported=U.exportNotes(state);assert.match(exported,/실행 증거와 별개/);assert.match(exported,/가상 인터뷰 I03을 보고 보류/);assert.match(exported,/내 판단: 보류/);assert.match(exported,/\(setup-find-file\)/);assert.equal([...exported.matchAll(/^- \[x\]/gm)].length,1);
+  assert.doesNotMatch(exported,/- \[x\][^\n]*evaluation-reaction-chart/);assert.deepEqual(normal(U.normalizeState(state)),state);
+});
+test('코어는 DOM·저장소·클립보드를 건드리지 않고 유틸리티만 노출',()=>{
+  const source=normal(data),isolatedWindow={HRD_ENTERPRISE:source};
+  for(const name of ['document','localStorage','navigator','location','history'])Object.defineProperty(isolatedWindow,name,{get(){assert.fail('코어가 브라우저 기능에 접근: '+name)}});
+  const isolated=vm.createContext({window:isolatedWindow});new vm.Script(core).runInContext(isolated);
+  assert.deepEqual(Object.keys(isolatedWindow).sort(),['HRD_ENTERPRISE','HRD_ENTERPRISE_UTILS']);
+  assert.deepEqual(Object.keys(isolatedWindow.HRD_ENTERPRISE_UTILS).sort(),['changeLocation','escape','exportNotes','initialState','normalizeState','promptText','resourceHref','storageKey','validPath']);assert.deepEqual(source,normal(data));
+  const empty=vm.createContext({window:{}});new vm.Script(core).runInContext(empty);assert.equal(empty.window.HRD_ENTERPRISE_UTILS,undefined);
 });
 
-const evaluation=data.stages.find(s=>s.id==='evaluation');
-const navigationSeed={...normal(U.initialState()),stage:'evaluation',actionIds:{evaluation:'evaluation-reaction-start'},checks:{'setup-find-file':true},notes:{evaluation:'분모를 원문과 대조한 뒤 보류'},decisions:{evaluation:'hold'}};
-const navigation=memoryUI(navigationSeed);
-test('초기 표시가 저장된 행동을 유지하고 임의로 초점을 이동하지 않음',()=>{
-  assert.equal(navigation.get('action-select').value,'evaluation-reaction-start');
-  assert.equal(navigation.focusedId(),null);
-  assert.deepEqual(navigation.state(),navigationSeed);
-  assert.match(navigation.get('workshop-summary').textContent,/180분/);
-});
-navigation.get('action-select').value='evaluation-psm_did-prompt';await navigation.get('action-select').dispatch('change');
-test('행동 직접 선택은 원하는 요청문으로 이동하고 체크·판단·메모를 보존',()=>{
-  const state=navigation.state();assert.equal(state.actionIds.evaluation,'evaluation-psm_did-prompt');
-  assert.deepEqual(state.checks,navigationSeed.checks);assert.deepEqual(state.notes,navigationSeed.notes);assert.deepEqual(state.decisions,navigationSeed.decisions);
-  assert.equal(navigation.focusedId(),'action-title');assert.match(navigation.get('action-select').innerHTML,/evaluation-psm_did-prompt" selected>[^<]*\(현재\)/);
-  assert.equal(navigation.get('action-count').textContent,(evaluation.actions.findIndex(a=>a.id==='evaluation-psm_did-prompt')+1)+' / '+evaluation.actions.length+' 행동');
-});
-const selectedState=normal(navigation.state());navigation.get('action-select').value='design-design-prompt';await navigation.get('action-select').dispatch('change');
-test('다른 단계의 행동을 현재 단계 선택값으로 넣어도 진도를 바꾸지 않음',()=>assert.deepEqual(navigation.state(),selectedState));
-const milestone=evaluation.milestones.find(m=>m.actionId==='evaluation-reaction-chart');
-assert.ok(milestone,'평가의 반응 그래프 바로가기');
-await navigation.get('milestone-nav').dispatch('click',navigation.target({actionId:milestone.actionId}));
-test('목적 바로가기는 현재 위치만 표시하고 미확인 행동을 완료로 만들지 않음',()=>{
-  assert.equal(navigation.state().actionIds.evaluation,milestone.actionId);
-  assert.match(navigation.get('milestone-nav').innerHTML,/data-action-id="evaluation-reaction-chart" aria-current="step"/);
-  assert.ok(navigation.get('milestone-nav').innerHTML.includes('aria-label="바로가기: '+U.escape(milestone.label)+'"'));
-  assert.deepEqual(navigation.state().checks,navigationSeed.checks);assert.equal(navigation.get('action-check').checked,false);
-});
-const beforeOverview=normal(navigation.state());await navigation.get('open-overview').click();
-test('파일·결과 버튼이 목록을 직접 열고 학습 기록을 바꾸지 않음',()=>{
-  assert.equal(navigation.get('stage-overview').open,true);assert.equal(navigation.get('open-overview')['aria-expanded'],'true');assert.equal(navigation.focusedId(),'overview-title');assert.deepEqual(navigation.state(),beforeOverview);
-});
-navigation.get('stage-overview').open=false;await navigation.get('stage-overview').dispatch('toggle');
-test('파일 목록 자체를 접어도 숨겨진 제목에 초점을 남기지 않음',()=>{
-  assert.equal(navigation.get('stage-overview').open,false);assert.equal(navigation.get('open-overview')['aria-expanded'],'false');assert.equal(navigation.focusedId(),'open-overview');
-});
-test('제공 그래프는 명시된 예시로만 연결되고 내 실행으로 기록되지 않음',()=>{
-  const action=evaluation.actions.find(a=>a.id===milestone.actionId),markup=navigation.get('action-content').innerHTML;
-  assert.equal(action.type,'visualization');assert.ok(markup.includes(action.resultFile));for(const question of action.questions)assert.ok(markup.includes(U.escape(question)));
-  assert.ok(markup.includes(U.resourceHref(action.examplePath,'local',true)));assert.match(markup,/제공 예시를 읽음 \/ 직접 미실행/);
-  assert.match(markup,/<details class="recovery-panel"><summary>실행하지 못했다면/);assert.deepEqual(navigation.state().checks,navigationSeed.checks);
-});
-navigation.get('action-select').value='evaluation-reaction-prompt';await navigation.get('action-select').dispatch('change');
-const reactionPrompt=evaluation.actions.find(a=>a.id==='evaluation-reaction-prompt');
-await navigation.get('action-content').dispatch('click',navigation.target({copyPrompt:reactionPrompt.promptPath,revision:'0'}));
-test('요청문은 요약과 접힌 전문을 보여 주며 복사는 전문 그대로 전달',()=>{
-  const markup=navigation.get('action-content').innerHTML;assert.ok(markup.includes(U.escape(reactionPrompt.requestBrief.ai)));assert.ok(markup.includes(U.escape(reactionPrompt.requestBrief.learner)));
-  assert.match(markup,/<details class="prompt-source"><summary>/);assert.ok(markup.includes(U.escape(data.prompts[reactionPrompt.promptPath].text)));
-  assert.equal(navigation.copied.at(-1),data.prompts[reactionPrompt.promptPath].text);assert.deepEqual(navigation.state().checks,navigationSeed.checks);
-});
-await navigation.go('report');
-test('선택 산출물은 생성 여부를 전제로 안내하고 개인 파일의 가짜 링크를 만들지 않음',()=>{
-  const report=data.stages.find(s=>s.id==='report'),markup=navigation.get('overview-content').innerHTML;
-  assert.match(markup,/생성되었다면 함께 보관할 파일/);assert.match(markup,/생성되었다면 함께 대조할 내 파일/);
-  for(const p of [...report.optionalOutputs,...report.optionalPreviousOutputs])assert.ok(markup.includes(U.escape(p)),p);
-  for(const [,href]of markup.matchAll(/href="([^"]*)"/g)){assert.ok(href);assert.ok(!decodeURIComponent(href).includes('08_실습산출물/'),href);}
-});
-test('예시 재개는 명시된 사본 경로와 실제 안내 파일을 사용',()=>{
-  const report=data.stages.find(s=>s.id==='report'),markup=navigation.get('overview-content').innerHTML;
-  assert.ok(markup.includes(U.resourceHref(data.recoveryGuide,'local',true)));
-  for(const item of report.recoveryCopies){assert.ok(markup.includes(U.resourceHref(item.source,'local',true)));assert.ok(markup.includes(U.escape(item.target)));}
-  assert.match(markup,/제공 예시로 재개함/);assert.match(markup,/내가 직접 수행한 범위/);assert.match(markup,/사본을 다시 연 뒤 다음 대화에 첨부/);
-});
-const previousShape=normal(data);delete previousShape.recoveryGuide;
-for(const stage of previousShape.stages){delete stage.milestones;delete stage.learningFocus;delete stage.recoveryCopies;for(const action of stage.actions)delete action.requestBrief;}
-test('추가 설명 데이터가 없는 기존 형식에서도 저장된 기록으로 이어짐',()=>{
-  const fallback=memoryUI(navigationSeed,false,previousShape);assert.equal(fallback.get('milestone-nav').hidden,true);assert.equal(fallback.get('stage-goal').hidden,false);assert.deepEqual(fallback.state(),navigationSeed);assert.equal(fallback.focusedId(),null);
-});
-const args=process.argv.slice(2);
-if(args.length){assert.equal(args[0],'--site-dir');assert.equal(args.length,2);const site=path.resolve(args[1]);test('빌드된 메인 화면과 Enterprise 자산의 실제 일치',()=>{for(const p of ['16_시나리오콘텐츠.js','17_시나리오진행.js','18_시나리오화면.css'])assert.equal(fs.readFileSync(path.join(site,p),'utf8'),read('09_실습가이드/'+p));assert.match(fs.readFileSync(path.join(site,'index.html'),'utf8'),/window.HRD_SITE_CONFIG=/);assert.ok(fs.existsSync(path.join(site,'19_이전실습페이지.html')));});}
-console.log(JSON.stringify({result:'PASS',groups:passed,stages:data.stages.length,actions:data.stages.reduce((n,s)=>n+s.actions.length,0),scope:'Source contracts and memory DOM events; not actual browser UI, Enterprise attachments or downloads.'}));
+function checkScrollShell(shell){
+  const ids=[...shell.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(ids.length,new Set(ids).size);assert.ok(ids.includes('course-flow'),'스크롤 앱 mount course-flow');assert.match(shell,/<html lang="ko"/);assert.match(shell,/<noscript>/);
+  const tags=[...shell.matchAll(/<script\b[^>]*\bsrc=(["'])([^"']+)\1[^>]*>/gi)];
+  const sources=tags.map(m=>m[2]),required=['16_시나리오콘텐츠.js','17_시나리오진행.js','22_스크롤앱.js'];
+  const positions=required.map(source=>{assert.equal(sources.filter(s=>s===source).length,1,source);const index=sources.indexOf(source);assert.doesNotMatch(tags[index][0],/\basync(?:\s|=|>)/i,source+'는 순서를 보존해야 함');return index;});
+  assert.ok(positions[0]<positions[1]&&positions[1]<positions[2],'콘텐츠 → 상태 코어 → 스크롤 앱 순서');
+  assert.match(shell,/<link\b[^>]*href=["']23_스크롤앱\.css["'][^>]*>/);assert.ok(sources.every(source=>!/^https?:\/\//.test(source)),'스크립트는 로컬 배포 자산 사용');
+}
+if(!coreOnly){
+  test('스크롤 앱 HTML mount·스크립트 순서·로컬 스타일 연결',()=>{
+    checkScrollShell(html);
+    for(const file of ['22_스크롤앱.js','23_스크롤앱.css'])assert.ok(fs.statSync(path.join(root,'09_실습가이드',file)).isFile(),file);
+    assert.doesNotMatch(read('09_실습가이드/23_스크롤앱.css'),/@import|url\(\s*["']?https?:/);
+  });
+}else console.log('SKIP HTML/앱 자산 연결: --core-only는 콘텐츠·상태 계약만 검사합니다.');
+if(siteDir){
+  test('빌드된 스크롤 앱과 콘텐츠·코어의 실제 일치',()=>{
+    for(const p of ['16_시나리오콘텐츠.js','17_시나리오진행.js','22_스크롤앱.js','23_스크롤앱.css'])assert.equal(fs.readFileSync(path.join(siteDir,p),'utf8'),read('09_실습가이드/'+p),p);
+    const index=fs.readFileSync(path.join(siteDir,'index.html'),'utf8');checkScrollShell(index);assert.match(index,/window.HRD_SITE_CONFIG=/);assert.ok(fs.existsSync(path.join(siteDir,'19_이전실습페이지.html')));
+  });
+}
+console.log(JSON.stringify({result:'PASS',groups:passed,stages:data.stages.length,actions:originalIds.length,coreOnly,scope:'Content, file handoff, state/path/escaping utilities and optional static app wiring; not React events, browser UI, Enterprise attachments or downloads.'}));

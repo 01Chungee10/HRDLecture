@@ -10,6 +10,7 @@ Python 표준 라이브러리만 사용한다. 실제 배포·브라우저 클�
 from __future__ import annotations
 
 import argparse
+import base64
 import hashlib
 from html.parser import HTMLParser
 import json
@@ -44,6 +45,9 @@ ASSETS = {
     "16_시나리오콘텐츠.js": f"{GUIDE_DIR}/16_시나리오콘텐츠.js",
     "17_시나리오진행.js": f"{GUIDE_DIR}/17_시나리오진행.js",
     "18_시나리오화면.css": f"{GUIDE_DIR}/18_시나리오화면.css",
+    "22_스크롤앱.js": f"{GUIDE_DIR}/22_스크롤앱.js",
+    "23_스크롤앱.css": f"{GUIDE_DIR}/23_스크롤앱.css",
+    "24_오픈소스_고지.txt": f"{GUIDE_DIR}/24_오픈소스_고지.txt",
     "19_이전실습페이지.html": f"{GUIDE_DIR}/19_이전실습페이지.html",
     "02_화면.css": f"{GUIDE_DIR}/02_화면.css",
     "03_실습진행.js": f"{GUIDE_DIR}/03_실습진행.js",
@@ -217,7 +221,24 @@ def verify_links(site, inventory):
         text = (site / relative).read_text(encoding="utf-8")
         require(not re.search(r"@import\b", text, re.I), f"CSS 외부 import 사용 불가: {relative}")
         for match in re.finditer(r"url\(\s*(['\"]?)(.*?)\1\s*\)", text, re.I):
-            resolve_link(site, relative, match.group(2))
+            value = match.group(2)
+            if value.startswith("data:"):
+                # Astryx's bundled Figtree fonts remain usable offline. Permit only
+                # bounded, structurally valid WOFF2 data in this verified asset.
+                prefix = "data:font/woff2;base64,"
+                require(relative == "23_스크롤앱.css" and value.startswith(prefix),
+                        f"허용되지 않는 내장 CSS 자산: {relative}")
+                encoded = value[len(prefix):]
+                require(len(encoded) <= 350000, f"내장 글꼴 크기 초과: {relative}")
+                try:
+                    font = base64.b64decode(encoded, validate=True)
+                except ValueError as error:
+                    raise ValidationError(f"내장 글꼴 base64 오류: {relative}") from error
+                require(len(font) >= 48 and font[:4] == b"wOF2" and
+                        int.from_bytes(font[8:12], "big") == len(font),
+                        f"내장 글꼴 WOFF2 헤더 오류: {relative}")
+            else:
+                resolve_link(site, relative, value)
             links += 1
     return {"html_files": len(docs), "local_links": links}
 

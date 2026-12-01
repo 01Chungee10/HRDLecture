@@ -40,6 +40,12 @@ jobs:
           package-manager-cache: false
       - name: Prepare the reproducible analysis environment
         run: python -m pip install numpy==2.3.5 pandas==2.2.3 scipy==1.17.0
+      - name: Install pinned Astryx build dependencies
+        working-directory: 09_실습가이드/21_Astryx
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify compiled Astryx assets match their source
+        working-directory: 09_실습가이드/21_Astryx
+        run: npm run check
       - name: Verify Enterprise screen content matches prompt files
         run: python3 07_제작관리/20_Enterprise가이드_생성.py --check
       - name: Reproduce statistics from attachment files
@@ -60,7 +66,7 @@ jobs:
         run: python3 07_제작관리/13_Pages_검증.py --site-dir _site
       - name: Verify step guide behavior
         run: node 09_실습가이드/07_가이드기능_검증.mjs --site-dir _site
-      - name: Verify Enterprise flow and rendered event logic
+      - name: Verify Enterprise content and state contracts
         run: node 09_실습가이드/20_시나리오검증.mjs --site-dir _site
       - name: Verify source-copy behavior
         run: node 09_실습가이드/11_문서복사_검증.mjs
