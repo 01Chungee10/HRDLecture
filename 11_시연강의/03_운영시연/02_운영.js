@@ -39,7 +39,7 @@
   $('config-form').onsubmit=e=>{e.preventDefault();action(connect)};
   $('join-form').onsubmit=e=>{e.preventDefault();action(async()=>{room=await rpc('join',{p_code:$('join-code').value,p_alias:$('join-alias').value});await enter()})};
   $('create-form').onsubmit=e=>{e.preventDefault();action(async()=>{room=await rpc('create',{p_title:$('new-title').value,p_alias:$('host-alias').value});await enter()})};
-  function showInteraction(){ $('interaction-title')?.focus({preventScroll:true});$('interaction')?.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}); }
+  function showInteraction(){ releaseAnchor();$('interaction-title')?.focus({preventScroll:true});$('interaction')?.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}); }
   async function enter(){epoch++;const entered=epoch;preview=false;realtime=false;state('시연방의 실시간 변경 연결 중');await refresh();setSettings(false);if(channel)await client.removeChannel(channel);channel=client.channel('hrd-room-'+room.id).on('system','*',payload=>{
       if(epoch!==entered||payload.extension!=='postgres_changes')return;
       if(payload.status==='ok'){realtime=true;state('서버 연결 · 실시간 동기화 중','live');refresh().catch(e=>notify(e.message,true))}
@@ -86,5 +86,14 @@
   function updateToc(){scrollFrame=0;const edge=(document.querySelector('.site-header')?.offsetHeight||0)+(document.querySelector('.section-nav')?.offsetHeight||0)+30;let active=sections[0]?.id;for(const section of sections){if(section.getBoundingClientRect().top<=edge)active=section.id}if(innerHeight+scrollY>=document.documentElement.scrollHeight-5)active=sections.at(-1)?.id;for(const a of toc){if(a.hash==='#'+active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')}if(active!==activeToc){activeToc=active;const link=toc.find(a=>a.hash==='#'+active),nav=document.querySelector('.section-nav');if(link&&nav&&nav.scrollWidth>nav.clientWidth){const a=link.getBoundingClientRect(),n=nav.getBoundingClientRect();if(a.left<n.left||a.right>n.right)nav.scrollTo({left:nav.scrollLeft+a.left-n.left-(nav.clientWidth-a.width)/2,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}}}
   const queueToc=()=>{if(!scrollFrame)scrollFrame=requestAnimationFrame(updateToc)};
   addEventListener('scroll',queueToc,{passive:true});addEventListener('resize',queueToc);updateToc();
+  // Keep an explicitly selected section in place when connection forms or fonts
+  // finish loading. Any direct user input releases this temporary alignment.
+  let navigationAnchor=sections.find(section=>section.id===location.hash.slice(1))||null,anchorFrame=0;
+  function releaseAnchor(){navigationAnchor=null;if(anchorFrame)cancelAnimationFrame(anchorFrame);anchorFrame=0}
+  function alignAnchor(){anchorFrame=0;const target=navigationAnchor;if(!target?.isConnected||target.id!==location.hash.slice(1))return;const top=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0;if(Math.abs(target.getBoundingClientRect().top-top)>1)target.scrollIntoView({behavior:'instant',block:'start'});queueToc()}
+  document.addEventListener('click',event=>{if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;const link=event.target.closest?.('a[href^="#"]');if(link)navigationAnchor=sections.find(section=>section.id===link.hash.slice(1))||null});
+  addEventListener('hashchange',()=>{navigationAnchor=sections.find(section=>section.id===location.hash.slice(1))||null;queueToc()});
+  for(const type of ['wheel','touchstart','pointerdown','keydown'])addEventListener(type,releaseAnchor,{passive:true,capture:true});
+  if(typeof ResizeObserver==='function'){const layoutObserver=new ResizeObserver(()=>{queueToc();if(navigationAnchor&&!anchorFrame)anchorFrame=requestAnimationFrame(alignAnchor)});for(const element of [...sections,document.querySelector('.site-header'),document.querySelector('.section-nav')])if(element)layoutObserver.observe(element)}
   if(preset.url&&validKey(preset.key)){action(connect)}
 })();
