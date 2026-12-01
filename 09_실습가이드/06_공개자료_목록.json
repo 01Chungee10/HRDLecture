@@ -15,6 +15,18 @@
       "kind": "markdown"
     },
     {
+      "path": "00_강의안내/09_이전Codex_작업지침.md",
+      "kind": "markdown"
+    },
+    {
+      "path": "00_강의안내/10_Enterprise_강의운영.md",
+      "kind": "markdown"
+    },
+    {
+      "path": "00_시작하기.md",
+      "kind": "markdown"
+    },
+    {
       "path": "01_요구분석/00_진행안내.md",
       "kind": "markdown"
     },
@@ -259,32 +271,16 @@
       "kind": "csv"
     },
     {
+      "path": "08_실습산출물/01_Enterprise/00_저장안내.md",
+      "kind": "markdown"
+    },
+    {
       "path": "09_실습가이드/08_환경점검.py",
       "kind": "code"
     },
     {
       "path": "09_실습가이드/13_실습도우미.py",
       "kind": "code"
-    },
-    {
-      "path": "AGENTS.md",
-      "kind": "markdown"
-    },
-    {
-      "path": "00_강의안내/09_이전Codex_작업지침.md",
-      "kind": "markdown"
-    },
-    {
-      "path": "00_강의안내/10_Enterprise_강의운영.md",
-      "kind": "markdown"
-    },
-    {
-      "path": "00_시작하기.md",
-      "kind": "markdown"
-    },
-    {
-      "path": "08_실습산출물/01_Enterprise/00_저장안내.md",
-      "kind": "markdown"
     },
     {
       "path": "10_시나리오실습/00_시나리오와파일안내.md",
@@ -479,6 +475,14 @@
       "kind": "markdown"
     },
     {
+      "path": "10_시나리오실습/05_평가/08_분석결과/18_반응분포_시각화.html",
+      "kind": "html"
+    },
+    {
+      "path": "10_시나리오실습/05_평가/08_분석결과/19_DID변화_시각화.html",
+      "kind": "html"
+    },
+    {
       "path": "10_시나리오실습/05_평가/09_생성기록.json",
       "kind": "json"
     },
@@ -585,6 +589,10 @@
     {
       "path": "10_시나리오실습/09_완성예시/02_운영페이지_예시.html",
       "kind": "html"
+    },
+    {
+      "path": "AGENTS.md",
+      "kind": "markdown"
     }
   ]
 }

@@ -10,6 +10,7 @@ Dependencies: numpy, pandas, scipy (no automatic installation).
 """
 import argparse
 import hashlib
+from html import escape
 import json
 from pathlib import Path
 import sys
@@ -30,6 +31,7 @@ COVARIATES = ["pre_ai_score", "leader_tenure_years", "team_size", "digital_readi
 WAVES = ["PRE1", "PRE2", "PRE3", "POST1", "POST2"]
 ITEMS = [f"q{i:02}" for i in range(1, 9)]
 REACTION_ITEMS = ["relevance_1to5", "practice_1to5", "pace_1to5", "clarity_1to5", "transfer_intent_1to5"]
+REACTION_LABELS = dict(zip(REACTION_ITEMS, ["업무 관련성", "실습의 도움", "진행 속도의 적절성", "설명의 이해 용이성", "현업 적용 의향"]))
 PLAN = [
     ("primary_post2", "primary", "score_external_100", "PRE3", "POST2"),
     ("secondary_post1", "secondary", "score_external_100", "PRE3", "POST1"),
@@ -73,6 +75,117 @@ def write(frame, path):
     if "is_synthetic" not in frame:
         frame["is_synthetic"] = True
     frame.to_csv(path, index=False, encoding="utf-8-sig", lineterminator="\n", float_format="%.10f")
+
+
+def write_chart(output, name, title, introduction, body, data):
+    """One portable, deterministic HTML file; no JavaScript or external assets."""
+    payload = json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False).replace("<", "\\u003c")
+    page = f'''<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{escape(title)}</title><style>
+*{{box-sizing:border-box}}body{{margin:0;background:#f3f5f8;color:#17283c;font:16px/1.65 system-ui,sans-serif}}
+main{{max-width:1040px;margin:auto;padding:32px 24px 64px}}h1{{font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.3;margin:12px 0}}h2{{font-size:1.25rem;margin:0 0 16px}}h3{{font-size:1rem;margin:0}}
+.badge{{display:inline-block;background:#dce9ef;padding:4px 12px;border-radius:16px;font-size:.85rem;font-weight:700}}
+section,figure{{margin:24px 0;background:white;padding:24px;border:1px solid #d9e0e8;border-radius:16px}}figure section{{padding:0;border:0;margin:24px 0}}
+p{{margin:12px 0}}.muted,figcaption{{color:#46596b;font-size:.9rem}}.legend{{display:flex;flex-wrap:wrap;gap:10px 20px;margin:16px 0}}.key{{display:inline-block;width:14px;height:14px;vertical-align:middle;margin-right:6px}}
+.score-1{{background:#8b3038;color:white}}.score-2{{background:#b65a29;color:white}}.score-3{{background:#e2dbc5;color:#17283c}}.score-4{{background:#236d91;color:white}}.score-5{{background:#173c65;color:white}}
+.stack{{display:flex;height:36px;width:100%;background:#edf1f5}}.stack-segment{{display:flex;justify-content:center;align-items:center;overflow:hidden;font-size:13px;flex:none}}
+.axis{{display:flex;justify-content:space-between;font-size:12px;color:#46596b}}.row-heading{{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 6px}}.row-heading p{{margin:0}}code{{font-size:.8rem;overflow-wrap:anywhere}}
+.table-scroll{{overflow-x:auto}}table{{border-collapse:collapse;width:100%;font-size:.9rem}}caption{{text-align:left;font-weight:700;margin-bottom:12px}}th,td{{padding:10px;border-bottom:1px solid #d9e0e8;text-align:right;white-space:nowrap}}th:first-child,td:first-child{{text-align:left}}thead{{background:#f3f5f8}}
+.question{{border-left:5px solid #236d91}}.question p:last-child{{margin-bottom:0}}svg{{display:block;width:100%;height:auto}}svg text{{font-family:system-ui,sans-serif;fill:#17283c}}.plot-scroll{{overflow-x:auto}}.plot-scroll svg{{min-width:620px}}.plot-scroll:focus-visible,.table-scroll:focus-visible{{outline:3px solid #236d91;outline-offset:4px}}.metrics{{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}}.metric{{padding:16px;background:#f3f5f8;border-radius:10px}}.metric strong{{display:block;font-size:1.5rem}}
+@media(max-width:520px){{main{{padding:20px 14px 40px}}section,figure{{padding:16px}}.stack-segment{{font-size:0}}}}
+@media print{{body{{background:white}}main{{max-width:none;padding:0}}section,figure{{break-inside:avoid}}}}
+</style></head><body><main>
+<span class="badge">가상 자료 · SCENARIO_V1</span><h1>{escape(title)}</h1><p>{introduction}</p>
+{body}
+<footer class="muted"><p>{COURSE} · 실제 교육 성과나 미래 예측이 아닌 실습용 가상 자료입니다. 도표·표의 표시값은 반올림되며, 계산값은 아래 HTML의 chart-data와 출처 CSV에서 대조할 수 있습니다.</p></footer>
+<script id="chart-data" type="application/json">{payload}</script>
+</main></body></html>
+'''
+    (output / name).write_text(page, encoding="utf-8")
+
+
+def reaction_visualization(output):
+    """Plot the same saved item statistics used by the text report."""
+    statistics = pd.read_csv(output / "01_반응기술통계.csv", encoding="utf-8-sig")
+    status = pd.read_csv(output / "02_반응응답현황.csv", encoding="utf-8-sig")
+    all_response = status.loc[status.group.eq("all_attendees")].iloc[0]
+    eligible, responses, nonresponses = (int(all_response[c]) for c in ["n_eligible", "n_respondents", "n_nonrespondents"])
+    data = {"chart": "reaction_distribution", "is_synthetic": True,
+            "sources": ["01_반응기술통계.csv", "02_반응응답현황.csv"],
+            "eligible_attendees": eligible, "respondents": responses, "nonrespondents": nonresponses,
+            "x_unit": "percent_of_valid_item_responses", "items": []}
+    legend = ''.join(f'<span><i class="key score-{score}" aria-hidden="true"></i>{score}점</span>' for score in range(1, 6))
+    bars, table_rows = [], []
+    for item in REACTION_ITEMS:
+        row = statistics.loc[statistics.item.eq(item)].iloc[0]
+        valid, missing = int(row.n_valid), int(row.n_item_missing)
+        counts = [int(row[f"n_score_{score}"]) for score in range(1, 6)]
+        require(valid > 0 and sum(counts) == valid and valid + missing == responses, "시각화의 문항 분모가 달라요.")
+        percentages = [100 * count / valid for count in counts]
+        data["items"].append({"item": item, "label": REACTION_LABELS[item], "n_valid": valid,
+                              "n_item_missing": missing, "counts_1to5": counts, "percentages_1to5": percentages})
+        segments = ''.join(f'<span class="stack-segment score-{score}" data-mark="reaction-segment" data-item="{item}" data-score="{score}" data-count="{count}" data-valid="{valid}" style="width:{percent:.10f}%" aria-label="{score}점: {count}명, 유효 응답의 {percent:.1f}%">{count}</span>'
+                           for score, (count, percent) in enumerate(zip(counts, percentages), 1))
+        bars.append(f'<section aria-labelledby="{item}"><div class="row-heading"><div><h3 id="{item}">{REACTION_LABELS[item]}</h3><code>{item}</code></div><p>유효 N={valid}명 · 문항 결측 {missing}명</p></div><div class="stack">{segments}</div><div class="axis" aria-hidden="true"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div></section>')
+        cells = ''.join(f'<td>{count}명 ({percent:.1f}%)</td>' for count, percent in zip(counts, percentages))
+        table_rows.append(f'<tr><th scope="row">{REACTION_LABELS[item]}<br><code>{item}</code></th>{cells}<td>{valid}</td><td>{missing}</td></tr>')
+    body = f'''<section><h2>응답 범위를 먼저 확인해요</h2><p>참석 {eligible}명 중 {responses}명 응답 · 설문 미응답 {nonresponses}명 · 응답률 {100 * responses / eligible:.1f}%</p><p class="muted">막대는 각 문항의 유효 응답만 100%로 놓았습니다. 문항 결측은 별도로 세며, 설문 미응답자와 구분합니다.</p></section>
+<figure aria-labelledby="distribution-title"><h2 id="distribution-title">다섯 문항의 1~5점 분포</h2><p>가로축: 문항별 유효 응답 중 비율(%) · 구간 안 숫자: 응답자 수(명)</p><div class="legend" aria-label="점수 범례">{legend}</div><p class="muted">1점 = 전혀 그렇지 않다 · 5점 = 매우 그렇다</p><p id="reaction-scroll-help" class="muted">좁은 화면에서는 막대 안 숫자가 생략돼요. 정확한 인원과 비율은 아래 표에서 확인해 주세요. 표가 잘리면 좌우로 움직이거나, Tab으로 선택한 뒤 ←·→ 키를 눌러 보세요.</p>{''.join(bars)}<figcaption>출처: 01_반응기술통계.csv, 02_반응응답현황.csv (원자료: 01_반응설문.csv). 실습용 가상 자료이며 색과 함께 점수·인원·분모를 표시합니다.</figcaption></figure>
+<section><div class="table-scroll" tabindex="0" role="region" aria-label="반응 문항별 점수 분포 표" aria-describedby="reaction-scroll-help"><table><caption>도표와 같은 데이터 — 점수별 인원과 유효 응답 대비 비율</caption><thead><tr><th scope="col">문항</th>{''.join(f'<th scope="col">{score}점</th>' for score in range(1, 6))}<th scope="col">유효 N(명)</th><th scope="col">문항 결측(명)</th></tr></thead><tbody>{''.join(table_rows)}</tbody></table></div></section>
+<section class="question"><h2>읽고 판단해 볼까요?</h2><p>진행 속도의 1~2점 분포와 문항 결측을 함께 보면 어떤 추가 질문이 필요할까요? 속도 문항은 ‘빠르다’의 정도가 아니라 ‘적절했다’는 동의 정도입니다.</p><p>현업 적용 의향을 실제 적용 행동으로 해석할 수 있을까요? 미응답자의 반응이 응답자와 같다고 가정하지 말고, 콘텐츠 개선과 업무 지원을 나누어 적어 보세요. 만족도만으로 행동 변화나 인과효과를 판단하지 않습니다.</p></section>'''
+    write_chart(output, "18_반응분포_시각화.html", "반응을 평균과 분포로 읽기", "점수마다 몇 명이 응답했는지 살펴보고, 다음 운영에서 확인할 질문을 정해 보세요.", body, data)
+
+
+def did_visualization(output):
+    """Use endpoint-complete pairs only, consistently for both arms and waves."""
+    detail = pd.read_csv(output / "11_주비교_쌍별변화.csv", encoding="utf-8-sig")
+    results = pd.read_csv(output / "08_DID결과.csv", encoding="utf-8-sig")
+    primary = results.loc[results.comparison_id.eq("primary_post2")].iloc[0]
+    complete = detail[detail.complete_pair.astype(str).str.lower().eq("true")]
+    n, units = len(complete), int(complete.unit_id.nunique())
+    require(n == primary.n_complete_pairs and units == primary.n_unit_clusters, "시각화의 주 비교 표본이 결과표와 달라요.")
+    require(complete[["attendee_from", "attendee_to", "nonattendee_from", "nonattendee_to"]].notna().all().all(), "시각화의 완전쌍에 결측이 있어요.")
+    before, after = str(primary.from_wave), str(primary.to_wave)
+    estimate, low, high = (float(primary[c]) for c in ["did_points", "ci95_low", "ci95_high"])
+    data = {"chart": "primary_complete_did", "is_synthetic": True,
+            "sources": ["11_주비교_쌍별변화.csv", "08_DID결과.csv"],
+            "comparison_id": "primary_post2", "outcome": str(primary.outcome),
+            "from_wave": before, "to_wave": after, "n_matched_pairs": len(detail), "n_complete_pairs": n,
+            "n_leaders_analyzed": 2 * n, "n_unit_clusters": units, "score_unit": "points_0_to_100",
+            "series": [], "did_points": estimate, "ci95_low": low, "ci95_high": high,
+            "uncertainty_scope": str(primary.uncertainty_scope)}
+    # A fixed 0–100 outcome axis prevents visual exaggeration of the changes.
+    grid = ''.join(f'<line x1="100" x2="760" y1="{390 - score * 3.2:.2f}" y2="{390 - score * 3.2:.2f}" stroke="#d9e0e8"/><text x="85" y="{395 - score * 3.2:.2f}" text-anchor="end" font-size="14">{score}</text>' for score in range(0, 101, 20))
+    marks, table_rows, metrics = [], [], []
+    for arm, label, color in [("attendee", "참석", "#174e86"), ("nonattendee", "불참", "#a74622")]:
+        values = [float(complete[f"{arm}_{endpoint}"].mean()) for endpoint in ["from", "to"]]
+        change = float(complete[f"{arm}_change"].mean())
+        require(np.isclose(values[1] - values[0], change, atol=1e-8), "시각화의 전후 변화가 원자료와 달라요.")
+        data["series"].append({"arm": arm, "label": label, "n_each_wave": n, "means": values, "mean_change": change})
+        ys = [390 - value * 3.2 for value in values]
+        dash = ' stroke-dasharray="8 5"' if arm == "nonattendee" else ''
+        marks.append(f'<line x1="200" x2="660" y1="{ys[0]:.10f}" y2="{ys[1]:.10f}" stroke="{color}" stroke-width="3"{dash}/>')
+        for x, y, wave, value in zip([200, 660], ys, [before, after], values):
+            attrs = f'data-mark="mean-point" data-arm="{arm}" data-wave="{escape(wave)}" data-value="{value:.10f}" data-n="{n}"'
+            shape = f'<circle {attrs} cx="{x}" cy="{y:.10f}" r="6" fill="{color}"/>' if arm == "attendee" else f'<rect {attrs} x="{x - 6}" y="{y - 6:.10f}" width="12" height="12" fill="{color}"/>'
+            label_y = y - 18 if arm == "attendee" else y + 29
+            marks.append(shape + f'<text x="{x}" y="{label_y:.2f}" text-anchor="middle" font-size="16">{label} {value:.2f}</text>')
+        table_rows.append(f'<tr><th scope="row">{label}</th><td>{n}</td><td>{values[0]:.6f}</td><td>{values[1]:.6f}</td><td>{change:+.6f}</td></tr>')
+        metrics.append(f'<div class="metric">{label} 평균 변화<strong>{change:+.2f}점</strong></div>')
+    require(np.isclose(data["series"][0]["mean_change"] - data["series"][1]["mean_change"], estimate, atol=1e-8), "시각화의 DID가 결과표와 달라요.")
+    xmin, xmax = min(-1, int(np.floor(low)) - 1), max(1, int(np.ceil(high)) + 1)
+    position = lambda value: 100 + (value - xmin) / (xmax - xmin) * 660
+    data["ci_axis_limits"] = [xmin, xmax]
+    step = max(1, int(np.ceil((xmax - xmin) / 8)))
+    ticks = sorted(set(range(xmin, xmax + 1, step)) | {0, xmax})
+    ci_ticks = ''.join(f'<line x1="{position(value):.10f}" x2="{position(value):.10f}" y1="120" y2="126" stroke="#46596b"/><text x="{position(value):.10f}" y="148" text-anchor="middle" font-size="14">{value}</text>' for value in ticks)
+    body = f'''<section><h2>전후 모두 같은 사람을 비교해요</h2><p>매칭 {len(detail)}쌍 중 {escape(before)}·{escape(after)}가 양쪽 리더에게 모두 있는 <strong>{n}쌍·{2 * n}명·{units}개 운영단위</strong>만 사용했습니다. 각 군 {n}명으로 두 시점의 분모가 같습니다.</p><p class="muted">끝 시점 결측으로 제외된 {len(detail) - n}쌍은 전후 평균과 DID 모두에서 제외했습니다. 재매칭·결측 대체는 하지 않았습니다.</p></section>
+<figure aria-labelledby="means-title"><h2 id="means-title">동일 완전쌍 표본의 전후 평균</h2><p>세로축: 다면평가 평균(0~100점) · 가로축: 주 비교 시점 · 분모: 매 시점 각 군 {n}명</p><p>● 파란 실선 = 참석 · ■ 주황 점선 = 불참</p><p id="means-scroll-help" class="muted">좁은 화면에서는 그림과 표를 좌우로 움직여 보세요. Tab으로 선택한 뒤 ←·→ 키로도 이동할 수 있어요. 정확한 값은 바로 아래 표에서 확인해 주세요.</p><div class="plot-scroll" tabindex="0" role="region" aria-label="동일 완전쌍의 전후 평균 그림" aria-describedby="means-scroll-help"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 460" role="img" aria-labelledby="mean-svg-title mean-svg-desc"><title id="mean-svg-title">같은 완전쌍의 참석·불참 집단 평균</title><desc id="mean-svg-desc">{n}쌍에서 {escape(before)}와 {escape(after)}를 비교합니다. 정확한 값은 바로 아래 데이터 표에 있습니다.</desc>{grid}{''.join(marks)}<text x="40" y="35" font-size="15">평균 점수(점)</text><text x="200" y="425" text-anchor="middle" font-size="16">{escape(before)} · 사전</text><text x="660" y="425" text-anchor="middle" font-size="16">{escape(after)} · 사후</text></svg></div><figcaption>출처: 11_주비교_쌍별변화.csv의 complete_pair=True 행. 시점마다 표본이 달라지는 평균을 연결하지 않았습니다. 실습용 가상 자료입니다.</figcaption></figure>
+<section><div class="table-scroll" tabindex="0" role="region" aria-label="동일 완전쌍의 전후 평균 표" aria-describedby="means-scroll-help"><table><caption>도표와 같은 데이터 — 동일 완전쌍의 집단 평균</caption><thead><tr><th scope="col">집단</th><th scope="col">매 시점 N(명)</th><th scope="col">{escape(before)} 평균(점)</th><th scope="col">{escape(after)} 평균(점)</th><th scope="col">평균 변화(점)</th></tr></thead><tbody>{''.join(table_rows)}</tbody></table></div></section>
+<figure aria-labelledby="did-title"><h2 id="did-title">두 집단의 변화량 차이(DID)</h2><div class="metrics">{''.join(metrics)}<div class="metric">참석 변화 − 불참 변화<strong>{estimate:+.2f}점</strong></div></div><p>가로축: DID(점) · 점: 추정치 · 선: 조건부 95% 구간 · 점선: 차이 0점</p><p id="did-scroll-help" class="muted">좁은 화면에서는 그림과 표를 좌우로 움직여 보세요. Tab으로 선택한 뒤 ←·→ 키로도 이동할 수 있어요. 정확한 값은 바로 아래 표에서 확인해 주세요.</p><div class="plot-scroll" tabindex="0" role="region" aria-label="DID 추정치와 조건부 95% 구간 그림" aria-describedby="did-scroll-help"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 190" role="img" aria-labelledby="ci-svg-title ci-svg-desc"><title id="ci-svg-title">DID 추정치와 조건부 95% 구간</title><desc id="ci-svg-desc">DID {estimate:.6f}점, 조건부 95% 구간 {low:.6f}~{high:.6f}점. {n}쌍, {units}개 운영단위.</desc><line x1="100" x2="760" y1="120" y2="120" stroke="#46596b"/>{ci_ticks}<line x1="{position(0):.10f}" x2="{position(0):.10f}" y1="40" y2="120" stroke="#46596b" stroke-dasharray="4 4"/><line data-mark="did-ci" data-low="{low:.10f}" data-high="{high:.10f}" x1="{position(low):.10f}" x2="{position(high):.10f}" y1="80" y2="80" stroke="#174e86" stroke-width="4"/><circle data-mark="did-estimate" data-value="{estimate:.10f}" cx="{position(estimate):.10f}" cy="80" r="7" fill="#174e86"/><text x="{position(estimate):.10f}" y="48" text-anchor="middle" font-size="16">{estimate:+.2f}점 · 95% 구간 {low:.2f}~{high:.2f}점</text><text x="430" y="178" text-anchor="middle" font-size="14">변화의 차이(점; 퍼센트 아님)</text></svg></div><figcaption>출처: 08_DID결과.csv의 primary_post2 행, 11_주비교_쌍별변화.csv. 분모: 동일 {n}쌍·{2 * n}명, 군집: {units}개 운영단위. 실습용 가상 자료입니다.</figcaption><div class="table-scroll" tabindex="0" role="region" aria-label="DID와 조건부 95% 구간 표" aria-describedby="did-scroll-help"><table><caption>조건부 구간의 수치</caption><thead><tr><th scope="col">비교</th><th scope="col">DID(점)</th><th scope="col">95% 하한(점)</th><th scope="col">95% 상한(점)</th></tr></thead><tbody><tr><th scope="row">{escape(before)} → {escape(after)}</th><td>{estimate:.6f}</td><td>{low:.6f}</td><td>{high:.6f}</td></tr></tbody></table></div></figure>
+<section class="question"><h2>어디까지 말할 수 있을까요?</h2><p>이 구간은 운영단위 CR1과 t(G−1)을 사용하며, 추정된 성향점수·고정 매칭·완전 관측 표본에 조건부입니다. 성향점수 추정과 매칭 선택 전체의 불확실성을 포함하지 않습니다.</p><p>참석은 무작위가 아닙니다. 잔여 불균형·결측·미측정 시간변화 요인·다른 교육·학습 공유·평가자 변화가 남을 수 있습니다. 전체 240명의 확정적 인과효과나 오늘 만든 콘텐츠의 실제 효과로 해석하지 않습니다.</p><p>이 그림만으로 평행추세가 확인됐다고 할 수 있을까요? 07_공변량균형.csv, 09_결측탈락.csv와 08_DID결과.csv의 사전 비교·동일 평가자 민감도를 확인한 뒤 결론에 남길 한계를 적어 보세요.</p></section>'''
+    write_chart(output, "19_DID변화_시각화.html", "같은 표본의 전후 변화를 비교하기", "참석·불참 집단의 변화를 먼저 읽고, 그 차이를 어떤 범위까지 해석할지 판단해 보세요.", body, data)
 
 
 def validate_leaders(leaders):
@@ -151,6 +264,7 @@ def reaction_analysis(leaders, survey, output):
     write(pd.DataFrame(status), output / "02_반응응답현황.csv")
     write(coded, output / "03_반응텍스트코딩.csv")
     write(counts, output / "04_반응텍스트빈도.csv")
+    reaction_visualization(output)
     result = {"eligible_attendees": 90, "responses": 72, "nonresponses": 18,
               "response_rate_percent": 80.0, "nonempty_comments": int(coded.draft_sentiment.ne("missing").sum()),
               "item_statistics": rows, "response_groups": status,
@@ -367,6 +481,7 @@ def psm_analysis(leaders, roster, raw, panel, comments, output):
         write(coded, output / "13_다면주관식_코딩.csv")
         write(counts, output / "14_다면주관식_빈도.csv")
     primary_row = rows[0]
+    did_visualization(output)
     flagged = diagnostics[(diagnostics.stage == "primary_complete") & diagnostics.flag_abs_smd_gt_0_10]
     result = {"n_leaders": 240, "n_attendees": 90, "n_nonattendees": 150, "n_matched_pairs": len(pairs),
               "n_attendees_in_support": int((eligible & left.attended.eq(1)).sum()),

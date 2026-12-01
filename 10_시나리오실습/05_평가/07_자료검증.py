@@ -6,6 +6,7 @@ Uses a temporary directory for attachment-style execution, then removes it.
 """
 from pathlib import Path
 import hashlib
+from html.parser import HTMLParser
 import importlib.util
 import json
 import shutil
@@ -33,6 +34,107 @@ def frame(path):
 
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+class ChartDocument(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.marks, self.payload, self.scripts, self.tables, self.images = [], [], [], 0, []
+        self.external, self.reading_payload = [], False
+
+    def handle_starttag(self, tag, attributes):
+        attrs = dict(attributes)
+        if "data-mark" in attrs:
+            self.marks.append((tag, attrs))
+        if tag == "script":
+            self.scripts.append(attrs)
+            self.reading_payload = attrs.get("id") == "chart-data"
+        if tag == "table":
+            self.tables += 1
+        if tag == "svg":
+            self.images.append(attrs)
+        for attribute in ["src", "href"]:
+            if attribute in attrs:
+                self.external.append(attrs[attribute])
+
+    def handle_endtag(self, tag):
+        if tag == "script":
+            self.reading_payload = False
+
+    def handle_data(self, data):
+        if self.reading_payload:
+            self.payload.append(data)
+
+
+def chart(path):
+    source = path.read_text(encoding="utf-8")
+    document = ChartDocument()
+    document.feed(source)
+    check(document.scripts == [{"id": "chart-data", "type": "application/json"}], "chart contains executable or extra script")
+    check(not document.external and "url(" not in source.lower(), "chart depends on external assets")
+    check(document.tables >= 1 and 'scope="col"' in source and 'scope="row"' in source, "accessible chart data table missing")
+    check('lang="ko"' in source and "가상 자료" in source and "출처:" in source, "chart provenance/language missing")
+    for image in document.images:
+        check(image.get("role") == "img" and image.get("aria-labelledby"), "SVG accessible name missing")
+    payload = json.loads(''.join(document.payload))
+    check(payload["is_synthetic"] is True and all(name in source for name in payload["sources"]), "chart source metadata missing")
+    return document, payload
+
+
+def verify_charts(output, survey):
+    reaction_doc, reaction = chart(output / "18_반응분포_시각화.html")
+    check(reaction["eligible_attendees"] == 90 and reaction["respondents"] == 72 and reaction["nonrespondents"] == 18, "chart response frame")
+    expected_items = ["relevance_1to5", "practice_1to5", "pace_1to5", "clarity_1to5", "transfer_intent_1to5"]
+    check([item["item"] for item in reaction["items"]] == expected_items, "five reaction items/order")
+    segments = [attributes for _, attributes in reaction_doc.marks if attributes["data-mark"] == "reaction-segment"]
+    check(len(segments) == 25, "all five scores must appear for all five items")
+    for item in reaction["items"]:
+        values = survey[item["item"]].dropna()
+        counts = [int(values.eq(score).sum()) for score in range(1, 6)]
+        expected_percentages = [100 * count / len(values) for count in counts]
+        check(item["n_valid"] == len(values) and item["n_item_missing"] == len(survey) - len(values), "chart valid/missing denominator")
+        check(item["counts_1to5"] == counts and np.allclose(item["percentages_1to5"], expected_percentages, rtol=0, atol=1e-10), "chart distribution differs from raw survey")
+        for score, count, percentage in zip(range(1, 6), counts, expected_percentages):
+            selected = [mark for mark in segments if mark["data-item"] == item["item"] and int(mark["data-score"]) == score]
+            check(len(selected) == 1, "duplicate/missing reaction mark")
+            mark = selected[0]
+            check(int(mark["data-count"]) == count and int(mark["data-valid"]) == len(values), "bar data differs from raw responses")
+            check(abs(float(mark["style"].removeprefix("width:").removesuffix("%")) - percentage) < 1e-8, "rendered bar width differs from actual distribution")
+
+    did_doc, did_chart = chart(output / "19_DID변화_시각화.html")
+    detail = frame(output / "11_주비교_쌍별변화.csv")
+    valid = detail[detail.complete_pair]
+    primary = frame(output / "08_DID결과.csv").set_index("comparison_id").loc["primary_post2"]
+    check(did_chart["n_matched_pairs"] == len(detail) == 33, "DID chart matched sample")
+    check(did_chart["n_complete_pairs"] == len(valid) == 26 and did_chart["n_leaders_analyzed"] == 52, "DID chart must use same 26 complete pairs")
+    check(did_chart["n_unit_clusters"] == valid.unit_id.nunique() == 19, "DID chart unit count")
+    check(did_chart["from_wave"] == primary.from_wave and did_chart["to_wave"] == primary.to_wave, "DID chart endpoint waves")
+    check(len(did_chart["series"]) == 2 and len(did_doc.images) == 2 and did_doc.tables == 2, "DID plots/data tables missing")
+    points = [(tag, attrs) for tag, attrs in did_doc.marks if attrs["data-mark"] == "mean-point"]
+    check(len(points) == 4, "DID chart must plot exactly the two endpoints for each arm")
+    for series in did_chart["series"]:
+        arm = series["arm"]
+        expected = [valid[f"{arm}_{endpoint}"].mean() for endpoint in ["from", "to"]]
+        check(series["n_each_wave"] == len(valid) and np.allclose(series["means"], expected, rtol=0, atol=1e-10), "DID chart mixed endpoint samples")
+        check(abs(series["mean_change"] - valid[f"{arm}_change"].mean()) < 1e-10, "DID chart mean change")
+        for wave, value in zip([primary.from_wave, primary.to_wave], expected):
+            selected = [(tag, mark) for tag, mark in points if mark["data-arm"] == arm and mark["data-wave"] == wave]
+            check(len(selected) == 1, "DID endpoint mark missing")
+            tag, mark = selected[0]
+            rendered_y = float(mark["cy"]) if tag == "circle" else float(mark["y"]) + 6
+            check(int(mark["data-n"]) == len(valid) and abs(float(mark["data-value"]) - value) < 1e-8, "DID point value/sample differs")
+            check(abs(rendered_y - (390 - value * 3.2)) < 1e-8, "DID plotted coordinate differs from 0–100 score")
+    for key in ["did_points", "ci95_low", "ci95_high"]:
+        check(abs(did_chart[key] - primary[key]) < 1e-10, "DID chart estimate/CI differs from primary result")
+    xmin, xmax = did_chart["ci_axis_limits"]
+    check(xmin <= 0 <= xmax, "DID CI axis omits zero")
+    position = lambda value: 100 + (value - xmin) / (xmax - xmin) * 660
+    ci = [attrs for _, attrs in did_doc.marks if attrs["data-mark"] == "did-ci"]
+    estimate = [attrs for _, attrs in did_doc.marks if attrs["data-mark"] == "did-estimate"]
+    check(len(ci) == len(estimate) == 1, "DID CI/estimate mark missing")
+    for key, expected in [("data-low", primary.ci95_low), ("data-high", primary.ci95_high), ("x1", position(primary.ci95_low)), ("x2", position(primary.ci95_high))]:
+        check(abs(float(ci[0][key]) - expected) < 1e-8, "DID rendered CI differs from primary CR1 interval")
+    check(abs(float(estimate[0]["cx"]) - position(primary.did_points)) < 1e-8, "DID estimate coordinate")
 
 
 def main():
@@ -111,7 +213,9 @@ def main():
                   HERE / "04_주관식의견.csv"]
         for source in inputs:
             shutil.copy2(source, upload / source.name)
-        process = subprocess.run([sys.executable, str(HERE / "06_분석실행.py"), "--mode", "all", "--input-dir", str(upload), "--output-dir", str(output)], text=True, encoding="utf-8", capture_output=True)
+        uploaded_script = upload / "06_분석실행.py"
+        shutil.copy2(HERE / "06_분석실행.py", uploaded_script)
+        process = subprocess.run([sys.executable, str(uploaded_script), "--mode", "all", "--input-dir", str(upload), "--output-dir", str(output)], text=True, encoding="utf-8", capture_output=True)
         check(process.returncode == 0, process.stderr + process.stdout)
         pairs = frame(output / "06_매칭쌍.csv")
         old_pairs = frame(REPO / "05_평가/06_분석결과/01_매칭쌍.csv")
@@ -148,6 +252,33 @@ def main():
         for path in output.glob("*.md"):
             check(sha(path) == sha(HERE / "08_분석결과" / path.name), "committed explanation drift: " + path.name)
         checks.append("14 committed CSV tables and 2 explanations exactly reproduce from flat attachments")
+        verify_charts(output, survey)
+        for path in output.glob("*.html"):
+            check(sha(path) == sha(HERE / "08_분석결과" / path.name), "committed chart drift: " + path.name)
+        checks.append("2 deterministic self-contained HTML charts reproduce; all 25 Likert widths,4 complete-sample means and primary CR1 interval match source CSVs")
+
+        all_names = {path.name for path in output.iterdir()}
+        reaction_names = {"01_반응기술통계.csv", "02_반응응답현황.csv", "03_반응텍스트코딩.csv", "04_반응텍스트빈도.csv",
+                          "15_분석요약.json", "16_반응결과_읽기.md", "18_반응분포_시각화.html"}
+        psm_names = all_names - reaction_names | {"15_분석요약.json"}
+        check(len(all_names) == 19 and len(psm_names) == 13, "all/psm output counts")
+        for mode, expected in [("reaction", reaction_names), ("psm-did", psm_names),
+                               ("psm-did-no-comments", psm_names - {"13_다면주관식_코딩.csv", "14_다면주관식_빈도.csv"})]:
+            mode_upload, mode_output = temporary / (mode + "-uploaded"), temporary / (mode + "-results")
+            mode_upload.mkdir()
+            mode_script = mode_upload / uploaded_script.name
+            shutil.copy2(uploaded_script, mode_script)
+            selected = [source for source in inputs if source.name in {"01_전체리더_참석현황.csv", "01_반응설문.csv"}] if mode == "reaction" else [source for source in inputs if source.name != "01_반응설문.csv"]
+            if mode.endswith("-no-comments"):
+                selected = [source for source in selected if source.name != "04_주관식의견.csv"]
+            for source in selected:
+                shutil.copy2(source, mode_upload / source.name)
+            process = subprocess.run([sys.executable, str(mode_script), "--mode", "reaction" if mode == "reaction" else "psm-did", "--input-dir", str(mode_upload), "--output-dir", str(mode_output)], text=True, encoding="utf-8", capture_output=True)
+            check(process.returncode == 0, process.stderr + process.stdout)
+            check({path.name for path in mode_output.iterdir()} == expected, "standalone mode result files: " + mode)
+            for name in expected - {"15_분석요약.json"}:
+                check(sha(mode_output / name) == sha(output / name), "standalone mode numerical/chart drift: " + mode + "/" + name)
+        checks.append("single-script flat uploads: all19,reaction7,psm-did13 and optional-comment-free psm-did11 files; CSV/MD/HTML bytes agree across modes")
         # Accidental repeated uploads should stop instead of silently selecting one.
         duplicate = upload / "duplicate"
         duplicate.mkdir()

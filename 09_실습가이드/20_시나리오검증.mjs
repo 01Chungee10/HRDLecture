@@ -101,7 +101,7 @@ test('정적 HTML 연결점·오프라인 실행 자산·설명 그림 표기',(
   const css=read('09_실습가이드/18_시나리오화면.css');assert.doesNotMatch(css,/@import|url\(\s*["']?https?:/);
 });
 
-function memoryUI(seed,blockedStorage=false){
+function memoryUI(seed,blockedStorage=false,uiData=data){
   const nodes=new Map(),records=new Map(seed?[[U.storageKey,JSON.stringify(seed)]]:[]),copied=[],downloads=[];
   class Node{
     constructor(id='',tag='div'){this.id=id;this.tagName=tag.toUpperCase();this.listeners={};this.dataset={};this.value='';this.checked=false;this.hidden=false;this.open=false;this.disabled=false;this.textContent='';this.innerHTML='';}
@@ -111,23 +111,23 @@ function memoryUI(seed,blockedStorage=false){
     focus(){document.activeElement=this}select(){this.selected=true}showModal(){this.open=true}close(){this.open=false;this.dispatch('close')}closest(tag){return tag==='button'&&this.tagName==='BUTTON'?this:null}setAttribute(k,v){this[k]=v}removeAttribute(k){this[k]=false}append(){}remove(){}
   }
   for(const id of [...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]))nodes.set(id,new Node(id,/button/.test(id)?'button':'div'));
-  for(const id of ['previous-action','next-action','previous-stage','next-stage','export-notes','reset-notes','close-copy','select-copy'])nodes.get(id).tagName='BUTTON';
+  for(const id of ['previous-action','next-action','previous-stage','next-stage','export-notes','reset-notes','close-copy','select-copy','start-lesson','open-overview'])nodes.get(id).tagName='BUTTON';
   const document={getElementById:id=>nodes.get(id)||null,body:new Node('body'),activeElement:null,createElement:tag=>new Node('',tag)};
   const location={hash:''},events={};
   const localStorage={getItem:k=>{if(blockedStorage)throw Error('blocked');return records.get(k)||null},setItem:(k,v)=>{if(blockedStorage)throw Error('blocked');records.set(k,v)}};
-  const window={HRD_ENTERPRISE:normal(data),document,isSecureContext:true,HRD_SITE_CONFIG:{mode:'local'},confirm:()=>false,addEventListener:(type,fn)=>events[type]=fn};
+  const window={HRD_ENTERPRISE:normal(uiData),document,isSecureContext:true,HRD_SITE_CONFIG:{mode:'local'},confirm:()=>false,addEventListener:(type,fn)=>events[type]=fn};
   const history={replaceState:(_a,_b,hash)=>location.hash=hash};
   const navigator={clipboard:{writeText:async text=>copied.push(text)}};
   const url={createObjectURL:()=> 'blob:test-export',revokeObjectURL:()=>{}};
   const c=vm.createContext({window,document,location,history,localStorage,navigator,URL:url,Blob,setTimeout:()=>1,clearTimeout:()=>{}});
   new vm.Script(app).runInContext(c,{timeout:3000});
-  return {get:id=>nodes.get(id),window,records,copied,downloads,state:()=>JSON.parse(records.get(U.storageKey)||'null'),go:async id=>{location.hash='#'+id;await events.hashchange()},target:(dataset)=>{const n=new Node('','button');n.dataset=dataset;return n}};
+  return {get:id=>nodes.get(id),window,records,copied,downloads,focusedId:()=>document.activeElement?.id||null,state:()=>JSON.parse(records.get(U.storageKey)||'null'),go:async id=>{location.hash='#'+id;await events.hashchange()},target:(dataset)=>{const n=new Node('','button');n.dataset=dataset;return n}};
 }
 const ui=memoryUI();
 await ui.get('next-action').click();
 test('실제 다음 행동 이벤트가 완료를 만들지 않음',()=>{assert.equal(Object.keys(ui.state().checks).length,0);assert.equal(ui.state().actionIds.setup,'setup-open-vscode');});
 await ui.get('action-content').dispatch('click',ui.target({jump:'setup-find-file'}));
-test('이미 Clone한 사람의 파일 찾기 이동',()=>{assert.equal(ui.state().actionIds.setup,'setup-find-file');assert.equal(ui.get('action-count').textContent,'8 / 15 행동');});
+test('이미 Clone한 사람의 파일 찾기 이동',()=>{const setup=data.stages.find(s=>s.id==='setup');assert.equal(ui.state().actionIds.setup,'setup-find-file');assert.equal(ui.get('action-count').textContent,(setup.actions.findIndex(a=>a.id==='setup-find-file')+1)+' / '+setup.actions.length+' 행동');});
 ui.get('action-check').checked=true;await ui.get('action-check').dispatch('change');
 await ui.go('design');ui.get('note').value='가상 인터뷰 I03을 보고 보류';await ui.get('note').dispatch('input');ui.get('decision').value='hold';await ui.get('decision').dispatch('change');
 test('체크·판단·메모의 이벤트 저장과 복원',()=>{const restored=memoryUI(ui.state());assert.equal(restored.get('note').value,'가상 인터뷰 I03을 보고 보류');assert.equal(restored.get('decision').value,'hold');assert.equal(ui.state().checks['setup-find-file'],true);});
@@ -139,6 +139,74 @@ await ui.get('export-notes').click();
 test('메모 다운로드 요청과 저장 차단 시 안내',()=>{assert.equal(ui.downloads.at(-1).name,'00_Enterprise_내확인과메모.md');const blocked=memoryUI(null,true);assert.equal(blocked.get('storage-warning').hidden,false);assert.equal(blocked.get('lesson').hidden,false);});
 test('모든 실제 화면 행동이 메모리 DOM에서 렌더링됨',()=>{
   for(const stage of data.stages)for(const action of stage.actions){const seed=normal(U.initialState());seed.stage=stage.id;seed.actionIds[stage.id]=action.id;const page=memoryUI(seed);assert.equal(page.get('action-title').textContent,action.title);assert.ok(page.get('action-content').innerHTML.includes('action-copy'));assert.equal(page.get('action-check').checked,false);}
+});
+
+const evaluation=data.stages.find(s=>s.id==='evaluation');
+const navigationSeed={...normal(U.initialState()),stage:'evaluation',actionIds:{evaluation:'evaluation-reaction-start'},checks:{'setup-find-file':true},notes:{evaluation:'분모를 원문과 대조한 뒤 보류'},decisions:{evaluation:'hold'}};
+const navigation=memoryUI(navigationSeed);
+test('초기 표시가 저장된 행동을 유지하고 임의로 초점을 이동하지 않음',()=>{
+  assert.equal(navigation.get('action-select').value,'evaluation-reaction-start');
+  assert.equal(navigation.focusedId(),null);
+  assert.deepEqual(navigation.state(),navigationSeed);
+  assert.match(navigation.get('workshop-summary').textContent,/180분/);
+});
+navigation.get('action-select').value='evaluation-psm_did-prompt';await navigation.get('action-select').dispatch('change');
+test('행동 직접 선택은 원하는 요청문으로 이동하고 체크·판단·메모를 보존',()=>{
+  const state=navigation.state();assert.equal(state.actionIds.evaluation,'evaluation-psm_did-prompt');
+  assert.deepEqual(state.checks,navigationSeed.checks);assert.deepEqual(state.notes,navigationSeed.notes);assert.deepEqual(state.decisions,navigationSeed.decisions);
+  assert.equal(navigation.focusedId(),'action-title');assert.match(navigation.get('action-select').innerHTML,/evaluation-psm_did-prompt" selected>[^<]*\(현재\)/);
+  assert.equal(navigation.get('action-count').textContent,(evaluation.actions.findIndex(a=>a.id==='evaluation-psm_did-prompt')+1)+' / '+evaluation.actions.length+' 행동');
+});
+const selectedState=normal(navigation.state());navigation.get('action-select').value='design-design-prompt';await navigation.get('action-select').dispatch('change');
+test('다른 단계의 행동을 현재 단계 선택값으로 넣어도 진도를 바꾸지 않음',()=>assert.deepEqual(navigation.state(),selectedState));
+const milestone=evaluation.milestones.find(m=>m.actionId==='evaluation-reaction-chart');
+assert.ok(milestone,'평가의 반응 그래프 바로가기');
+await navigation.get('milestone-nav').dispatch('click',navigation.target({actionId:milestone.actionId}));
+test('목적 바로가기는 현재 위치만 표시하고 미확인 행동을 완료로 만들지 않음',()=>{
+  assert.equal(navigation.state().actionIds.evaluation,milestone.actionId);
+  assert.match(navigation.get('milestone-nav').innerHTML,/data-action-id="evaluation-reaction-chart" aria-current="step"/);
+  assert.ok(navigation.get('milestone-nav').innerHTML.includes('aria-label="바로가기: '+U.escape(milestone.label)+'"'));
+  assert.deepEqual(navigation.state().checks,navigationSeed.checks);assert.equal(navigation.get('action-check').checked,false);
+});
+const beforeOverview=normal(navigation.state());await navigation.get('open-overview').click();
+test('파일·결과 버튼이 목록을 직접 열고 학습 기록을 바꾸지 않음',()=>{
+  assert.equal(navigation.get('stage-overview').open,true);assert.equal(navigation.get('open-overview')['aria-expanded'],'true');assert.equal(navigation.focusedId(),'overview-title');assert.deepEqual(navigation.state(),beforeOverview);
+});
+navigation.get('stage-overview').open=false;await navigation.get('stage-overview').dispatch('toggle');
+test('파일 목록 자체를 접어도 숨겨진 제목에 초점을 남기지 않음',()=>{
+  assert.equal(navigation.get('stage-overview').open,false);assert.equal(navigation.get('open-overview')['aria-expanded'],'false');assert.equal(navigation.focusedId(),'open-overview');
+});
+test('제공 그래프는 명시된 예시로만 연결되고 내 실행으로 기록되지 않음',()=>{
+  const action=evaluation.actions.find(a=>a.id===milestone.actionId),markup=navigation.get('action-content').innerHTML;
+  assert.equal(action.type,'visualization');assert.ok(markup.includes(action.resultFile));for(const question of action.questions)assert.ok(markup.includes(U.escape(question)));
+  assert.ok(markup.includes(U.resourceHref(action.examplePath,'local',true)));assert.match(markup,/제공 예시를 읽음 \/ 직접 미실행/);
+  assert.match(markup,/<details class="recovery-panel"><summary>실행하지 못했다면/);assert.deepEqual(navigation.state().checks,navigationSeed.checks);
+});
+navigation.get('action-select').value='evaluation-reaction-prompt';await navigation.get('action-select').dispatch('change');
+const reactionPrompt=evaluation.actions.find(a=>a.id==='evaluation-reaction-prompt');
+await navigation.get('action-content').dispatch('click',navigation.target({copyPrompt:reactionPrompt.promptPath,revision:'0'}));
+test('요청문은 요약과 접힌 전문을 보여 주며 복사는 전문 그대로 전달',()=>{
+  const markup=navigation.get('action-content').innerHTML;assert.ok(markup.includes(U.escape(reactionPrompt.requestBrief.ai)));assert.ok(markup.includes(U.escape(reactionPrompt.requestBrief.learner)));
+  assert.match(markup,/<details class="prompt-source"><summary>/);assert.ok(markup.includes(U.escape(data.prompts[reactionPrompt.promptPath].text)));
+  assert.equal(navigation.copied.at(-1),data.prompts[reactionPrompt.promptPath].text);assert.deepEqual(navigation.state().checks,navigationSeed.checks);
+});
+await navigation.go('report');
+test('선택 산출물은 생성 여부를 전제로 안내하고 개인 파일의 가짜 링크를 만들지 않음',()=>{
+  const report=data.stages.find(s=>s.id==='report'),markup=navigation.get('overview-content').innerHTML;
+  assert.match(markup,/생성되었다면 함께 보관할 파일/);assert.match(markup,/생성되었다면 함께 대조할 내 파일/);
+  for(const p of [...report.optionalOutputs,...report.optionalPreviousOutputs])assert.ok(markup.includes(U.escape(p)),p);
+  for(const [,href]of markup.matchAll(/href="([^"]*)"/g)){assert.ok(href);assert.ok(!decodeURIComponent(href).includes('08_실습산출물/'),href);}
+});
+test('예시 재개는 명시된 사본 경로와 실제 안내 파일을 사용',()=>{
+  const report=data.stages.find(s=>s.id==='report'),markup=navigation.get('overview-content').innerHTML;
+  assert.ok(markup.includes(U.resourceHref(data.recoveryGuide,'local',true)));
+  for(const item of report.recoveryCopies){assert.ok(markup.includes(U.resourceHref(item.source,'local',true)));assert.ok(markup.includes(U.escape(item.target)));}
+  assert.match(markup,/제공 예시로 재개함/);assert.match(markup,/내가 직접 수행한 범위/);assert.match(markup,/사본을 다시 연 뒤 다음 대화에 첨부/);
+});
+const previousShape=normal(data);delete previousShape.recoveryGuide;
+for(const stage of previousShape.stages){delete stage.milestones;delete stage.learningFocus;delete stage.recoveryCopies;for(const action of stage.actions)delete action.requestBrief;}
+test('추가 설명 데이터가 없는 기존 형식에서도 저장된 기록으로 이어짐',()=>{
+  const fallback=memoryUI(navigationSeed,false,previousShape);assert.equal(fallback.get('milestone-nav').hidden,true);assert.equal(fallback.get('stage-goal').hidden,false);assert.deepEqual(fallback.state(),navigationSeed);assert.equal(fallback.focusedId(),null);
 });
 const args=process.argv.slice(2);
 if(args.length){assert.equal(args[0],'--site-dir');assert.equal(args.length,2);const site=path.resolve(args[1]);test('빌드된 메인 화면과 Enterprise 자산의 실제 일치',()=>{for(const p of ['16_시나리오콘텐츠.js','17_시나리오진행.js','18_시나리오화면.css'])assert.equal(fs.readFileSync(path.join(site,p),'utf8'),read('09_실습가이드/'+p));assert.match(fs.readFileSync(path.join(site,'index.html'),'utf8'),/window.HRD_SITE_CONFIG=/);assert.ok(fs.existsSync(path.join(site,'19_이전실습페이지.html')));});}
