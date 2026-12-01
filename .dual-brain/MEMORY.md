@@ -1,6 +1,6 @@
 # HRDLecture project memory
 
-Updated: 2026-11-30. Canonical repository: 01chungee10/HRDLecture.
+Updated: 2026-12-01. Canonical repository: 01chungee10/HRDLecture.
 
 ## Hot Memory
 
@@ -16,6 +16,8 @@ Updated: 2026-11-30. Canonical repository: 01chungee10/HRDLecture.
 
 - [decision][refs:1][last_referenced:2026-11-30][last_verified:2026-11-30] D10 published source ff969c8fc8ed67488993c6cbffb1b29d37ce4fdd; Actions run46451525041 build/windows/deploy all success. Actual Windows PS5.1 parsed64 guide+96 document blocks and read240 UTF-8 rows; Python3.11.9 ran11 helper tests and real pre-course inspect. Independent build117 files, actual artifact116(excluding only empty.nojekyll), anonymous HTTP116 byte matches plus root=index. First run46450697541 failed on validation stdout cp1252; fix explicit UTF-8 stdout/stderr, then repeat unchanged gates. Evidence:07_제작관리/18_초보자튜토리얼_검증기록.md. Later status-only documentation does not change published learning assets.
 
+- [decision][refs:1][last_referenced:2026-12-01][last_verified:2026-12-01] D11 teacher-led but independently understandable redesign approved. Preserve detailed one-action guidance while showing purpose milestones, explicit observed-result choices, first copy/focus/paste/Enter/read practice, exact HTML/CSS explanation diagrams and conversational Korean. Keep the current guide tab after Clone; local/offline mode is optional and does not merge origin storage. Six reflection forms require learner-written decision/evidence/reason before copying; retain/hold/revise all valid. Preserve209 old v3 action IDs, all59 legacy positions,33 self-checks and6 personal documents; navigation is not completion. Fold optional notes/resources and long AI requests, show actual request inputs/outputs and short Codex control commands. Evidence:07_제작관리/19_강의동행_시각가이드_검증기록.md. Actual browser/Windows installation/SSO and novice180-minute rehearsal remain separate from automated checks.
+
 ### Analysis boundaries
 
 - Preserve synthetic observed outcomes, seed and analysis specification. Primary contrast is actual attendance, with pre-course covariates only. PSM-DID remains observational; residual imbalance, attrition, pretrend limitations and conditional cluster inference must be reported.
@@ -25,7 +27,7 @@ Updated: 2026-11-30. Canonical repository: 01chungee10/HRDLecture.
 
 ## Warm Memory
 
-Prior publication and history-cleanup details above remain a historical record; the newest tutorial's exact CI/deployment evidence is maintained in07_제작관리/18_초보자튜토리얼_검증기록.md.
+Prior publication and history-cleanup details above remain a historical record; D10 evidence remains in07_제작관리/18_초보자튜토리얼_검증기록.md; the newest D11 guide evidence is maintained in07_제작관리/19_강의동행_시각가이드_검증기록.md.
 
 ## Cold Memory
 

@@ -46,7 +46,7 @@
     "Windows 11 x64에서 Python 3.11.9 설치 각 화면 직접 캡처",
     "참가 PC의 실제 VS Code·Codex 로그인 및 결과 읽기 화면 직접 캡처"
   ],
-  "policy": "생성 이미지는 설명용으로 표시한다. 공식 문서 참고 화면도 수업 PC의 직접 캡처와 구분한다. 버튼 이름과 명령은 복사 가능한 텍스트로 제공한다.",
+  "policy": "생성 이미지는 설명용으로 표시한다. 공식 문서 참고 화면도 수업 PC의 직접 캡처와 구분한다. HTML/CSS 설명도는 설명 그림임을 표시하고 버튼 이름·명령·경로는 읽고 복사할 수 있는 텍스트로 제공한다.",
   "previousAttachments": [
     {
       "order": 1,
@@ -62,5 +62,179 @@
       "inspection": "실제 열어 확인했으며 현재 01_PowerShell_실행.png와 바이트가 일치한다.",
       "use": "준비 단계에서 설명용 재현 화면으로 표시한다."
     }
-  ]
+  ],
+  "instructionDiagrams": {
+    "kind": "html-css-explanation",
+    "count": 27,
+    "checkedOn": "2026-12-01",
+    "contentSource": "04_단계콘텐츠.js",
+    "renderer": "03_실습진행.js",
+    "styles": "02_화면.css",
+    "caption": "입력 위치·선택 항목·자료 관계를 설명하는 그림이에요. 실제 프로그램 화면의 캡처는 아니에요.",
+    "limitation": "정확한 명령·경로·버튼명은 선택하고 읽을 수 있는 HTML 텍스트로 표시한다. 실제 설치 UI, OS 버전별 배치 또는 실행 성공의 증거가 아니다.",
+    "items": [
+      {
+        "stage": "setup",
+        "action": "setup-welcome",
+        "kind": "flow",
+        "title": "안내를 보고, AI와 작업하고, 내 결과를 확인해요"
+      },
+      {
+        "stage": "setup",
+        "action": "setup-powershell-copy",
+        "kind": "terminal",
+        "title": "지금은 명령 한 줄만 가져올게요"
+      },
+      {
+        "stage": "setup",
+        "action": "setup-powershell-focus",
+        "kind": "workspace",
+        "title": "어느 창에 넣을까요?"
+      },
+      {
+        "stage": "setup",
+        "action": "setup-powershell-paste",
+        "kind": "terminal",
+        "title": "입력한 글과 결과는 자리가 달라요"
+      },
+      {
+        "stage": "setup",
+        "action": "setup-powershell-version",
+        "kind": "result",
+        "title": "이 두 숫자만 먼저 읽어 주세요"
+      },
+      {
+        "stage": "setup",
+        "action": "setup-python-check",
+        "kind": "terminal",
+        "title": "명령 아래의 버전 한 줄을 읽어요"
+      },
+      {
+        "stage": "setup",
+        "action": "setup-python-path",
+        "kind": "installer",
+        "title": "설치창에서 이 이름을 찾아 주세요"
+      },
+      {
+        "stage": "setup",
+        "action": "setup-vscode-repository",
+        "kind": "workspace",
+        "title": "VS Code에서는 세 곳을 볼 거예요"
+      },
+      {
+        "stage": "setup",
+        "action": "setup-rename-ai-value",
+        "kind": "terminal",
+        "title": "두 탭의 역할을 나눠볼게요"
+      },
+      {
+        "stage": "setup",
+        "action": "setup-codex-start",
+        "kind": "terminal",
+        "title": "이 탭은 지금 PowerShell이에요"
+      },
+      {
+        "stage": "setup",
+        "action": "setup-write-fake-file",
+        "kind": "files",
+        "title": "AI가 쓴 파일을 직접 찾아볼게요"
+      },
+      {
+        "stage": "setup",
+        "action": "setup-read-fake-file",
+        "kind": "result",
+        "title": "실제 파일에서 이 두 줄을 읽어요"
+      },
+      {
+        "stage": "setup",
+        "action": "setup-local-guide-read",
+        "kind": "workspace",
+        "title": "가이드와 자료 탭은 이렇게 오가요"
+      },
+      {
+        "stage": "analysis",
+        "action": "analysis-inspect",
+        "kind": "flow",
+        "title": "먼저 요청과 사실을 나눠볼게요"
+      },
+      {
+        "stage": "analysis",
+        "action": "analysis-review-request",
+        "kind": "comparison",
+        "title": "검토 방법을 다른 예로 볼게요"
+      },
+      {
+        "stage": "analysis",
+        "action": "analysis-reopen-personal",
+        "kind": "files",
+        "title": "예시를 본 뒤 내 파일로 돌아와요"
+      },
+      {
+        "stage": "design",
+        "action": "design-review-goal",
+        "kind": "comparison",
+        "title": "목표를 검토하는 방법만 볼게요"
+      },
+      {
+        "stage": "development",
+        "action": "development-prepare-copy",
+        "kind": "files",
+        "title": "원본과 내 수정본은 같은 폴더에 둬요"
+      },
+      {
+        "stage": "development",
+        "action": "development-read-exit-code",
+        "kind": "comparison",
+        "title": "성공 표시와 직접 관찰은 달라요"
+      },
+      {
+        "stage": "development",
+        "action": "development-first-answer-save",
+        "kind": "comparison",
+        "title": "답변 한 건을 저장하면 이렇게 달라져요"
+      },
+      {
+        "stage": "operations",
+        "action": "operations-inspect",
+        "kind": "comparison",
+        "title": "질문이 다르면 나눌 기준도 달라요"
+      },
+      {
+        "stage": "operations",
+        "action": "operations-ask-csv-path",
+        "kind": "flow",
+        "title": "먼저 명령, 그다음 경로를 복사해요"
+      },
+      {
+        "stage": "operations",
+        "action": "operations-paste-csv-path",
+        "kind": "terminal",
+        "title": "지금 넣을 것은 파일 경로예요"
+      },
+      {
+        "stage": "evaluation",
+        "action": "evaluation-read-primary",
+        "kind": "flow",
+        "title": "마지막 비교에 남은 사람을 따라가요"
+      },
+      {
+        "stage": "evaluation",
+        "action": "evaluation-read-difference",
+        "kind": "comparison",
+        "title": "두 집단의 변화량을 비교해요"
+      },
+      {
+        "stage": "evaluation",
+        "action": "evaluation-read-comments",
+        "kind": "comparison",
+        "title": "지원 요구와 관찰 부족을 구분해요"
+      },
+      {
+        "stage": "finish",
+        "action": "finish-review-plan",
+        "kind": "flow",
+        "title": "내 업무에서도 세 가지를 이어볼게요"
+      }
+    ]
+  }
 }

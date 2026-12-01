@@ -24,6 +24,232 @@ const read = relative => fs.readFileSync(path.join(root, relative), 'utf8');
 const normalized = value => JSON.parse(JSON.stringify(value));
 const IDS = ['setup', 'analysis', 'design', 'development', 'operations', 'evaluation', 'finish'];
 const LEGACY_COUNTS = {setup: 18, analysis: 7, design: 6, development: 7, operations: 8, evaluation: 7, finish: 6};
+// 처음 배포한 v3의 저장 위치입니다. 새 행동은 추가할 수 있지만 기존 ID는 보존합니다.
+const V3_ACTION_IDS = {
+  setup: [
+    'setup-start-menu',
+    'setup-search-powershell',
+    'setup-open-powershell',
+    'setup-powershell-version',
+    'setup-system-about',
+    'setup-system-check',
+    'setup-winget-version',
+    'setup-python-check',
+    'setup-python-download',
+    'setup-python-download-list',
+    'setup-python-open',
+    'setup-python-path',
+    'setup-python-install',
+    'setup-python-finish',
+    'setup-node-check',
+    'setup-node-download',
+    'setup-node-open',
+    'setup-node-welcome',
+    'setup-node-license',
+    'setup-node-folder',
+    'setup-node-components',
+    'setup-node-extra-tools',
+    'setup-node-install',
+    'setup-node-finish',
+    'setup-git-check',
+    'setup-git-download',
+    'setup-git-open',
+    'setup-git-license',
+    'setup-git-folder',
+    'setup-git-components',
+    'setup-git-start-menu',
+    'setup-git-editor',
+    'setup-git-initial-branch',
+    'setup-git-path',
+    'setup-git-ssh',
+    'setup-git-https',
+    'setup-git-line-endings',
+    'setup-git-terminal',
+    'setup-git-pull',
+    'setup-git-credentials',
+    'setup-git-extra',
+    'setup-git-finish',
+    'setup-vscode-check',
+    'setup-vscode-download',
+    'setup-vscode-open',
+    'setup-vscode-license',
+    'setup-vscode-folder',
+    'setup-vscode-start-menu',
+    'setup-vscode-copilot-cli',
+    'setup-vscode-path',
+    'setup-vscode-install',
+    'setup-vscode-finish',
+    'setup-new-powershell',
+    'setup-verify-python',
+    'setup-verify-node',
+    'setup-verify-npm',
+    'setup-verify-git',
+    'setup-verify-code',
+    'setup-codex-check',
+    'setup-codex-install',
+    'setup-codex-version',
+    'setup-codex-login',
+    'setup-codex-authenticate',
+    'setup-codex-login-status',
+    'setup-repository-open',
+    'setup-workspace-folder',
+    'setup-workspace-enter',
+    'setup-existing-folder',
+    'setup-repository-clone',
+    'setup-repository-enter',
+    'setup-repository-origin',
+    'setup-practice-branch',
+    'setup-vscode-repository',
+    'setup-vscode-trust',
+    'setup-vscode-profile',
+    'setup-vscode-profile-command',
+    'setup-vscode-profile-select',
+    'setup-vscode-terminal',
+    'setup-name-command-terminal',
+    'setup-rename-command-command',
+    'setup-rename-command-value',
+    'setup-vscode-location',
+    'setup-vscode-shell-version',
+    'setup-environment-check',
+    'setup-new-ai-terminal',
+    'setup-name-ai-terminal',
+    'setup-rename-ai-command',
+    'setup-rename-ai-value',
+    'setup-ai-location',
+    'setup-codex-start',
+    'setup-codex-status',
+    'setup-read-fake-data',
+    'setup-write-fake-file',
+    'setup-read-fake-file',
+    'setup-open-fake-file',
+    'setup-local-guide',
+    'setup-local-guide-read',
+    'setup-server-terminal',
+    'setup-server-rename-palette',
+    'setup-server-rename-command',
+    'setup-server-rename-value',
+    'setup-local-server',
+    'setup-local-server-browser',
+    'setup-close-setup-chat',
+    'setup-ready-for-analysis'
+  ],
+  analysis: [
+    'analysis-inspect',
+    'analysis-read-background',
+    'analysis-start-ai',
+    'analysis-draft',
+    'analysis-review-request',
+    'analysis-revise-judgment',
+    'analysis-exit-ai',
+    'analysis-read-result',
+    'analysis-check-changes',
+    'analysis-compare-example',
+    'analysis-reopen-personal',
+    'analysis-save-handoff'
+  ],
+  design: [
+    'design-inspect',
+    'design-read-plan',
+    'design-start-ai',
+    'design-draft',
+    'design-review-goal',
+    'design-revise-goal',
+    'design-exit-ai',
+    'design-read-result',
+    'design-check-changes',
+    'design-read-handoff'
+  ],
+  development: [
+    'development-prepare-copy',
+    'development-open-copy',
+    'development-start-ai',
+    'development-draft',
+    'development-test-candidate',
+    'development-read-exit-code',
+    'development-review-test',
+    'development-exit-ai',
+    'development-open-personal',
+    'development-open-example',
+    'development-questions-tab',
+    'development-reset-dialog',
+    'development-confirm-reset',
+    'development-filter-unanswered',
+    'development-first-answer-open',
+    'development-first-answer-write',
+    'development-first-answer-save',
+    'development-check-all',
+    'development-filter-remaining',
+    'development-second-answer-open',
+    'development-second-answer-write',
+    'development-second-answer-save',
+    'development-third-answer-open',
+    'development-third-answer-write',
+    'development-third-answer-save',
+    'development-reset-cancel-dialog',
+    'development-cancel-reset',
+    'development-reset-again-dialog',
+    'development-confirm-reset-again',
+    'development-blank-answer-open',
+    'development-reject-blank',
+    'development-record-observations',
+    'development-read-result',
+    'development-check-changes'
+  ],
+  operations: [
+    'operations-inspect',
+    'operations-open-personal',
+    'operations-open-example',
+    'operations-questions-tab',
+    'operations-reset-dialog',
+    'operations-confirm-reset',
+    'operations-filter-unanswered',
+    'operations-first-answer-open',
+    'operations-first-answer-write',
+    'operations-first-answer-save',
+    'operations-roster-tab',
+    'operations-attendee-filter',
+    'operations-context-filter',
+    'operations-clear-search',
+    'operations-download-csv',
+    'operations-show-download',
+    'operations-ask-csv-path',
+    'operations-copy-csv-path',
+    'operations-paste-csv-path',
+    'operations-start-ai',
+    'operations-draft',
+    'operations-review-log',
+    'operations-save-observations',
+    'operations-exit-ai',
+    'operations-read-result',
+    'operations-check-changes'
+  ],
+  evaluation: [
+    'evaluation-inspect',
+    'evaluation-read-primary',
+    'evaluation-read-diagnostics',
+    'evaluation-read-comments',
+    'evaluation-start-ai',
+    'evaluation-draft',
+    'evaluation-review-claim',
+    'evaluation-revise-interpretation',
+    'evaluation-exit-ai',
+    'evaluation-read-result',
+    'evaluation-check-changes',
+    'evaluation-read-proposal'
+  ],
+  finish: [
+    'finish-inspect',
+    'finish-read-completion-scope',
+    'finish-start-ai',
+    'finish-draft',
+    'finish-review-plan',
+    'finish-choose-work',
+    'finish-exit-ai',
+    'finish-read-result',
+    'finish-check-changes',
+    'finish-save-next-action'
+  ]
+};
 const COURSE_ID = 'SYN_COURSE_AI_LEADER_2026_01';
 const OUTPUTS = {
   setup: '',
@@ -108,6 +334,174 @@ function staticPage(html, app) {
   return {staticIds: ids.length, staticBindings: new Set(references).size};
 }
 
+function memoryUI(html, app, guide, seed) {
+  // 실제 스크립트의 렌더링·이벤트만 검사하는 작은 DOM 대역이다.
+  // CSS 배치, 실제 클립보드 권한, file:// 저장 정책을 재현하지 않는다.
+  const document = {readyState: 'complete', activeElement: null, lastScroll: null, title: ''};
+  const dataKey = key => key.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase());
+  class Node {
+    constructor(tag, value = '') {
+      this.tagName = tag.toUpperCase();
+      this.children = [];
+      this.parentNode = null;
+      this.attributes = {};
+      this.dataset = {};
+      this.listeners = {};
+      this.id = '';
+      this.className = '';
+      this._text = value;
+      this.value = '';
+      this.hidden = false;
+      this.disabled = false;
+      this.checked = false;
+      this.open = false;
+      this.style = {};
+      this.classList = {
+        add: (...names) => { this.className = [...new Set([...this.className.split(/\s+/).filter(Boolean), ...names])].join(' '); },
+        remove: (...names) => { this.className = this.className.split(/\s+/).filter(name => !names.includes(name)).join(' '); },
+        contains: name => this.className.split(/\s+/).includes(name)
+      };
+    }
+    get firstChild() { return this.children[0] || null; }
+    get lastChild() { return this.children.at(-1) || null; }
+    get parentElement() { return this.parentNode; }
+    get textContent() { return this._text + this.children.map(child => child.textContent).join(''); }
+    set textContent(value) { this.replaceChildren(); this._text = String(value); }
+    get isConnected() {
+      let node = this;
+      while (node.parentNode) node = node.parentNode;
+      return node === document.root;
+    }
+    append(...nodes) {
+      for (let node of nodes) {
+        if (typeof node === 'string') node = document.createTextNode(node);
+        node.remove();
+        node.parentNode = this;
+        this.children.push(node);
+      }
+    }
+    appendChild(node) { this.append(node); return node; }
+    replaceChildren(...nodes) {
+      this.children.forEach(child => { child.parentNode = null; });
+      this.children = [];
+      this._text = '';
+      this.append(...nodes);
+    }
+    remove() {
+      if (this.parentNode) this.parentNode.children = this.parentNode.children.filter(child => child !== this);
+      this.parentNode = null;
+    }
+    setAttribute(name, value) {
+      this.attributes[name] = String(value);
+      if (name === 'id') this.id = String(value);
+      if (name === 'class') this.className = String(value);
+      if (name.startsWith('data-')) this.dataset[dataKey(name.slice(5))] = String(value);
+      if (['hidden', 'disabled', 'checked', 'open'].includes(name)) this[name] = true;
+    }
+    getAttribute(name) {
+      if (name === 'id') return this.id || null;
+      if (name === 'class') return this.className || null;
+      if (name.startsWith('data-')) return this.dataset[dataKey(name.slice(5))] ?? null;
+      return this.attributes[name] ?? null;
+    }
+    removeAttribute(name) {
+      delete this.attributes[name];
+      if (name === 'id') this.id = '';
+      if (name === 'class') this.className = '';
+      if (['hidden', 'disabled', 'checked', 'open'].includes(name)) this[name] = false;
+    }
+    descendants() { return this.children.flatMap(child => [child, ...child.descendants()]); }
+    matches(selector) {
+      assert.doesNotMatch(selector, /[>:+~]/, 'DOM 대역에서 지원하지 않는 선택자: ' + selector);
+      const tag = selector.match(/^[a-z][\w-]*/i)?.[0];
+      if (tag && this.tagName !== tag.toUpperCase()) return false;
+      for (const match of selector.matchAll(/#([\w-]+)/g)) if (this.id !== match[1]) return false;
+      for (const match of selector.matchAll(/\.([\w-]+)/g)) if (!this.classList.contains(match[1])) return false;
+      for (const match of selector.matchAll(/\[([\w-]+)(?:=["']?([^"'\]]*)["']?)?\]/g)) {
+        const value = this.getAttribute(match[1]);
+        if (value === null || (match[2] !== undefined && value !== match[2])) return false;
+      }
+      return true;
+    }
+    querySelectorAll(selector) {
+      const selectors = selector.split(',').map(value => value.trim());
+      return this.descendants().filter(node => selectors.some(value => {
+        const parts = value.split(/\s+/);
+        if (!node.matches(parts.pop())) return false;
+        let ancestor = node.parentNode;
+        while (parts.length) {
+          const part = parts.pop();
+          while (ancestor && !ancestor.matches(part)) ancestor = ancestor.parentNode;
+          if (!ancestor) return false;
+          ancestor = ancestor.parentNode;
+        }
+        return true;
+      }));
+    }
+    querySelector(selector) { return this.querySelectorAll(selector)[0] || null; }
+    addEventListener(type, listener) { (this.listeners[type] ||= []).push(listener); }
+    dispatch(type, values = {}) {
+      const event = {type, target: this, currentTarget: this, button: 0, preventDefault() {}, ...values};
+      for (const listener of this.listeners[type] || []) listener(event);
+    }
+    click() { if (!this.disabled) this.dispatch('click'); }
+    focus() { document.activeElement = this; }
+    scrollIntoView() { document.lastScroll = this; }
+    select() {}
+    setSelectionRange() {}
+    showModal() { this.open = true; }
+    close() { this.open = false; this.dispatch('close'); }
+  }
+  document.root = new Node('#document');
+  document.createElement = tag => new Node(tag);
+  document.createTextNode = value => new Node('#text', String(value));
+  document.getElementById = id => document.root.descendants().find(node => node.id === id) || null;
+  const stack = [document.root];
+  const voidTags = new Set(['meta', 'link', 'input', 'img', 'br', 'hr', 'area', 'base', 'embed', 'source', 'wbr']);
+  for (const match of html.matchAll(/<\/?([a-z][\w-]*)\b([^>]*)>/gi)) {
+    const tag = match[1].toLowerCase();
+    if (match[0].startsWith('</')) {
+      const found = stack.findLastIndex(node => node.tagName === tag.toUpperCase());
+      if (found > 0) stack.length = found;
+      continue;
+    }
+    const node = document.createElement(tag);
+    for (const [name, value] of Object.entries(attributes(match[2]))) node.setAttribute(name, value);
+    for (const name of ['hidden', 'disabled', 'checked', 'open']) if (new RegExp('(?:^|\\s)' + name + '(?:\\s|$)').test(match[2])) node.setAttribute(name, '');
+    stack.at(-1).appendChild(node);
+    if (tag === 'body') document.body = node;
+    if (tag === 'html') document.documentElement = node;
+    if (!voidTags.has(tag) && !match[0].endsWith('/>')) stack.push(node);
+  }
+  assert.ok(document.body);
+  const key = 'hrd-guide-v3:' + guide.course.id;
+  const records = new Map(seed ? [[key, JSON.stringify(seed)]] : []);
+  const clipboard = [];
+  const location = {hash: ''};
+  const window = {
+    document, HRD_GUIDE: normalized(guide), HRD_SITE_CONFIG: CONFIGS.local, location,
+    localStorage: {getItem: key => records.get(key) ?? null, setItem: (key, value) => records.set(key, String(value))},
+    navigator: {clipboard: {writeText: value => { clipboard.push(String(value)); return Promise.resolve(); }}},
+    history: {pushState: (_a, _b, hash) => { location.hash = hash; }, replaceState: (_a, _b, hash) => { location.hash = hash; }},
+    setTimeout: () => 1, clearTimeout() {}, confirm: () => false, addEventListener() {}
+  };
+  new vm.Script(app, {filename: '03_실습진행.js:memory-DOM'}).runInContext(vm.createContext({window, document, console, URL, Blob}), {timeout: 3000});
+  const get = id => document.getElementById(id);
+  const chooseAction = (stepId, actionId) => {
+    const step = guide.steps.find(item => item.id === stepId);
+    const index = step.actions.findIndex(item => item.id === actionId);
+    assert.ok(index >= 0, '없는 행동: ' + actionId);
+    const select = get('step-select');
+    select.value = stepId;
+    select.dispatch('change');
+    const button = get('action-outline').querySelectorAll('button').find(item => Number(item.dataset.actionIndex) === index);
+    assert.ok(button, '전체 행동 목록의 연결이 없습니다: ' + actionId);
+    button.click();
+    assert.equal(get('action-card').dataset.actionId, actionId);
+  };
+  return {document, get, chooseAction, clipboard, records, state: () => JSON.parse(records.get(key) || JSON.stringify(window.HRDGuideLogic.createState(guide)))};
+}
+
 try {
   const {guide, logic: L} = loadScripts(directory);
   const manifest = JSON.parse(read('09_실습가이드/06_공개자료_목록.json'));
@@ -129,14 +523,25 @@ try {
     text(guide.subtitle, 'subtitle');
     assert.deepEqual(guide.steps.map(step => step.id), IDS);
     assert.deepEqual(guide.steps.map(step => step.number), ['00', '01', '02', '03', '04', '05', '06']);
+    assert.equal(allChecks.length, 33, '기존 33개 자기점검의 범위를 유지해야 합니다.');
     assert.equal(new Set(allChecks).size, allChecks.length, '체크 ID는 단계 전체에서 고유해야 합니다.');
     assert.equal(new Set(allActionIds).size, allActionIds.length, '안정 행동 ID는 단계 전체에서 고유해야 합니다.');
     for (const step of guide.steps) {
       for (const field of ['title', 'duration', 'goal', 'context', 'prompt']) text(step[field], step.id + '.' + field);
+      text(step.decisionQuestion, step.id + '.decisionQuestion');
       assert.ok(Array.isArray(step.inputs), step.id + ' inputs');
       assert.ok(Array.isArray(step.actions) && step.actions.length > 0, step.id + ' actions');
       assert.ok(Array.isArray(step.checks) && step.checks.length > 0, step.id + ' checks');
       assert.ok(Array.isArray(step.notes), step.id + ' notes');
+      assert.ok(Array.isArray(step.milestones) && step.milestones.length > 0, step.id + '의 목적별 진행 묶음이 필요합니다.');
+      let lastMilestone = -1;
+      for (const milestone of step.milestones) {
+        for (const field of ['title', 'description', 'startAction']) text(milestone[field], step.id + '.milestone.' + field);
+        const position = step.actions.findIndex(action => action.id === milestone.startAction);
+        assert.ok(position > lastMilestone, step.id + '의 목적 묶음은 실제 시작 행동 순서대로 연결되어야 합니다.');
+        if (lastMilestone < 0) assert.equal(position, 0, '첫 안내부터 목적 묶음에 포함되어야 합니다.');
+        lastMilestone = position;
+      }
       assert.deepEqual([...new Set(step.actions.map(action => action.legacyIndex))].sort((a, b) => a - b),
         Array.from({length: LEGACY_COUNTS[step.id]}, (_, index) => index), step.id + '의 기존 모든 행동 위치에 이관 대상이 필요합니다.');
       for (const input of step.inputs) {
@@ -170,6 +575,46 @@ try {
           }
         }
         if (action.outputExample !== undefined) text(action.outputExample, action.id + '.outputExample');
+        if (action.choices !== undefined) {
+          assert.ok(Array.isArray(action.choices) && action.choices.length > 0, action.id + '의 선택지는 비어 있으면 안 됩니다.');
+          for (const choice of action.choices) {
+            text(choice.label, action.id + '.choice.label');
+            assert.notEqual(Object.hasOwn(choice, 'target'), Object.hasOwn(choice, 'message'), '선택지는 이동 또는 안내 중 하나만 제공해야 합니다.');
+            if (Object.hasOwn(choice, 'target')) assert.ok(step.actions.some(candidate => candidate.id === choice.target), action.id + '의 선택 대상이 없습니다: ' + choice.target);
+            else text(choice.message, action.id + '.choice.message');
+          }
+        }
+        if (action.scene !== undefined) {
+          const scene = action.scene;
+          assert.ok(['terminal', 'workspace', 'files', 'result', 'installer', 'comparison', 'flow'].includes(scene.kind));
+          for (const field of ['title', 'caption']) text(scene[field], action.id + '.scene.' + field);
+          assert.ok(Array.isArray(scene.items) && scene.items.length > 0);
+          for (const item of scene.items) {
+            text(item.label, action.id + '.scene.item.label');
+            text(item.text, action.id + '.scene.item.text');
+            assert.equal(typeof item.active, 'boolean');
+          }
+        }
+        if (action.reflection !== undefined) {
+          for (const field of ['question', 'evidenceLabel', 'evidencePlaceholder', 'reasonLabel', 'reasonPlaceholder']) text(action.reflection[field], action.id + '.reflection.' + field);
+          for (const field of ['questionLabel', 'questionPlaceholder']) if (action.reflection[field] !== undefined) text(action.reflection[field], action.id + '.reflection.' + field);
+          assert.equal(action.surface, 'codex', '완성된 판단 요청은 Codex 대화에 보내야 합니다.');
+          assert.equal(action.commands.length, 1);
+          assert.equal(action.commands[0].language, 'text');
+          for (const field of ['decision', 'evidence', 'reason']) assert.ok(action.commands[0].code.includes('{{' + field + '}}'), action.id + ' 요청문에 ' + field + '를 담아야 합니다.');
+          for (const match of action.commands[0].code.matchAll(/\{\{([^{}]+)\}\}/g)) assert.ok(['decision', 'evidence', 'reason', 'question'].includes(match[1]), '지원하지 않는 판단 작성 표시: ' + match[1]);
+        }
+        if (action.requestSummary !== undefined) {
+          const summary = action.requestSummary;
+          assert.ok(Array.isArray(summary.inputs), action.id + '.requestSummary.inputs');
+          assert.ok(Array.isArray(summary.outputs), action.id + '.requestSummary.outputs');
+          assert.ok(summary.inputs.length + summary.outputs.length > 0);
+          for (const input of summary.inputs) text(input, action.id + '.requestSummary.input');
+          for (const output of summary.outputs) {
+            text(output.label, action.id + '.requestSummary.output.label');
+            assert.equal(L.isSafeRepoPath(output.path), true, action.id + ' 요청 요약의 결과 경로');
+          }
+        }
         if (action.optional !== undefined) assert.equal(typeof action.optional, 'boolean');
         if (action.skipTo !== undefined) {
           assert.equal(action.optional, true, '건너뛰기 버튼을 제공하는 행동은 선택 행동이어야 합니다.');
@@ -202,7 +647,13 @@ try {
           text(command.label, 'command.label');
           assert.ok(['powershell', 'text'].includes(command.language), 'Windows 실습 명령은 PowerShell 또는 복사용 텍스트여야 합니다.');
           text(command.code, 'command.code');
-          assert.equal(action.surface, command.language === 'powershell' ? 'powershell' : 'codex', action.id + '의 명령과 입력 화면이 다릅니다.');
+          if (command.language === 'powershell') assert.doesNotMatch(command.code, /[\r\n]/, 'PowerShell 명령은 행동마다 한 줄로 제공해야 합니다.');
+          if (action.id === 'setup-powershell-copy') {
+            assert.equal(action.surface, 'browser', '첫 명령 복사는 가이드 화면에서 연습합니다.');
+            assert.equal(action.terminal, 'standalone');
+            assert.equal(command.language, 'powershell');
+            assert.equal(command.code, '$PSVersionTable.PSVersion');
+          } else assert.equal(action.surface, command.language === 'powershell' ? 'powershell' : 'codex', action.id + '의 명령과 입력 화면이 다릅니다.');
           if (action.terminal === 'ai') {
             assert.match(command.label, /AI 대화/, '명령 상자 라벨도 AI 대화 터미널을 가리켜야 합니다.');
             assert.doesNotMatch(command.label, /명령 실행/, 'AI 대화 터미널 명령에 다른 탭 이름을 붙이면 안 됩니다.');
@@ -476,7 +927,7 @@ try {
 
   check('새 시작·잘못된 JSON/버전/다른 과정 저장자료 안전 복구', () => {
     const initial = normalized(L.createState(guide));
-    assert.deepEqual(initial, {version: 3, courseId: COURSE_ID, currentStep: 'setup', actionIds: {}, checks: {}, notes: {}});
+    assert.deepEqual(initial, {version: 3, courseId: COURSE_ID, currentStep: 'setup', actionIds: {}, checks: {}, notes: {}, reflections: {}});
     assert.equal(L.storageKeyFor(guide), 'hrd-guide-v3:' + COURSE_ID);
     assert.doesNotMatch(app, /localStorage\s*\.\s*(?:clear|removeItem)\s*\(/, 'v1을 포함한 기존 저장공간을 지우면 안 됩니다.');
     for (const raw of [undefined, null, '', '{broken', 'null', '[]', '42', '"text"', JSON.stringify({...initial, version: 999, checks: {[allChecks[0]]: true}}), JSON.stringify({...initial, courseId: 'OTHER_COURSE', checks: {[allChecks[0]]: true}})]) {
@@ -578,6 +1029,73 @@ try {
     assert.deepEqual(normalized(L.normalizeState(inherited, guide).actionIds), {}, '상속된 위치 값은 사용자 기록이 아닙니다.');
   });
 
+  check('이전 v3의 모든 행동 ID·실제 메모·자가점검 보존과 빈 판단 메모 확장', () => {
+    const notes = {analysis: '이미 저장한 개인 메모\n내 판단과 근거', design: ''};
+    const checks = {[allChecks[0]]: true, [allChecks.at(-1)]: true};
+    for (const step of guide.steps) {
+      const previousIds = V3_ACTION_IDS[step.id];
+      assert.ok(Array.isArray(previousIds) && previousIds.length > 0);
+      for (const id of previousIds) {
+        assert.ok(step.actions.some(action => action.id === id), '기존 v3 행동 ID가 사라졌습니다: ' + id);
+        const old = {version: 3, courseId: COURSE_ID, currentStep: step.id, actionIds: {[step.id]: id}, checks, notes};
+        const serialized = JSON.stringify(old);
+        const restored = normalized(L.parseState(serialized, guide));
+        assert.equal(restored.actionIds[step.id], id);
+        assert.equal(restored.currentStep, step.id);
+        assert.deepEqual(restored.notes, notes);
+        assert.deepEqual(restored.checks, checks);
+        assert.deepEqual(restored.reflections, {}, '새 판단 메모 필드가 기존 v3 기록을 덮으면 안 됩니다.');
+        assert.equal(JSON.stringify(old), serialized);
+      }
+    }
+  });
+
+  check('판단 요청의 필수 입력·선택 질문·문자 그대로 치환·안전한 저장과 내보내기', () => {
+    for (const name of ['withReflection', 'getReflection', 'reflectionPrompt']) assert.equal(typeof L[name], 'function', name + '이 필요합니다.');
+    const reflected = guide.steps.flatMap(step => step.actions.filter(action => action.reflection));
+    for (const step of guide.steps.slice(1)) assert.ok(step.actions.some(action => action.reflection), step.id + '에 사람이 판단을 적는 행동이 필요합니다.');
+    const initial = L.createState(guide);
+    const empty = {decision: '', evidence: '', reason: '', question: ''};
+    const action = reflected[0];
+    assert.ok(action);
+    assert.deepEqual(normalized(L.getReflection(initial, action.id, guide)), empty);
+    const fields = {decision: '수정', evidence: '근거 $&와 $1 / {{reason}} / <원문>', reason: '이유 {{decision}}를 그대로 남김\n다음 줄', question: '질문 $`와 $\' / {{evidence}}'};
+    const fixture = {...action, commands: [{language: 'text', code: '판단={{decision}}\n근거={{evidence}}\n이유={{reason}}\n질문={{question}}\n근거 다시={{evidence}}'}]};
+    assert.equal(L.reflectionPrompt(fixture, fields), '판단=' + fields.decision + '\n근거=' + fields.evidence + '\n이유=' + fields.reason + '\n질문=' + fields.question + '\n근거 다시=' + fields.evidence, '치환 중 $ 또는 사용자 입력 안의 {{...}}를 다시 해석하면 안 됩니다.');
+    for (const decision of ['채택', '보류', '수정']) assert.equal(typeof L.reflectionPrompt(action, {...fields, decision}), 'string');
+    for (const candidate of [null, [], {}, {...fields, decision: ''}, {...fields, decision: 'adopt'}, {...fields, evidence: ' \n\t '}, {...fields, reason: ''}, {...fields, reason: 42}]) {
+      assert.equal(L.reflectionPrompt(action, candidate), null, '판단·근거·이유가 완성되기 전에는 복사할 요청을 만들면 안 됩니다.');
+    }
+    const optional = L.reflectionPrompt(action, {...fields, question: ''});
+    assert.equal(typeof optional, 'string', '추가 질문은 선택 입력입니다.');
+    assert.ok(optional.includes(fields.evidence) && optional.includes(fields.reason));
+    assert.equal(L.reflectionPrompt(null, fields), null);
+    assert.equal(L.reflectionPrompt({...action, reflection: null}, fields), null);
+    assert.equal(L.reflectionPrompt({...action, commands: []}, fields), null);
+    let state = L.withNote(initial, 'analysis', '기존 웹 메모', guide);
+    state = L.withCheck(state, allChecks[0], true, guide);
+    const before = normalized(state);
+    const saved = L.withReflection(state, action.id, {...fields, unknown: '저장하지 않을 값'}, guide);
+    assert.deepEqual(normalized(L.getReflection(saved, action.id, guide)), fields);
+    assert.deepEqual(normalized(state), before, '판단 메모 저장이 이전 상태 객체를 변경하면 안 됩니다.');
+    assert.deepEqual(normalized(saved.notes), before.notes);
+    assert.deepEqual(normalized(saved.checks), before.checks);
+    assert.deepEqual(normalized(L.parseState(JSON.stringify(saved), guide)), normalized(saved));
+    for (const id of ['UNKNOWN', '__proto__', guide.steps[0].actions[0].id]) {
+      assert.deepEqual(normalized(L.withReflection(saved, id, fields, guide)), normalized(saved));
+      assert.deepEqual(normalized(L.getReflection(saved, id, guide)), empty);
+    }
+    const damaged = {...saved, reflections: {[action.id]: {decision: '잘못된 값', evidence: '남길 근거', reason: 3, question: [], extra: true}, REMOVED_ACTION: fields}};
+    Object.defineProperty(damaged.reflections, '__proto__', {value: {polluted: true}, enumerable: true});
+    const restored = normalized(L.normalizeState(damaged, guide));
+    assert.deepEqual(restored.reflections, {[action.id]: {decision: '', evidence: '남길 근거', reason: '', question: ''}});
+    assert.equal({}.polluted, undefined);
+    const markdown = L.exportMarkdown(saved, guide);
+    for (const value of [fields.decision, fields.evidence, fields.reason, fields.question, action.title]) assert.ok(markdown.includes(value), '내보내기에 판단 메모가 빠졌습니다: ' + value);
+    assert.match(markdown, /브라우저|웹/);
+    assert.match(markdown, /별도|따로 확인|자동.*않|파일.*(?:반영|저장).*확인/, '판단 메모와 실제 파일 저장을 구분해야 합니다.');
+  });
+
   check('첫 실행·이전/다음 경계·단계별 위치 복원·자가점검 독립성', () => {
     const initial = L.createState(guide);
     for (const step of guide.steps) assert.equal(L.getActionIndex(initial, step.id, guide), 0, step.id + '는 첫 실행에서 시작해야 합니다.');
@@ -677,8 +1195,8 @@ try {
     state = L.withCheck(state, guide.steps[1].checks[0].id, true, guide);
     assert.equal(state.currentStep, 'analysis');
     assert.equal(L.getNote(state, analysis), note);
-    assert.equal(L.getNote(state, design), design.output.starter, '미작성 단계에는 빈 시작 양식이 보여야 합니다.');
-    assert.equal(L.getNote(initial, analysis), analysis.output.starter, '메모 함수가 입력 상태를 변경하면 안 됩니다.');
+    assert.equal(L.getNote(state, design), '', '미작성 웹 메모는 실제 결과 양식을 복제하지 않고 빈 칸으로 시작해야 합니다.');
+    assert.equal(L.getNote(initial, analysis), '', '메모 함수가 입력 상태를 변경하면 안 됩니다.');
     assert.deepEqual(normalized(L.parseState(JSON.stringify(state), guide)), normalized(state));
     assert.deepEqual(normalized(L.withStep(state, 'REMOVED_STEP', guide)), normalized(state));
     assert.deepEqual(normalized(L.withNote(state, 'REMOVED_STEP', '남기지 않음', guide)), normalized(state));
@@ -710,6 +1228,186 @@ try {
     const escaped = L.escapeHTML('<img src=x onerror="alert(1)"> & \'한글\'');
     assert.doesNotMatch(escaped, /[<>]/);
     assert.ok(escaped.includes('&lt;') && escaped.includes('&gt;') && escaped.includes('&amp;') && escaped.includes('&quot;'));
+  });
+
+  check('메모리 DOM: 첫 복사 연습·정상 설치 분기·선택 안내의 기본 다음 차단', () => {
+    const initial = normalized(L.createState(guide));
+    initial.notes.analysis = '이미 적어 둔 메모';
+    initial.checks[allChecks[0]] = true;
+    const ui = memoryUI(html, app, guide, initial);
+    const setup = guide.steps[0];
+    const firstCommand = ['setup-powershell-copy', 'setup-powershell-focus', 'setup-powershell-paste', 'setup-powershell-enter', 'setup-powershell-version'];
+    const start = setup.actions.findIndex(action => action.id === firstCommand[0]);
+    assert.ok(start >= 0);
+    assert.deepEqual(setup.actions.slice(start, start + firstCommand.length).map(action => action.id), firstCommand, '첫 명령은 복사·창 선택·붙여넣기·실행·출력 읽기로 이어져야 합니다.');
+    for (const id of firstCommand.slice(1)) assert.equal(setup.actions.find(action => action.id === id).commands.length, 0, '복사 뒤에는 같은 명령을 다시 복사하게 하지 않습니다.');
+    ui.chooseAction('setup', firstCommand[0]);
+    const copy = ui.get('action-card').querySelector('.copy-button');
+    assert.ok(copy);
+    copy.click();
+    assert.deepEqual(ui.clipboard, ['$PSVersionTable.PSVersion']);
+    assert.equal(ui.get('action-card').dataset.actionId, firstCommand[0], '복사 버튼은 안내 위치를 자동으로 넘기면 안 됩니다.');
+    assert.deepEqual(ui.state().checks, initial.checks);
+    for (const id of firstCommand.slice(1)) {
+      assert.ok(ui.get('next-action'));
+      ui.get('next-action').click();
+      assert.equal(ui.get('action-card').dataset.actionId, id);
+    }
+    const installedRoutes = {
+      'setup-python-check': 'setup-node-check',
+      'setup-node-check': 'setup-git-check',
+      'setup-git-check': 'setup-vscode-check',
+      'setup-vscode-check': 'setup-new-powershell',
+      'setup-codex-check': 'setup-codex-login'
+    };
+    for (const [from, target] of Object.entries(installedRoutes)) {
+      const action = setup.actions.find(item => item.id === from);
+      assert.ok(action?.choices?.some(choice => choice.target === target), from + '의 정상 확인은 다음 도구로 이동할 수 있어야 합니다.');
+      ui.chooseAction('setup', from);
+      assert.equal(ui.get('next-action'), null, '버전이 맞는 사람을 설치로 보내는 기본 다음 버튼을 두면 안 됩니다.');
+      const button = ui.get('action-choices').querySelectorAll('button').find(item => item.dataset.choiceTarget === target);
+      assert.ok(button);
+      button.click();
+      assert.equal(ui.get('action-card').dataset.actionId, target);
+      assert.deepEqual(ui.state().checks, initial.checks);
+    }
+    let messages = 0;
+    for (const step of guide.steps) for (const action of step.actions.filter(item => item.choices)) {
+      for (let index = 0; index < action.choices.length; index += 1) {
+        ui.chooseAction(step.id, action.id);
+        const before = ui.state();
+        assert.equal(ui.get('next-action'), null);
+        const buttons = ui.get('action-choices').querySelectorAll('button');
+        assert.equal(buttons.length, action.choices.length);
+        const button = buttons.find(item => Number(item.dataset.choiceIndex) === index);
+        assert.ok(button);
+        button.click();
+        const choice = action.choices[index];
+        if (choice.target) assert.equal(ui.get('action-card').dataset.actionId, choice.target);
+        else {
+          assert.equal(ui.get('action-card').dataset.actionId, action.id, '도움 안내는 현재 선택 화면에 머물러야 합니다.');
+          assert.equal(ui.get('choice-message').hidden, false);
+          assert.equal(ui.get('choice-message').textContent, choice.message);
+          assert.equal(ui.get('choice-message').getAttribute('role'), 'status');
+          messages += 1;
+        }
+        assert.deepEqual(ui.state().checks, before.checks);
+        assert.deepEqual(ui.state().notes, before.notes);
+        assert.deepEqual(ui.state().reflections, before.reflections);
+      }
+    }
+    assert.ok(messages > 0, '설치나 이동을 진행하지 않고 도움을 받는 선택 경로가 필요합니다.');
+  });
+
+  check('메모리 DOM: 내 판단을 채운 뒤에만 복사·실제 핸들러 저장·재개', () => {
+    const initial = normalized(L.createState(guide));
+    initial.notes.analysis = '기존 메모를 유지합니다.';
+    initial.checks[allChecks[0]] = true;
+    const ui = memoryUI(html, app, guide, initial);
+    for (const step of guide.steps) for (const action of step.actions.filter(item => item.reflection)) {
+      ui.chooseAction(step.id, action.id);
+      assert.ok(ui.get('reflection-form'));
+      assert.equal(ui.get('reflection-copy').disabled, true);
+      assert.equal(ui.get('reflection-prompt-details').open, false);
+      assert.equal(ui.get('action-card').querySelectorAll('.command .copy-button').length, 0, '판단 요청의 미완성 원문을 일반 복사 버튼으로 우회하면 안 됩니다.');
+      const beforeCopies = ui.clipboard.length;
+      ui.get('reflection-copy').dispatch('click');
+      assert.equal(ui.clipboard.length, beforeCopies, '빈 필수값에서는 핸들러도 복사를 막아야 합니다.');
+      ui.get('reflection-decision').value = '보류';
+      ui.get('reflection-decision').dispatch('change');
+      assert.equal(ui.get('reflection-copy').disabled, true);
+      ui.get('reflection-evidence').value = '실제 표의 행과 원문 ID $& / {{reason}}';
+      ui.get('reflection-evidence').dispatch('input');
+      assert.equal(ui.get('reflection-copy').disabled, true);
+      ui.get('reflection-reason').value = '이 근거만으로 단정하기 어려워서 더 확인합니다.';
+      ui.get('reflection-reason').dispatch('input');
+      const fields = {decision: '보류', evidence: ui.get('reflection-evidence').value, reason: ui.get('reflection-reason').value, question: ''};
+      if (ui.get('reflection-question')) {
+        ui.get('reflection-question').value = '추가로 확인할 기간은 언제인가요?';
+        ui.get('reflection-question').dispatch('input');
+        fields.question = ui.get('reflection-question').value;
+      }
+      const expected = L.reflectionPrompt(action, fields);
+      assert.equal(ui.get('reflection-copy').disabled, false);
+      assert.equal(ui.get('reflection-preview').textContent, expected);
+      ui.get('reflection-copy').click();
+      assert.equal(ui.clipboard.length, beforeCopies + 1);
+      assert.equal(ui.clipboard.at(-1), expected);
+      assert.deepEqual(ui.state().reflections[action.id], fields);
+      assert.deepEqual(ui.state().checks, initial.checks, '판단 요청 복사는 실행 성공이나 자기점검 완료가 아닙니다.');
+      assert.deepEqual(ui.state().notes, initial.notes);
+      const restored = memoryUI(html, app, guide, ui.state());
+      assert.equal(restored.get('action-card').dataset.actionId, action.id);
+      for (const key of ['decision', 'evidence', 'reason', 'question']) {
+        const input = restored.get('reflection-' + key);
+        if (input) assert.equal(input.value, fields[key], '새로 열어도 입력한 판단을 보존해야 합니다.');
+      }
+      assert.equal(restored.get('reflection-copy').disabled, false);
+      ui.get('reflection-evidence').value = ' \n ';
+      ui.get('reflection-evidence').dispatch('input');
+      assert.equal(ui.get('reflection-copy').disabled, true, '필수값을 지우면 미완성 요청 복사를 다시 막아야 합니다.');
+    }
+  });
+
+  check('메모리 DOM: 자료·웹 메모 기본 접힘·빈 메모·마지막 행동에서 실제 결과 확인', () => {
+    const ui = memoryUI(html, app, guide);
+    for (const step of guide.steps) {
+      ui.chooseAction(step.id, step.actions.at(-1).id);
+      assert.equal(ui.get('materials-details').tagName, 'DETAILS');
+      assert.equal(ui.get('materials-details').open, false);
+      assert.equal(ui.get('notes-details').tagName, 'DETAILS');
+      assert.equal(ui.get('notes-details').open, false);
+      assert.equal(ui.get('notes-editor').value, '', '웹 메모를 실제 파일 작성 양식으로 미리 채우면 안 됩니다.');
+      const before = ui.state();
+      const next = ui.get('next-action');
+      assert.ok(next, '마지막 행동에는 결과를 확인하는 동선이 필요합니다.');
+      next.click();
+      assert.equal(ui.document.lastScroll?.id, 'checks-heading');
+      assert.equal(ui.document.activeElement?.id, 'checks-heading');
+      assert.equal(ui.get('notes-details').open, false, '완료 동선은 웹 메모 작성으로 우회하지 않습니다.');
+      if (step.output.path) assert.ok(ui.get('checks-heading').parentNode.parentNode.textContent.includes(step.output.path), '완료 전 확인 위치에서 실제 개인 결과 파일을 안내해야 합니다.');
+      assert.deepEqual(ui.state().checks, before.checks);
+      assert.deepEqual(ui.state().notes, before.notes);
+      const materials = ui.get('action-card').parentNode.querySelector('.execution-shortcuts').querySelectorAll('button')[0];
+      materials.click();
+      assert.equal(ui.get('materials-details').open, true, '자료 바로가기는 접힌 자료를 열고 이동해야 합니다.');
+      assert.equal(ui.document.activeElement?.id, 'materials-heading');
+    }
+    const old = {version: 3, courseId: COURSE_ID, currentStep: 'analysis', actionIds: {analysis: V3_ACTION_IDS.analysis[0]}, checks: {}, notes: {analysis: '예전에 직접 쓴 메모'}};
+    const restored = memoryUI(html, app, guide, old);
+    assert.equal(restored.get('notes-details').open, false);
+    assert.equal(restored.get('notes-editor').value, old.notes.analysis, '기본 빈 칸 전환이 이전 메모까지 지우면 안 됩니다.');
+  });
+
+  check('메모리 DOM: 짧은 Codex 제어 명령 직접 표시·개발 요청의 두 결과 경로 요약', () => {
+    const ui = memoryUI(html, app, guide);
+    let controls = 0;
+    for (const step of guide.steps) for (const action of step.actions) {
+      const command = action.commands[0];
+      if (!command || !['/status', '/exit'].includes(command.code.trim())) continue;
+      ui.chooseAction(step.id, action.id);
+      const code = ui.get('action-card').querySelector('.command code');
+      assert.ok(code, action.id + '의 짧은 제어 명령이 바로 보여야 합니다.');
+      assert.equal(code.textContent, command.code);
+      for (let node = code.parentNode; node && node !== ui.get('action-card'); node = node.parentNode) {
+        assert.notEqual(node.tagName, 'DETAILS', '짧은 /status·/exit를 긴 AI 요청처럼 접으면 안 됩니다.');
+      }
+      assert.equal(ui.get('request-summary'), null, '짧은 제어 명령에 단계의 파일 저장 요약을 붙이면 안 됩니다.');
+      controls += 1;
+    }
+    assert.ok(controls > 0);
+    const development = guide.steps.find(step => step.id === 'development');
+    const action = development.actions.find(item => item.id === 'development-draft');
+    const outputs = action.requestSummary?.outputs;
+    assert.ok(Array.isArray(outputs), '개발 요청에는 실제로 다룰 두 결과의 요약이 필요합니다.');
+    assert.deepEqual(outputs.map(item => item.path).sort(), ['03_개발/02_기본화면_내수정.html', OUTPUTS.development].sort());
+    ui.chooseAction('development', action.id);
+    const summary = ui.get('request-summary');
+    assert.ok(summary, '긴 개발 요청을 펼치지 않아도 저장 범위를 보여야 합니다.');
+    for (const output of outputs) assert.ok(summary.textContent.includes(output.path) && summary.textContent.includes(output.label), '개발 요청 요약에서 결과가 빠졌습니다: ' + output.path);
+    for (let node = summary.parentNode; node && node !== ui.get('action-card'); node = node.parentNode) {
+      assert.notEqual(node.tagName, 'DETAILS', '읽을 자료·저장할 파일 요약은 접힌 요청문 밖에 있어야 합니다.');
+    }
   });
 
   if (siteDirectory) {
