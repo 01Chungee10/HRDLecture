@@ -23,10 +23,11 @@ from urllib.parse import quote, unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 GUIDE = "09_실습가이드"
-COURSE_ID = "SYN_COURSE_AI_LEADER_2027_01"
+COURSE_ID = "SYN_AX_PRODUCTIVITY_2027_01"
+ENTERPRISE_COURSE_ID = "SYN_COURSE_AI_LEADER_2027_01"
 LEGACY_COURSE_ID = "SYN_COURSE_AI_LEADER_2026_01"
 MANIFEST = "00_build-manifest.json"
-PUBLIC_DIRS = {"01_요구분석", "02_설계", "03_개발", "04_운영", "05_평가", "06_공통자료", "10_시나리오실습", "11_시연강의"}
+PUBLIC_DIRS = {"01_요구분석", "02_설계", "03_개발", "04_운영", "05_평가", "06_공통자료", "10_시나리오실습", "11_시연강의", "12_시연"}
 PUBLIC_SUPPORT = {
     "00_강의안내/07_Windows_환경설정.md", "00_강의안내/06_Clone후_단계별실습.md",
     "00_강의안내/08_선택설정과재현.md", "09_실습가이드/08_환경점검.py",
@@ -35,9 +36,10 @@ PUBLIC_SUPPORT = {
     "00_강의안내/09_이전Codex_작업지침.md", "00_강의안내/10_Enterprise_강의운영.md",
 }
 SOURCE_SUFFIXES = {".py", ".ps1", ".js", ".mjs", ".r", ".json", ".html", ".txt", ".sql", ".css"}
-KINDS = {"markdown", "csv", "html", "javascript", "code", "json", "text", "pdf", "image", "font"}
+KINDS = {"markdown", "csv", "html", "javascript", "code", "json", "text", "pdf", "image", "font", "presentation", "document"}
 ASSETS = {
-    "index.html": f"{GUIDE}/01_실습페이지.html",
+    "index.html": "12_시연/00_강의안내/02_시연따라보기.html",
+    "enterprise.html": f"{GUIDE}/01_실습페이지.html",
     "16_시나리오콘텐츠.js": f"{GUIDE}/16_시나리오콘텐츠.js",
     "17_시나리오진행.js": f"{GUIDE}/17_시나리오진행.js",
     "18_시나리오화면.css": f"{GUIDE}/18_시나리오화면.css",
@@ -128,7 +130,9 @@ def public_text(text, origin, allowed):
                 r"(?<!\d)\d{2,3}[가-힣]\d{4}(?!\d)")
     if any(re.search(pattern, text) for pattern in patterns):
         raise ValueError(f"공개 문서에서 연락처·차량번호 형식을 발견했습니다: {origin}")
-    notice = "> 실제 외부 자료의 출처·제공 범위 안내입니다. 가상 니즈·운영·평가와 구분.\n\n" if origin.startswith("10_시나리오실습/01_외부환경/") else NOTICE
+    notice = "> 실제 외부 자료의 출처·제공 범위 안내입니다. 가상 니즈·운영·평가와 구분.\n\n" if origin.startswith(("10_시나리오실습/01_외부환경/", "12_시연/01_교육동향조사/")) else NOTICE
+    if origin.startswith("12_시연/") and not origin.startswith("12_시연/01_교육동향조사/"):
+        notice = "> AX 시연 자료 · 실제 외부 자료, 교육용 가상 자료와 실제 실행 기록은 문서의 표시로 구분합니다.\n\n"
     return notice + text
 
 
@@ -159,6 +163,25 @@ def public_html(text, origin, allowed):
             relative += "#" + parsed.fragment
         return start + delimiter + html.escape(relative, quote=True) + delimiter
     return re.sub(r'''(<a\b[^>]*?\bhref\s*=\s*)(["'])(.*?)\2''', replace, text, flags=re.I)
+
+
+def ax_entry(text, origin, allowed):
+    assets = {value: key for key, value in ASSETS.items()}
+    def rewrite(match):
+        prefix, delimiter, value = match.groups()
+        parsed = urlsplit(html.unescape(value))
+        if parsed.scheme or parsed.netloc or not parsed.path:
+            return match.group(0)
+        target = posixpath.normpath(posixpath.join(posixpath.dirname(origin), unquote(parsed.path)))
+        if target in assets:
+            public = assets[target]
+        elif target in allowed:
+            public = "reading/" + target + ".html" if target.endswith(".md") else "materials/" + target
+        else:
+            raise ValueError("AX 첫 화면에서 공개되지 않은 자료 참조: " + target)
+        href = url_path(public) + ("?" + parsed.query if parsed.query else "") + ("#" + parsed.fragment if parsed.fragment else "")
+        return prefix + delimiter + html.escape(href, quote=True) + delimiter
+    return re.sub(r"""((?:href|src)\s*=\s*)(["'])(.*?)\2""", rewrite, text, flags=re.I)
 
 
 def inline(text, origin, destination, allowed):
@@ -312,11 +335,12 @@ def render_source(text, origin):
 
 def render_document(title, body, origin, download_label):
     destination = "reading/" + origin + ".html"
-    back = url_path(posixpath.relpath("index.html", posixpath.dirname(destination)))
+    back_page = "index.html" if origin.startswith(("11_시연강의/", "12_시연/")) else "enterprise.html"
+    back = url_path(posixpath.relpath(back_page, posixpath.dirname(destination)))
     raw = url_path(posixpath.relpath("materials/" + origin, posixpath.dirname(destination)))
     copy_script = url_path(posixpath.relpath("10_문서복사.js", posixpath.dirname(destination)))
     brand_css = url_path(posixpath.relpath("materials/11_시연강의/08_디자인/01_교원테마.css", posixpath.dirname(destination)))
-    footer = "실제 외부 자료. 출처·발표일·라이선스·제공 범위 확인." if origin.startswith("10_시나리오실습/01_외부환경/") else "가상 사례의 학습용 자료. 실제 조직의 교육 효과와 구분."
+    footer = "실제 외부 자료. 출처·발표일·라이선스·제공 범위 확인." if origin.startswith(("10_시나리오실습/01_외부환경/", "12_시연/01_교육동향조사/")) else "가상 사례의 학습용 자료. 실제 조직의 교육 효과와 구분."
     return f'''<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)} · HRD AI 실습실</title>
@@ -346,7 +370,7 @@ def verify_replaceable(directory):
     if not manifest_path.is_file():
         raise ValueError("기존 출력에 빌드 manifest가 없어 덮어쓰지 않았습니다. 빈 출력 폴더를 지정하세요.")
     data = json.loads(manifest_path.read_text(encoding="utf-8"))
-    if data.get("course_id") not in {COURSE_ID, LEGACY_COURSE_ID} or data.get("version") != 1:
+    if data.get("course_id") not in {COURSE_ID, ENTERPRISE_COURSE_ID, LEGACY_COURSE_ID} or data.get("version") != 1:
         raise ValueError("다른 프로젝트의 출력 폴더를 덮어쓸 수 없습니다.")
     actual = {file.relative_to(directory).as_posix(): digest(file.read_bytes()) for file in directory.rglob("*") if file.is_file()}
     expected = {item["path"]: item["sha256"] for item in data["files"]}
@@ -380,17 +404,20 @@ def build(output, source_revision):
         for destination, source in ASSETS.items():
             value = safe_path(source).read_bytes()
             transforms = []
-            if destination in {"index.html", "19_이전실습페이지.html"}:
+            if destination == "index.html":
+                value = ax_entry(value.decode("utf-8"), source, allowed)
+                transforms = ["ax_entry_navigation"]
+            if destination in {"enterprise.html", "19_이전실습페이지.html"}:
                 text = value.decode("utf-8")
                 if text.count(MARKER) != 1:
                     raise ValueError("소스 HTML의 Pages 설정 marker는 정확히 하나여야 합니다.")
                 value = text.replace(MARKER, "<script>window.HRD_SITE_CONFIG=" + json.dumps(SITE_CONFIG, ensure_ascii=False, separators=(",", ":")) + ";</script>")
                 transforms = ["site_config"]
-                if destination == "index.html":
+                if destination == "enterprise.html":
                     value = value.replace('href="../11_시연강의/08_디자인/01_교원테마.css"', 'href="materials/11_시연강의/08_디자인/01_교원테마.css"')
                     transforms.append("brand_navigation")
                 if destination == "19_이전실습페이지.html":
-                    value = value.replace('href="01_실습페이지.html"', 'href="index.html"')
+                    value = value.replace('href="01_실습페이지.html"', 'href="enterprise.html"')
                     transforms.append("legacy_navigation")
             emit(destination, value, source, transforms)
         emit(".nojekyll", b"", transforms=["generated"])
@@ -405,7 +432,7 @@ def build(output, source_revision):
                 emit("materials/" + source, value, source, ["public_navigation"] if value != original else [])
                 if Path(source).suffix.lower() in SOURCE_SUFFIXES:
                     emit("reading/" + source + ".html", render_source(original.decode("utf-8-sig"), source), source, ["source_render"])
-        manifest = {"version": 1, "course_id": COURSE_ID, "legacy_course_id": LEGACY_COURSE_ID, "source_revision": source_revision,
+        manifest = {"version": 1, "course_id": COURSE_ID, "enterprise_course_id": ENTERPRISE_COURSE_ID, "legacy_course_id": LEGACY_COURSE_ID, "source_revision": source_revision,
                     "files": sorted(records, key=lambda item: item["path"])}
         (stage / MANIFEST).write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         verify_replaceable(output)

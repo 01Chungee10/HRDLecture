@@ -22,17 +22,19 @@ import re
 import subprocess
 import sys
 import tempfile
+import zipfile
 from urllib.parse import quote, unquote, urlsplit
 
 
-COURSE_ID = "SYN_COURSE_AI_LEADER_2027_01"
+COURSE_ID = "SYN_AX_PRODUCTIVITY_2027_01"
+ENTERPRISE_COURSE_ID = "SYN_COURSE_AI_LEADER_2027_01"
 LEGACY_COURSE_ID = "SYN_COURSE_AI_LEADER_2026_01"
 GUIDE_DIR = "09_실습가이드"
 ALLOWLIST = f"{GUIDE_DIR}/06_공개자료_목록.json"
 BUILDER = "07_제작관리/12_Pages_빌드.py"
 MANIFEST = "00_build-manifest.json"
 PUBLIC_DIRS = {
-    "01_요구분석", "02_설계", "03_개발", "04_운영", "05_평가", "06_공통자료", "10_시나리오실습", "11_시연강의"
+    "01_요구분석", "02_설계", "03_개발", "04_운영", "05_평가", "06_공통자료", "10_시나리오실습", "11_시연강의", "12_시연"
 }
 PUBLIC_SUPPORT = {
     "00_강의안내/07_Windows_환경설정.md", "00_강의안내/06_Clone후_단계별실습.md",
@@ -43,7 +45,8 @@ PUBLIC_SUPPORT = {
 }
 SOURCE_SUFFIXES = {".py", ".ps1", ".js", ".mjs", ".r", ".json", ".html", ".txt", ".sql", ".css"}
 ASSETS = {
-    "index.html": f"{GUIDE_DIR}/01_실습페이지.html",
+    "index.html": "12_시연/00_강의안내/02_시연따라보기.html",
+    "enterprise.html": f"{GUIDE_DIR}/01_실습페이지.html",
     "16_시나리오콘텐츠.js": f"{GUIDE_DIR}/16_시나리오콘텐츠.js",
     "17_시나리오진행.js": f"{GUIDE_DIR}/17_시나리오진행.js",
     "18_시나리오화면.css": f"{GUIDE_DIR}/18_시나리오화면.css",
@@ -60,7 +63,8 @@ ASSETS = {
     "12_설명용이미지/04_VSCode_터미널목록.png": f"{GUIDE_DIR}/12_설명용이미지/04_VSCode_터미널목록.png",
     "15_화면출처.json": f"{GUIDE_DIR}/15_화면출처.json",
 }
-KINDS = {"markdown", "csv", "html", "javascript", "code", "json", "text", "pdf", "image", "font"}
+KINDS = {"markdown", "csv", "html", "javascript", "code", "json", "text", "pdf", "image", "font", "presentation", "document"}
+AX_ROUTES = {"start", "research", "needs", "design", "content", "operations", "evaluation", "report"}
 STEP_ROUTES = {"setup", "analysis", "design", "development", "operations", "evaluation", "finish", "report"}
 SKIP_SOURCE_DIRS = {".git", ".dual-brain", "__pycache__", "node_modules", "_site", "_learner", "private"}
 
@@ -211,9 +215,9 @@ def verify_links(site, inventory):
                 continue
             target, anchor = resolve_link(site, relative, value)
             if anchor and target.endswith(".html"):
-                # index의 7개 hash는 DOM id가 아니라 classic script의 단계 주소다.
+                # Enterprise 단계와 AX 섹션은 classic script에서 생성한다.
                 # 실제 route 함수는 07_가이드기능_검증.mjs에서 별도로 실행한다.
-                route = target in {"index.html", "19_이전실습페이지.html"} and anchor in STEP_ROUTES
+                route = (target in {"enterprise.html", "19_이전실습페이지.html"} and anchor in STEP_ROUTES) or (target in {"index.html", "materials/12_시연/00_강의안내/02_시연따라보기.html"} and anchor in AX_ROUTES)
                 require(route or (target in docs and anchor in docs[target].ids),
                         f"없는 HTML 앵커: {relative}: {value}")
             links += 1
@@ -259,9 +263,13 @@ def verify_public_text(site, inventory):
     }
     scanned = 0
     for relative in inventory:
-        if Path(relative).suffix.lower() not in {".html", ".md", ".js", ".mjs", ".json", ".csv", ".r", ".py", ".txt", ".sql", ".css", ".svg"}:
+        if Path(relative).suffix.lower() not in {".html", ".md", ".js", ".mjs", ".json", ".csv", ".r", ".py", ".txt", ".sql", ".css", ".svg", ".pptx", ".docx"}:
             continue
-        content = (site / relative).read_text(encoding="utf-8-sig")
+        if Path(relative).suffix.lower() in {".pptx", ".docx"}:
+            with zipfile.ZipFile(site / relative) as package:
+                content = "\n".join(package.read(name).decode("utf-8") for name in package.namelist() if name.endswith((".xml", ".rels")))
+        else:
+            content = (site / relative).read_text(encoding="utf-8-sig")
         for label, pattern in patterns.items():
             require(not pattern.search(content), f"공개 배포에서 제외할 {label} 발견: {relative}")
         scanned += 1
@@ -310,6 +318,60 @@ def verify_copyable_sources(root, site, allowed):
     return {"copyable_code_blocks": blocks, "byte_text_source_readers": source_readers}
 
 
+def expected_ax_entry(text, origin, allowed):
+    assets = {value: key for key, value in ASSETS.items()}
+    def rewrite(match):
+        start, delimiter, value = match.groups()
+        parsed = urlsplit(html.unescape(value))
+        if parsed.scheme or parsed.netloc or not parsed.path:
+            return match.group(0)
+        target = posixpath.normpath(posixpath.join(posixpath.dirname(origin), unquote(parsed.path)))
+        require(target in assets or target in allowed, "AX 첫 화면의 미공개 참조: " + target)
+        public = assets[target] if target in assets else "reading/" + target + ".html" if target.endswith(".md") else "materials/" + target
+        result = "/".join(quote(part, safe="") for part in public.split("/"))
+        result += ("?" + parsed.query if parsed.query else "") + ("#" + parsed.fragment if parsed.fragment else "")
+        return start + delimiter + html.escape(result, quote=True) + delimiter
+    return re.sub(r"""((?:href|src)\s*=\s*)(["'])(.*?)\2""", rewrite, text, flags=re.I)
+
+
+def verify_ax_demo(root, site, allowed):
+    path = "12_시연/00_강의안내/01_시연흐름.json"
+    flow = read_json(source_file(root, path))
+    stages = flow.get("stages", [])
+    ids = ["start", "research", "needs", "design", "content", "operations", "evaluation", "report"]
+    require([item.get("id") for item in stages] == ids, "AX 00~07 순서 오류")
+    require([item.get("number") for item in stages] == [f"{i:02d}" for i in range(8)], "AX 강의 번호 오류")
+    require(flow.get("course_id") == COURSE_ID, "AX 과정 ID 오류")
+    require(flow.get("workshop", {}).get("minutes") == 150 and sum(s.get("minutes", 0) for s in stages) == 140 and flow.get("break") == {"minutes": 10, "afterStage": "content"}, "AX 140분+휴식10분 계약 오류")
+    wrapper = source_file(root, "12_시연/00_강의안내/07_시연흐름.js").read_text()
+    match = re.search(r"window\.AX_DEMO_FLOW\s*=\s*(\{.*\})\s*;", wrapper, re.S)
+    require(bool(match) and json.loads(match.group(1)) == flow, "AX JSON과 file://용 JS가 다릅니다. 11_흐름JS_갱신.py를 실행하세요.")
+    checked = 0
+    for stage in stages:
+        refs = [stage.get("guide"), stage.get("reproduce"), stage.get("prompt", {}).get("path")]
+        refs += [item if isinstance(item, str) else item.get("path") for key in ("inputs", "results", "nextFiles") for item in stage.get(key, [])]
+        for ref in filter(None, refs):
+            require(safe_relative(ref) and ref in allowed, "AX 단계의 미공개 자료: " + str(ref))
+            require((site / "materials" / ref).is_file(), "AX 단계 자료 복사 누락: " + str(ref))
+            checked += 1
+        prompt = stage.get("prompt", {})
+        if stage["id"] != "start":
+            require(bool(prompt.get("text")), "AX 요청문 전문 누락: " + stage["id"])
+            original = source_file(root, prompt["path"]).read_text()
+            require(prompt["text"].strip() in original, "AX 요청문이 실제 파일과 다릅니다: " + stage["id"])
+            fence = re.escape(chr(96) * 3)
+            blocks = [body.strip() for marker, body in re.findall(r"(?ms)^(" + fence + r"|~~~)text[^\n]*\n(.*?)^\1[ \t]*$", original)]
+            if blocks:
+                parts = prompt.get("sections", [])
+                require([part.get("text", "").strip() for part in parts] == blocks, "AX 후속 요청문 누락/순서 오류: " + stage["id"])
+
+    html_path = "12_시연/04_교육자료제작/04_완성자료/02_AX과제선정_학습활동.html"
+    document = Document(source_file(root, html_path).read_text(), html_path)
+    require({"AX%02d" % i for i in range(1, 10)} <= document.ids, "AX 활동 9장 누락")
+    require(not any(tag in {"script", "link", "img"} for tag, attribute, value in document.links), "AX 단일 활동 파일에 외부 필수 자산 있음")
+    return {"ax_sections": len(stages), "ax_declared_file_links": checked, "ax_activity_scenes": 9}
+
+
 def verify_site(root, site):
     require(site.is_dir(), f"배포 폴더 없음: {site}; 먼저 빌드하거나 --build를 사용하세요.")
     site = site.resolve()
@@ -342,10 +404,13 @@ def verify_site(root, site):
             continue
         if relative in ASSETS:
             source = ASSETS[relative]
-            transforms = ["site_config", "brand_navigation"] if relative == "index.html" else ["site_config", "legacy_navigation"] if relative == "19_이전실습페이지.html" else []
+            transforms = ["ax_entry_navigation"] if relative == "index.html" else ["site_config", "brand_navigation"] if relative == "enterprise.html" else ["site_config", "legacy_navigation"] if relative == "19_이전실습페이지.html" else []
             if relative == "index.html":
+                expected_index = expected_ax_entry(source_file(root, source).read_text(encoding="utf-8"), source, allowed)
+                require((site / relative).read_text(encoding="utf-8") == expected_index, "AX 첫 화면의 명시한 경로 외 HTML 변경")
+            if relative == "enterprise.html":
                 expected_index = source_file(root, source).read_text(encoding="utf-8").replace('<!-- HRD_SITE_CONFIG -->', '<script>window.HRD_SITE_CONFIG=' + json.dumps({"mode":"web","resourceBase":"materials/","documentBase":"reading/"},ensure_ascii=False,separators=(",", ":")) + ';</script>').replace('href="../11_시연강의/08_디자인/01_교원테마.css"', 'href="materials/11_시연강의/08_디자인/01_교원테마.css"')
-                require((site / relative).read_text(encoding="utf-8") == expected_index, "메인 설정·브랜드 링크 외 HTML 변경")
+                require((site / relative).read_text(encoding="utf-8") == expected_index, "Enterprise 설정·브랜드 링크 외 HTML 변경")
         elif relative.startswith("materials/"):
             source = relative[len("materials/"):]
             transforms = ["public_text"] if source.endswith(".md") else []
@@ -368,9 +433,10 @@ def verify_site(root, site):
             transformed += 1
     link_counts = verify_links(site, inventory)
     copy_counts = verify_copyable_sources(root, site, allowed)
+    ax_counts = verify_ax_demo(root, site, allowed)
     return {"result": "PASS", "public_source_files": len(allowed), "artifact_files": len(inventory),
             "byte_exact_sources": byte_exact, "declared_transforms": transformed,
-            "public_text_files_checked": text_count, **link_counts, **copy_counts}
+            "public_text_files_checked": text_count, **link_counts, **copy_counts, **ax_counts}
 
 
 def source_snapshot(root):

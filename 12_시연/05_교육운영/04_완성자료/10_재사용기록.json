@@ -1,0 +1,29 @@
+{
+  "source": "11_시연강의/03_운영시연",
+  "copied_assets": {
+    "03_화면.css": {
+      "byte_identical": true,
+      "sha256": "f53a930f84406b2e7b67adf88b07e0fae54309a93a76d08710e03bc6eb55e34d"
+    },
+    "04_데이터베이스.sql": {
+      "byte_identical": true,
+      "sha256": "6867d51e8793967f504851b5d94501905f6cda832c6d2a257830aef0376dc919"
+    },
+    "05_공개설정.js": {
+      "byte_identical": true,
+      "sha256": "33d995a32a9726b0caa0004ec4ea6ad25efe3a8652d4b68092c5b2c6e6ac542e"
+    },
+    "06_Supabase클라이언트.js": {
+      "byte_identical": true,
+      "sha256": "f4ecff4984ca1bd13d6132f7529a5fc942d7397905b48c6b9de3eccefe3a846e"
+    },
+    "07_오픈소스고지.txt": {
+      "byte_identical": true,
+      "sha256": "63366de2d81649e4a60c7a97d4760d1bc4471601a7faa9f99cde71bdfd38b254"
+    }
+  },
+  "runtime_changes": "course labels, poll/quiz/example text, export course context only",
+  "database_changes": false,
+  "browser_realtime_observation": "not performed for this AX page",
+  "warning": "The existing runtime's prior validation is not new-page browser validation."
+}

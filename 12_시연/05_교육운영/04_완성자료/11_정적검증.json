@@ -1,0 +1,16 @@
+{
+  "unique_ids": true,
+  "runtime_dom_contract": true,
+  "javascript_syntax": true,
+  "local_links": true,
+  "missing_local_links": [],
+  "unchanged_reused_assets": {
+    "03_화면.css": true,
+    "04_데이터베이스.sql": true,
+    "05_공개설정.js": true,
+    "06_Supabase클라이언트.js": true,
+    "07_오픈소스고지.txt": true
+  },
+  "browser_realtime_observation": "not performed",
+  "server_requests_performed": false
+}

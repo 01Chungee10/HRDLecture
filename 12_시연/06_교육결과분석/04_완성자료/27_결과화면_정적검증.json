@@ -1,0 +1,10 @@
+{
+  "status": "passed_except_parent_report_pending",
+  "local_references": 36,
+  "missing": [
+    "../../07_결과보고/04_완성자료/02_최종결과보고서.html"
+  ],
+  "inline_calculation": false,
+  "browser_qa": "root to verify live page",
+  "source": "01_평가요약.json"
+}

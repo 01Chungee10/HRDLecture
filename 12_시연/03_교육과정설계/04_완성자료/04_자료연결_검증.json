@@ -1,0 +1,84 @@
+{
+  "checked_on": "2026-12-02",
+  "scope": "작성자가 만든 01~03 문서와 사전 자료의 연결 확인. 신규 Codex 실행·실제 교육 효과 확인 기록이 아님.",
+  "checks": [
+    {
+      "check": "01_교육동향조사 기본 구조",
+      "result": "PASS"
+    },
+    {
+      "check": "02_교육요구분석 기본 구조",
+      "result": "PASS"
+    },
+    {
+      "check": "03_교육과정설계 기본 구조",
+      "result": "PASS"
+    },
+    {
+      "check": "9장 30분·대표팀 CSV 수치·후보 조건",
+      "result": "PASS"
+    },
+    {
+      "check": "단계별 첫 요청문·개인 결과 파일명",
+      "result": "PASS"
+    }
+  ],
+  "handoffs": [
+    {
+      "source": "01_교육동향조사/04_완성자료/01_교육동향_조사보고서.md",
+      "input_copy": "02_교육요구분석/02_준비자료/07_교육동향_조사보고서.md",
+      "sha256": "add7cc3f4fe8cbc077f8e73e1b143e1ab144b7ce473f8a09b120b929a5433080",
+      "identical": true
+    },
+    {
+      "source": "02_교육요구분석/04_완성자료/01_교육요구분석_보고서.md",
+      "input_copy": "03_교육과정설계/02_준비자료/01_교육요구분석_보고서.md",
+      "sha256": "1a545c26a5c53e9ee7fbd2850904f9b5c622885efd2bb0cb1e459be95b9b4495",
+      "identical": true
+    },
+    {
+      "source": "02_교육요구분석/04_완성자료/02_개입선정_검토표.md",
+      "input_copy": "03_교육과정설계/02_준비자료/02_개입선정_검토표.md",
+      "sha256": "0d5e2476d4e569a1d493ff6531ff2f5ab376a45b7f1d6becd7ae6280345e2e93",
+      "identical": true
+    }
+  ],
+  "slides": [
+    {
+      "id": "AX01",
+      "minutes": 2
+    },
+    {
+      "id": "AX02",
+      "minutes": 3
+    },
+    {
+      "id": "AX03",
+      "minutes": 3
+    },
+    {
+      "id": "AX04",
+      "minutes": 4
+    },
+    {
+      "id": "AX05",
+      "minutes": 4
+    },
+    {
+      "id": "AX06",
+      "minutes": 3
+    },
+    {
+      "id": "AX07",
+      "minutes": 5
+    },
+    {
+      "id": "AX08",
+      "minutes": 4
+    },
+    {
+      "id": "AX09",
+      "minutes": 2
+    }
+  ]
+}

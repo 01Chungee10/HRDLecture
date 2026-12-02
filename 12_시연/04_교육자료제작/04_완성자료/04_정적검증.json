@@ -1,0 +1,16 @@
+{
+  "checks": {
+    "html_parse": true,
+    "unique_ids": true,
+    "labels_and_anchors": true,
+    "nine_focusable_scenes": true,
+    "no_external_required_assets": true,
+    "javascript_syntax": true,
+    "shared_source_hash": true,
+    "baseline_csv_agreement": true
+  },
+  "html_bytes": 6125126,
+  "source_sha256": "1c7f6222db3166ae88123e848408b7810436e485fc2a03949dc85cbc6248e215",
+  "browser_observation": "not performed",
+  "scope": "static contract only"
+}

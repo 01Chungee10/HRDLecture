@@ -1,0 +1,24 @@
+{
+  "created_date": "2026-12-02",
+  "course_id": "SYN_AX_PRODUCTIVITY_2027_01",
+  "source_spec": "12_시연/03_교육과정설계/04_완성자료/03_교육자료_구성.json",
+  "artifact": "01_AX과제선정_강의자료.pptx",
+  "sha256": "30ac9d4682262c16cd2e6ab84d3bdbc60cbb6261cbef817f38c19da6068b8302",
+  "bytes": 59240,
+  "slides": 9,
+  "lesson_minutes": 30,
+  "format": "editable_native_text_and_tables",
+  "created_with": "@oai/artifact-tool in ChatGPT artifact runtime",
+  "visual_review": {
+    "all_slides_rendered": true,
+    "all_slides_inspected": true,
+    "final_table_layouts_inspected": [
+      2,
+      3,
+      4,
+      7
+    ]
+  },
+  "scope": "작성자가 검토한 공통 설계 JSON으로 제작한 강의 예시. Codex 원시 설계 결과를 자동 변환했다고 표시하지 않음.",
+  "reproduction": "제공 PPTX를 열어 사용. 본인의 설계 결과는 파일 생성이 가능한 ChatGPT 환경에서 요청문으로 다시 제작하고 결과 확인. Mac HTML 생성기는 별도 제공."
+}

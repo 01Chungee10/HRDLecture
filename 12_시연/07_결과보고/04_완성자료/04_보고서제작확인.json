@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-02",
+  "course_id": "SYN_AX_PRODUCTIVITY_2027_01",
+  "calculation_source": "12_시연/06_교육결과분석/04_완성자료/01_평가요약.json",
+  "review": {
+    "numeric_cross_check": "PASS",
+    "independent_sample_and_causal_wording_review": "PASS",
+    "docx_rendered_pages": 4,
+    "docx_all_pages_visually_reviewed": true,
+    "table_row_split_prevented": true
+  },
+  "artifacts": [
+    {
+      "path": "04_완성자료/01_최종결과보고서.md",
+      "sha256": "761f23bdb165a20def1f2864310856b94eb98e417674d1ea13b006fe7cb8b62d"
+    },
+    {
+      "path": "04_완성자료/02_최종결과보고서.html",
+      "sha256": "bdea18088d7a807e05a99fe3306628496cce6bf164fa3cffbc691e2342205e93"
+    },
+    {
+      "path": "04_완성자료/03_최종결과보고서.docx",
+      "sha256": "709c622a7e95ddabab17ae62dd0933f2c28a1a758d2dd82330564d8116913310"
+    }
+  ],
+  "limits": [
+    "작성자가 검토한 보고서 예시",
+    "실제 회사·교육 성과가 아닌 가상 자료",
+    "완전관측 및 매칭의 조건부 결과; 잔여 불균형을 보고",
+    "주제 후보는 키워드 규칙의 초안이며 원문 검토 필요"
+  ]
+}

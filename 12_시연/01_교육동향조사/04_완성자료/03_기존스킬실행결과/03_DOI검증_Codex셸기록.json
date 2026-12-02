@@ -1,0 +1,28 @@
+{
+  "total_dois": 2,
+  "verified": [],
+  "failed": [
+    "10.54394/hetp0387",
+    "10.1787/66d0702e-en"
+  ],
+  "metadata_unavailable": [],
+  "metadata": {},
+  "errors": {
+    "10.54394/hetp0387": {
+      "doi": "10.54394/hetp0387",
+      "status": "inconclusive",
+      "error": "HTTPSConnectionPool(host='doi.org', port=443): Max retries exceeded with url: /api/handles/10.54394/hetp0387 (Caused by NameResolutionError(\"HTTPSConnection(host='doi.org', port=443): Failed to resolve 'doi.org' ([Errno 8] nodename nor servname provided, or not known)\"))"
+    },
+    "10.1787/66d0702e-en": {
+      "doi": "10.1787/66d0702e-en",
+      "status": "inconclusive",
+      "error": "HTTPSConnectionPool(host='doi.org', port=443): Max retries exceeded with url: /api/handles/10.1787/66d0702e-en (Caused by NameResolutionError(\"HTTPSConnection(host='doi.org', port=443): Failed to resolve 'doi.org' ([Errno 8] nodename nor servname provided, or not known)\"))"
+    }
+  },
+  "missing": [],
+  "inconclusive": [
+    "10.54394/hetp0387",
+    "10.1787/66d0702e-en"
+  ],
+  "verification_scope": "DOI registration and Crossref metadata, not claim support or retraction screening"
+}

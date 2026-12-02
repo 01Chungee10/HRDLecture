@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "record_kind": "sanitized_actual_codex_execution",
+  "stage": "02_교육요구분석",
+  "course_id": "SYN_AX_PRODUCTIVITY_2027_01",
+  "status": "completed_exit_0",
+  "record_reviewed_at_utc": "2026-12-02T04:50:10.445130+00:00",
+  "started_at_utc": "2026-12-02T04:23:38.099148+00:00",
+  "finished_at_utc": "2026-12-02T04:26:19.000132+00:00",
+  "exit_code": 0,
+  "elapsed_seconds_from_process_records": 160.900984,
+  "prompt_source": "12_시연/02_교육요구분석/03_AI요청문.md",
+  "input_override": {
+    "from": "12_시연/02_교육요구분석/02_준비자료/07_교육동향_조사보고서.md",
+    "to": "08_실습산출물/05_AX시연/01_교육동향조사_내결과.md"
+  },
+  "upstream": {
+    "original_project_path": "08_실습산출물/05_AX시연/01_교육동향조사_내결과.md",
+    "public_copy": "12_시연/01_교육동향조사/04_완성자료/05_Codex실행결과/01_AI작성결과.md",
+    "recorded_sha256": "bcf01fb08f5002cb95485ac0706dd03f2d82fdac3b4e3658d017bf8f9309637a",
+    "verified_sha256": "bcf01fb08f5002cb95485ac0706dd03f2d82fdac3b4e3658d017bf8f9309637a",
+    "hash_matches": true,
+    "complete_text_observed_in_completed_tool_output": true
+  },
+  "actual_output": {
+    "original_project_path": "08_실습산출물/05_AX시연/02_교육요구분석_내결과.md",
+    "public_copy": "12_시연/02_교육요구분석/04_완성자료/05_Codex실행결과/01_AI작성결과.md",
+    "sha256": "bdd8b7acc9e1498372b792971976b328b37b6808a9843f80249dc5c76dd2e0b6",
+    "bytes": 18440,
+    "copy_is_byte_identical": true,
+    "edited_after_execution": false
+  },
+  "confirmed_from_completed_tool_events": {
+    "completed_shell_commands": 6,
+    "shell_exit_code_counts": {
+      "0": 6
+    },
+    "python_uses_confirmed": [
+      "CSV 열·식별키·결측·명부 연결 확인",
+      "후보별·전체 평균, 장벽·학습 지원 선호 집계",
+      "대표팀 PRE2 시간·건당 시간·최종 오류 비율 계산",
+      "작성 결과의 필수 절·문구 확인"
+    ],
+    "python_evidence_scope": "해당 명령과 종료 코드 0, 계산·검산 출력 확인. 실제 교육 시행이나 모든 해석의 타당성을 증명하는 기록은 아님.",
+    "web_completed_action_counts": {},
+    "web_explicit_open_urls": [],
+    "web_evidence_scope": "이번 단계 로그에는 완료된 웹 도구 동작이 없음."
+  },
+  "not_verified": [
+    "실제 조직의 관찰·미응답자 조사·자료 권한과 승인",
+    "현업 시험·교육 운영·시간 또는 비용 효과",
+    "이번 단계의 신규 웹 열람"
+  ],
+  "publication_boundary": {
+    "raw_command_included": false,
+    "raw_trace_included": false,
+    "raw_terminal_output_included": false,
+    "personal_absolute_paths_included": false
+  },
+  "related_readme": "00_읽기안내.md",
+  "comparison_with_teaching_example": "작성자가 검토한 교안과 실제 AI 출력은 별도 버전. 대표 30분 제안의 조정·익명 반응 제안과 연결 ID 자료의 차이·현재 PPTX/HTML 제작 기준은 읽기안내 참조.",
+  "upstream_sha256": "bcf01fb08f5002cb95485ac0706dd03f2d82fdac3b4e3658d017bf8f9309637a"
+}

@@ -1,0 +1,50 @@
+{
+  "course_id": "SYN_AX_PRODUCTIVITY_2027_01",
+  "title": "전사 성과 창출을 위한 우리 팀의 AX 과제 도출 및 수행",
+  "priority": "업무 생산성 향상",
+  "content_formats": [
+    "PPTX",
+    "HTML"
+  ],
+  "operations": [
+    "공지",
+    "질의응답",
+    "투표",
+    "퀴즈"
+  ],
+  "excluded_operations": [
+    "과제제출",
+    "강사피드백"
+  ],
+  "evaluation_order": [
+    "평가 질문별 결과",
+    "개선안",
+    "최종보고서"
+  ],
+  "public_source_cutoff": "2026-12-02",
+  "fictional_baseline": "2027-07-27",
+  "fictional_sessions": [
+    "2027-08-03",
+    "2027-08-04",
+    "2027-08-06",
+    "2027-08-07"
+  ],
+  "fictional_followup": "2027-11-02",
+  "fictional_course_hours": 12,
+  "workshop_date": "2026-12-09",
+  "workshop_start": "15:00",
+  "workshop_end": "17:30",
+  "workshop_minutes": 150,
+  "learner_platform": "ChatGPT Enterprise",
+  "instructor_platforms": [
+    "VS Code",
+    "Codex CLI",
+    "Herdr"
+  ],
+  "population": 240,
+  "needs_respondents": 120,
+  "representative_team": "가상 운영지원팀",
+  "representative_task": "월간 실적자료 취합과 보고 업무 개선",
+  "synthetic_seeds_fixed_once": true,
+  "old_inputs_immutable": true
+}

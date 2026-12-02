@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "record_kind": "sanitized_actual_codex_execution",
+  "stage": "01_교육동향조사",
+  "course_id": "SYN_AX_PRODUCTIVITY_2027_01",
+  "status": "completed_exit_0",
+  "record_reviewed_at_utc": "2026-12-02T04:50:10.437960+00:00",
+  "started_at_utc": "2026-12-02T04:18:07.442153+00:00",
+  "finished_at_utc": "2026-12-02T04:20:12.687902+00:00",
+  "exit_code": 0,
+  "elapsed_seconds_from_process_records": 125.245749,
+  "prompt_source": "12_시연/01_교육동향조사/03_AI요청문.md",
+  "input_override": null,
+  "upstream": null,
+  "actual_output": {
+    "original_project_path": "08_실습산출물/05_AX시연/01_교육동향조사_내결과.md",
+    "public_copy": "12_시연/01_교육동향조사/04_완성자료/05_Codex실행결과/01_AI작성결과.md",
+    "sha256": "bcf01fb08f5002cb95485ac0706dd03f2d82fdac3b4e3658d017bf8f9309637a",
+    "bytes": 12176,
+    "copy_is_byte_identical": true,
+    "edited_after_execution": false
+  },
+  "confirmed_from_completed_tool_events": {
+    "completed_shell_commands": 7,
+    "shell_exit_code_counts": {
+      "0": 7
+    },
+    "python_uses_confirmed": [
+      "지정 준비자료 5개 읽기",
+      "실행 환경 버전 확인",
+      "결과 문서의 ID·출처·구성 확인"
+    ],
+    "python_evidence_scope": "해당 명령과 종료 코드 0, 계산·검산 출력 확인. 실제 교육 시행이나 모든 해석의 타당성을 증명하는 기록은 아님.",
+    "web_completed_action_counts": {
+      "open_page": 1,
+      "find_in_page": 1,
+      "other": 1
+    },
+    "web_explicit_open_urls": [
+      "https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure"
+    ],
+    "web_evidence_scope": "완료된 웹 동작의 유형·명시 URL만 확인. 응답 전문과 상세 URL이 없는 동작의 방문 범위는 미검증."
+  },
+  "not_verified": [
+    "추가 네 공식자료의 개별 URL 방문·응답 본문은 완료 이벤트 요약만으로 독립 확인하지 못함",
+    "ILO URL 요청 완료를 확인했으나 HTTP 상태·페이지 전체 응답은 이 요약 로그에 없음",
+    "DOI 검증기의 이번 회차 신규 실행",
+    "전문 전체 검토·체계적 문헌고찰·교육 효과 확인"
+  ],
+  "publication_boundary": {
+    "raw_command_included": false,
+    "raw_trace_included": false,
+    "raw_terminal_output_included": false,
+    "personal_absolute_paths_included": false
+  },
+  "related_readme": "00_읽기안내.md",
+  "comparison_with_teaching_example": "작성자가 검토한 교안과 실제 AI 출력은 별도 버전. 대표 30분 제안의 조정·익명 반응 제안과 연결 ID 자료의 차이·현재 PPTX/HTML 제작 기준은 읽기안내 참조.",
+  "public_skill": {
+    "name": "literature-review",
+    "version": "v1.11",
+    "pinned_commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+    "instruction_reads_exit_0": {
+      ".agents/skills/literature-review/SKILL.md": true,
+      ".agents/skills/literature-review/references/core_workflow.md": true
+    },
+    "new_doi_verifier_execution_confirmed": false,
+    "source_bundle_files_unchanged_during_publication": true,
+    "source_bundle_file_count": 13
+  },
+  "complete_input_text_observed": [
+    "12_시연/01_교육동향조사/02_준비자료/01_ILO_생성형AI와일자리_원문발췌.txt",
+    "12_시연/01_교육동향조사/02_준비자료/02_OECD_AI역량과훈련_원문발췌.txt",
+    "12_시연/01_교육동향조사/02_준비자료/03_고용노동부_AI기초역량_보도자료.txt",
+    "12_시연/01_교육동향조사/02_준비자료/05_출처카드.md",
+    "12_시연/01_교육동향조사/02_준비자료/06_조사질문.md"
+  ],
+  "upstream_sha256": null
+}

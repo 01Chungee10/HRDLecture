@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-02",
+  "environment": "Mac Ego Lite; two separate tabs with independent anonymous sessions",
+  "kind": "live_demo_snapshot",
+  "course_context_id": "SYN_AX_PRODUCTIVITY_2027_01",
+  "members": 2,
+  "questions": 1,
+  "poll_responses": 1,
+  "quiz_responses": 1,
+  "observations": {
+    "room_created": true,
+    "independent_participant_joined": true,
+    "question_visible_in_host_without_reload": true,
+    "host_answer_visible_in_participant_without_reload": true,
+    "poll_count_synchronized": true,
+    "quiz_response_saved": true,
+    "download_saved_and_parsed": true,
+    "room_closed_after_check": true
+  },
+  "network_note": "참여 직후 일시적인 연결 오류 표시 뒤 자동으로 연결 복구. 복구 후 두 화면의 변경 확인.",
+  "scope": "검증용 가상 별칭의 현재 운영 기록이며 교육평가 240명 자료와 별도. 방 코드와 참여 식별자는 공개하지 않음."
+}

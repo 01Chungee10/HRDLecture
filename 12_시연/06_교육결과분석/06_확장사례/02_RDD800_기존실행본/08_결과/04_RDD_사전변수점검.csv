@@ -1,0 +1,3 @@
+﻿pre_variable,bandwidth,n,estimated_jump,ci_low,ci_high,interpretation,is_synthetic
+behavior_score_pre,12,314,-0.7412620888,-3.5518871336,2.0693629560,continuity check; non-significance does not establish validity,True
+tenure_years_pre,12,314,-0.3715528622,-1.2776418352,0.5345361108,continuity check; non-significance does not establish validity,True

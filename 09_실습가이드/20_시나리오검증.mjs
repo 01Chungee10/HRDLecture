@@ -187,9 +187,9 @@ if(!coreOnly){
   });
 }else console.log('SKIP HTML/앱 자산 연결: --core-only는 콘텐츠·상태 계약만 검사합니다.');
 if(siteDir){
-  test('빌드된 스크롤 앱과 콘텐츠·코어의 실제 일치',()=>{
+  test('빌드된 Enterprise 스크롤 앱과 콘텐츠·코어의 실제 일치',()=>{
     for(const p of ['16_시나리오콘텐츠.js','17_시나리오진행.js','22_스크롤앱.js','23_스크롤앱.css'])assert.equal(fs.readFileSync(path.join(siteDir,p),'utf8'),read('09_실습가이드/'+p),p);
-    const index=fs.readFileSync(path.join(siteDir,'index.html'),'utf8');checkScrollShell(index);assert.match(index,/window.HRD_SITE_CONFIG=/);assert.ok(fs.existsSync(path.join(siteDir,'19_이전실습페이지.html')));
+    const index=fs.readFileSync(path.join(siteDir,'enterprise.html'),'utf8');checkScrollShell(index);assert.match(index,/window.HRD_SITE_CONFIG=/);assert.ok(fs.existsSync(path.join(siteDir,'19_이전실습페이지.html')));
   });
 }
 console.log(JSON.stringify({result:'PASS',groups:passed,stages:data.stages.length,actions:originalIds.length,coreOnly,scope:'Content, file handoff, state/path/escaping utilities and optional static app wiring; not React events, browser UI, Enterprise attachments or downloads.'}));

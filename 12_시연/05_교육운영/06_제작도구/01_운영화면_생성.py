@@ -1,0 +1,114 @@
+#!/usr/bin/env python3
+"""Reuse the established operations runtime; adapt public course content only."""
+from pathlib import Path
+import hashlib, json, re, shutil
+ROOT=Path(__file__).resolve().parents[3]
+OLD=ROOT/"11_시연강의/03_운영시연"
+MOD=ROOT/"12_시연/05_교육운영"
+OUT=MOD/"04_완성자료"; PREP=MOD/"02_준비자료"
+OUT.mkdir(parents=True,exist_ok=True);PREP.mkdir(parents=True,exist_ok=True)
+copied={}
+for name in ["03_화면.css","04_데이터베이스.sql","05_공개설정.js","06_Supabase클라이언트.js","07_오픈소스고지.txt"]:
+    shutil.copyfile(OLD/name,OUT/name)
+    assert (OLD/name).read_bytes()==(OUT/name).read_bytes()
+    copied[name]={"byte_identical":True,"sha256":hashlib.sha256((OUT/name).read_bytes()).hexdigest()}
+for original,new in [("01_운영페이지.html","03_기존운영화면.html.txt"),("02_운영.js","04_기존운영.js.txt"),("03_화면.css","05_기존화면.css.txt")]:
+    shutil.copyfile(OLD/original,PREP/new)
+page=(OLD/"01_운영페이지.html").read_text()
+def replace(old,new):
+    global page
+    assert old in page,old[:80]
+    page=page.replace(old,new)
+replace("../08_디자인/","../../../11_시연강의/08_디자인/")
+replace("../01_발표/01_시연슬라이드.html","../../00_강의안내/02_시연따라보기.html")
+replace('href="00_시연안내.md"','href="../01_진행안내.md"')
+replace('href="03_화면.css">','href="03_화면.css"><link rel="stylesheet" href="../../../11_시연강의/08_디자인/05_Astryx보완.css"><link rel="stylesheet" href="08_AX운영보완.css">')
+replace("2027 AI 활용 리더십 과정","우리 팀 AX 과제 도출 및 수행")
+replace("2027년 가상 AI 활용 리더십 과정","2027년 가상 AX 과제 도출 및 수행 과정")
+replace("2027 LEADERSHIP DEVELOPMENT","2027 AX LEARNING PROGRAM")
+replace("AI 활용<br>리더십 과정","우리 팀의 AX 과제<br>도출 및 수행")
+replace("AI 결과의 근거 검토와<br>리더의 판단·코칭·협업 역량 개발","반복 업무의 후보 비교부터<br>작은 시험과 결과 확인까지")
+replace("가상 8개 업무 맥락의 리더","교육용 가상 팀장·리더")
+replace("근거 검토 · 대안 비교<br>행동 피드백 · 협업 계획","과제 도출 · 시험 설계<br>결과 검토 · 정착·측정")
+replace("차시별 3시간 운영 · 학습 목표와 제출물 연계","차시별 3시간 · 목표와 개인 작성 결과 연결")
+sessions=[
+("1차시","8. 3.","우리 팀의 AX 과제 찾기","업무 문제·자료·원인을 확인하고 세 후보 비교","업무 단계표·세 후보 비교·선택 이유"),
+("2차시","8. 4.","작은 시험과 실행계획 세우기","완성 사례를 보고 과제 선택 이유·4주 계획 작성","4주 실행계획·지원 요청 목록"),
+("3차시","8. 6.","AI 결과 확인하고 고치기","원문·수치·예외를 대조하고 검토 기준 수정","수정 기록·검토 체크리스트"),
+("4차시","8. 7.","현업에서 적용하고 성과 살피기","담당·지원·지표를 정하고 후속 판단 계획","측정·점검 계획·유지·수정·중단 조건")]
+schedule="".join('<article class="schedule-item"><div class="schedule-date"><span>%s</span><strong>%s</strong></div><div><h3>%s</h3><p>%s</p></div><div class="deliverable"><span>개인 작성 결과</span><strong>%s</strong></div></article>'%s for s in sessions)
+page,n=re.subn(r'(<div class="schedule-list">).*?(</div><p class="small">사례의 교육 일정)',lambda m:m[1]+schedule+m[2],page,count=1,flags=re.S);assert n==1
+materials='''<section class="course-section" id="materials" aria-labelledby="materials-title"><div class="section-heading"><p class="eyebrow">LEARNING RESOURCES</p><h2 id="materials-title">학습자료</h2><p>대표 30분 학습 구간 · 우리 팀 AX 과제 선정과 실행계획 작성</p></div><div class="resource-grid">
+<a class="resource" href="../../04_교육자료제작/04_완성자료/01_AX과제선정_강의자료.pptx"><span>PPTX 강의자료</span><h3>9개 장면으로 보는 과제 선택</h3><p>완성 사례 · 비교 · 작성 · 기준 검토</p></a>
+<a class="resource" href="../../04_교육자료제작/04_완성자료/02_AX과제선정_학습활동.html" target="_blank" rel="noopener"><span>HTML 학습활동</span><h3>나의 과제와 실행계획</h3><p>직접 선택·작성 후 개인 파일 저장</p></a>
+<a class="resource" href="../../04_교육자료제작/02_준비자료/04_AX과제선정_빈활동지.md" target="_blank" rel="noopener"><span>빈 활동지</span><h3>선택 이유와 4주 계획</h3><p>작성 양식을 내려받아 개인 보관</p></a>
+<a class="resource" href="../../03_교육과정설계/04_완성자료/01_교육과정_설계안.md" target="_blank" rel="noopener"><span>과정 설계안</span><h3>목표와 차시별 활동</h3><p>4차시·12시간의 목표와 확인 기준</p></a></div></section>'''
+page,n=re.subn(r'<section class="course-section" id="materials".*?(?=<section class="course-section" id="activities")',lambda _:materials+"\n",page,count=1,flags=re.S);assert n==1
+replace("기준 검토, 사례 판단, 피드백과 수정에 필요한 자료","기준 검토, 후보 비교와 실행계획 작성에 필요한 자료") if "기준 검토, 사례 판단, 피드백과 수정에 필요한 자료" in page else None
+replace("완성 예시 검토 후 새로운 사례에 적용하고 판단 수정","완성 사례 확인 → 일부 작성 → 직접 작성 → 기준 검토")
+replace("근거의 위치, 누락 정보, 적용 조건 검토","C1 선택 이유와 아직 검증할 가설 구분")
+replace("대안 비교와 검토 의견을 활동지에 기록","C1·C2·C3 비교 후 선택 이유와 조건 작성")
+replace("피드백·수정","기준 검토·수정")
+replace("동료 의견 반영 후 업무 적용 계획 보완","다섯 기준으로 검토하고 계획 한 곳 수정")
+replace('<ol class="preparation-list">','<aside class="panel" aria-labelledby="announcement-title"><h3 id="announcement-title">운영공지</h3><p>2차시에는 제공된 가상 자료로 후보를 비교합니다. 작성한 선택 이유와 실행계획은 개인 파일로 내려받아 보관합니다.</p><p>교육 내용 질문은 같은 시연방의 질문 게시판을 이용합니다.</p></aside><ol class="preparation-list">')
+replace("QUESTIONS & FEEDBACK","QUESTIONS & PARTICIPATION")
+replace("우선 적용 업무","먼저 시험할 AX 후보")
+replace("만족도가 높으면 현업 행동도 바뀌었다고 판단할 수 있는가?","작업시간이 줄면 품질 확인 없이 과제를 확대해도 되는가?")
+replace("현재 시연 응답은 제공된 가상 리더 행동평가 자료와 별도 기록.","지금 수집하는 시연 응답과 제공된 가상 평가자료는 별도 기록입니다.")
+replace("출석, 학습활동, 현업 행동을 각각 확인","참여, 개인 계획과 현업 적용을 구분해 확인")
+replace("총 12시간 중 9.6시간 이상 참석 시 수료 처리","4차시·12시간의 참여 기록은 별도 출석 자료로 확인")
+replace("출석 기준","참여 기록")
+replace("근거의 적절성, 판단 이유, 피드백 반영 여부 확인","선택 이유·자료·담당·기간·측정 조건을 개인 파일에서 확인")
+replace("적용 과제, 담당, 기한, 완료 기준을 실행표에 기록","4주 시험 뒤 시간과 최종 오류 확인 · 가상 사후 점검일 2027. 11. 2.")
+replace("기존 CL Workshop의 운영 정보 구성을 참고한 제작 예시. 실제 교원그룹 교육 모집·참가자 정보와 별도.","기존 운영 화면과 Supabase 연결을 재사용한 AX 과정 예시입니다. 개인 실행계획의 서버 제출·강사 피드백 기능은 없습니다.")
+replace("제작·시연 안내","제작·운영 안내")
+replace("강의 화면","시연 따라보기")
+# Make every anchor destination programmatically focusable without altering runtime IDs.
+page=re.sub(r'<section ((?:class="[^"]+" )?id="(?:overview|schedule|participation|materials|activities|interaction|followup)")',r'<section tabindex="-1" \1',page)
+(OUT/"01_교육운영페이지.html").write_text(page)
+js=(OLD/"02_운영.js").read_text()
+replacements={
+"const pollLabels=['요구분석','콘텐츠','교육운영','평가'];":"const pollLabels=['자료 취합','보고 초안','검토 지원','조건 확인 먼저'];",
+"['판단 가능','행동 자료의 별도 확인 필요']":"['바로 확대 가능','최종 오류와 검토 조건 확인 필요']",
+"정답. 교육 반응과 현업 행동은 별도 자료로 확인.":"시간 감소와 최종 오류를 함께 확인하고, 예외와 담당자의 검토 조건을 충족한 뒤 다음 시험을 판단합니다.",
+"만족도는 교육에 대한 반응. 현업 행동의 변화는 별도 측정 필요.":"시간이 줄어도 오류가 늘 수 있습니다. 최종 오류와 검토 조건을 함께 확인합니다.",
+"2027 AI 활용 리더십 과정":"우리 팀 AX 과제 도출 및 수행",
+"AI가 추천한 교육이 실제 문제를 해결할지 어떻게 확인하나요?":"C1 자료 취합을 먼저 시험하려면 어떤 조건을 확인해야 하나요?",
+"수행 격차와 원인 확인 후 학습이 필요한 행동과 업무 환경의 개선 항목 구분.":"자료 접근 허용·항목 정의·예외 처리와 최종검토자를 확인합니다. 사전 24시간을 절감 효과로 단정하지 않습니다.",
+"synthetic_course_id:null,note:":"synthetic_course_id:null,course_context_id:'SYN_AX_PRODUCTIVITY_2027_01',note:",
+"지금 운영 화면의 집계·질문 기록. 240명 가상 리더 평가와 별도.":"지금 운영 화면의 집계·질문 기록. AX 과정 맥락이며 제공된 240명 가상 평가자료와 별도."
+}
+for old,new in replacements.items():
+    assert old in js,old
+    js=js.replace(old,new)
+(OUT/"02_운영.js").write_text(js)
+css="""
+/* AX content adaptation. The established runtime and theme remain in use. */
+body{font-size:1rem}
+*{min-inline-size:0}
+p,li,label,dt,dd,summary,input,textarea,button,.small,.muted,.state,.resource p,.resource>span,.room-meta,.room-meta button,.question .meta,.deliverable span,.deliverable strong,.schedule-item p,.schedule-date span,.preparation-list span,.header-link,.section-nav a,#notice{font-size:1rem}
+.site-header{min-block-size:4.5rem;height:auto;padding-block:1rem;flex-wrap:wrap;gap:1rem}
+.brand-sub{font-size:1rem}
+.site-header .header-link{margin-inline-start:auto}
+.section-nav{top:var(--ops-header,4.5rem)}
+html{scroll-padding-block-start:var(--ops-anchor,9rem)}
+.intro h1{font-size:clamp(2rem,4vw,3.5rem);overflow-wrap:anywhere;word-break:keep-all}
+.intro{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:3rem}
+.form-grid,.work-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.resource-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.astryx-button{font-size:1rem;min-block-size:2.75rem;max-inline-size:100%;white-space:normal}
+.astryx-button span{white-space:normal;overflow-wrap:anywhere}
+#room-title,.course-summary dd,.resource,.schedule-item h3{overflow-wrap:anywhere}
+section[tabindex="-1"]:focus:not(:focus-visible){outline:none}
+@media(max-width:60rem){.work-grid{grid-template-columns:minmax(0,1fr)}.resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:41rem){.intro,.form-grid{grid-template-columns:minmax(0,1fr)}.intro h1{font-size:2rem}.resource-grid{grid-template-columns:minmax(0,1fr)}.site-header{padding-inline:1rem}.brand{font-size:1.125rem}.brand-sub{font-size:1rem}.section-nav a{font-size:1rem}.connection-bar{flex-wrap:wrap}.bar-row{grid-template-columns:6.25rem minmax(0,1fr) 2.75rem;gap:.5rem;font-size:1rem}.room-meta button,.state,.connection-bar button{font-size:1rem}}
+"""
+(OUT/"08_AX운영보완.css").write_text(css)
+supplement="""/* Observe sticky content height without altering the established server runtime. */
+(function(){const header=document.querySelector('.site-header'),nav=document.querySelector('.section-nav');function size(){document.documentElement.style.setProperty('--ops-header',header.getBoundingClientRect().height+'px');document.documentElement.style.setProperty('--ops-anchor',(header.getBoundingClientRect().height+nav.getBoundingClientRect().height+16)+'px');}if(window.ResizeObserver){const o=new ResizeObserver(size);o.observe(header);o.observe(nav);}window.addEventListener('resize',size);nav.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]'),target=a&&document.getElementById(a.hash.slice(1));if(target)target.focus({preventScroll:true});});size();})();"""
+(OUT/"09_AX운영보완.js").write_text(supplement)
+page=page.replace('<script src="02_운영.js"></script>','<script src="02_운영.js"></script><script src="09_AX운영보완.js"></script>')
+(OUT/"01_교육운영페이지.html").write_text(page)
+record={"source":"11_시연강의/03_운영시연","copied_assets":copied,"runtime_changes":"course labels, poll/quiz/example text, export course context only","database_changes":False,"browser_realtime_observation":"not performed for this AX page","warning":"The existing runtime's prior validation is not new-page browser validation."}
+(OUT/"10_재사용기록.json").write_text(json.dumps(record,ensure_ascii=False,indent=2)+"\n")
+print(json.dumps({"page":str((OUT/"01_교육운영페이지.html").relative_to(ROOT)),"copied_assets":len(copied),"public_config_byte_identical":copied["05_공개설정.js"]["byte_identical"],"browser_observation":"not performed"},ensure_ascii=False))
