@@ -31,7 +31,7 @@ export const STAGE_COPY = {
     result: '운영 페이지·운영일지 → 일지를 평가에 첨부',
   },
   evaluation: {
-    goal: '반응과 행동 변화의 구분 및 분석',
+    goal: '반응과 행동 변화 분석',
     steps: ['첫 대화에서 반응·의견 분석', '분포·원문 대조 후 메모 저장', '새 대화에 메모 첨부 후 PSM·DID 실행', '동일 표본의 변화량과 해석 조건 검토'],
     result: '반응 메모·평가 문서·실제 분석 파일',
   },
@@ -98,7 +98,7 @@ function Materials({ phase, copy }) {
       <Choices choices={phase.previousOutputChoices} copy={copy} />
       <Files title="이번에 첨부할 제공 자료" paths={phase.provided} copy={copy} />
       <Files title="필요하면 추가할 자료" paths={phase.optionalProvided} copy={copy} />
-      <Text as="p" type="supporting" color="secondary">첨부 메뉴에서 실제 파일 선택. 경로 입력과 파일 첨부 구분.</Text>
+      <Text as="p" type="supporting" color="secondary">첨부 메뉴에서 파일 선택 후 업로드 완료 확인.</Text>
     </VStack>
   );
 }
@@ -184,7 +184,7 @@ function Recovery({ stage, copy }) {
         </VStack>
       ))}
       <Files title="비교해서 읽을 제공 예시" paths={others} copy={copy} />
-      <Text as="p" type="supporting" color="secondary">예시 열람과 직접 실행 구분. HTML 파일명 변경 시 콘텐츠 링크도 확인.</Text>
+      <Text as="p" type="supporting" color="secondary">예시를 참고해 작업 재개. 파일명 변경 시 콘텐츠 링크 확인.</Text>
       {href(data().recoveryGuide) && <a href={href(data().recoveryGuide)} target="_blank" rel="noopener noreferrer">예시 사용 안내 ↗</a>}
     </VStack>
   );
@@ -198,7 +198,7 @@ function Diagram({ kind, path }) {
     <VStack gap={2} className="instruction-diagram">
       <Text as="p" type="label">{kind === 'save' ? '파일 저장 위치' : '파일을 첨부하는 순서'}</Text>
       <ol>{lines.map(line => <li key={line}><Text as="span" type="body">{line}</Text></li>)}</ol>
-      <Text as="p" type="supporting" color="secondary">조작 순서를 설명한 도식. 실제 화면 캡처와 구분.</Text>
+      <Text as="p" type="supporting" color="secondary">설명도 · 화면별 조작 순서.</Text>
     </VStack>
   );
 }
@@ -269,7 +269,7 @@ function DetailedActions({ stage, state, update, copy }) {
   return (
     <VStack gap={3}>
       <Heading level={3}>한 행동씩 자세히 · {stage.actions.length}개</Heading>
-      <Text as="p" type="supporting">직접 확인한 항목에만 체크. 단순 열람과 수행 완료 구분.</Text>
+      <Text as="p" type="supporting">수행 결과를 확인한 뒤 완료 항목 체크.</Text>
       <ol className="detailed-actions">{stage.actions.map((action, index) => (
         <li key={action.id} id={`detail-${action.id}`} className="detail-action">
           <label htmlFor={`check-${action.id}`} className="action-check">

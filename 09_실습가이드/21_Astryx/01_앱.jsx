@@ -185,7 +185,7 @@ function App() {
               <VStack gap={4}>
                 <Text as="p">현장 강의: 150분 시연. 이 페이지: 강의 후 재현하는 약 180분 실습. 사례의 교육과정: 가상 리더 240명 대상 4차시·12시간.</Text>
                 <ol className="file-flow"><li>제공 자료 첨부</li><li>요청문 입력</li><li>산출물 저장</li><li>다음 단계에 결과 첨부</li></ol>
-                <Text as="p">ChatGPT 첨부 메뉴에서 실제 파일 선택. 파일명 입력만으로는 본문이 전달되지 않음.</Text>
+                <Text as="p">ChatGPT 첨부 메뉴에서 파일 선택 후 업로드 완료 확인.</Text>
                 <Text as="p" color="secondary">외부 자료: 2026년 12월 1일까지 확인한 실제 자료. 2027년 니즈·운영·평가: 학습용 가상 기록.</Text>
                 <Text as="p"><a href="19_이전실습페이지.html#setup">Git·VS Code 설치 안내</a></Text>
                 <table className="schedule"><caption>직접 따라 할 때의 권장 시간</caption><tbody>{data.stages.map(s=><React.Fragment key={s.id}><tr><th scope="row">{s.label}</th><td>{s.minutes}분</td></tr>{s.breakAfterMinutes>0&&<tr><th scope="row">쉬는 시간</th><td>{s.breakAfterMinutes}분</td></tr>}</React.Fragment>)}</tbody></table>

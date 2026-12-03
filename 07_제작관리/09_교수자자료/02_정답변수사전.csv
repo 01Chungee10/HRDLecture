@@ -1,16 +1,16 @@
 ﻿is_synthetic,scenario_id,course_id,file,field,data_type,description_ko,missing_policy,generated_range_not_population,ps_use
-1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,07_제작관리/09_교수자자료/01_잠재결과.csv,is_synthetic,number,모든 행 1: 실제 관측·인사자료가 아닌 가상 생성 행,none in this release,1..1,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,07_제작관리/09_교수자자료/01_잠재결과.csv,is_synthetic,number,모든 행 1: 가상으로 생성한 자료,none in this release,1..1,no
 1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,07_제작관리/09_교수자자료/01_잠재결과.csv,scenario_id,string,가상 시나리오 버전 식별자,none in this release,,no
 1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,07_제작관리/09_교수자자료/01_잠재결과.csv,course_id,string,전 단계 공통 단일 가상 과정ID; SYN_COURSE_AI_LEADER_2026_01,none in this release,,no
 1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,07_제작관리/09_교수자자료/01_잠재결과.csv,leader_id,string,가상 리더 ID; 분석의 개인 단위,none in this release,,no
 1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,07_제작관리/09_교수자자료/01_잠재결과.csv,wave_id,string,PRE1/PRE2/PRE3/POST1/POST2,none in this release,,no
 1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,07_제작관리/09_교수자자료/01_잠재결과.csv,invited_to_course,number,이번 과정 초대 여부:1/0; 실제 참석·수료와 별개; PS 제외,none in this release,0..1,no
 1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,07_제작관리/09_교수자자료/01_잠재결과.csv,attended,number,"실제 참석 여부:1=누적 출석시간>0,0=0시간; 주 분석 집단",none in this release,0..1,no
-1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,07_제작관리/09_교수자자료/01_잠재결과.csv,selection_weight_not_propensity,number,고정정원 가중 비복원선정의 가중치; 실제 포함확률/PS 아님,none in this release,0.109777..6.828921,no
-1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,07_제작관리/09_교수자자료/01_잠재결과.csv,latent_full_dose_tau_likert,number,"생성한 완전참여 잠재효과; 반올림 전 1~5 척도, 관측점수 효과와 다름",none in this release,-0.015365..0.4,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,07_제작관리/09_교수자자료/01_잠재결과.csv,selection_weight_not_propensity,number,고정정원 가중 비복원선정에 사용한 가중치; PS는 사전 관측자료로 별도 추정,none in this release,0.109777..6.828921,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,07_제작관리/09_교수자자료/01_잠재결과.csv,latent_full_dose_tau_likert,number,"생성한 완전참여 잠재효과; 반올림 전 1~5 척도의 값; 관측점수 효과는 관측척도로 별도 산출",none in this release,-0.015365..0.4,no
 1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,07_제작관리/09_교수자자료/01_잠재결과.csv,individual_course_dose,number,개인별 생성 참여량0~1; 미참석자에도 교수자용 잠재량이 있음; PS 금지,none in this release,0..1,no
 1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,07_제작관리/09_교수자자료/01_잠재결과.csv,score_without_course_observed_mask_100,number,동일 관측·결측 구성에서 미교육 잠재 외부점수,blank=missing/not_applicable; see response_status or 06_공통자료/00_가상데이터_설명.md,25.15625..89.453125,no
-1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,07_제작관리/09_교수자자료/01_잠재결과.csv,score_with_individual_dose_observed_mask_100,number,고정된 개인별 참여량 적용 시 잠재 외부점수; 무조건 참석 처치의 잠재결과가 아님,blank=missing/not_applicable; see response_status or 06_공통자료/00_가상데이터_설명.md,25.15625..89.453125,no
+1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,07_제작관리/09_교수자자료/01_잠재결과.csv,score_with_individual_dose_observed_mask_100,number,고정된 개인별 참여량을 적용한 잠재 외부점수; 개인별 참여량 조건에 따라 해석,blank=missing/not_applicable; see response_status or 06_공통자료/00_가상데이터_설명.md,25.15625..89.453125,no
 1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,07_제작관리/09_교수자자료/01_잠재결과.csv,true_dose_effect_observed_mask_100,number,개인별 생성 참여량의 잠재점수 차이; 0량이면0; 교수자용,blank=missing/not_applicable; see response_status or 06_공통자료/00_가상데이터_설명.md,-0.78125..12.109375,no
 1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,07_제작관리/09_교수자자료/01_잠재결과.csv,score_without_course_complete_forms_100,number,모든 예정폼·문항 응답을 가정한 미교육 잠재점수,none in this release,25.15625..89.453125,no
 1,FAKE_KYOWON_LEADER_AI_2026_V2,SYN_COURSE_AI_LEADER_2026_01,07_제작관리/09_교수자자료/01_잠재결과.csv,score_with_individual_dose_complete_forms_100,number,전 예정응답을 가정한 개인별 참여량의 잠재 외부점수,none in this release,25.15625..89.453125,no

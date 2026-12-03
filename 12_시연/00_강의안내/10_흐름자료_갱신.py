@@ -8,12 +8,12 @@ SCENARIO=json.loads((HERE/"06_시나리오기준.json").read_text())
 SPEC=[
 ("start","00","강의안내",10,"화면과 자료의 순서 확인","첨부 자료와 요청문을 확인하고, 준비된 완성본을 열어 다음 단계로 이동",[]),
 ("research","01","교육동향조사",20,"팀장에게 필요한 AI 활용 방향 조사","공개 보고서와 리서치 스킬로 조사 과정을 설명한 뒤 완성된 조사보고서 확인",[("교육동향 조사보고서","01_교육동향_조사보고서.md","author_example")]),
-("needs","02","교육요구분석",15,"어떤 업무부터 바꿀지 결정","외부 조사와 가상 사내 자료를 읽고 교육과 업무 지원이 필요한 부분 구분",[("교육요구분석 보고서","01_교육요구분석_보고서.md","author_example"),("교육과 업무 지원 검토표","02_개입선정_검토표.md","author_example")]),
+("needs","02","교육요구분석",15,"어떤 업무부터 바꿀지 결정","외부 조사와 사내 자료를 바탕으로 필요한 교육과 업무 지원 선정",[("교육요구분석 보고서","01_교육요구분석_보고서.md","author_example"),("교육과 업무 지원 검토표","02_개입선정_검토표.md","author_example")]),
 ("design","03","교육과정설계",20,"목표와 학습 활동 구성","요구분석 결과를 받아 학습 목표·사례·연습·확인 방법 설계",[("교육과정 설계안","01_교육과정_설계안.md","author_example"),("대표 학습 활동지","02_대표학습구간_활동지.md","author_example")]),
 ("content","04","교육자료제작",10,"PPT와 HTML 학습자료 제작","같은 설계로 제작한 강의자료와 개인 활동 화면 확인",[("PPT 강의자료","01_AX과제선정_강의자료.pptx","author_example"),("HTML 학습활동","02_AX과제선정_학습활동.html","author_example")]),
 ("operations","05","교육운영",35,"안내하고 질문·투표·퀴즈 진행","교육 공지를 읽고 두 참여 화면에서 질문과 응답이 함께 바뀌는지 확인",[("교육 운영 페이지","01_교육운영페이지.html","author_example")]),
-("evaluation","06","교육결과분석",25,"평가 질문별 결과와 한계 해석","운영 기록은 별도로 보관하고, 가상 평가자료에서 반응·리더 행동·팀 생산성의 결과 확인",[("평가 질문별 결과","02_평가질문별결과.html","executed"),("분석 수치와 표본","01_평가요약.json","executed")]),
-("report","07","결과보고",5,"개선안과 최종 보고서 확인","확인된 결과와 한계를 구분하고 다음 운영의 개선안을 보고서로 정리",[("최종 보고서","02_최종결과보고서.html","author_example"),("Word 보고서","03_최종결과보고서.docx","author_example")])
+("evaluation","06","교육결과분석",25,"평가 질문별 결과 해석","가상 평가자료에서 교육 반응·리더 행동·팀 생산성의 변화 확인",[("평가 질문별 결과","02_평가질문별결과.html","executed"),("분석 수치와 표본","01_평가요약.json","executed")]),
+("report","07","결과보고",5,"개선안과 최종 보고서 확인","평가 결과와 다음 교육의 개선안을 보고서로 정리",[("최종 보고서","02_최종결과보고서.html","author_example"),("Word 보고서","03_최종결과보고서.docx","author_example")])
 ]
 def rel(p): return p.relative_to(ROOT).as_posix()
 def item(label,path,kind=None):
@@ -44,7 +44,7 @@ for sid,no,topic,minutes,goal,task,outputs in SPEC:
     results=[dict(item(label,rel(base/"04_완성자료"/name)),status=status) for label,name,status in outputs]
     actual=base/"04_완성자료"/"05_Codex실행결과"/"01_AI작성결과.md"
     if actual.exists():
-        results.extend([dict(item("Codex에서 실제 작성한 결과",rel(actual)),status="executed"),dict(item("실제 실행과 교안 예시의 차이",rel(actual.parent/"00_읽기안내.md")),status="provided")])
+        results.extend([dict(item("Codex에서 실제 작성한 결과",rel(actual)),status="executed"),dict(item("결과 읽기 안내",rel(actual.parent/"00_읽기안내.md")),status="provided")])
     if sid=="start":results=[dict(item("16:9 강의 슬라이드","11_시연강의/01_발표/01_시연슬라이드.html"),status="author_example")]
     stages.append({"id":sid,"number":no,"title":topic.replace("교육","교육 ",1) if topic.startswith("교육") else topic,"minutes":minutes,"goal":goal,"task":task,"guide":rel(base/"01_진행안내.md"),"reproduce":rel(base/("04_환경과복습.md" if sid=="start" else "05_직접실행하기.md")),"inputs":inputs,"prompt":{"path":rel(promptfile),"text":prompts[0]["text"] if prompts else raw,"sections":prompts},"results":results,"nextFiles":[]})
 handoff={

@@ -46,7 +46,7 @@ materials='''<section class="course-section" id="materials" aria-labelledby="mat
 page,n=re.subn(r'<section class="course-section" id="materials".*?(?=<section class="course-section" id="activities")',lambda _:materials+"\n",page,count=1,flags=re.S);assert n==1
 replace("기준 검토, 사례 판단, 피드백과 수정에 필요한 자료","기준 검토, 후보 비교와 실행계획 작성에 필요한 자료") if "기준 검토, 사례 판단, 피드백과 수정에 필요한 자료" in page else None
 replace("완성 예시 검토 후 새로운 사례에 적용하고 판단 수정","완성 사례 확인 → 일부 작성 → 직접 작성 → 기준 검토")
-replace("근거의 위치, 누락 정보, 적용 조건 검토","C1 선택 이유와 아직 검증할 가설 구분")
+replace("근거의 위치, 누락 정보, 적용 조건 검토","C1 선택 이유와 시험 조건 확인")
 replace("대안 비교와 검토 의견을 활동지에 기록","C1·C2·C3 비교 후 선택 이유와 조건 작성")
 replace("피드백·수정","기준 검토·수정")
 replace("동료 의견 반영 후 업무 적용 계획 보완","다섯 기준으로 검토하고 계획 한 곳 수정")
@@ -54,13 +54,13 @@ replace('<ol class="preparation-list">','<aside class="panel" aria-labelledby="a
 replace("QUESTIONS & FEEDBACK","QUESTIONS & PARTICIPATION")
 replace("우선 적용 업무","먼저 시험할 AX 후보")
 replace("만족도가 높으면 현업 행동도 바뀌었다고 판단할 수 있는가?","작업시간이 줄면 품질 확인 없이 과제를 확대해도 되는가?")
-replace("현재 시연 응답은 제공된 가상 리더 행동평가 자료와 별도 기록.","지금 수집하는 시연 응답과 제공된 가상 평가자료는 별도 기록입니다.")
-replace("출석, 학습활동, 현업 행동을 각각 확인","참여, 개인 계획과 현업 적용을 구분해 확인")
+replace("응답은 현재 시연방에 저장됩니다.","응답은 현재 시연방에 저장됩니다.")
+replace("출석, 학습활동, 현업 행동을 각각 확인","참여 현황, 개인 계획, 현업 적용 결과 확인")
 replace("총 12시간 중 9.6시간 이상 참석 시 수료 처리","4차시·12시간의 참여 기록은 별도 출석 자료로 확인")
 replace("출석 기준","참여 기록")
 replace("근거의 적절성, 판단 이유, 피드백 반영 여부 확인","선택 이유·자료·담당·기간·측정 조건을 개인 파일에서 확인")
 replace("적용 과제, 담당, 기한, 완료 기준을 실행표에 기록","4주 시험 뒤 시간과 최종 오류 확인 · 가상 사후 점검일 2027. 11. 2.")
-replace("기존 CL Workshop의 운영 정보 구성을 참고한 제작 예시. 실제 교원그룹 교육 모집·참가자 정보와 별도.","기존 운영 화면과 Supabase 연결을 재사용한 AX 과정 예시입니다. 개인 실행계획의 서버 제출·강사 피드백 기능은 없습니다.")
+replace("2027년 가상 교육과정의 학습자료와 참여 안내","우리 팀 AX 과제 도출 및 수행 · 2027년 가상 교육과정")
 replace("제작·시연 안내","제작·운영 안내")
 replace("강의 화면","시연 따라보기")
 # Make every anchor destination programmatically focusable without altering runtime IDs.
@@ -74,9 +74,9 @@ replacements={
 "만족도는 교육에 대한 반응. 현업 행동의 변화는 별도 측정 필요.":"시간이 줄어도 오류가 늘 수 있습니다. 최종 오류와 검토 조건을 함께 확인합니다.",
 "2027 AI 활용 리더십 과정":"우리 팀 AX 과제 도출 및 수행",
 "AI가 추천한 교육이 실제 문제를 해결할지 어떻게 확인하나요?":"C1 자료 취합을 먼저 시험하려면 어떤 조건을 확인해야 하나요?",
-"수행 격차와 원인 확인 후 학습이 필요한 행동과 업무 환경의 개선 항목 구분.":"자료 접근 허용·항목 정의·예외 처리와 최종검토자를 확인합니다. 사전 24시간을 절감 효과로 단정하지 않습니다.",
+"수행 격차와 원인 확인 후 학습이 필요한 행동과 업무 환경의 개선 항목 구분.":"자료 접근 허용·항목 정의·예외 처리와 최종검토자를 확인합니다.",
 "synthetic_course_id:null,note:":"synthetic_course_id:null,course_context_id:'SYN_AX_PRODUCTIVITY_2027_01',note:",
-"지금 운영 화면의 집계·질문 기록. 240명 가상 리더 평가와 별도.":"지금 운영 화면의 집계·질문 기록. AX 과정 맥락이며 제공된 240명 가상 평가자료와 별도."
+"지금 운영 화면의 집계·질문 기록. 240명 가상 리더 평가와 별도.":"현재 시연방의 질문·답변과 응답 집계"
 }
 for old,new in replacements.items():
     assert old in js,old

@@ -47,7 +47,7 @@
       "id": "codex-skill",
       "section": "동향·요구분석",
       "title": "공개 스킬을 준비하고 직접 호출하기",
-      "state": "공개 원본 · 실행 범위 구분"
+      "state": "공개 스킬 설치와 호출"
     },
     {
       "id": "combine-inputs",
@@ -65,7 +65,7 @@
       "id": "evidence-chain",
       "section": "동향·요구분석",
       "title": "왜 자료 취합부터 시험하는가",
-      "state": "작성자가 검토한 선택 예시"
+      "state": "과제 선택 예시"
     },
     {
       "id": "intervention-choice",
@@ -77,7 +77,7 @@
       "id": "alignment",
       "section": "개입·과정설계",
       "title": "목표마다 연습과 확인 방법 두기",
-      "state": "작성자가 검토한 설계 예시"
+      "state": "교육과정 설계 예시"
     },
     {
       "id": "scaffolding",
@@ -95,7 +95,7 @@
       "id": "content-demo",
       "section": "교육자료",
       "title": "같은 30분을 PPT와 HTML로 만들기",
-      "state": "작성자가 검토한 실제 제작 파일"
+      "state": "PPTX·HTML 제작 결과"
     },
     {
       "id": "break",
@@ -119,7 +119,7 @@
       "id": "live-edit",
       "section": "교육 운영",
       "title": "공지 한 문장을 바꾸고 확인하기",
-      "state": "실제로 확인한 단계만 완료"
+      "state": "수정·확인·게시"
     },
     {
       "id": "live-interaction",
@@ -131,7 +131,7 @@
       "id": "operations-handoff",
       "section": "교육 운영",
       "title": "운영 기록에서 다음 안내 만들기",
-      "state": "실제 기록이 있을 때만 요약"
+      "state": "운영 기록 요약"
     },
     {
       "id": "evaluation-cohorts",
@@ -185,7 +185,7 @@
       "id": "stm-covariates",
       "section": "교육 결과",
       "title": "선택 확장: 사전 경험과 주제의 관계",
-      "state": "선택 확장 · 인과효과와 구분"
+      "state": "선택 확장 · 공변량과 관련성"
     },
     {
       "id": "stm-content",
@@ -203,7 +203,7 @@
       "id": "report",
       "section": "보고·현업 적용",
       "title": "결과와 다음 조치를 보고서로 남기기",
-      "state": "작성자가 검토한 가상 결과보고"
+      "state": "가상 교육 결과보고"
     },
     {
       "id": "take-home",
@@ -214,55 +214,55 @@
   ],
   "prompts": {
     "research": {
-      "characters": 470,
+      "characters": 410,
       "source": "../../12_시연/01_교육동향조사/03_AI요청문.md"
     },
     "codex": {
-      "characters": 1374,
+      "characters": 1198,
       "source": "../../12_시연/01_교육동향조사/03_AI요청문.md"
     },
     "synthesis": {
-      "characters": 2206,
+      "characters": 1933,
       "source": "../../12_시연/02_교육요구분석/03_AI요청문.md"
     },
     "intervention": {
-      "characters": 2206,
+      "characters": 1933,
       "source": "../../12_시연/02_교육요구분석/03_AI요청문.md"
     },
     "design": {
-      "characters": 2241,
+      "characters": 1870,
       "source": "../../12_시연/03_교육과정설계/03_AI요청문.md"
     },
     "content": {
-      "characters": 1226,
+      "characters": 1083,
       "source": "../../12_시연/04_교육자료제작/03_AI요청문.md"
     },
     "ops-build": {
-      "characters": 1013,
+      "characters": 838,
       "source": "../../12_시연/05_교육운영/03_AI요청문.md"
     },
     "ops": {
-      "characters": 204,
+      "characters": 135,
       "source": "../../12_시연/05_교육운영/03_AI요청문.md"
     },
     "ops-summary": {
-      "characters": 528,
+      "characters": 423,
       "source": "../../12_시연/05_교육운영/03_AI요청문.md"
     },
     "reaction": {
-      "characters": 891,
+      "characters": 701,
       "source": "../../12_시연/06_교육결과분석/03_AI요청문.md"
     },
     "quant": {
-      "characters": 1203,
+      "characters": 1020,
       "source": "../../12_시연/06_교육결과분석/03_AI요청문.md"
     },
     "improve": {
-      "characters": 453,
+      "characters": 368,
       "source": "../../12_시연/06_교육결과분석/03_AI요청문.md"
     },
     "report": {
-      "characters": 1735,
+      "characters": 1344,
       "source": "../../12_시연/07_결과보고/03_AI요청문.md"
     }
   },
@@ -293,7 +293,7 @@
       "id_prefix": "extension-stm"
     }
   ],
-  "html_bytes": 663091,
+  "html_bytes": 648862,
   "static_assets_embedded": false,
   "runtime_assets_local": true,
   "validation_scope": "정적 소스 생성. 브라우저 관찰은 별도 검증 기록을 따릅니다.",

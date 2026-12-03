@@ -1,32 +1,59 @@
 {
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "course_id": "SYN_AX_PRODUCTIVITY_2027_01",
   "calculation_source": "12_시연/06_교육결과분석/04_완성자료/01_평가요약.json",
+  "report_type": "가상 AX 과정 결과보고 예시",
   "review": {
     "numeric_cross_check": "PASS",
-    "independent_sample_and_causal_wording_review": "PASS",
+    "interpretation_conditions_review": "PASS",
+    "docx_render_engine": "WordCraft",
     "docx_rendered_pages": 4,
     "docx_all_pages_visually_reviewed": true,
-    "table_row_split_prevented": true
+    "docx_source_hyperlinks": 6,
+    "table_row_split_prevented": true,
+    "source_comment_match": "PASS",
+    "source_comment_ids": [
+      "AX_S004",
+      "AX_S012",
+      "AX_S007"
+    ],
+    "input_copy_sync": "요구분석·설계 입력의 표시 문구와 줄 끝 공백 정리 후 정본·해시 동기화"
   },
   "artifacts": [
     {
       "path": "04_완성자료/01_최종결과보고서.md",
-      "sha256": "761f23bdb165a20def1f2864310856b94eb98e417674d1ea13b006fe7cb8b62d"
+      "sha256": "a92c002dad63ad1f7c420b00f3aabf52e63725299beb377f5dfcf9fb2a56ef28"
     },
     {
       "path": "04_완성자료/02_최종결과보고서.html",
-      "sha256": "bdea18088d7a807e05a99fe3306628496cce6bf164fa3cffbc691e2342205e93"
+      "sha256": "b5bd00371bb13067bb8cb3a74087a4cff9634221fcf4234980018f676d578df5"
     },
     {
       "path": "04_완성자료/03_최종결과보고서.docx",
-      "sha256": "709c622a7e95ddabab17ae62dd0933f2c28a1a758d2dd82330564d8116913310"
+      "sha256": "70f90a8af01e1fc5743bc230f0b036d478810ad5eb2d33019878b0d75060b16d"
     }
   ],
-  "limits": [
-    "작성자가 검토한 보고서 예시",
-    "실제 회사·교육 성과가 아닌 가상 자료",
-    "완전관측 및 매칭의 조건부 결과; 잔여 불균형을 보고",
-    "주제 후보는 키워드 규칙의 초안이며 원문 검토 필요"
+  "interpretation_scope": [
+    "완전관측 표본의 조건부 비교",
+    "매칭 후 잔여 불균형·결측·평행추세 검토",
+    "주관식 키워드 분류 초안의 원문 대조"
+  ],
+  "source_artifacts": [
+    {
+      "path": "02_준비자료/04_평가요약.json",
+      "sha256": "86ddf3185a5735d00cfbf26c3066e4bfcbe0b9bfb687e3d5c542c8068b34f7b4"
+    },
+    {
+      "path": "02_준비자료/06_반응_원문검토초안.csv",
+      "sha256": "68ba9b02768fc458d29647fd9598d30ebcc653d62d2137319aa7d599cb24cccc"
+    },
+    {
+      "path": "02_준비자료/01_교육요구분석_보고서.md",
+      "sha256": "4b64bcab0014e7da985dba41b1c6e433a75eda81957a1040d54bca2a14e86fde"
+    },
+    {
+      "path": "02_준비자료/02_교육과정_설계안.md",
+      "sha256": "55e80ca42965b98f6e3b173140b3d92874bb6cf8073082e3f9ff28db8af089f4"
+    }
   ]
 }

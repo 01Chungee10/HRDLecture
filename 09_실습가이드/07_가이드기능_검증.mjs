@@ -698,9 +698,9 @@ try {
       if (source.kind === 'generated') {
         assert.equal(source.sourceUrl, null);
         assert.equal(source.imageUrl, null);
-        assert.match(visual.caption, /설명용 재현 화면/);
+        assert.match(visual.caption, /설명도/);
         assert.match(visual.caption, /생성/);
-        assert.match(visual.caption, /실제 Windows 캡처가 아닙니다/);
+        assert.match(visual.caption, /AI 생성/);
       } else {
         for (const reference of [source.sourceUrl, source.imageUrl, visual.sourceUrl]) {
           const url = new URL(reference);
@@ -711,7 +711,7 @@ try {
         const registrySource = new URL(source.sourceUrl);
         assert.equal(captionSource.origin + captionSource.pathname, registrySource.origin + registrySource.pathname, '화면에 연결한 공식 출처가 기록과 다릅니다.');
         assert.match(visual.caption, /공식 문서/);
-        assert.match(visual.caption, /직접 캡처가 아닙니다/);
+        assert.match(visual.caption, /VS Code 공식 문서/);
         assert.doesNotMatch(visual.caption, /AI 생성|설명용 재현 화면/);
       }
     }

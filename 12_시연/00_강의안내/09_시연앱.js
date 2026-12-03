@@ -4,7 +4,7 @@ const scriptURL = document.currentScript && document.currentScript.src;
 const repoBase = new URL('../../', scriptURL || location.href);
 const flow = window.AX_DEMO_FLOW;
 const $ = id => document.getElementById(id);
-const stateNames = {author_example:'작성자 완성 예시',executed:'실제 실행 결과',template:'빈 작성 양식',draft:'검토 전 초안',provided:'준비 자료'};
+const stateNames = {author_example:'완성 예시',executed:'실제 실행 결과',template:'빈 작성 양식',draft:'검토 전 초안',provided:'준비 자료'};
 let toastTimer, copyOrigin;
 function el(tag, text, className){const n=document.createElement(tag);if(text!=null)n.textContent=text;if(className)n.className=className;return n;}
 function validPath(path){return typeof path==='string' && /^(12_시연|11_시연강의)\//.test(path) && !/[\\\u0000\r\n?#:]/.test(path) && path.split('/').every(p=>p && p!=='.' && p!=='..');}
@@ -26,14 +26,14 @@ if(stage.id==='start'){const w=flow.workshop||{};if(flow.title)section.append(el
 const tasks=Array.isArray(stage.task)?stage.task:stage.task?[stage.task]:[];if(tasks.length){const list=el('ol',null,'task-list');tasks.forEach(t=>list.append(el('li',t)));section.append(list);}
 const results=stage.results||[];
 if(results.length){const zone=el('div',null,'result-zone');zone.append(el('h3','미리 준비한 결과'));const first=resultLink(results[0],stage,0);if(first)zone.append(first);if(results.length>1){const more=disclosure('함께 볼 결과 '+(results.length-1)+'개');results.slice(1).forEach((r,i)=>{const item=resultLink(r,stage,i+1);if(item)more.body.append(item);});zone.append(more.d);}section.append(zone);}
-if(stage.inputs && stage.inputs.length){const material=disclosure('사용할 자료 · '+stage.inputs.length+'개');material.body.append(fileList(stage.inputs));material.body.append(el('p','파일명을 채팅에 적는 것만으로 첨부되지는 않습니다. 첨부 메뉴에서 실제 파일을 선택합니다.'));section.append(material.d);}
+if(stage.inputs && stage.inputs.length){const material=disclosure('사용할 자료 · '+stage.inputs.length+'개');material.body.append(fileList(stage.inputs));material.body.append(el('p','ChatGPT의 첨부 메뉴에서 아래 파일을 선택합니다.'));section.append(material.d);}
 if(stage.prompt && (stage.prompt.path || requestParts(stage.prompt).length)){
 const parts=requestParts(stage.prompt),request=disclosure('AI 요청문'+(parts.length>1?' · '+parts.length+'개':''));
 if(stage.prompt.path)request.body.append(fileList([stage.prompt.path]));
 parts.forEach((part,index)=>{const group=parts.length>1?disclosure((index+1)+'. '+part.label):null,body=group?group.body:request.body;const b=button('copy-'+stage.id+'-'+index,'이 요청문 전체 복사','copy');b.dataset.stage=stage.id;b.dataset.promptIndex=String(index);b.setAttribute('aria-label',stage.title+' · '+part.label+' 전체 복사');body.append(b);const pre=el('pre',part.text,'prompt-text');pre.tabIndex=0;pre.setAttribute('aria-label',stage.title+' · '+part.label+' 전문');body.append(pre);if(group)request.body.append(group.d);});
 section.append(request.d);
 }
-const help=disclosure('직접 따라 하기');const guides=[];if(stage.guide)guides.push({label:'진행안내',path:stage.guide});if(stage.reproduce)guides.push({label:'직접 실행 절차',path:stage.reproduce});if(guides.length){help.body.append(fileList(guides));help.body.append(el('p','미리 준비한 예시와 직접 실행한 결과를 구분하고, 내 판단을 결과 파일에 기록합니다.'));section.append(help.d);}
+const help=disclosure('직접 따라 하기');const guides=[];if(stage.guide)guides.push({label:'진행안내',path:stage.guide});if(stage.reproduce)guides.push({label:'직접 실행 절차',path:stage.reproduce});if(guides.length){help.body.append(fileList(guides));help.body.append(el('p','결과를 검토해 저장하고 다음 단계에 첨부합니다.'));section.append(help.d);}
 if(stage.nextFiles && stage.nextFiles.length){const next=el('div',null,'handoff');next.append(el('h3',stage.id==='report'?'보관할 파일':'다음에 사용할 파일'));next.append(fileList(stage.nextFiles,true));section.append(next);}
 const breakMinutes=stage.breakAfterMinutes||(flow.break?.afterStage===stage.id?flow.break.minutes:0);if(breakMinutes)section.append(el('p',breakMinutes+'분 휴식 후 교육운영을 이어갑니다.','break-note'));
 return section;

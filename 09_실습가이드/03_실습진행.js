@@ -229,7 +229,7 @@
   function exportMarkdown(value, guide) {
     const state = normalizeState(value, guide);
     const progress = summarizeProgress(state, guide);
-    const lines = ["# " + (guide.title || "HRD AI 실습실") + " — 전체 실습 기록", "", "- 과정: " + (guide.course && guide.course.title || ""), "- 과정 ID: " + state.courseId, "- 자기점검: " + progress.checked + " / " + progress.total + "개 확인", "- 이 기록은 학습자가 직접 작성·확인했습니다. 코드 실행이나 검증 통과를 자동으로 판정한 결과가 아닙니다.", ""];
+    const lines = ["# " + (guide.title || "HRD AI 실습실") + " — 전체 실습 기록", "", "- 과정: " + (guide.course && guide.course.title || ""), "- 과정 ID: " + state.courseId, "- 자기점검: " + progress.checked + " / " + progress.total + "개 확인", "- 학습자가 직접 작성·확인한 실습 기록입니다.", ""];
     stepsOf(guide).forEach((step) => {
       lines.push("---", "", "## " + step.number + " · " + step.title, "", "### 목표", "", step.goal || "", "");
       if (Array.isArray(step.actions) && step.actions.length) lines.push("- 안내 위치: 실행 " + (getActionIndex(state, step.id, guide) + 1) + " / " + step.actions.length + " (실행 성공 여부와는 별개)", "");
@@ -655,7 +655,7 @@
         if (item.active) part.appendChild(element("span", "scene-focus", "지금 볼 곳"));
         parts.appendChild(part);
       });
-      figure.append(parts, element("figcaption", "scene-caption", scene.caption || "위치를 설명한 그림이에요. 실제 프로그램 화면을 캡처한 것은 아니에요."));
+      figure.append(parts, element("figcaption", "scene-caption", scene.caption || "설명도 · 사용할 화면과 위치."));
       return figure;
     }
 
@@ -777,7 +777,7 @@
         if (surface === current) item.appendChild(element("span", "location-map-current", "지금 사용할 곳"));
         diagram.appendChild(item);
       });
-      map.append(diagram, element("p", "location-map-caption", "입력할 곳을 설명한 그림이에요. 실제 프로그램 캡처는 아니에요. 표시된 창과 입력칸을 찾아 주세요."));
+      map.append(diagram, element("p", "location-map-caption", "입력 위치 설명도 · 표시된 창과 입력칸을 찾아 주세요."));
       return map;
     }
 
@@ -896,7 +896,7 @@
       });
       if (action.outputExample) {
         const sample = element("div", "output-example");
-        sample.append(element("p", "output-example-label", "이런 결과를 찾아보세요 · 아래 글은 입력하지 않아요"), element("pre", "", action.outputExample));
+        sample.append(element("p", "output-example-label", "실행 결과 예시 · 내 화면과 비교해 주세요"), element("pre", "", action.outputExample));
         card.appendChild(sample);
       }
       if (action.expected) {
@@ -923,7 +923,7 @@
       }
       const hasChoices = Array.isArray(action.choices) && action.choices.length > 0;
       if (hasChoices) card.appendChild(renderChoices(step, action));
-      const confirmation = element("p", "execution-confirmation", "내 화면에서 결과를 확인한 뒤 이동해 주세요. 안내를 넘겨도 완료 체크는 바뀌지 않아요.");
+      const confirmation = element("p", "execution-confirmation", "내 화면에서 결과를 확인하고 완료를 체크한 뒤 이동해 주세요.");
       const controls = element("div", "execution-controls");
       const previous = element("button", "button button-secondary", "← 앞 안내 다시 보기");
       previous.type = "button";

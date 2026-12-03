@@ -1,6 +1,6 @@
 {
-  "checked_on": "2026-12-02",
-  "scope": "작성자가 만든 01~03 문서와 사전 자료의 연결 확인. 신규 Codex 실행·실제 교육 효과 확인 기록이 아님.",
+  "checked_on": "2026-12-03",
+  "scope": "01~03 문서 구조·단계별 입력 사본·대표팀 수치·9장 구성 검증",
   "checks": [
     {
       "check": "01_교육동향조사 기본 구조",
@@ -27,19 +27,43 @@
     {
       "source": "01_교육동향조사/04_완성자료/01_교육동향_조사보고서.md",
       "input_copy": "02_교육요구분석/02_준비자료/07_교육동향_조사보고서.md",
-      "sha256": "add7cc3f4fe8cbc077f8e73e1b143e1ab144b7ce473f8a09b120b929a5433080",
+      "sha256": "70013dcdf534437a95b596c92ad1c8a6560fc325a373f892af7ab18a2a0261e9",
       "identical": true
     },
     {
       "source": "02_교육요구분석/04_완성자료/01_교육요구분석_보고서.md",
       "input_copy": "03_교육과정설계/02_준비자료/01_교육요구분석_보고서.md",
-      "sha256": "1a545c26a5c53e9ee7fbd2850904f9b5c622885efd2bb0cb1e459be95b9b4495",
+      "sha256": "4b64bcab0014e7da985dba41b1c6e433a75eda81957a1040d54bca2a14e86fde",
       "identical": true
     },
     {
       "source": "02_교육요구분석/04_완성자료/02_개입선정_검토표.md",
       "input_copy": "03_교육과정설계/02_준비자료/02_개입선정_검토표.md",
-      "sha256": "0d5e2476d4e569a1d493ff6531ff2f5ab376a45b7f1d6becd7ae6280345e2e93",
+      "sha256": "c89938fb1c44d8b5614c457cbf9a1dd44533cfb44b7aa18b29b167f6a17ca620",
+      "identical": true
+    },
+    {
+      "source": "03_교육과정설계/04_완성자료/01_교육과정_설계안.md",
+      "input_copy": "04_교육자료제작/02_준비자료/02_교육과정_설계안.md",
+      "sha256": "55e80ca42965b98f6e3b173140b3d92874bb6cf8073082e3f9ff28db8af089f4",
+      "identical": true
+    },
+    {
+      "source": "03_교육과정설계/04_완성자료/03_교육자료_구성.json",
+      "input_copy": "04_교육자료제작/02_준비자료/01_교육자료_구성.json",
+      "sha256": "3b5c8b2363e9883cf1df4ee319ce32bc8610923b344236ea45257deb13e70ce7",
+      "identical": true
+    },
+    {
+      "source": "02_교육요구분석/04_완성자료/01_교육요구분석_보고서.md",
+      "input_copy": "07_결과보고/02_준비자료/01_교육요구분석_보고서.md",
+      "sha256": "4b64bcab0014e7da985dba41b1c6e433a75eda81957a1040d54bca2a14e86fde",
+      "identical": true
+    },
+    {
+      "source": "03_교육과정설계/04_완성자료/01_교육과정_설계안.md",
+      "input_copy": "07_결과보고/02_준비자료/02_교육과정_설계안.md",
+      "sha256": "55e80ca42965b98f6e3b173140b3d92874bb6cf8073082e3f9ff28db8af089f4",
       "identical": true
     }
   ],
@@ -80,5 +104,10 @@
       "id": "AX09",
       "minutes": 2
     }
-  ]
+  ],
+  "wording_review": {
+    "protected_files_unchanged": 34,
+    "json_numeric_values_unchanged": true,
+    "slide_ids_titles_minutes_unchanged": true
+  }
 }

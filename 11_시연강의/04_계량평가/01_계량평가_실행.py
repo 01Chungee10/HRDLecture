@@ -292,7 +292,7 @@ def main():
         {"method": "회귀분석", "question": "사전 점수와 특성을 함께 고려하면 사후 점수 차이가 얼마나 남나요?", "estimate": regression["estimate"], "ci_low": regression["low"], "ci_high": regression["high"], "n": regression["n"], "sample": "기존 240명 중 사전·사후 완전관측", "meaning": "공변량 조정 사후 평균의 조건부 관련성"},
         {"method": "PSM 사후 비교", "question": "비슷한 사전 특성으로 짝지은 사람들의 사후 점수는 얼마나 다른가요?", "estimate": matched_post["estimate"], "ci_low": matched_post["low"], "ci_high": matched_post["high"], "n": len(complete) * 2, "sample": "고정 매칭 33쌍 중 동일 완전관측 26쌍", "meaning": "균형·미측정 교란·완전관측 선택에 조건부인 사후 차이"},
         {"method": "PSM 이후 DID", "question": "같은 두 집단에서 사전 대비 변화의 차이는 얼마인가요?", "estimate": did["did_points"], "ci_low": did["ci95_low"], "ci_high": did["ci95_high"], "n": did["n_leaders_analyzed"], "sample": "PSM 사후 비교와 같은 26쌍·19개 운영단위", "meaning": "평행추세 등 가정을 검토해야 하는 조건부 변화 차이"},
-        {"method": "RDD", "question": "교육 배정 기준점 바로 양옆에서 사후 점수가 얼마나 다른가요?", "estimate": rd_primary["estimate"], "ci_low": rd_primary["ci_low"], "ci_high": rd_primary["ci_high"], "n": rd_primary["n"], "sample": "별도 800명 중 60점±12점인 국소 표본", "meaning": "기준점에서의 국소 점프; 기존 240명과 비교·합산하지 않음"},
+        {"method": "RDD", "question": "교육 배정 기준점 바로 양옆에서 사후 점수가 얼마나 다른가요?", "estimate": rd_primary["estimate"], "ci_low": rd_primary["ci_low"], "ci_high": rd_primary["ci_high"], "n": rd_primary["n"], "sample": "별도 800명 중 60점±12점인 국소 표본", "meaning": "별도 800명 사례의 기준점 주변 국소 차이"},
     ]
     for row in method_rows:
         row["scenario_id"] = "SYN_RDD_LEADER_2027_DEMO_01" if row["method"] == "RDD" else base["scenario_id"]
@@ -304,61 +304,63 @@ def main():
                "did": did, "rdd": rd_summary, "method_table": method_rows, "source_hashes": source_hashes,
                "dependencies": {"python": platform.python_version(), "numpy": np.__version__, "pandas": pd.__version__, "scipy": scipy.__version__, "matplotlib": matplotlib.__version__},
                "script_sha256": sha(Path(__file__)),
-               "limits": ["모든 내부 관측값은 가상 자료이며 새로 제작한 콘텐츠의 실제 효과가 아닙니다.", "네 방법의 표본·질문·가정이 달라 추정값을 효과의 순위로 나열하지 않습니다.", "RDD는 별도 기준점 배정 사례이며 기존 240명 자료와 합치지 않습니다.", "PSM·DID 구간은 PS와 매칭·완전관측 표본에 조건부입니다."]}
+               "limits": ["학습용 가상 자료", "방법별 질문·표본·가정에 따른 해석", "RDD는 별도 기준점 배정 사례", "PSM·DID 구간은 고정 PS·매칭·완전관측 표본에 조건부"]}
     save_json(out / "01_발표용요약.json", summary)
     plots(out, INPUT, base, complete, rd, rd_rows, balance, args.font_file)
     rows = "\n".join(f"| {r['method']} | {r['estimate']:.2f}점 | {r['ci_low']:.2f}~{r['ci_high']:.2f}점 | {r['n']}명 | {r['meaning']} |" for r in method_rows)
-    report = f"""# 실제 실행한 계량평가 결과 읽기
+    report = f"""# 계량평가 결과
 
-모든 결과는 학습용 가상 자료를 실제 코드로 계산한 값입니다. 회사·개인의 실제 성과 또는 방금 제작한 콘텐츠의 효과가 아닙니다.
+가상 리더 자료의 반응·회귀·PSM·DID와 별도 RDD 사례의 계산 결과.
 
-## 분석 질문별 추정값과 해석 범위
+## 질문별 추정값
 
-| 방법 | 추정값 | 구간 | 분석 인원 | 읽는 범위 |
+| 방법 | 추정값 | 95% 구간 | 분석 인원 | 해석 범위 |
 |---|---:|---:|---:|---|
 {rows}
 
-회귀·PSM·DID는 운영단위 군집을 고려한 조건부 95% 구간, RDD는 고정 대역폭의 HC3 근사 95% 구간입니다. 서로 다른 표본과 분석 질문의 결과를 더 좋은 방법의 순위처럼 읽지 않습니다.
+회귀·PSM·DID는 운영단위 군집을 고려한 조건부 구간, RDD는 고정 대역폭의 HC3 정규 근사 구간이다. 방법별 질문·표본·가정에 맞춰 읽는다.
 
-## 동일 표본의 PSM 사후 차이와 DID
+## 같은 표본의 PSM 사후 차이와 DID
 
-매칭 33쌍 가운데 PRE3와 POST2가 양쪽 리더에게 모두 있는 26쌍을 고정합니다. 사후 차이 {matched_post['estimate']:.4f}점에서 같은 표본의 사전 차이 {pre_gap['estimate']:.4f}점을 빼면 DID {did['did_points']:.4f}점이 됩니다. 매칭만으로 사전 차이가 모두 사라지는 것은 아닙니다. |SMD| 최대값은 {base['psm_did']['max_abs_smd_primary']:.4f}이며, 0.10 초과 변수가 남습니다.
+매칭 33쌍 중 PRE3·POST2가 모두 관측된 26쌍을 비교한다. 사후 차이 {matched_post['estimate']:.4f}점에서 사전 차이 {pre_gap['estimate']:.4f}점을 빼면 DID {did['did_points']:.4f}점이다. 최대 |SMD|는 {base['psm_did']['max_abs_smd_primary']:.4f}로, 0.10을 넘는 잔여 차이를 검토한다.
 
-회귀는 {regression['n']}명({regression['n_attended']}명 참석)의 사전·사후 완전관측 표본을 사용합니다. 제외된 {regression['excluded']}명을 0점으로 대체하지 않았습니다. 사전 점수와 7개 사전 공변량, 사업맥락을 조정한 참석 계수입니다. 개인의 실제 성장이나 전체 240명의 확정 인과효과로 바꾸어 말하지 않습니다.
+회귀는 완전관측 {regression['n']}명(참석 {regression['n_attended']}명)을 사용하고 결측 {regression['excluded']}명을 제외했다. 사전 점수·7개 사전 공변량·사업맥락을 조정한 참석 관련성이다.
 
-## 별도 RDD 사례의 추정과 한계
+PSM·DID 구간은 고정 매칭과 완전관측 표본에 조건부다. 미측정 교란·탈락·평가자 변화·동시 개입을 함께 고려한다. 교육 후 평행추세와 매칭 선택의 불확실성은 추가 검토 대상이다.
 
-지원 필요 점수 60점 이상을 모두 교육에 배정하고 모두 참석했다고 설정한 800명 가상 사례입니다. ±12점 표본 {rd_primary['n']}명에서 국소선형 점프 {rd_primary['estimate']:.4f}점을 계산했습니다. 대역폭 8·12·16은 결과를 보기 전 고정했고 실제 수치를 모두 남겼습니다. 사전 점수·경력의 연속성 점검 결과는 04_RDD_사전변수점검.csv에 있습니다. 기준점 근처 좌우 인원은 기술 요약이며 조작 검정은 수행하지 않았습니다.
+## RDD 결과와 해석조건
 
-이 구현은 삼각형 가중치의 국소선형 WLS와 HC3 근사 구간을 보여 주는 교육용 계산입니다. rdrobust의 편향보정 추정·구간이나 최적 대역폭 선택을 실행했다고 설명하지 않습니다. 실제 연구에서는 배정 규칙의 진위, 기준점 조작, 다른 정책의 동시 변화, 함수형태·대역폭, 편향보정 추론을 별도로 검토합니다.
+지원 필요 점수 60점 이상이면 배정·참여하는 가상 800명 자료다. ±12점 표본 {rd_primary['n']}명의 국소 차이는 {rd_primary['estimate']:.4f}점이다. 대역폭 8·12·16은 사전에 고정했다.
 
-## 반응평가와 다면평가
+삼각형 가중치의 국소선형 WLS와 HC3 정규 근사 구간을 사용한다. 사전 점수·경력의 점검은 `04_RDD_사전변수점검.csv`에서 확인한다. 기준점 주변 인원수는 기술통계다. 배정 준수, 정식 밀도·조작 검정, 동시 정책, 대역폭·함수형태, RD 편향보정은 추가 검토 항목이다.
 
-반응설문은 참석 90명 중 72명 응답, 미응답 18명입니다. 속도 문항 결측 5명과 적용 의향 문항 결측 4명을 설문 미응답자와 구분합니다. 주관식 비공란은 68건입니다. 적용 의향은 실제 적용 행동과 다릅니다.
+## 반응과 다면평가
 
-다면평가는 예정된 10,800폼에서 유효폼을 다시 가려서 1,200 리더·시점 점수를 검증했습니다. 외부 평가는 상사25%·동료25%·부하50%이며 본인평가는 주 결과에 포함하지 않습니다. 동일 평가자 민감도와 같은 표본의 전체 평가자 결과는 09_기존분석_재실행/08_DID결과.csv에서 나란히 확인합니다.
+참석 90명 중 응답 72명, 미응답 18명이다. 문항 결측은 속도 5명·적용 의향 4명이며 원문은 68건이다. 적용 의향은 자기보고 계획으로 읽는다.
 
-## 자료 추적
+다면평가는 예정된 10,800폼에서 유효폼을 재채점해 1,200개의 리더·시점 점수를 검증했다. 외부점수는 상사 25%·동료 25%·부하 50%, 자기평가는 별도 결과다. 동일 평가자 민감도는 `09_기존분석_재실행/08_DID결과.csv`에서 확인한다.
 
-입력 해시·라이브러리 버전·분석 범위는 01_발표용요약.json, 방법 출처는 ../05_방법과출처.md에 기록했습니다. 원본 데이터와 기존 분석 규칙은 유지했습니다.
+## 자료
+
+계산값·입력 해시·환경은 `01_발표용요약.json`, 방법과 출처는 `../05_방법과출처.md`에 있다.
 """
     (out / "16_결과읽기.md").write_text(report, encoding="utf-8")
     table_rows = "".join(f"<tr><th>{escape(r['method'])}</th><td>{r['estimate']:.2f}</td><td>{r['ci_low']:.2f}~{r['ci_high']:.2f}</td><td>{r['n']}</td><td>{escape(r['meaning'])}</td></tr>" for r in method_rows)
     gallery = "".join(f'<section id="{anchor}"><h2>{escape(title)}</h2><img src="{name}.svg" alt="{escape(title)}"><p>{escape(note)}</p></section>' for anchor, name, title, note in [
         ("reaction", "10_반응분포", "반응평가의 응답 분포", "참석 90명 중 응답 72명. 문항별 유효 응답 수와 결측 수를 별도로 표시."),
-        ("balance", "11_매칭균형", "매칭 후 사전 특성의 잔여 차이", "완전관측 26쌍에서도 일부 차이 확인. |SMD| 0.10은 균형 점검 기준이며 인과 타당성의 판정선은 아님."),
+        ("balance", "11_매칭균형", "매칭 후 사전 특성의 잔여 차이", "완전관측 26쌍의 잔여 차이. |SMD| 0.10을 기준으로 사전 특성의 균형 점검."),
         ("did", "12_DID변화", "동일 매칭 표본의 전후 변화", "매칭 33쌍 중 동일한 26쌍의 두 시점 비교. 분석에서 제외된 7쌍과 조건부 구간을 함께 검토."),
-        ("rdd", "13_RDD기준점", "별도 RDD 사례의 배정 기준점", "기존 240명과 다른 800명 가상 사례. 배정 기준 60점 양쪽의 국소 차이를 추정."),
-        ("bandwidth", "14_RDD대역폭", "RDD 대역폭별 민감도", "사전에 정한 세 대역폭의 실제 계산 결과. 고정 대역폭 HC3 근사 구간이며 편향보정은 미적용.")])
+        ("rdd", "13_RDD기준점", "별도 RDD 사례의 배정 기준점", "가상 800명의 배정 기준 60점 주변 국소 차이."),
+        ("bandwidth", "14_RDD대역폭", "RDD 대역폭별 민감도", "사전 지정 대역폭 3개의 결과. 고정 대역폭 HC3 정규 근사 구간.")])
     theme_href = Path(os.path.relpath(HERE.parent / "08_디자인/01_교원테마.css", out)).as_posix()
     page = f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
     <title>교육 평가 결과와 해석 범위 · HRD AI</title><style>
     *{{box-sizing:border-box}}html{{scroll-behavior:smooth}}body{{margin:0;background:#fff;color:#333;font:18px/1.75 var(--font-family-body,sans-serif)}}main{{max-width:1120px;margin:auto;padding:44px 24px}}header{{padding:20px 0 28px}}h1{{font-size:clamp(2rem,4vw,3.3rem);line-height:1.25;letter-spacing:-.04em}}h2{{font-size:clamp(1.35rem,2.5vw,1.75rem);line-height:1.45}}section{{background:#fff;border:1px solid #e5e5e5;border-radius:18px;padding:28px;margin:28px 0;scroll-margin-top:100px}}img{{width:100%;height:auto;display:block}}.table{{overflow-x:auto}}table{{border-collapse:collapse;min-width:720px;width:100%;font-size:16px}}th,td{{border-bottom:1px solid #e5e5e5;text-align:left;padding:12px}}thead{{background:#f7f7f7}}.label{{color:#A43F00;font-weight:700;font-size:15px}}a{{color:#A43F00;text-underline-offset:4px}}.note{{border-left:4px solid #FF7200;padding:12px 18px;background:#fff3e8;font-size:16px}}nav{{position:sticky;top:0;z-index:3;display:flex;flex-wrap:wrap;gap:10px 22px;padding:16px 0;background:#fff;border-bottom:1px solid #e5e5e5;font-size:16px}}nav a{{text-decoration:none}}footer{{font-size:15px;color:#666;padding:20px 0 40px}}.files{{display:flex;flex-wrap:wrap;gap:12px 22px}}:focus-visible{{outline:3px solid #A43F00;outline-offset:4px}}@media(max-width:700px){{main{{padding:22px 16px}}section{{padding:20px}}nav{{gap:8px 16px;font-size:14px}}}}@media(prefers-reduced-motion:reduce){{html{{scroll-behavior:auto}}}}@media print{{nav{{position:static}}section{{break-inside:avoid}}}}
     </style><link rel="stylesheet" href="{escape(theme_href, quote=True)}"></head><body><main>
-    <header><p class="label">HRD AI · 가상 자료의 실제 계산 결과</p><h1>교육 평가 결과와<br>해석 범위</h1><p>반응·행동 결과를 분석 표본과 가정에 따라 구분한 계량평가</p></header>
+    <header><p class="label">HRD AI · 가상 교육 평가</p><h1>교육 평가 결과와<br>해석 범위</h1><p>반응·행동 결과와 비교집단·해석조건 검토</p></header>
     <nav aria-label="평가 결과 목차"><a href="#methods">방법별 비교</a><a href="#reaction">반응 분포</a><a href="#balance">매칭 균형</a><a href="#did">DID</a><a href="#rdd">RDD</a><a href="#bandwidth">대역폭</a></nav>
-    <section id="methods"><h2>분석 방법별 추정값과 비교 범위</h2><div class="table"><table><thead><tr><th>방법</th><th>추정값(점)</th><th>구간(점)</th><th>인원</th><th>해석 범위</th></tr></thead><tbody>{table_rows}</tbody></table></div><p class="note">회귀·PSM·DID: 운영단위 군집을 고려한 조건부 95% 구간. RDD: 별도 표본의 고정 대역폭 HC3 근사 구간. 표본·질문·가정이 다르므로 추정값의 크기로 분석 방법의 우열을 판단할 수 없음.</p></section>{gallery}
-    <footer><div class="files"><a href="01_발표용요약.json">계산값과 입력 해시</a><a href="02_모형별결과.csv" download>방법별 결과 CSV</a><a href="16_결과읽기.md">상세 결과 설명</a><a href="../05_방법과출처.md">분석 방법과 출처</a></div><p>자료: HRDLecture의 가상 리더 자료 및 별도 생성 RDD 사례. 실제 교육 성과 또는 미래 예측과 구분.</p></footer></main></body></html>'''
+    <section id="methods"><h2>분석 방법별 추정값과 비교 범위</h2><div class="table"><table><thead><tr><th>방법</th><th>추정값(점)</th><th>구간(점)</th><th>인원</th><th>해석 범위</th></tr></thead><tbody>{table_rows}</tbody></table></div><p class="note">회귀·PSM·DID: 운영단위 군집을 고려한 조건부 95% 구간. RDD: 별도 표본의 고정 대역폭 HC3 근사 구간. 방법별 질문·표본·가정에 따라 해석.</p></section>{gallery}
+    <footer><div class="files"><a href="01_발표용요약.json">계산값과 입력 해시</a><a href="02_모형별결과.csv" download>방법별 결과 CSV</a><a href="16_결과읽기.md">상세 결과 설명</a><a href="../05_방법과출처.md">분석 방법과 출처</a></div><p>자료: 가상 리더 240명, 별도 RDD 800명.</p></footer></main></body></html>'''
     (out / "18_결과둘러보기.html").write_text(page, encoding="utf-8")
     checks = {"original_main_n": 240, "reaction_respondents": 72, "source_data_unchanged": all(sha(ROOT / key) == digest for key, digest in source_hashes.items()),
               "raw_forms_rescored": base["psm_did"]["raw_forms_rescored"], "panel_rows_verified": base["psm_did"]["panel_rows_verified"],
