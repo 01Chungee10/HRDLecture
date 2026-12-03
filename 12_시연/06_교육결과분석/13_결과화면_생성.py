@@ -49,59 +49,59 @@ ul{padding-left:22px}li{margin:8px 0}footer{padding:28px 0 50px;color:#666;font-
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media print{nav{position:static}details{break-inside:avoid}.actions{display:none}section{break-inside:avoid}body{font-size:12pt}header{padding-top:0}}
 </style></head><body><main>
 <header><a class="small" href="../../00_강의안내/02_시연따라보기.html#evaluation">← 실습 흐름으로 돌아갑니다</a>
-<p class="kicker">06 · 교육 결과분석</p><h1>결과를 읽고,<br>다음 교육에서 바꿀 일을 정합니다</h1>
-<p class="intro">교육 경험, 리더 행동, 팀 업무 성과를 살펴보고 다음 운영의 개선안을 정합니다.</p>
+<p class="kicker">06 · 교육 결과분석</p><h1>AX 교육 평가 결과 및 개선안</h1>
+<p class="intro">교육 반응·리더 행동·팀 생산성 평가 및 차기 운영 개선안</p>
 <div class="meta"><span>가상 AX 과정</span><span>240명 = 240팀 · 24개 운영단위</span><span>실제 코드 실행 결과</span></div>
-<p class="notice">해석 범위: 완전관측 표본의 조건부 비교. 매칭 후 남은 사전 특성의 차이와 결측을 함께 검토합니다.</p></header>
+<p class="notice">해석 범위: 완전관측 표본의 조건부 비교, 매칭 후 잔여 불균형 및 결측 고려</p></header>
 <nav aria-label="평가 질문 목차"><a href="#reaction">교육 경험</a><a href="#comparison">비교 조건</a><a href="#behavior">리더 행동</a><a href="#productivity">시간과 품질</a><a href="#improve">개선과 보고</a></nav>
 '''
-    page+=f'''<section id="reaction"><div class="question"><span class="number">질문 1</span><h2>교육 경험과 현업 적용 준비는 어떠했나요?</h2></div>
+    page+=f'''<section id="reaction"><div class="question"><span class="number">질문 1</span><h2>교육 반응 및 현업 적용 준비도</h2></div>
 <div class="result"><div class="metric"><strong>72 / 90명</strong><span>반응 응답 · 응답률 80%</span></div><div class="metric"><strong>{r["items"][0]["mean_1to5"]:.2f} / 5</strong><span>업무 관련성 · 유효 72명</span></div><div class="metric"><strong>{r["items"][3]["mean_1to5"]:.2f} / 5</strong><span>진행 속도 · 유효 67명</span></div></div>
-<p>업무 관련성보다 진행 속도와 실습의 도움에 대한 평가가 낮았습니다. 화면 전환과 첫 단계의 어려움을 언급한 원문을 함께 확인합니다.</p>
-<p class="limit"><strong>해석조건</strong> 응답자 72명의 경험과 적용 계획입니다. 미응답 18명, 문항별 결측, 응답자와 미응답자의 사전 조건 차이를 함께 확인합니다.</p>
-<div class="next"><strong>다음 운영에서는</strong>한 화면에서 행동 하나를 안내하고 실행 후 멈춥니다. 원문과 수치를 대조하는 짧은 연습을 반복하며 자료 권한과 실험 시간을 교육 전에 확인합니다.</div>
+<p>주요 결과: 업무 관련성 대비 진행 속도·실습 도움의 낮은 평가. 화면 전환·초기 수행 어려움에 관한 원문 검토</p>
+<p class="limit"><strong>해석조건</strong> 응답자 72명의 경험 및 적용 계획. 미응답 18명·문항별 결측·집단별 사전 특성 차이 고려</p>
+<div class="next"><strong>개선안</strong>한 화면·한 행동, 수행 후 확인 시간 확보, 원문·수치 대조 반복 연습, 자료 권한·실험 시간 사전 확보</div>
 <details><summary>문항별 결과와 원문을 자세히 봅니다</summary>{reaction}
-<figure><img src="20_반응.svg" alt="가상 반응 설문 다섯 문항의 평균. 업무 관련성 3.85, 실습 도움 3.44, 명확성 3.60, 속도 3.18, 적용 계획 3.47점."><figcaption>문항별 평균·유효 응답 수·분포를 함께 읽습니다.</figcaption></figure>
-<p>원문 68건의 키워드 분류 초안은 긍정 18·부정 18·혼합 13·중립 10·불확실 9건입니다. 빈칸은 4건이며 주제는 복수로 집계합니다. 원문과 대조해 분류를 검토합니다.</p>
-<p>응답자와 미응답자의 사전 행동점수 평균은 44.16점과 39.46점입니다. 이 차이를 바탕으로 미응답 편향을 추가 검토합니다.</p>
+<figure><img src="20_반응.svg" alt="가상 반응 설문 다섯 문항의 평균. 업무 관련성 3.85, 실습 도움 3.44, 명확성 3.60, 속도 3.18, 적용 계획 3.47점."><figcaption>문항별 평균·유효 응답 수·분포</figcaption></figure>
+<p>키워드 분류 초안: 유효 원문 68건(긍정 18·부정 18·혼합 13·중립 10·불확실 9건), 빈 응답 4건. 주제 복수 집계 및 원문 대조 필요</p>
+<p>미응답 편향: 응답자·미응답자 사전 행동점수 평균 44.16점·39.46점, 추가 검토 필요</p>
 <div class="links"><a href="03_반응_문항별집계.csv" download>문항별 표 저장</a><a href="04_반응_원문검토초안.csv" download>원문과 검토 초안 저장</a></div></details></section>
-<section id="comparison"><div class="question"><span class="number">비교 조건</span><h2>누구와 누구를 비교했나요?</h2></div>
-<p>참여 90명과 미참여 150명에서 교육 전 특성만 사용해 성향점수를 계산했습니다. 같은 운영단위 안에서 가까운 사람을 고르는 규칙으로 <strong>{ps["n_pairs"]}쌍</strong>이 만들어졌습니다.</p>
-<p class="statement">매칭 후에도 사전 차이가 큽니다.<span class="sub">가장 큰 |SMD| {ps["balance_matched"]["max_abs_smd"]:.3f} · 사전 보고 1건당 소요시간</span></p>
-<p class="limit"><strong>해석조건</strong> 사전 업무시간·업무 표준화·AI 학습시간의 차이가 남아 있습니다. 아래 결과는 이 잔여 차이를 고려해 읽습니다.</p>
-<div class="next"><strong>다음 평가에서는</strong>비교할 팀을 교육 전에 더 확보하고 업무 난이도·기존 자동화·관리자 지원·동시 업무 변화를 기록합니다. 비교 기준을 결과를 보기 전에 정합니다.</div>
+<section id="comparison"><div class="question"><span class="number">비교 조건</span><h2>비교집단 구성 및 균형 진단</h2></div>
+<p>교육 전 특성 기반 성향점수 추정(참여 90명·미참여 150명), 동일 운영단위 내 근접 매칭 <strong>{ps["n_pairs"]}쌍</strong></p>
+<p class="statement">매칭 후 잔여 불균형<span class="sub">가장 큰 |SMD| {ps["balance_matched"]["max_abs_smd"]:.3f} · 사전 보고 1건당 소요시간</span></p>
+<p class="limit"><strong>해석조건</strong> 사전 업무시간·업무 표준화·AI 학습시간의 잔여 차이 고려</p>
+<div class="next"><strong>평가 설계 개선안</strong>교육 전 비교 가능 팀 확보, 업무 난이도·기존 자동화·관리자 지원·동시 업무 변화 기록, 비교 기준 사전 설정</div>
 <details><summary>표본 흐름과 잔여 차이를 확인합니다</summary>
-<p>전역 공통 범위에는 참여 90명·미참여 141명이 있습니다. 칼리퍼는 로짓 {ps["caliper_logit"]:.6f}입니다. 같은 운영단위 조건과 가까운 대조군의 수가 제한되어 참여 60명은 매칭되지 않았습니다. 대조군 120명 중 9명은 전역 범위 밖, 111명은 선택되지 않았습니다.</p>
-{balance}<figure><img src="21_균형.svg" alt="매칭 전후 표준화 차이. 사전 분/보고건의 차이가 매칭 후 0.695로 남아 비교집단의 균형이 불충분함."><figcaption>|SMD| 0.10을 기준으로 사전 특성의 잔여 차이를 점검합니다.</figcaption></figure>
-<p>행동 완전관측 표본의 최대 |SMD|는 {ps["balance_behavior_complete"]["max_abs_smd"]:.3f}, 생산성 표본은 {ps["balance_productivity_complete"]["max_abs_smd"]:.3f}입니다. 결측으로 표본이 줄어든 뒤에도 다시 확인했습니다.</p>
+<p>전역 공통 지지영역: 참여 90명·미참여 141명, 로짓 칼리퍼 {ps["caliper_logit"]:.6f}. 매칭 제외: 참여 60명(동일 단위·가용 대조군 제한), 대조군 120명(전역 범위 밖 9명·매칭 미선택 111명)</p>
+{balance}<figure><img src="21_균형.svg" alt="매칭 전후 표준화 차이. 사전 분/보고건의 차이가 매칭 후 0.695로 남아 비교집단의 균형이 불충분함."><figcaption>사전 특성의 잔여 차이 점검 기준: |SMD| 0.10</figcaption></figure>
+<p>완전관측 표본의 최대 |SMD|: 행동 {ps["balance_behavior_complete"]["max_abs_smd"]:.3f}, 생산성 {ps["balance_productivity_complete"]["max_abs_smd"]:.3f}. 결측 제외 후 균형 재점검</p>
 <div class="links"><a href="05_성향점수와선택상태.csv" download>선택·제외 상태 저장</a><a href="06_고정매칭쌍.csv" download>매칭 쌍 저장</a><a href="07_공변량균형.csv" download>전체 균형표 저장</a></div></details></section>
-<section id="behavior"><div class="question"><span class="number">질문 2</span><h2>리더의 행동은 어떻게 달라졌나요?</h2></div>
+<section id="behavior"><div class="question"><span class="number">질문 2</span><h2>리더 행동 변화</h2></div>
 <p class="statement">외부 행동점수의 변화 차이 {ci(b,"점")}</p>
-<p>같은 27쌍·54명·18개 운영단위에서 참여 집단은 {b["treated_mean_pre"]:.2f}→{b["treated_mean_post"]:.2f}점, 대조 집단은 {b["control_mean_pre"]:.2f}→{b["control_mean_post"]:.2f}점으로 변했습니다. 외부 점수에는 상사·동료·부하 평정을 사용하며 자기평가는 따로 봅니다.</p>
-<p class="limit"><strong>해석조건</strong> 매칭 30쌍 중 결측 3쌍을 제외한 결과입니다. 잔여 불균형, 평정자 변화, 미측정 동기·지원, 단위 내 학습 확산을 함께 검토합니다.</p>
-<div class="next"><strong>다음 운영에서는</strong>O1 과제 도출, O2 실험 설계, O3 근거 검토, O4 정착·측정의 관찰 기회를 명확히 하고 평정자와 누락 사유를 계속 기록합니다.</div>
+<p>완전관측 27쌍·54명·18개 운영단위. 참여집단 {b["treated_mean_pre"]:.2f}→{b["treated_mean_post"]:.2f}점, 대조집단 {b["control_mean_pre"]:.2f}→{b["control_mean_post"]:.2f}점. 상사·동료·부하 외부평가 및 자기평가 분리</p>
+<p class="limit"><strong>해석조건</strong> 매칭 30쌍 중 결측 3쌍 제외. 잔여 불균형·평정자 변화·미측정 동기 및 지원·단위 내 학습 확산 검토</p>
+<div class="next"><strong>개선안</strong>O1 과제 도출·O2 실험 설계·O3 근거 검토·O4 정착 및 측정의 관찰 기회 확보, 평정자·결측 사유 지속 기록</div>
 <details><summary>변화 그림과 회귀·PSM·DID의 차이를 봅니다</summary>
-<figure><img src="22_행동변화.svg" alt="27개 완전관측 쌍에서 참여 집단의 외부 행동점수가 43.44에서 48.51, 대조 집단은 42.32에서 43.95로 변함."><figcaption>행동점수는 0~100점입니다. 같은 표본의 변화 차이를 비교합니다.</figcaption></figure>
-{methods}<p>회귀는 사전 특성을 조정한 추적 시점의 관련성입니다. PSM 사후 비교와 DID는 같은 27쌍에서 각각 추적 점수 차이와 변화 차이를 계산합니다.</p>
-<p>주 표본 중 사전 두 시점까지 관측된 25쌍의 사전 경로 차이는 {s["prepath"]["behavior"]["estimate"]:+.2f}점입니다. 95% 구간은 {s["prepath"]["behavior"]["ci95_low"]:+.2f}~{s["prepath"]["behavior"]["ci95_high"]:+.2f}점입니다. 교육 후 평행추세의 판단에는 사전 경로와 추가 근거가 필요합니다.</p>
-<p class="small">95% 구간은 고정된 모형·매칭·완전관측 표본에서 운영단위 군집 CR1과 t(G−1)로 계산한 근사입니다. 성향점수 추정·매칭 선택의 불확실성은 추가 검토 대상입니다.</p>
+<figure><img src="22_행동변화.svg" alt="27개 완전관측 쌍에서 참여 집단의 외부 행동점수가 43.44에서 48.51, 대조 집단은 42.32에서 43.95로 변함."><figcaption>행동점수 0~100점, 동일 표본의 변화 차이 비교</figcaption></figure>
+{methods}<p>회귀: 사전 특성 조정 후 추적 시점 관련성. PSM 사후 비교·DID: 동일 27쌍의 추적 점수 차이·변화 차이</p>
+<p>사전 경로: 두 사전 시점 관측 25쌍의 변화 차이 {s["prepath"]["behavior"]["estimate"]:+.2f}점(95% 구간 {s["prepath"]["behavior"]["ci95_low"]:+.2f}~{s["prepath"]["behavior"]["ci95_high"]:+.2f}점). 교육 후 평행추세 검토를 위한 추가 근거 필요</p>
+<p class="small">추론 조건: 고정 모형·매칭·완전관측 표본 기준 운영단위 군집 CR1·t(G−1) 근사 95% 구간. 성향점수 추정·매칭 선택의 불확실성 추가 검토</p>
 <div class="links"><a href="08_질문별_변화차이.csv" download>변화 차이 표 저장</a><a href="09_회귀계수.csv" download>회귀 결과 저장</a><a href="18_다면과목표별_기술통계.csv" download>역할·목표별 결과 저장</a></div></details></section>
-<section id="productivity"><div class="question"><span class="number">질문 3</span><h2>팀 업무 시간과 품질은 어떻게 달라졌나요?</h2></div>
+<section id="productivity"><div class="question"><span class="number">질문 3</span><h2>팀 생산성 및 품질 변화</h2></div>
 <p class="statement">보고 1건당 시간의 변화 차이 {ci(p,"분")}</p>
-<p>월간 기록이 모두 있는 25쌍·50팀·19개 운영단위를 비교했습니다. 음수는 비교집단보다 소요시간이 더 감소한 방향입니다. 같은 범위의 보고 업무인지, 오류와 처리량은 어떤지 함께 봅니다.</p>
-<p class="limit"><strong>해석조건</strong> 오류율 변화 차이는 {q["estimate"]:+.2f}%p, 95% 구간은 {q["ci95_low"]:+.2f}~{q["ci95_high"]:+.2f}%p입니다. 구간이 0을 포함해 품질 변화의 방향이 불확실합니다. 시간 비교에는 사전 불균형이 남아 있습니다.</p>
-<div class="next"><strong>다음 운영에서는</strong>품질 유지의 허용 한계와 오류 정의·업무 난이도를 정하고 추가 보고 주기를 기록합니다. 시간 감소는 작업 여력으로 읽고, 비용 효과는 비용 구조와 업무 배치 자료를 추가해 판단합니다.</div>
+<p>분석 표본: 월간 기록 완전관측 25쌍·50팀·19개 운영단위. 음수는 비교집단 대비 더 큰 소요시간 감소 방향. 업무 범위·오류·처리량의 동시 검토</p>
+<p class="limit"><strong>해석조건</strong> 오류율 변화 차이 {q["estimate"]:+.2f}%p(95% 구간 {q["ci95_low"]:+.2f}~{q["ci95_high"]:+.2f}%p), 0 포함에 따른 품질 변화 방향 불확실성, 시간 지표의 잔여 사전 불균형</p>
+<div class="next"><strong>개선안</strong>품질 비열등성 허용 한계·오류 정의·업무 난이도 사전 설정 및 추가 보고 주기 기록. 작업 여력과 비용 효과 판단 구분, 비용 구조·업무 배치 자료 확보</div>
 <details><summary>팀별 시간·오류의 분모와 추적 조건을 확인합니다</summary>
-{productivity}<figure><img src="23_생산성변화.svg" alt="25개 완전관측 쌍의 보고 1건당 시간 변화. 참여팀 128.75에서 110.56분, 대조팀 115.00에서 109.03분."><figcaption>분/보고건은 총 투입시간×60÷보고 건수입니다. 재작업 시간은 총시간에 이미 포함되어 있습니다.</figcaption></figure>
-<p>각 팀을 같은 비중으로 비교합니다. 오류율은 팀의 오류 보고 건수÷보고 건수×100이며 변화 단위는 %p입니다. 매칭 30쌍 중 결측 5쌍을 제외했습니다.</p>
-<p>같은 생산성 표본의 사전 경로 차이는 {s["prepath"]["productivity"]["estimate"]:+.2f}분, 구간 {s["prepath"]["productivity"]["ci95_low"]:+.2f}~{s["prepath"]["productivity"]["ci95_high"]:+.2f}분입니다. 교육 후 비교 경로의 타당성은 추가 시점과 업무 조건을 함께 검토합니다.</p>
+{productivity}<figure><img src="23_생산성변화.svg" alt="25개 완전관측 쌍의 보고 1건당 시간 변화. 참여팀 128.75에서 110.56분, 대조팀 115.00에서 109.03분."><figcaption>분/보고건 = 총 투입시간×60÷보고 건수(재작업 시간 포함)</figcaption></figure>
+<p>팀별 동일 가중치 적용. 오류율 = 오류 보고 건수÷보고 건수×100, 변화 단위 %p. 매칭 30쌍 중 결측 5쌍 제외</p>
+<p>동일 생산성 표본의 사전 경로 차이 {s["prepath"]["productivity"]["estimate"]:+.2f}분(95% 구간 {s["prepath"]["productivity"]["ci95_low"]:+.2f}~{s["prepath"]["productivity"]["ci95_high"]:+.2f}분). 교육 후 비교 경로 검증을 위한 추가 시점·업무 조건 확인</p>
 <div class="links"><a href="17_생산성_완전관측쌍.csv" download>팀 비교표 저장</a><a href="10_표본과결측.csv" download>시점별 결측표 저장</a><a href="15_가정민감도.csv" download>가정 민감도 표 저장</a></div></details></section>
 '''
-    page+='''<section id="improve"><div class="question"><span class="number">다음 결정</span><h2>무엇을 바꾸고 무엇을 더 확인할까요?</h2></div>
-<p>개선안에 담당 역할과 확인 시점을 정해 다음 운영 계획에 반영합니다.</p>
-<div class="next"><strong>교육 방식</strong>한 화면·한 행동의 안내, 실행 뒤 멈춤, 잘못된 결과를 고치는 짧은 연습을 보완합니다. 문항별 반응과 단계별 질문으로 다시 확인합니다.</div>
-<div class="next"><strong>업무 환경</strong>자료 접근권한과 공통 양식을 사전에 준비하고 관리자와 현업 실험 시간을 합의합니다.</div>
-<div class="next"><strong>평가 설계</strong>교육 전에 비교 가능한 팀과 측정 기준을 확보하고 시점별 누락을 줄입니다. 시간·처리량·오류를 추가 주기에 걸쳐 함께 추적합니다.</div>
+    page+='''<section id="improve"><div class="question"><span class="number">다음 결정</span><h2>차기 운영 개선 및 후속 검증</h2></div>
+<p>담당 역할·확인 시점 협의 및 운영 계획 반영</p>
+<div class="next"><strong>교육 방식</strong>한 화면·한 행동, 수행 후 확인 시간, 오류 수정 단위 연습 강화. 문항별 반응·단계별 질문 기반 재점검</div>
+<div class="next"><strong>업무 환경</strong>자료 접근권한·공통 양식 사전 준비, 관리자와 현업 실험 시간 합의</div>
+<div class="next"><strong>평가 설계</strong>교육 전 비교 가능 팀·측정 기준 확보, 시점별 결측 관리, 추가 주기의 시간·처리량·오류 동시 추적</div>
 <details><summary>최종 보고서에 넘길 파일과 검토 조건</summary>
 <ul><li>01_평가요약.json과 질문별 해설에서 실제 수치·표본을 가져옵니다.</li><li>반응, 행동, 팀 생산성을 별도 문단으로 씁니다.</li><li>매칭 후 잔여 불균형과 완전관측 탈락을 본문에 포함합니다.</li><li>이번 결과로 결정할 일과 추가 자료를 모은 뒤 결정할 일을 구분합니다.</li><li>새 목표와 비용 판단에 필요한 자료를 추가 확인 항목으로 적습니다.</li></ul>
 <div class="links"><a href="01_평가요약.json" download>분석 요약 JSON 저장</a><a href="02_질문별_결과해설.md" download>질문별 해설 저장</a><a href="../03_AI요청문.md">분석·개선 요청문</a><a href="../02_준비자료/07_변수와분석기준.md">변수와 방법 기준</a></div></details>

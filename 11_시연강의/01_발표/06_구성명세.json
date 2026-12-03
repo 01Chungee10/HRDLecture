@@ -214,31 +214,31 @@
   ],
   "prompts": {
     "research": {
-      "characters": 410,
+      "characters": 562,
       "source": "../../12_시연/01_교육동향조사/03_AI요청문.md"
     },
     "codex": {
-      "characters": 1198,
+      "characters": 1368,
       "source": "../../12_시연/01_교육동향조사/03_AI요청문.md"
     },
     "synthesis": {
-      "characters": 1933,
+      "characters": 2085,
       "source": "../../12_시연/02_교육요구분석/03_AI요청문.md"
     },
     "intervention": {
-      "characters": 1933,
+      "characters": 2085,
       "source": "../../12_시연/02_교육요구분석/03_AI요청문.md"
     },
     "design": {
-      "characters": 1870,
+      "characters": 2022,
       "source": "../../12_시연/03_교육과정설계/03_AI요청문.md"
     },
     "content": {
-      "characters": 1083,
+      "characters": 1235,
       "source": "../../12_시연/04_교육자료제작/03_AI요청문.md"
     },
     "ops-build": {
-      "characters": 838,
+      "characters": 990,
       "source": "../../12_시연/05_교육운영/03_AI요청문.md"
     },
     "ops": {
@@ -246,23 +246,23 @@
       "source": "../../12_시연/05_교육운영/03_AI요청문.md"
     },
     "ops-summary": {
-      "characters": 423,
+      "characters": 575,
       "source": "../../12_시연/05_교육운영/03_AI요청문.md"
     },
     "reaction": {
-      "characters": 701,
+      "characters": 834,
       "source": "../../12_시연/06_교육결과분석/03_AI요청문.md"
     },
     "quant": {
-      "characters": 1020,
+      "characters": 1153,
       "source": "../../12_시연/06_교육결과분석/03_AI요청문.md"
     },
     "improve": {
-      "characters": 368,
+      "characters": 501,
       "source": "../../12_시연/06_교육결과분석/03_AI요청문.md"
     },
     "report": {
-      "characters": 1344,
+      "characters": 1485,
       "source": "../../12_시연/07_결과보고/03_AI요청문.md"
     }
   },
@@ -293,7 +293,7 @@
       "id_prefix": "extension-stm"
     }
   ],
-  "html_bytes": 648862,
+  "html_bytes": 653321,
   "static_assets_embedded": false,
   "runtime_assets_local": true,
   "validation_scope": "정적 소스 생성. 브라우저 관찰은 별도 검증 기록을 따릅니다.",

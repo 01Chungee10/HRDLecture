@@ -1,36 +1,36 @@
 {
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "course_id": "SYN_AX_PRODUCTIVITY_2027_01",
   "calculation_source": "12_시연/06_교육결과분석/04_완성자료/01_평가요약.json",
   "report_type": "가상 AX 과정 결과보고 예시",
   "review": {
     "numeric_cross_check": "PASS",
     "interpretation_conditions_review": "PASS",
-    "docx_render_engine": "WordCraft",
-    "docx_rendered_pages": 4,
-    "docx_all_pages_visually_reviewed": true,
+    "markdown_html_docx_body_and_table_match": "PASS",
+    "body_bullet_count": 26,
     "docx_source_hyperlinks": 6,
     "table_row_split_prevented": true,
+    "docx_visual_review": "현재 개정본 페이지 렌더링 미검증",
     "source_comment_match": "PASS",
     "source_comment_ids": [
       "AX_S004",
       "AX_S012",
       "AX_S007"
     ],
-    "input_copy_sync": "요구분석·설계 입력의 표시 문구와 줄 끝 공백 정리 후 정본·해시 동기화"
+    "input_copy_sync": "정본·입력 사본·해시 동기화"
   },
   "artifacts": [
     {
       "path": "04_완성자료/01_최종결과보고서.md",
-      "sha256": "a92c002dad63ad1f7c420b00f3aabf52e63725299beb377f5dfcf9fb2a56ef28"
+      "sha256": "05a39deef744857f3afd66f247ee4e07bcd2198a93dca098cf67958da8c26914"
     },
     {
       "path": "04_완성자료/02_최종결과보고서.html",
-      "sha256": "b5bd00371bb13067bb8cb3a74087a4cff9634221fcf4234980018f676d578df5"
+      "sha256": "7becd9f6f2a0e0b6c7df887cd757e0a56786fca1d51d7b86e9a5c517250e2e9d"
     },
     {
       "path": "04_완성자료/03_최종결과보고서.docx",
-      "sha256": "70f90a8af01e1fc5743bc230f0b036d478810ad5eb2d33019878b0d75060b16d"
+      "sha256": "75da6eac259f3ebc44bd4024f7452e5e72116b1bb8e5b28884de0b7bf06d5479"
     }
   ],
   "interpretation_scope": [
@@ -49,11 +49,11 @@
     },
     {
       "path": "02_준비자료/01_교육요구분석_보고서.md",
-      "sha256": "4b64bcab0014e7da985dba41b1c6e433a75eda81957a1040d54bca2a14e86fde"
+      "sha256": "fe96938d38f84020df48d3731f4c2f1f07e53471dae702f84d6f3632d006f1b7"
     },
     {
       "path": "02_준비자료/02_교육과정_설계안.md",
-      "sha256": "55e80ca42965b98f6e3b173140b3d92874bb6cf8073082e3f9ff28db8af089f4"
+      "sha256": "7452a428e7466cfd8cb69685ded9e42fdd017c095f70db43bf9697eac0444c89"
     }
   ]
 }

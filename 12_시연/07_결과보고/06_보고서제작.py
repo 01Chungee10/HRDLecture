@@ -13,9 +13,9 @@ assert E["course_id"]=="SYN_AX_PRODUCTIVITY_2027_01" and E["is_synthetic"]
 with (HERE/"02_준비자료/06_반응_원문검토초안.csv").open(encoding="utf-8-sig",newline="") as source_csv:
  feedback={row["response_id"]:row for row in csv.DictReader(source_csv)}
 comment_rows=[[rid,feedback[rid]["comment"],reading] for rid,reading in [
- ("AX_S004","실습의 유용성과 확인 시간 부족을 함께 언급한다. 학습 속도와 확인 시간을 중심으로 읽을 수 있다."),
- ("AX_S012","권한과 표준 양식을 현업 적용의 조건으로 제시한다. 자료 접근과 업무 양식의 준비를 확인할 수 있다."),
- ("AX_S007","교육 참여와 양식 확인의 사실을 전달한다. 중립적인 활동 기록으로 읽을 수 있다.")
+ ("AX_S004","실습 유용성 인정 및 확인 시간 부족 지적"),
+ ("AX_S012","자료 접근권한·표준 양식의 현업 적용 선행조건 제시"),
+ ("AX_S007","교육 참여·양식 확인에 대한 중립적 활동 기록")
 ]]
 OUT=HERE/"04_완성자료";OUT.mkdir(parents=True,exist_ok=True)
 def num(x):return f"{x:.2f}"
@@ -23,59 +23,62 @@ def signed(x):return f"{x:+.2f}"
 def interval(x):return f'{num(x["ci95_low"])} ~ {num(x["ci95_high"])}'
 sections=[]
 def section(title,paras=(),table=None):sections.append({"title":title,"paragraphs":list(paras),"table":table})
-section("1. 보고 결론",[
-"다음 운영에서는 단계별 연습, 자료 접근과 현업 실험 지원, 비교집단 구성을 보완한다. 행동점수와 건당 시간은 개선 방향을 보였으며, 매칭 후 남은 사전 차이와 결측을 고려한 조건부 비교로 해석한다.",
-f'분석 범위는 가상 리더 {E["population"]["leaders"]}명과 각 리더가 맡은 {E["population"]["teams"]}개 팀이다. 교육 초대 96명 중 90명이 참여했고 반응 설문에는 72명이 응답했다. [자료 4]'
+section("1. 핵심 결론",[
+"개선 방향: 단계별 연습·확인 시간 확대, 자료 접근 및 현업 실험 지원, 비교집단 구성 보완",
+"주요 결과: 외부 행동점수 개선 및 건당 처리시간 감소 방향의 변화 차이 관찰. 잔여 사전 불균형·결측을 고려한 조건부 비교",
+f'대상 및 참여: 가상 리더 {E["population"]["leaders"]}명·{E["population"]["teams"]}개 팀, 초대 96명·참여 90명·반응 응답 72명 [자료 4]'
 ])
-section("2. 어떤 요구를 어떻게 교육으로 연결했는가",[
-"자료 취합을 우선 개선하려는 응답은 사전 니즈 조사 120명 중 62명(51.7%)이었다. 중요도와 현재 수준의 격차는 보고 초안 후보에서 가장 컸다. 선호, 업무량, 자료 준비와 실행 조건을 종합해 자료 취합을 대표 사례로 선정했다. [자료 1]",
-"대표팀의 사전 상태는 월간 보고 20건, 총 44시간이다. 취합 24시간, 초안 12시간, 검토 8시간으로 구성되며 재작업 6시간은 44시간 안에 포함된다. 최종 오류 문서는 4건으로 20%다. [자료 1]",
-"교육은 과제 도출, 작은 시험 설계, 결과 검토, 정착과 측정의 네 목표를 다룬다. 4차시 12시간 과정 중 30분을 대표 학습구간으로 제작했다. 완성 사례 관찰, 일부 완성 과제, 직접 작성, 기준 검토를 순서대로 배치하고 PPT와 HTML에 같은 사례와 수치를 사용했다. [자료 2]",
-"운영 페이지는 교육 공지, 질의응답, 투표와 퀴즈를 제공한다. 개인 실행계획은 HTML에서 작성해 파일로 저장한다. [자료 3]"
+section("2. 교육요구 및 과정 설계",[
+"우선 과제: 자료 취합(C1). 사전 니즈 조사 120명 중 62명(51.7%) 선호, 보고 초안(C2)의 중요도-현재수준 격차 최대. 선호·업무량·자료 준비도·실행 조건 종합 검토 [자료 1]",
+"대표팀 기준: 월간 보고 20건·총 44시간(취합 24시간·초안 12시간·검토 8시간, 재작업 6시간 포함), 최종 오류 4건(20%) [자료 1]",
+"교육 구성: 과제 도출·실험 설계·결과 검토·정착 및 측정의 4개 목표. 4차시·12시간, 대표 제작 구간 30분. 완성 사례 → 일부 완성 → 직접 작성 → 기준 검토, PPTX·HTML 공통 사례 및 수치 [자료 2]",
+"운영 기능: 교육 공지·질의응답·투표·퀴즈, HTML 개인 실행계획 작성 및 파일 저장 [자료 3]"
 ])
 reaction_rows=[[i["label"],f'{i["n_valid"]}명',f'{i["n_item_missing"]}명',num(i["mean_1to5"]),f'{i["positive_percent_valid"]:.1f}%'] for i in E["reaction"]["items"]]
-section("3. 교육 경험과 적용 준비는 어떠했는가",[
-"참여자 90명 중 72명(80.0%)이 응답했다. 문항별 결측을 제외한 유효 응답을 분모로 계산했다. 4~5점 비율은 각 문항 유효 응답자 중 해당 점수를 고른 비율이다. [자료 4]",
-"응답자들은 진행 속도와 실습의 도움을 업무 관련성보다 낮게 평가했다. 다음 운영에서는 완성 사례를 먼저 보여주고 작은 단위의 연습과 확인 시간을 늘린다."
+section("3. 교육 반응 및 적용 준비도",[
+"응답 현황: 참여자 90명 중 72명(80.0%), 문항별 유효 응답을 분모로 평균·4~5점 비율 산출 [자료 4]",
+"주요 결과: 업무 관련성 대비 진행 속도·실습 도움의 낮은 평가",
+"개선 방향: 완성 사례 선행, 소단위 연습 및 결과 확인 시간 확대"
 ],(["문항","유효 응답","결측","평균 / 5","4~5점 비율"],reaction_rows))
-section("4. 주관식 의견에서는 무엇을 확인했는가",[
-f'72개 응답행 중 실제 의견은 {E["reaction"]["nonempty_comments"]}개다. 키워드 규칙으로 분류한 검토 초안은 긍정 18개, 부정 18개, 혼합 13개, 중립 10개, 판단 유보 9개, 빈 응답 4개다. [자료 4]',
-"주제 후보는 복수로 집계된다. 성과 측정 31개, 현업 실험 27개, 자료·권한 19개, 검토·근거 18개, 학습 속도 14개를 원문과 대조해 검토한다. 대표 원문의 읽기 예시는 다음과 같다. [자료 6]"
-],(["응답 ID","원문","읽은 의미"],comment_rows))
+section("4. 주관식 의견 분석",[
+f'분석 대상: 72개 응답행 중 유효 의견 {E["reaction"]["nonempty_comments"]}개. 키워드 규칙 기반 분류 초안: 긍정 18개·부정 18개·혼합 13개·중립 10개·판단 유보 9개·빈 응답 4개 [자료 4]',
+"주요 주제 후보(복수 집계): 성과 측정 31개·현업 실험 27개·자료 및 권한 19개·검토 및 근거 18개·학습 속도 14개. 원문 대조 및 라벨 검토 필요 [자료 6]"
+],(["응답 ID","원문","해석 요지"],comment_rows))
 b=E["behavior"];r=E["regression"]
-section("5. 리더의 행동은 어떻게 달라졌는가",[
-"다면평가는 자기평가를 별도로 두고 상사 25%, 동료 25%, 부하 50%로 외부 평가 점수를 계산했다. 평가 항목과 응답자 수의 기준을 충족하지 못한 시점은 결측으로 남겼다. [자료 4]",
-f'성향점수를 교육 전 변수로 추정해 30쌍을 매칭했다. 사전과 추적 행동점수가 모두 있는 27쌍, 54명, 18개 운영단위에서 참여집단 변화는 {signed(b["mean_change_treated"])}점, 비교집단 변화는 {signed(b["mean_change_control"])}점이었다. 두 변화의 차이(DID)는 {signed(b["estimate"])}점이며 조건부 95% 구간은 {interval(b)}점이다.',
-f'별도의 회귀분석은 완전 관측 219명에서 사전 특성을 조정한 추적 점수의 관련성 {signed(r["estimate"])}점(95% 구간 {interval(r)}점)을 보였다. 회귀의 219명과 매칭 DID의 54명은 서로 다른 분석표본이다.'
+section("5. 리더 행동 변화",[
+"측정 기준: 자기평가 분리, 외부평가 상사 25%·동료 25%·부하 50% 가중치, 평가 항목·응답자 수 기준 미충족 시점의 결측 처리 [자료 4]",
+f'PSM-DID: 교육 전 변수 기반 30쌍 매칭, 사전·추적 완전관측 27쌍·54명·18개 운영단위. 참여집단 {signed(b["mean_change_treated"])}점, 비교집단 {signed(b["mean_change_control"])}점, 변화 차이 {signed(b["estimate"])}점(조건부 95% 구간 {interval(b)}점)',
+f'회귀분석: 완전관측 219명, 사전 특성 조정 후 추적 점수의 참여 관련성 {signed(r["estimate"])}점(95% 구간 {interval(r)}점). DID 54명과 별도 분석표본'
 ])
 p=E["productivity"];q=E["quality"];t=E["throughput"]
-section("6. 팀 업무 시간과 품질은 어떻게 달라졌는가",[
-"생산성은 사전과 추적 업무기록이 모두 있는 25쌍, 50개 팀, 19개 운영단위에서 분석했다. 같은 정의의 보고 건수를 사용하되 문서 난이도와 업무 구성의 차이가 남을 수 있다. [자료 4]",
-f'참여팀의 건당 시간 변화는 {signed(p["mean_change_treated"])}분, 비교팀은 {signed(p["mean_change_control"])}분이었다. 변화 차이는 {signed(p["estimate"])}분/건으로, 보고 업무의 건당 작업 여력 변화를 보여준다.',
-"오류율 차이의 구간은 0을 포함해 품질 변화의 방향이 불확실하다. 품질 유지 여부를 판단하려면 허용할 오류 변화와 확인 방법을 사전에 정하고 추가 기록을 수집해야 한다."
+section("6. 팀 생산성 및 품질 변화",[
+"분석 표본: 사전·추적 완전관측 25쌍·50개 팀·19개 운영단위. 동일 보고 건수 정의 적용, 문서 난이도·업무 구성 차이 가능성 [자료 4]",
+f'건당 처리시간 변화: 참여팀 {signed(p["mean_change_treated"])}분, 비교팀 {signed(p["mean_change_control"])}분, 변화 차이 {signed(p["estimate"])}분/건. 보고 업무의 건당 작업 여력 변화',
+"품질 판단: 오류율 차이의 구간에 0 포함, 변화 방향 불확실. 품질 비열등성 판단을 위한 허용 오류 변화·확인 방법 사전 설정 및 추가 기록 수집"
 ],(["지표","변화 차이","조건부 95% 구간"],[
 ["건당 처리시간",signed(p["estimate"])+"분/건",interval(p)+"분/건"],
 ["시간당 처리량",signed(t["estimate"])+"건/시간",interval(t)+"건/시간"],
 ["최종 오류율",signed(q["estimate"])+"%p",interval(q)+"%p"]
 ]))
-section("7. 해석조건과 추가 확인",[
-f'매칭 후 최대 |SMD|는 {E["psm"]["balance_matched"]["max_abs_smd"]:.3f}이다. SMD는 사전 특성의 집단 차이를 표준화한 값이다. 보고시간·업무 표준화·AI 학습시간의 잔여 차이를 해석에 반영한다.',
-"매칭에서 참여자 60명·비참여자 120명, 결과별 결측으로 행동 3쌍·생산성 5쌍이 제외됐다. 해석 범위는 각 완전관측 표본이다.",
-f'사전 두 시점의 행동 변화 차이는 25쌍·17개 운영단위에서 {signed(E["prepath"]["behavior"]["estimate"])}점(95% 구간 {interval(E["prepath"]["behavior"])}점)이었다. 시간 변화 차이는 25쌍·19개 운영단위에서 {signed(E["prepath"]["productivity"]["estimate"])}분/건(95% 구간 {interval(E["prepath"]["productivity"])}분/건)이었다. 평행추세는 사전 한 구간과 추가 근거를 함께 검토한다.',
-"95% 구간은 지정 모형·고정 매칭·완전관측 표본에 조건부다. 미측정 동기·지원, 평정자 변화, 단위 내 확산, 동시 업무 변화, 매칭 선택의 불확실성을 추가 검토한다.",
-"보조 결과는 다중비교 보정 전 탐색 결과다. 민감도 표는 가정한 편향을 적용한 비교다. 비용 효과를 판단하려면 비용 구조와 추가 업무 배치 자료가 필요하다."
+section("7. 해석 조건 및 추가 검증",[
+f'공변량 균형: 매칭 후 최대 |SMD| {E["psm"]["balance_matched"]["max_abs_smd"]:.3f}(사전 특성의 표준화 집단 차이). 보고시간·업무 표준화·AI 학습시간의 잔여 불균형',
+"표본 제한: 매칭 단계 참여자 60명·비참여자 120명 제외, 결과별 결측으로 행동 3쌍·생산성 5쌍 제외. 각 완전관측 표본에 한정한 해석",
+f'사전 경로: 행동 25쌍·17개 운영단위 {signed(E["prepath"]["behavior"]["estimate"])}점(95% 구간 {interval(E["prepath"]["behavior"])}점), 시간 25쌍·19개 운영단위 {signed(E["prepath"]["productivity"]["estimate"])}분/건(95% 구간 {interval(E["prepath"]["productivity"])}분/건). 사전 1개 구간 및 추가 근거 기반 평행추세 검토 필요',
+"추론 조건: 지정 모형·고정 매칭·완전관측 표본에 조건부인 95% 구간. 미측정 동기·지원, 평정자 변화, 단위 내 확산, 동시 업무 변화 및 매칭 선택 불확실성",
+"보조 분석: 다중비교 보정 전 탐색 결과, 가정한 편향 기반 민감도 비교. 비용 효과 판단을 위한 비용 구조·추가 업무 배치 자료 확보 필요"
 ])
-section("8. 다음 운영의 개선안",[
-"다음 조치에 담당 역할과 확인 시점을 정해 운영 계획에 반영한다."
-],(["개선 대상","제안 조치","다음에 확인할 자료"],[
-["학습 속도와 연습","완성 사례, 일부 완성, 직접 작성 순서를 유지하고 확인 시간을 확보","짧은 확인 질문, 단계별 소요시간, 미완성 항목"],
-["현업 적용 조건","공통 항목·단위, 허용 자료, 접근 승인과 최종검토자 확보","자료 준비 여부, 접근 지연, 예외와 수정 기록"],
-["행동 변화","과제 도출·실험·검토·측정 행동을 같은 기준으로 반복 관찰","자기평가와 외부평가 분리, 평가자 구성과 결측"],
-["생산성 측정","시간, 처리량, 오류와 문서 난이도를 같은 기간에 기록","전체 시간과 재작업의 중복 여부, 오류 정의"],
-["효과평가 설계","참여 선정 이유를 더 수집하고 비교군·시점 확보 방식을 사전 검토","사전 공변량 균형, 관찰 범위, 탈락과 동시 개입"]
+section("8. 차기 운영 개선안",[
+"실행 계획: 담당 역할·확인 시점의 협의 및 운영 계획 반영"
+],(["개선 대상","제안 조치","확인 지표·자료"],[
+["학습 속도·연습","완성 사례 → 일부 완성 → 직접 작성 유지, 확인 시간 확보","확인 질문·단계별 소요시간·미완성 항목"],
+["현업 적용 조건","공통 항목·단위, 허용 자료, 접근 승인 및 최종검토자 확보","자료 준비 여부·접근 지연·예외 및 수정 기록"],
+["행동 변화","과제 도출·실험·검토·측정 행동의 동일 기준 반복 관찰","자기·외부평가 분리, 평가자 구성 및 결측"],
+["생산성 측정","시간·처리량·오류·문서 난이도의 동일 기간 기록","전체 시간·재작업 중복 여부 및 오류 정의"],
+["효과평가 설계","참여 선정 이유 추가 수집, 비교집단·측정 시점 확보 방식 사전 검토","사전 공변량 균형·관찰 범위·탈락 및 동시 개입"]
 ]))
-section("9. 최종 보고와 다음 판단",[
-"학습 지원과 현업 조건을 보강하고 비교집단·측정 자료를 보완한 뒤, 같은 분석 규칙으로 과정 확대 여부를 판단한다."
+section("9. 후속 의사결정",[
+"우선 조치: 학습 지원 및 현업 실행 조건 보강",
+"추가 검증 후 결정: 비교집단·측정 자료 보완 및 동일 분석 규칙 적용 후 과정 확대 여부 판단"
 ])
 
 SOURCES=[
@@ -86,7 +89,7 @@ SOURCES=[
 ("자료 5  실행 코드와 검증","12_시연/06_교육결과분석/06_분석실행.py",None),
 ("자료 6  반응 원문과 검토 초안","12_시연/07_결과보고/02_준비자료/06_반응_원문검토초안.csv","06_반응_원문검토초안.csv")
 ]
-title="AX 교육 결과와 개선안"
+title="AX 교육 결과 및 개선안"
 subtitle="전사 성과 창출을 위한 우리 팀의 AX 과제 도출 및 수행"
 intro="가상 AX 과정 결과보고 예시"
 meta="가상 추적평가 기준일 2027-11-02 / 자료 작성일 2026-12-02"
@@ -95,19 +98,21 @@ htmlparts=[]
 for i,s in enumerate(sections):
  md+=["## "+s["title"],""]
  htmlparts.append('<section id="section-'+str(i+1)+'"><h2>'+html.escape(s["title"])+'</h2>')
- for para in s["paragraphs"]:md+=[para,""];htmlparts.append("<p>"+html.escape(para)+"</p>")
+ if s["paragraphs"]:
+  md+=["- "+para for para in s["paragraphs"]]+[""]
+  htmlparts.append('<ul class="report-points">'+''.join("<li>"+html.escape(para)+"</li>" for para in s["paragraphs"])+"</ul>")
  if s["table"]:
   heads,rows=s["table"];md+=["| "+" | ".join(heads)+" |","|"+"---|"*len(heads)]+["| "+" | ".join(row)+" |"for row in rows]+[""]
   htmlparts.append('<div class="table-wrap" tabindex="0" role="region" aria-label="'+html.escape(s["title"])+' 표"><table><thead><tr>'+''.join("<th scope='col'>"+html.escape(h)+"</th>"for h in heads)+"</tr></thead><tbody>"+''.join("<tr>"+''.join("<td>"+html.escape(c)+"</td>"for c in row)+"</tr>"for row in rows)+"</tbody></table></div>")
  htmlparts.append("</section>")
 md+=["## 자료와 재현",""]
 for label,path,local in SOURCES:md+=["- ["+label+"]("+(("../02_준비자료/"+local) if local else "../../06_교육결과분석/06_분석실행.py")+")"]
-md+=["","재작성에는 단계 07의 03_AI요청문.md와 위 자료를 사용한다.",""]
+md+=["","- 재작성: 단계 07의 03_AI요청문.md 및 상기 자료",""]
 (OUT/"01_최종결과보고서.md").write_text("\n".join(md))
 links=''.join('<li><a href="'+html.escape(("../02_준비자료/"+local)if local else "../../06_교육결과분석/06_분석실행.py",quote=True)+'">'+html.escape(label)+'</a></li>'for label,path,local in SOURCES)
 css='''@font-face{font-family:"Noto Sans KR";src:url("../../../11_시연강의/08_디자인/02_NotoSansKR.woff2") format("woff2");font-weight:100 900;font-display:swap}
-:root{color-scheme:light;scroll-padding-top:90px;font-family:"Noto Sans KR",sans-serif;background:#fff;color:#252525}*{box-sizing:border-box}body{margin:0;font-size:17px;line-height:1.85}nav{position:sticky;top:0;background:#ffffffee;border-bottom:1px solid #e4e4e4;padding:12px max(20px,calc((100vw - 1040px)/2));display:flex;flex-wrap:wrap;gap:10px 24px;z-index:2}a{color:#a54400;text-underline-offset:4px}a:focus-visible{outline:3px solid #ff7200;outline-offset:4px}main{max-width:1040px;margin:auto;padding:42px 24px 80px}h1{font-size:clamp(32px,4vw,48px);line-height:1.3;margin:20px 0}h2{font-size:26px;line-height:1.5;margin:0 0 18px}section{padding:34px 0;border-bottom:1px solid #e6e6e6}p{max-width:78ch}.kicker{font-size:15px;color:#a54400;font-weight:700}.subtitle{font-size:22px}.meta{color:#666;font-size:15px}.download{display:inline-block;padding:12px 18px;border:1px solid #a54400;border-radius:8px}.table-wrap{overflow:auto;margin:24px 0}table{border-collapse:collapse;width:100%;min-width:580px;font-size:16px}th,td{padding:13px 14px;border:1px solid #e6e6e6;text-align:left;vertical-align:top}th{background:#faf6f2}footer{padding-top:24px;font-size:15px;color:#555}@media(max-width:500px){main{padding-inline:18px}nav{padding-inline:18px;gap:8px 18px;font-size:15px}h2{font-size:23px}}@media print{nav,.download{display:none}main{max-width:none;padding:0}section{break-inside:auto}h2{break-after:avoid}table{min-width:0}body{font-size:11pt}a{color:inherit;text-decoration:none}}'''
-page='<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title><style>'+css+'</style></head><body><nav aria-label="보고서 목차"><a href="../../00_강의안내/02_시연따라보기.html#report">강의 흐름</a><a href="#section-3">평가 결과</a><a href="#section-8">개선안</a><a href="#sources">자료</a></nav><main><header><p class="kicker">'+intro+'</p><h1>'+title+'</h1><p class="subtitle">'+subtitle+'</p><p class="meta">'+meta+'</p><a class="download" href="03_최종결과보고서.docx" download>Word 보고서 내려받기</a></header>'+''.join(htmlparts)+'<section id="sources"><h2>자료와 재현</h2><ul>'+links+'</ul><p>재작성에 필요한 자료와 요청문은 07_결과보고 폴더에서 확인할 수 있습니다.</p></section><footer>SYN_AX_PRODUCTIVITY_2027_01 · 모든 내부 자료는 가상</footer></main></body></html>'
+:root{color-scheme:light;scroll-padding-top:90px;font-family:"Noto Sans KR",sans-serif;background:#fff;color:#252525}*{box-sizing:border-box}body{margin:0;font-size:17px;line-height:1.85}nav{position:sticky;top:0;background:#ffffffee;border-bottom:1px solid #e4e4e4;padding:12px max(20px,calc((100vw - 1040px)/2));display:flex;flex-wrap:wrap;gap:10px 24px;z-index:2}a{color:#a54400;text-underline-offset:4px}a:focus-visible{outline:3px solid #ff7200;outline-offset:4px}main{max-width:1040px;margin:auto;padding:42px 24px 80px}h1{font-size:clamp(32px,4vw,48px);line-height:1.3;margin:20px 0}h2{font-size:26px;line-height:1.5;margin:0 0 18px}section{padding:34px 0;border-bottom:1px solid #e6e6e6}p{max-width:78ch}.report-points{padding-left:1.4em;margin:0 0 18px;max-width:90ch}.report-points li{margin:0 0 9px;padding-left:.2em}.kicker{font-size:15px;color:#a54400;font-weight:700}.subtitle{font-size:22px}.meta{color:#666;font-size:15px}.download{display:inline-block;padding:12px 18px;border:1px solid #a54400;border-radius:8px}.table-wrap{overflow:auto;margin:24px 0}table{border-collapse:collapse;width:100%;min-width:580px;font-size:16px}th,td{padding:13px 14px;border:1px solid #e6e6e6;text-align:left;vertical-align:top}th{background:#faf6f2}footer{padding-top:24px;font-size:15px;color:#555}@media(max-width:500px){main{padding-inline:18px}nav{padding-inline:18px;gap:8px 18px;font-size:15px}h2{font-size:23px}}@media print{nav,.download{display:none}main{max-width:none;padding:0}section{break-inside:auto}h2{break-after:avoid}table{min-width:0}body{font-size:11pt}a{color:inherit;text-decoration:none}}'''
+page='<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title><style>'+css+'</style></head><body><nav aria-label="보고서 목차"><a href="../../00_강의안내/02_시연따라보기.html#report">강의 흐름</a><a href="#section-3">평가 결과</a><a href="#section-8">개선안</a><a href="#sources">자료</a></nav><main><header><p class="kicker">'+intro+'</p><h1>'+title+'</h1><p class="subtitle">'+subtitle+'</p><p class="meta">'+meta+'</p><a class="download" href="03_최종결과보고서.docx" download>Word 보고서 내려받기</a></header>'+''.join(htmlparts)+'<section id="sources"><h2>자료와 재현</h2><ul>'+links+'</ul><p>재작성 자료·요청문: 07_결과보고 폴더</p></section><footer>SYN_AX_PRODUCTIVITY_2027_01 · 모든 내부 자료는 가상</footer></main></body></html>'
 (OUT/"02_최종결과보고서.html").write_text(page)
 
 if not args.without_docx:
@@ -141,12 +146,12 @@ if not args.without_docx:
   t=OxmlElement("w:t");t.text=label;rr.append(t);h.append(rr);par._p.append(h)
  for s in sections:
   doc.add_heading(s["title"],1)
-  for para in s["paragraphs"]:doc.add_paragraph(para)
+  for para in s["paragraphs"]:doc.add_paragraph(para,"List Bullet")
   if s["table"]:
    heads,rows=s["table"];tb=doc.add_table(rows=1,cols=len(heads));tb.alignment=WD_TABLE_ALIGNMENT.CENTER;tb.autofit=False
    widths=[3.8,2.5,2.2,2.6,3.9] if len(heads)==5 else [4.0,5.0,8.0]
    if len(heads)==5:widths=[4.5,2.5,2.0,2.5,5.5]
-   if heads==["응답 ID","원문","읽은 의미"]:widths=[2.5,7.8,6.7]
+   if heads==["응답 ID","원문","해석 요지"]:widths=[2.5,7.8,6.7]
    for i,w in enumerate(widths):tb.columns[i].width=Cm(w)
    for i,h in enumerate(heads):tb.rows[0].cells[i].text=h
    trpr=tb.rows[0]._tr.get_or_add_trPr();repeat=OxmlElement("w:tblHeader");repeat.set(qn("w:val"),"true");trpr.append(repeat)

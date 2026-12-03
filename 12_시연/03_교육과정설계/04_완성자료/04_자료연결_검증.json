@@ -27,25 +27,25 @@
     {
       "source": "01_교육동향조사/04_완성자료/01_교육동향_조사보고서.md",
       "input_copy": "02_교육요구분석/02_준비자료/07_교육동향_조사보고서.md",
-      "sha256": "70013dcdf534437a95b596c92ad1c8a6560fc325a373f892af7ab18a2a0261e9",
+      "sha256": "8e868cb265a3a2a160255224b7f76aab27916c2e08c77b74b67c707e263e307f",
       "identical": true
     },
     {
       "source": "02_교육요구분석/04_완성자료/01_교육요구분석_보고서.md",
       "input_copy": "03_교육과정설계/02_준비자료/01_교육요구분석_보고서.md",
-      "sha256": "4b64bcab0014e7da985dba41b1c6e433a75eda81957a1040d54bca2a14e86fde",
+      "sha256": "fe96938d38f84020df48d3731f4c2f1f07e53471dae702f84d6f3632d006f1b7",
       "identical": true
     },
     {
       "source": "02_교육요구분석/04_완성자료/02_개입선정_검토표.md",
       "input_copy": "03_교육과정설계/02_준비자료/02_개입선정_검토표.md",
-      "sha256": "c89938fb1c44d8b5614c457cbf9a1dd44533cfb44b7aa18b29b167f6a17ca620",
+      "sha256": "ddf37c1e1d601b5830e98a9a0997c6aef8a2e2abc047cd8a3128ce6ec9b14296",
       "identical": true
     },
     {
       "source": "03_교육과정설계/04_완성자료/01_교육과정_설계안.md",
       "input_copy": "04_교육자료제작/02_준비자료/02_교육과정_설계안.md",
-      "sha256": "55e80ca42965b98f6e3b173140b3d92874bb6cf8073082e3f9ff28db8af089f4",
+      "sha256": "7452a428e7466cfd8cb69685ded9e42fdd017c095f70db43bf9697eac0444c89",
       "identical": true
     },
     {
@@ -57,13 +57,13 @@
     {
       "source": "02_교육요구분석/04_완성자료/01_교육요구분석_보고서.md",
       "input_copy": "07_결과보고/02_준비자료/01_교육요구분석_보고서.md",
-      "sha256": "4b64bcab0014e7da985dba41b1c6e433a75eda81957a1040d54bca2a14e86fde",
+      "sha256": "fe96938d38f84020df48d3731f4c2f1f07e53471dae702f84d6f3632d006f1b7",
       "identical": true
     },
     {
       "source": "03_교육과정설계/04_완성자료/01_교육과정_설계안.md",
       "input_copy": "07_결과보고/02_준비자료/02_교육과정_설계안.md",
-      "sha256": "55e80ca42965b98f6e3b173140b3d92874bb6cf8073082e3f9ff28db8af089f4",
+      "sha256": "7452a428e7466cfd8cb69685ded9e42fdd017c095f70db43bf9697eac0444c89",
       "identical": true
     }
   ],
@@ -109,5 +109,11 @@
     "protected_files_unchanged": 34,
     "json_numeric_values_unchanged": true,
     "slide_ids_titles_minutes_unchanged": true
+  },
+  "report_style_review": {
+    "date": "2026-12-04",
+    "handoff_count": 7,
+    "result": "PASS",
+    "scope": "명사형 개조식 보고서 정본 및 입력 사본 일치"
   }
 }
