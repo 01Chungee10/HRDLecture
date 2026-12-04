@@ -16,85 +16,85 @@
     {
       "id": "today",
       "section": "도입",
-      "title": "150분 시연 구성",
+      "title": "오늘 다룰 일과 시간",
       "state": "진행 순서"
     },
     {
       "id": "one-case",
       "section": "도입",
-      "title": "이번에 만들 교육: 우리 팀 AX 과제",
+      "title": "팀장에게 맡길 첫 AX 과제",
       "state": "새 AX 가상 사례"
     },
     {
       "id": "baseline",
       "section": "동향·요구분석",
-      "title": "먼저 읽을 자료와 기준일",
+      "title": "7월 27일, 교육 담당자에게 있는 자료",
       "state": "가상 자료 · 사전 분석"
     },
     {
       "id": "research-question",
       "section": "동향·요구분석",
-      "title": "업무를 바꾸려면 무엇을 조사할까",
+      "title": "경영진의 발표에서 찾을 HRD 과제",
       "state": "첨부 → 요청 → 검토 → 저장"
     },
     {
       "id": "source-cards",
       "section": "동향·요구분석",
-      "title": "경영진의 메시지를 현업 질문으로 바꾸기",
+      "title": "상담 한 건을 따라가 보면",
       "state": "공개 발언 → HRBP 가설 → 현업 확인"
     },
     {
       "id": "codex-skill",
       "section": "동향·요구분석",
-      "title": "공개 스킬을 준비하고 직접 호출하기",
+      "title": "조사에 쓴 자료, 다시 찾아보려면",
       "state": "공개 스킬 설치와 호출"
     },
     {
       "id": "combine-inputs",
       "section": "동향·요구분석",
-      "title": "앞의 보고서에 사전 자료를 더하기",
+      "title": "자료 취합이 오래 걸리는 이유",
       "state": "이전 결과를 다음 단계에 첨부"
     },
     {
       "id": "needs-signals",
       "section": "동향·요구분석",
-      "title": "선호가 많은 일과 격차가 큰 일",
+      "title": "설문에서 먼저 고른 일은 자료 취합",
       "state": "우선순위의 여러 조건 확인"
     },
     {
       "id": "evidence-chain",
       "section": "동향·요구분석",
-      "title": "왜 자료 취합부터 시험하는가",
+      "title": "대표팀은 자료 취합에 월 24시간",
       "state": "과제 선택 예시"
     },
     {
       "id": "intervention-choice",
       "section": "개입·과정설계",
-      "title": "교육과 함께 준비할 업무 조건",
+      "title": "팀장이 연습할 일, 현업이 맡을 일",
       "state": "교육·업무 지원을 함께 선택"
     },
     {
       "id": "alignment",
       "section": "개입·과정설계",
-      "title": "목표마다 연습과 확인 방법 두기",
+      "title": "목표를 달성했다면 활동지에 무엇이 남을까",
       "state": "교육과정 설계 예시"
     },
     {
       "id": "scaffolding",
       "section": "개입·과정설계",
-      "title": "예시를 보고, 스스로 계획하기",
+      "title": "취합 사례를 읽고 보고 초안을 직접 계획하기",
       "state": "초보자의 시작과 독립 작성 지원"
     },
     {
       "id": "transfer",
       "section": "개입·과정설계",
-      "title": "수업 뒤 4주, 무엇을 준비할까",
+      "title": "수업 뒤 4주 동안 팀에서 해볼 일",
       "state": "담당·자료·기간·확인 방법"
     },
     {
       "id": "content-demo",
       "section": "교육자료",
-      "title": "같은 30분을 PPT와 HTML로 만들기",
+      "title": "30분 수업용 강의 화면과 활동지",
       "state": "PPTX·HTML 제작 결과"
     },
     {
@@ -106,179 +106,179 @@
     {
       "id": "operations-entry",
       "section": "교육 운영",
-      "title": "교육 안내와 참여 화면 열기",
+      "title": "수강생이 가장 먼저 보는 교육 공지",
       "state": "화면과 연결 상태 확인"
     },
     {
       "id": "tool-roles",
       "section": "교육 운영",
-      "title": "어느 화면에서 무엇을 할까",
+      "title": "공지를 고칠 때 오가는 화면",
       "state": "파일·요청·실행·화면 확인"
     },
     {
       "id": "live-edit",
       "section": "교육 운영",
-      "title": "공지 한 문장을 바꾸고 확인하기",
+      "title": "“활동지는 어디 있나요?”에 답하는 공지",
       "state": "수정·확인·게시"
     },
     {
       "id": "live-interaction",
       "section": "교육 운영",
-      "title": "내 질문이 다른 화면에도 보이는가",
+      "title": "참여자가 올린 질문에 답하기",
       "state": "실제 연결 상태에서 확인"
     },
     {
       "id": "operations-handoff",
       "section": "교육 운영",
-      "title": "운영 기록에서 다음 안내 만들기",
+      "title": "다음 공지에 미리 답해 둘 질문",
       "state": "운영 기록 요약"
     },
     {
       "id": "evaluation-cohorts",
       "section": "교육 결과",
       "title": "평가에서 답할 네 가지 질문",
-      "state": "새 AX 자료 · 실제 계산"
+      "state": "가상 팀장 교육 · 240명"
     },
     {
       "id": "reaction",
       "section": "교육 결과",
-      "title": "후기에서 다음 실습의 개선점을 찾으려면",
+      "title": "초안은 빨라졌는데, 검토는 어땠을까",
       "state": "질문 1 · 교육 경험"
     },
     {
       "id": "regression",
       "section": "교육 결과",
-      "title": "리더의 행동은 무엇으로 확인하는가",
+      "title": "팀장이 달라졌는지 누가 평가했나",
       "state": "질문 2 · 행동의 측정"
     },
     {
       "id": "matching",
       "section": "교육 결과",
-      "title": "비교할 두 집단은 충분히 비슷한가",
+      "title": "비슷한 팀끼리 짝을 지은 뒤에도 남은 차이",
       "state": "결과 해석 전 · 남은 차이 확인"
     },
     {
       "id": "did",
       "section": "교육 결과",
-      "title": "행동과 업무의 변화, 어디까지 말할까",
+      "title": "행동은 점수로, 업무는 시간과 오류로",
       "state": "질문 2·3 · 조건을 붙여 읽기"
     },
     {
       "id": "rdd",
       "section": "교육 결과",
-      "title": "선택 확장: 배정 기준점이 있을 때",
+      "title": "교육 배정 기준이 60점이라면",
       "state": "선택 확장 · 별도 가상 자료"
     },
     {
       "id": "kote",
       "section": "교육 결과",
-      "title": "선택 확장: 글의 여러 감정 읽기",
+      "title": "한 문장에 함께 담긴 감정",
       "state": "선택 확장 · 기존 실제 모형 결과"
     },
     {
       "id": "stm-topics",
       "section": "교육 결과",
-      "title": "선택 확장: 후기의 주제 찾기",
+      "title": "후기 600건에 어떤 이야기가 담겼나",
       "state": "선택 확장 · 별도 600문서"
     },
     {
       "id": "stm-covariates",
       "section": "교육 결과",
-      "title": "선택 확장: 사전 경험과 주제의 관계",
+      "title": "AI 사용 경험에 따라 달라진 후기 주제",
       "state": "선택 확장 · 공변량과 관련성"
     },
     {
       "id": "stm-content",
       "section": "교육 결과",
-      "title": "선택 확장: 같은 주제의 다른 표현",
+      "title": "같은 주제를 두고 현장과 사무에서 쓴 말",
       "state": "선택 확장 · AX 사례와 분리"
     },
     {
       "id": "joint-reading",
       "section": "교육 결과",
-      "title": "읽은 결과를 다음 교육의 개선으로",
+      "title": "다음 기수에서 바꿀 세 가지",
       "state": "질문 4 · 개선안 제안"
     },
     {
       "id": "report",
       "section": "보고·현업 적용",
-      "title": "결과와 다음 조치를 보고서로 남기기",
+      "title": "지금 바꿀 일과 확대 전에 확인할 일",
       "state": "가상 교육 결과보고"
     },
     {
       "id": "take-home",
       "section": "보고·현업 적용",
-      "title": "우리 업무에서 다음 실행 준비하기",
+      "title": "다음 기수 활동지에서 바꾼 한 줄",
       "state": "내 자료로 이어서 실행"
     }
   ],
   "prompts": {
     "research": {
-      "characters": 738,
+      "characters": 644,
       "source": "../../12_시연/01_교육동향조사/03_AI요청문.md"
     },
     "hrbp": {
-      "characters": 227,
+      "characters": 216,
       "source": "../../12_시연/01_교육동향조사/03_AI요청문.md"
     },
     "ax-profile": {
-      "characters": 481,
+      "characters": 462,
       "source": "../../12_시연/06_교육결과분석/15_후기프로파일/00_읽기안내.md"
     },
     "codex": {
-      "characters": 1738,
+      "characters": 1653,
       "source": "../../12_시연/01_교육동향조사/03_AI요청문.md"
     },
     "synthesis": {
-      "characters": 2419,
+      "characters": 2069,
       "source": "../../12_시연/02_교육요구분석/03_AI요청문.md"
     },
     "needs-followup": {
-      "characters": 192,
+      "characters": 175,
       "source": "../../12_시연/02_교육요구분석/03_AI요청문.md"
     },
     "intervention": {
-      "characters": 2419,
+      "characters": 2069,
       "source": "../../12_시연/02_교육요구분석/03_AI요청문.md"
     },
     "design": {
-      "characters": 2295,
+      "characters": 1985,
       "source": "../../12_시연/03_교육과정설계/03_AI요청문.md"
     },
     "content": {
-      "characters": 1557,
+      "characters": 1274,
       "source": "../../12_시연/04_교육자료제작/03_AI요청문.md"
     },
     "ops-build": {
-      "characters": 1235,
+      "characters": 998,
       "source": "../../12_시연/05_교육운영/03_AI요청문.md"
     },
     "ops": {
-      "characters": 258,
+      "characters": 238,
       "source": "../../12_시연/05_교육운영/03_AI요청문.md"
     },
     "ops-summary": {
-      "characters": 631,
+      "characters": 441,
       "source": "../../12_시연/05_교육운영/03_AI요청문.md"
     },
     "reaction": {
-      "characters": 1020,
+      "characters": 938,
       "source": "../../12_시연/06_교육결과분석/03_AI요청문.md"
     },
     "quant": {
-      "characters": 1153,
+      "characters": 1158,
       "source": "../../12_시연/06_교육결과분석/03_AI요청문.md"
     },
     "improve": {
-      "characters": 738,
+      "characters": 647,
       "source": "../../12_시연/06_교육결과분석/03_AI요청문.md"
     },
     "redesign": {
-      "characters": 333,
+      "characters": 358,
       "source": "../../12_시연/07_결과보고/03_AI요청문.md"
     },
     "report": {
-      "characters": 1948,
+      "characters": 1887,
       "source": "../../12_시연/07_결과보고/03_AI요청문.md"
     }
   },
@@ -337,7 +337,7 @@
       "id_prefix": "extension-stm"
     }
   ],
-  "html_bytes": 673498,
+  "html_bytes": 671008,
   "static_assets_embedded": false,
   "runtime_assets_local": true,
   "validation_scope": "정적 소스 생성. 브라우저 관찰은 별도 검증 기록을 따릅니다.",

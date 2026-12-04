@@ -163,15 +163,14 @@ a{color:#873300;text-underline-offset:4px}pre{white-space:pre-wrap;overflow-wrap
 }
 </style></head><body><main>
 <header><p class="kicker">교원그룹 AX 특강 · 가상 자료 시연</p><h1>후기에서 현업 적용 조건 읽기</h1>
-<p>설문 72건 중 유효 후기 68건, 무응답 4건. 반복 원문을 묶은 분석 단위 15문장.</p></header>
-<section><h2>한 문장에 담긴 두 가지 평가</h2><blockquote>연습은 유용했지만 화면 전환이 빨라 다시 확인할 시간이 부족했습니다.</blockquote><p class="meta">AX_S004 · 임계값 이상 안타까움/실망 0.958 · 불평/불만 0.891 · 당황/난처 0.672</p><p><strong>원문 검토</strong>　연습의 유용성과 복습 시간 부족 동시 언급. 실습 유지, 화면 전환 전 재확인 시간 배정 검토.</p>
+<p>설문 72건 중 주관식 답변은 68건이고 4건은 빈칸입니다. 이 가상 자료에서 반복된 문장을 한 번씩만 세면 15개입니다.</p></header>
+<section><h2>한 문장에 담긴 두 가지 평가</h2><blockquote>연습은 유용했지만 화면 전환이 빨라 다시 확인할 시간이 부족했습니다.</blockquote><p class="meta">AX_S004 · 임계값 이상 안타까움/실망 0.958 · 불평/불만 0.891 · 당황/난처 0.672</p><p>이 응답자는 연습이 유용했다고 했습니다. 부족했던 건 다음 화면으로 넘어가기 전에 결과를 다시 볼 시간입니다. 다음 기수에서는 같은 연습을 두고 화면을 넘기는 시점을 바꿔 볼 수 있습니다.</p>
 <details><summary>KOTE 집계와 임계값별 변화</summary>
-<p>44개 정서 출력별 독립 sigmoid 점수. 임계값 0.4에서 복수 라벨 68건.
-‘없음’은 모델의 독립 라벨로 타 라벨과 동시 선택 가능. 응답 건수는 같은 원문의 반복 횟수 포함.</p>
-<div class="wrap"><table><thead><tr><th scope="col">시연 임계값 이상 라벨</th><th scope="col">응답 건수</th><th scope="col">고유 문장 수</th></tr></thead><tbody><tr><td>안타까움/실망</td><td>45</td><td>10</td></tr><tr><td>기대감</td><td>41</td><td>9</td></tr><tr><td>없음</td><td>34</td><td>7</td></tr><tr><td>당황/난처</td><td>32</td><td>7</td></tr><tr><td>불평/불만</td><td>26</td><td>6</td></tr></tbody></table></div><figure><figcaption>임계값 민감도 · 유효 후기 68건 기준</figcaption><div class="wrap"><table><thead><tr><th scope="col">임계값</th><th scope="col">무라벨</th><th scope="col">복수 라벨</th><th scope="col">‘없음’과 타 라벨 동시</th><th scope="col">안타까움/실망</th></tr></thead><tbody><tr><td>0.4</td><td>0</td><td>68</td><td>34</td><td>45</td></tr><tr><td>0.5</td><td>0</td><td>68</td><td>29</td><td>40</td></tr><tr><td>0.6</td><td>0</td><td>53</td><td>10</td><td>35</td></tr></tbody></table></div></figure>
-<p class="note">한국어 온라인 댓글 학습 모델의 교육 후기 영역 정확도 미검증. 점수의 용도는 원문 재검토 후보 선별.</p></details></section>
+<p>KOTE는 감정 44개에 각각 점수(sigmoid)를 매깁니다. 0.4점 이상을 후보로 잡으면 한 후기에 두 개 이상이 표시되는 경우가 68건입니다. ‘없음’도 독립된 후보이므로 다른 감정과 함께 나올 수 있습니다. 응답 건수에는 같은 문장이 나온 횟수도 포함합니다.</p>
+<div class="wrap"><table><thead><tr><th scope="col">시연 임계값 이상 라벨</th><th scope="col">응답 건수</th><th scope="col">고유 문장 수</th></tr></thead><tbody><tr><td>안타까움/실망</td><td>45</td><td>10</td></tr><tr><td>기대감</td><td>41</td><td>9</td></tr><tr><td>없음</td><td>34</td><td>7</td></tr><tr><td>당황/난처</td><td>32</td><td>7</td></tr><tr><td>불평/불만</td><td>26</td><td>6</td></tr></tbody></table></div><figure><figcaption>임계값 민감도 · 유효 후기 68건 기준</figcaption><div class="wrap"><table><thead><tr><th scope="col">임계값</th><th scope="col">기준을 넘은 감정 없음</th><th scope="col">복수 라벨</th><th scope="col">‘없음’과 다른 감정 동시</th><th scope="col">안타까움/실망</th></tr></thead><tbody><tr><td>0.4</td><td>0</td><td>68</td><td>34</td><td>45</td></tr><tr><td>0.5</td><td>0</td><td>68</td><td>29</td><td>40</td></tr><tr><td>0.6</td><td>0</td><td>53</td><td>10</td><td>35</td></tr></tbody></table></div></figure>
+<p class="note">이 모델은 한국어 온라인 댓글로 학습했습니다. 교육 후기에서의 정확도는 검증되지 않았으므로, 점수가 높게 나온 문장을 골라 원문을 다시 읽는 데 사용합니다.</p></details></section>
 <section id="run-clusters"><h2>문장 임베딩으로 후기 군집 직접 계산</h2>
-<p>제공된 E5 벡터와 설문 원문을 읽어 코사인 거리를 계산하고, 평균연결법으로 가장 가까운 문장 묶음부터 합칩니다. 고유 문장으로 군집을 선정한 뒤 원래 응답 수와 대표 문장을 확인합니다.</p>
+<p>아래 버튼을 눌러 보세요. Python이 E5 문장 벡터 사이의 코사인 거리를 구하고, 평균연결법으로 가까운 문장부터 묶습니다. 군집도의 점을 누르면 그 후기가 몇 번 나왔는지 알 수 있습니다.</p>
 <div class="run-zone"><button id="run-python-cluster" type="button" data-runtime-url="12_Pyodide/">이 페이지에서 Python 실행</button>
 <p id="cluster-run-status" role="status"></p>
 <div class="cluster-downloads"><a id="cluster-run-download" hidden download="문장별_군집.csv">결과 CSV 저장</a>
@@ -483,23 +482,21 @@ VS Code에서는 <code>.py</code> 파일에 붙여넣어 저장하고 <strong>Ru
 <p>파일로 실행하려면 내려받은 Python·CSV·JSON 파일이 있는 폴더에서 터미널을 열고, 운영체제에 맞는 명령을 복사합니다.</p>
 <button type="button" data-copy="cluster-file-mac">macOS 명령 복사</button><span role="status" class="status"></span><pre id="cluster-file-mac">python3 &quot;./09_임베딩군집_스니펫.py&quot;</pre><button type="button" data-copy="cluster-file-win">Windows PowerShell 명령 복사</button><span role="status" class="status"></span><pre id="cluster-file-win">python &quot;./09_임베딩군집_스니펫.py&quot;</pre></details>
 </section><section><h2>비슷한 후기의 업무 조건</h2>
-<p>E5 임베딩 384차원 · 코사인 거리 · 평균연결 군집. 고유 문장 기준 2개 군집.
-실루엣 0.086으로 군집 간 구분 약함. 원문 근거와 함께 검토할 잠정 프로파일.</p>
+<p>384차원 E5 문장 벡터에 코사인 거리와 평균연결법을 적용해 2개 묶음을 얻었습니다. 군집들이 얼마나 잘 나뉘었는지를 나타내는 실루엣 값은 0.086으로 낮습니다. 아래 대표 후기와 같은 묶음의 다른 후기를 읽고, 제안한 지원이 어느 문장에 들어맞는지 살펴보세요.</p>
 <div class="profiles"><article><p class="kicker">G1 · 고유 3문장 · 15건</p>
 <h3>업무 절차·양식 확인</h3><blockquote>자료를 취합하는 순서를 나누니 시작할 업무가 분명해졌습니다.</blockquote>
-<p class="meta">중심에 가장 가까운 원문 · AX_S001</p><p>자료 취합 순서, 원본·초안 대조 기준, 제공 양식의 확인 경험. 양식 확인 문장의 학습 효과 판단 유보.</p>
-<dl><dt>개선 후보</dt><dd>원본 대조 예시와 작업 순서표를 후속 과제에 함께 제공</dd><dt>담당 역할</dt><dd>과정설계 담당</dd>
-<dt>30일 후 확인 지표안</dt><dd>30일 후 제출 과제 중 대조 기록이 있는 과제 비율</dd></dl><details><summary>이 군집의 모든 고유 문장</summary><div class="wrap"><table><thead><tr><th scope="col">대표 응답 ID</th><th scope="col">고유 원문</th><th scope="col">응답 건수</th></tr></thead><tbody><tr><td>AX_S001</td><td>자료를 취합하는 순서를 나누니 시작할 업무가 분명해졌습니다.</td><td>5</td></tr><tr><td>AX_S002</td><td>원본 수치와 초안을 대조하는 기준이 도움이 되었습니다.</td><td>5</td></tr><tr><td>AX_S007</td><td>교육을 들었고 제공된 양식을 확인했습니다.</td><td>5</td></tr></tbody></table></div></details></article><article><p class="kicker">G2 · 고유 12문장 · 53건</p>
+<p class="meta">군집 안의 다른 후기들과 평균 거리가 가장 짧은 문장 · AX_S001</p><p>자료를 모으는 순서와 초안을 원본에 대조하는 법을 짚은 후기입니다. 양식을 확인했다고만 답한 사람도 있어 실제로 써 보았는지는 따로 확인해야 합니다.</p>
+<dl><dt>개선 후보</dt><dd>후속 과제에 원본과 초안을 대조한 예시, 작업 순서표 제공</dd><dt>담당 역할</dt><dd>과정설계 담당</dd>
+<dt>30일 뒤에 확인할 지표</dt><dd>30일 후 제출 과제 가운데 원본 대조 기록이 있는 과제의 비율</dd></dl><details><summary>이 군집의 모든 고유 문장</summary><div class="wrap"><table><thead><tr><th scope="col">대표 응답 ID</th><th scope="col">고유 원문</th><th scope="col">응답 건수</th></tr></thead><tbody><tr><td>AX_S001</td><td>자료를 취합하는 순서를 나누니 시작할 업무가 분명해졌습니다.</td><td>5</td></tr><tr><td>AX_S002</td><td>원본 수치와 초안을 대조하는 기준이 도움이 되었습니다.</td><td>5</td></tr><tr><td>AX_S007</td><td>교육을 들었고 제공된 양식을 확인했습니다.</td><td>5</td></tr></tbody></table></div></details></article><article><p class="kicker">G2 · 고유 12문장 · 53건</p>
 <h3>실습·현업 적용에 대한 기대와 제약</h3><blockquote>보고 초안은 빨리 만들 수 있었지만 오류 검토는 더 연습해야겠습니다.</blockquote>
-<p class="meta">중심에 가장 가까운 원문 · AX_S006</p><p>초안 작성·측정 기준에 대한 기대와 오류 검토 연습, 자료 접근, 실험 시간의 제약 혼재. 53건 전체에 동일 장벽 적용 유보.</p>
-<dl><dt>개선 후보</dt><dd>오류 검토 실습의 중간 정지 구간 마련 및 팀별 실험 시간·접근 권한의 사전 협의</dd><dt>담당 역할</dt><dd>운영 담당·현업 팀장</dd>
-<dt>30일 후 확인 지표안</dt><dd>30일 후 실험 예정 팀 중 실험 시간·접근 권한 동시 확보 팀 비율</dd></dl><details><summary>이 군집의 모든 고유 문장</summary><div class="wrap"><table><thead><tr><th scope="col">대표 응답 ID</th><th scope="col">고유 원문</th><th scope="col">응답 건수</th></tr></thead><tbody><tr><td>AX_S003</td><td>예시는 이해했지만 우리 팀 자료에 적용하려면 접근권한이 필요합니다.</td><td>5</td></tr><tr><td>AX_S004</td><td>연습은 유용했지만 화면 전환이 빨라 다시 확인할 시간이 부족했습니다.</td><td>5</td></tr><tr><td>AX_S005</td><td>팀 업무 후보를 비교했지만 다음 달 실험 시간은 아직 정하지 못했습니다.</td><td>5</td></tr><tr><td>AX_S006</td><td>보고 초안은 빨리 만들 수 있었지만 오류 검토는 더 연습해야겠습니다.</td><td>5</td></tr><tr><td>AX_S008</td><td>현재 방식과 새 방식을 비교할 자료가 아직 부족합니다.</td><td>5</td></tr><tr><td>AX_S009</td><td>기초 설명이 짧아 실습의 첫 단계를 따라가기 어려웠습니다.</td><td>4</td></tr><tr><td>AX_S010</td><td>좋다는 평가는 들었지만 우리 업무에서 효과가 있을지는 모르겠습니다.</td><td>4</td></tr><tr><td>AX_S011</td><td>관리자와 측정 기준을 합의할 수 있을 것 같아 기대됩니다.</td><td>4</td></tr><tr><td>AX_S012</td><td>권한과 표준 양식이 해결되지 않아 현업 적용이 걱정됩니다.</td><td>4</td></tr><tr><td>AX_S013</td><td>시간만 줄이지 않고 오류율도 함께 확인하겠다는 점이 좋았습니다.</td><td>4</td></tr><tr><td>AX_S014</td><td>과제 도출은 쉬워졌지만 월말 일정 때문에 적용은 어렵습니다.</td><td>4</td></tr><tr><td>AX_S015</td><td>만족한다고만 답하기는 어렵습니다. 예시는 좋았지만 검토 기준은 더 필요합니다.</td><td>4</td></tr></tbody></table></div></details></article></div>
+<p class="meta">군집 안의 다른 후기들과 평균 거리가 가장 짧은 문장 · AX_S006</p><p>초안 작성과 측정 기준에 기대를 보인 후기도 있고, 오류 검토 연습이나 자료 접근, 시험할 시간을 요청한 후기도 있습니다. 같은 묶음 안에서도 필요한 지원은 의견마다 다릅니다.</p>
+<dl><dt>개선 후보</dt><dd>실습 중 초안 오류를 확인할 시간 배정, 팀별 시험 일정과 자료 접근 권한 사전 협의</dd><dt>담당 역할</dt><dd>운영 담당·현업 팀장</dd>
+<dt>30일 뒤에 확인할 지표</dt><dd>30일 후 실험 예정 팀 가운데 시험 시간과 자료 접근 권한을 모두 확보한 팀의 비율</dd></dl><details><summary>이 군집의 모든 고유 문장</summary><div class="wrap"><table><thead><tr><th scope="col">대표 응답 ID</th><th scope="col">고유 원문</th><th scope="col">응답 건수</th></tr></thead><tbody><tr><td>AX_S003</td><td>예시는 이해했지만 우리 팀 자료에 적용하려면 접근권한이 필요합니다.</td><td>5</td></tr><tr><td>AX_S004</td><td>연습은 유용했지만 화면 전환이 빨라 다시 확인할 시간이 부족했습니다.</td><td>5</td></tr><tr><td>AX_S005</td><td>팀 업무 후보를 비교했지만 다음 달 실험 시간은 아직 정하지 못했습니다.</td><td>5</td></tr><tr><td>AX_S006</td><td>보고 초안은 빨리 만들 수 있었지만 오류 검토는 더 연습해야겠습니다.</td><td>5</td></tr><tr><td>AX_S008</td><td>현재 방식과 새 방식을 비교할 자료가 아직 부족합니다.</td><td>5</td></tr><tr><td>AX_S009</td><td>기초 설명이 짧아 실습의 첫 단계를 따라가기 어려웠습니다.</td><td>4</td></tr><tr><td>AX_S010</td><td>좋다는 평가는 들었지만 우리 업무에서 효과가 있을지는 모르겠습니다.</td><td>4</td></tr><tr><td>AX_S011</td><td>관리자와 측정 기준을 합의할 수 있을 것 같아 기대됩니다.</td><td>4</td></tr><tr><td>AX_S012</td><td>권한과 표준 양식이 해결되지 않아 현업 적용이 걱정됩니다.</td><td>4</td></tr><tr><td>AX_S013</td><td>시간만 줄이지 않고 오류율도 함께 확인하겠다는 점이 좋았습니다.</td><td>4</td></tr><tr><td>AX_S014</td><td>과제 도출은 쉬워졌지만 월말 일정 때문에 적용은 어렵습니다.</td><td>4</td></tr><tr><td>AX_S015</td><td>만족한다고만 답하기는 어렵습니다. 예시는 좋았지만 검토 기준은 더 필요합니다.</td><td>4</td></tr></tbody></table></div></details></article></div>
 <details><summary>군집 수 선정과 민감도</summary><div class="wrap"><table><thead><tr><th scope="col">군집 수</th><th scope="col">최소 군집 크기(고유 문장)</th><th scope="col">평균 실루엣</th></tr></thead><tbody><tr><td>2</td><td>3</td><td>0.086</td></tr><tr><td>3</td><td>1</td><td>0.052</td></tr><tr><td>4</td><td>1</td><td>0.044</td></tr><tr><td>5</td><td>1</td><td>0.074</td></tr></tbody></table></div>
-<p>각 군집 고유 2문장 이상인 분할 중 실루엣 최대. 전부 단일문장 군집 포함 시 모든 후보 비교. 동률 시 작은 k. 각 고유 문장을 한 번씩 제외하고 같은 군집 수로 재적합.
-남은 문장 사이의 분할 일치도(조정 랜드지수, ARI) 평균 0.888, 범위 0.344~1.000.</p>
-<p class="note">ARI 1은 두 분할의 완전 일치. 특정 문장 제외 시 구성 변화. 분석 대상은 후기 문장에 나타난 업무 조건.</p></details></section>
+<p>각 군집 고유 2문장 이상인 분할 중 실루엣 최대. 전부 단일문장 군집 포함 시 모든 후보 비교. 동률 시 작은 k. 문장을 하나씩 빼고 같은 수의 군집으로 다시 묶었습니다. 남은 문장이 기존과 얼마나 비슷하게 묶였는지 나타내는 조정 랜드지수(ARI)는 평균 0.888, 범위 0.344~1.000입니다.</p>
+<p class="note">ARI가 1이면 남은 문장이 처음과 똑같이 묶였다는 뜻입니다. 어떤 후기를 뺐느냐에 따라 구성이 바뀌므로 군집 이름은 참고용으로 읽으세요.</p></details></section>
 <section id="embed-text"><h2>원문에서 문장 임베딩 재생성</h2>
-<p>원 설문의 비어 있지 않은 고유 문장에 multilingual-e5-small을 적용합니다. 새로 저장한 <code>내_문장임베딩.json</code>을 위 군집 코드가 우선 읽습니다.</p>
+<p>설문에서 빈칸과 중복 문장을 빼고 multilingual-e5-small로 문장 벡터를 만듭니다. 새로 저장한 <code>내_문장임베딩.json</code>을 위 군집 코드가 우선 읽습니다.</p>
 <div class="code-actions"><button type="button" data-copy="embedding-python">E5 임베딩 코드 복사</button><span role="status" class="status"></span><a href="10_문장임베딩_스니펫.py" download>Python 파일 내려받기</a></div><details><summary>Python 소스 펼치기</summary><pre id="embedding-python" class="source-code" tabindex="0">&quot;&quot;&quot;가상 반응설문 CSV에서 한국어 후기의 E5 문장 임베딩을 계산합니다.&quot;&quot;&quot;
 import csv
 import hashlib
@@ -563,17 +560,21 @@ print(f&quot;고유 {len(texts)}문장 × {len(embeddings[0])}차원 → {destin
 <p>로컬 Python 환경에서 torch·transformers를 준비합니다. 이번 시연 환경은 Python 3.12.13, torch 2.15.0, transformers 4.57.6입니다.
 복제한 저장소의 루트 또는 설문 CSV가 있는 폴더에서 실행합니다. 모델이 로컬에 있으면 그대로 실행하고, 처음 받을 때는 노트북의 <code>allow_download</code>를 <code>True</code>로 바꾸거나 실행 명령 끝에 <code>--download-model</code>을 붙입니다.
 15개 문장 × 384차원 출력 후 <a href="#run-clusters">군집 코드</a>를 같은 환경에서 실행합니다.</p>
-<p>Python 파일과 CSV를 저장한 폴더에서 실행. 모델을 처음 받을 때</p>
+<p>Python 파일과 CSV를 같은 폴더에 둡니다. 모델을 처음 받을 때는 아래 명령을 실행하세요.</p>
 <button type="button" data-copy="first-e5-mac">macOS 명령 복사</button><span role="status" class="status"></span><pre id="first-e5-mac">python3 &quot;./10_문장임베딩_스니펫.py&quot; --download-model</pre><button type="button" data-copy="first-e5-win">Windows PowerShell 명령 복사</button><span role="status" class="status"></span><pre id="first-e5-win">python &quot;./10_문장임베딩_스니펫.py&quot; --download-model</pre>
-<p>모델을 보유한 환경에서 다시 실행할 때</p>
+<p>모델을 이미 받아 두었다면 다음 명령을 사용하세요.</p>
 <button type="button" data-copy="cached-e5-mac">macOS 명령 복사</button><span role="status" class="status"></span><pre id="cached-e5-mac">python3 &quot;./10_문장임베딩_스니펫.py&quot;</pre><button type="button" data-copy="cached-e5-win">Windows PowerShell 명령 복사</button><span role="status" class="status"></span><pre id="cached-e5-win">python &quot;./10_문장임베딩_스니펫.py&quot;</pre></details>
 </section><section><h2>최종보고서로 넘길 개선안</h2>
-<p>아래 분석요약·후기별 결과와 직접 계산한 문장별 군집 CSV, 앞 단계 운영일지·과정 설계안 첨부. 제안한 조치의 담당과 30일 후 확인 지표 결정.</p>
+<p>아래 두 파일과 직접 계산한 문장별 군집 CSV를 내려받으세요. 앞 단계의 운영일지와 설계안도 첨부한 뒤 후속 요청문을 입력합니다. 바꾸기로 한 일은 누가 맡고, 30일 뒤 무엇을 확인할지 평가 메모에 적습니다.</p>
 <p><a href="02_분석요약.json" download>분석요약 JSON</a>　<a href="03_후기별결과.csv" download>후기별 근거 CSV</a></p>
-<button type="button" data-copy="next-prompt">후속 요청문 복사</button><span role="status" class="status"></span><pre id="next-prompt">첨부한 AX 과정의 후기 분석요약, 후기별 결과, 운영일지, 과정 설계안을 함께 읽어 주세요. 문장별_군집.csv가 첨부되어 있으면 대표문장 표시와 응답 ID로 군집의 대표 후기를 찾아, 원문에서 확인한 업무 조건과 그에 맞는 조치를 연결해 주세요. 원문에서 학습 지원 또는 현업 적용 조건을 확인할 수 있는 개선 후보를 두 개 이내로 선정해 주세요. 후보별로 ‘근거 응답 ID·원문 | 운영·설계 근거 | 개선 조치 | 담당 역할 | 30일 후 확인 지표 | 보류·추가 확인 사항’을 한 줄로 작성해 주세요. 인용은 원문을 유지하고, 반복 문장 수와 응답 건수를 구분해 주세요. 복합 의견은 두 절의 뜻을 모두 살려 주세요. 실제로 확인한 근거와 제안 지표를 구분하고, 운영 기록이 뒷받침하지 않는 사항은 확인 과제로 남겨 주세요. 응답 문장의 정서·주제에서 개인 성향이나 교육 효과를 추정하지 마세요. 보고서 본문은 간결한 명사형 개조식으로 작성해 주세요.</pre>
-<details><summary>강사용 군집 재실행</summary><p>저장소 루트에서 실행. 보관한 실제 모델 출력으로 동일 군집·후기별 결과 재계산.</p>
+<button type="button" data-copy="next-prompt">후속 요청문 복사</button><span role="status" class="status"></span><pre id="next-prompt">다음 기수의 실습 방식과 현업 지원을 정하려 합니다. 첨부한 AX 후기 분석요약·후기별 결과, 운영일지, 설계안을 읽고 개선 후보를 두 개 이내로 골라 주세요. 문장별_군집.csv가 있으면 대표문장 표시와 응답 ID로 해당 후기를 찾으세요.
+
+후보마다 대표 원문과 같은 군집의 다른 원문을 대조하세요. 무엇이 유용했고 어디서 막혔는지 나눠 읽고, 그 해석을 뒷받침하는 운영 장면이나 활동지 항목을 찾아 주세요. 같은 문장이 여러 번 나왔다면 서로 다른 문장 수와 응답 건수를 함께 쓰세요. 인용문은 원문 그대로 옮기세요.
+
+표에는 근거 응답 ID와 원문, 운영·설계 근거, 바꿀 일, 맡을 역할, 30일 후 확인할 지표, 현업에 더 물을 점을 넣어 주세요. 이미 확인한 사실과 다음 회차의 제안을 구분하세요. 해석은 후기에서 확인되는 학습 경험과 업무 조건으로 한정하고, 최종보고서에 옮길 개선안은 짧은 명사형으로 써 주세요.</pre>
+<details><summary>강사용 군집 재실행</summary><p>저장소의 첫 폴더에서 아래 명령을 실행하면 보관된 모델 출력으로 군집과 후기별 결과를 다시 계산합니다.</p>
 <button type="button" data-copy="run-command">macOS 명령 복사</button><span role="status" class="status"></span><pre id="run-command">python3 &#x27;12_시연/06_교육결과분석/15_후기프로파일/04_재실행.py&#x27; --output &#x27;08_실습산출물/05_AX시연/후기프로파일&#x27;</pre>
-<p>Windows PowerShell · Python 환경 활성화 후 실행.</p>
+<p>Windows에서는 Python 환경을 활성화한 뒤 PowerShell에서 실행하세요.</p>
 <button type="button" data-copy="run-powershell">Windows PowerShell 명령 복사</button><span role="status" class="status"></span><pre id="run-powershell">python &quot;12_시연/06_교육결과분석/15_후기프로파일/04_재실행.py&quot; --output &quot;08_실습산출물/05_AX시연/후기프로파일&quot;</pre></details></section>
 <footer><p>모델 출처　<a href="https://huggingface.co/searle-j/kote_for_easygoing_people/tree/0d493bc0cbd30923751a1ae7aa34ccfbee08b88d">KOTE 분류기</a> ·
 <a href="https://huggingface.co/intfloat/multilingual-e5-small/tree/614241f622f53c4eeff9890bdc4f31cfecc418b3">multilingual-e5-small</a> · <a href="12_Pyodide/LICENSE-Pyodide">Pyodide 0.27.7 라이선스</a></p></footer>

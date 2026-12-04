@@ -3,8 +3,8 @@
   "course_id": "SYN_AX_PRODUCTIVITY_2027_01",
   "source_spec": "12_시연/03_교육과정설계/04_완성자료/03_교육자료_구성.json",
   "artifact": "01_AX과제선정_강의자료.pptx",
-  "sha256": "44e8f7aefc56ac1464626e6ce0047f7a63df96ed8ee5eecb276901fb31a86e7a",
-  "bytes": 57992,
+  "sha256": "836b48e70b177d6b44ded950f70b36092cc76607a7588158ac5a286cefdeac22",
+  "bytes": 58806,
   "slides": 9,
   "lesson_minutes": 30,
   "format": "editable_native_text_and_tables",
@@ -24,21 +24,27 @@
   "scope": "공통 설계 JSON에 따른 9장·30분 강의자료",
   "reproduction": "제공 PPTX를 열어 사용. 본인의 설계 결과는 파일 생성이 가능한 ChatGPT 환경에서 요청문으로 다시 제작하고 결과 확인. Mac HTML 생성기는 별도 제공.",
   "updated_date": "2026-12-04",
-  "source_sha256": "abf652fb8f97050f7a49d91f591ade29802a5086aa9ad41657b7a4df8c838180",
+  "source_sha256": "2a9bd484957ad37e8fbf6578a3dea7dba0d3bd09ee5b45e8ebe47aaa3267d3e4",
   "updated_with": "기존 PPTX의 표·발표자 노트 문구 수정",
   "last_update_review": {
     "date": "2026-12-04",
-    "renderer": "DeckCraft CLI",
+    "checks": [
+      "9장 본문과 발표자 노트의 수치·과제·소요시간 대조",
+      "PPTX 내부 XML과 ZIP 전체 무결성 확인",
+      "9장 렌더링 후 제목·본문·표·하단 안내의 줄바꿈과 가독성 확인"
+    ],
+    "renderer": "Artifact Tool",
     "rendered_slides": 9,
     "inspected_changed_slides": [
+      1,
+      2,
+      3,
       4,
+      5,
+      6,
       7,
+      8,
       9
-    ],
-    "checks": [
-      "화면의 수치·담당·수신팀 제시 및 텍스트 배치 확인",
-      "변경 발표자 노트와 설계 JSON 대조",
-      "PPTX 내부 XML 검증"
     ]
   }
 }

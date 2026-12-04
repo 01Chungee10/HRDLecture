@@ -15,10 +15,10 @@
 <body data-loaded="false">
 <div class="shell">
   <header class="masthead">
-    <div class="brand"><div class="eyebrow">LEARNING OPERATIONS / 2026</div><h1>리더 AI 과정 운영 실습</h1><p class="hint mono" data-course-id>SYN_COURSE_AI_LEADER_2026_01</p></div>
+    <div class="brand"><h1>리더 AI 과정 운영 실습</h1><p class="hint mono" data-course-id>SYN_COURSE_AI_LEADER_2026_01</p></div>
     <div class="mode"><span class="badge">FAKE · 가상 데이터</span><span class="mode-name">기본 화면 · 기능 추가 전</span></div>
   </header>
-  <div class="fake-notice"><strong>실습 전용</strong><span>모든 리더·출결·질문은 가상 기록입니다. 한 기기에서 같은 교육과정의 운영 흐름을 살펴봅니다.</span></div>
+  <div class="fake-notice"><strong>실습 전용</strong><span>리더 명부와 질문은 가상 자료입니다. 이 화면에서 작성한 답변은 현재 창에 남습니다.</span></div>
   <div id="fatal" class="fatal" hidden><h2>실습 데이터를 찾지 못했습니다</h2><p>이 HTML과 <code>06_실습화면_데이터.js</code>를 같은 폴더에 두고 다시 열어 주세요.</p></div>
   <div class="app-content">
     <section class="metrics" aria-label="과정 기준 인원">
@@ -33,15 +33,15 @@
     </nav>
     <main>
       <section class="panel" id="panel-course" role="tabpanel" aria-labelledby="tab-course" data-panel="course">
-        <div class="section-heading"><div><p class="eyebrow">ONE COURSE, ONE RECORD</p><h2 id="heading-course" tabindex="-1">한 과정의 운영 흐름을 이어갑니다</h2><p class="hint">명부 확인, 질문 응대, 기록 내보내기를 같은 사례에서 연결합니다.</p></div></div>
+        <div class="section-heading"><div><h2 id="heading-course" tabindex="-1">8월 리더 교육 운영 현황</h2><p class="hint">참석자 명부와 답변을 기다리는 질문을 확인하세요.</p></div></div>
         <div class="course-grid">
-          <article class="surface course-hero"><div class="eyebrow">LEADER DEVELOPMENT</div><h3 data-course-title>AI로 판단·코칭·협업을 개선하는 리더 업무활용 과정</h3><p class="hint">AI를 활용해 리더의 판단 근거를 정리하고, 코칭 대화와 협업의 다음 행동을 구체화합니다.</p><dl class="course-facts"><div><dt>가상 과정 기간</dt><dd id="course-period">2026-08-03 ~ 2026-08-07</dd></div><div><dt>총 교육 시간</dt><dd id="course-hours">12시간 · 4차시</dd></div><div><dt>차시별 일정</dt><dd>8/3 · 8/4 · 8/6 · 8/7<br>각 3시간</dd></div><div><dt>수료 기준</dt><dd>출석 80% 이상<br>9.6시간 / 12시간</dd></div></dl><button type="button" id="open-roster" class="button">전체 리더 명부 확인</button></article>
-          <article class="surface"><h3>운영자가 확인할 세 가지</h3><div class="flow-list"><div class="flow-item"><span class="flow-mark">1</span><div><strong>누가 참여했는가</strong><p>참석은 출석 시간이 0보다 큰 경우입니다. 부분참석 미수료자도 참석 90명에 포함됩니다.</p></div></div><div class="flow-item"><span class="flow-mark">2</span><div><strong>누가 아직 답변을 기다리는가</strong><p>질문의 답변 상태를 확인하고 다음 행동을 안내합니다. 과제는 질문 건수에서 제외합니다.</p></div></div><div class="flow-item"><span class="flow-mark">3</span><div><strong>무엇을 기록으로 남길 것인가</strong><p>화면의 조회 결과와 질문·과제 기록을 CSV로 내려받아 운영일지를 작성합니다.</p></div></div></div></article>
+          <article class="surface course-hero"><h3 data-course-title>AI로 판단·코칭·협업을 개선하는 리더 업무활용 과정</h3><p class="hint">AI가 제안한 대안의 근거를 검토하고, 팀원에게 건넬 질문과 업무를 나눌 기준을 연습합니다.</p><dl class="course-facts"><div><dt>가상 과정 기간</dt><dd id="course-period">2026-08-03 ~ 2026-08-07</dd></div><div><dt>총 교육 시간</dt><dd id="course-hours">12시간 · 4차시</dd></div><div><dt>차시별 일정</dt><dd>8/3 · 8/4 · 8/6 · 8/7<br>각 3시간</dd></div><div><dt>수료 기준</dt><dd>출석 80% 이상<br>9.6시간 / 12시간</dd></div></dl><button type="button" id="open-roster" class="button">전체 리더 명부 확인</button></article>
+          <article class="surface"><h3>운영 점검</h3><div class="flow-list"><div class="flow-item"><span class="flow-mark">1</span><div><strong>누가 참여했는가</strong><p>한 번이라도 출석한 리더는 90명입니다. 이 중 16명은 수료 기준인 9.6시간을 채우지 못했습니다.</p></div></div><div class="flow-item"><span class="flow-mark">2</span><div><strong>누가 아직 답변을 기다리는가</strong><p>질문 목록에서 아직 답이 없는 글을 찾으세요. 제출한 과제는 아래쪽에서 따로 볼 수 있습니다.</p></div></div><div class="flow-item"><span class="flow-mark">3</span><div><strong>무엇을 기록으로 남길 것인가</strong><p>화면의 조회 결과와 질문·과제 기록을 CSV로 내려받아 운영일지를 작성합니다.</p></div></div></div></article>
         </div>
         <div class="info-strip"><strong>인원 기준</strong> · 전체 240명 = 참석 90명 + 불참 150명. 초대 96명 중 참석 90명, 불참 6명이며 비초대 144명도 전체 명부에 포함됩니다.</div>
       </section>
       <section class="panel" id="panel-roster" role="tabpanel" aria-labelledby="tab-roster" data-panel="roster" hidden>
-        <div class="section-heading"><div><p class="eyebrow">ROSTER</p><h2 id="heading-roster" tabindex="-1">전체 리더를 같은 기준으로 확인</h2><p class="hint">출결은 고정 원자료입니다. 조건을 바꾸어 참석·불참·수료 집단을 살펴보세요.</p></div><button class="button primary" type="button" id="export-roster">현재 조건 CSV 내보내기</button></div>
+        <div class="section-heading"><div><h2 id="heading-roster" tabindex="-1">리더 출결 명부</h2><p class="hint">참석·수료 여부나 사업 분야를 고르면 해당 리더의 명부가 열립니다.</p></div><button class="button primary" type="button" id="export-roster">현재 조건 CSV 내보내기</button></div>
         <div class="surface">
           <div class="toolbar"><div class="field"><label for="roster-status">참석·수료 구분</label><select id="roster-status"></select></div><div class="field"><label for="roster-context">사업 맥락</label><select id="roster-context"><option value="all">모든 사업 맥락</option></select></div><div class="field wide"><label for="roster-search">리더 이름·ID·조직 검색</label><input id="roster-search" type="search" placeholder="예: SYN_L003" autocomplete="off"></div></div>
           <div class="result-bar"><p class="result-count" id="roster-count" aria-live="polite"></p><p class="hint">좁은 화면에서는 표를 가로로 스크롤할 수 있습니다.</p></div>
@@ -53,14 +53,14 @@
         <div class="info-strip">참석: 출석 시간 &gt; 0 · 수료: 출석 시간 ≥ 9.6h · 부분참석 미수료자는 참석 집단에 포함됩니다.</div>
       </section>
       <section class="panel" id="panel-questions" role="tabpanel" aria-labelledby="tab-questions" data-panel="questions" hidden>
-        <div class="section-heading"><div><p class="eyebrow">QUESTIONS & ASSIGNMENTS</p><h2 id="heading-questions" tabindex="-1">질문에 답하고 다음 행동을 남기세요</h2><p class="hint" id="question-summary"></p></div></div>
+        <div class="section-heading"><div><h2 id="heading-questions" tabindex="-1">질문과 제출 과제</h2><p class="hint" id="question-summary"></p></div></div>
         <div class="question-layout"><div class="question-main"><div id="question-status" class="status" role="status" aria-live="polite" tabindex="-1"></div>
           <!-- 실습 A 시작: 질문 필터 -->
           <div class="question-toolbar"><p class="hint">전체 질문을 등록 순서로 보여줍니다. 각 질문에서 답변을 작성할 수 있습니다.</p></div>
           <!-- 실습 A 끝 -->
           <div id="question-list" class="question-list"></div><div id="question-empty" class="empty" hidden><strong id="question-empty-title">질문이 없습니다</strong><span id="question-empty-copy">등록된 질문을 확인해 주세요.</span></div>
-          <section class="assignment-section" aria-labelledby="assignment-heading"><h3 id="assignment-heading">과제 제출 <span id="assignment-count">1</span>건</h3><p class="hint" style="margin-block-end:12px">과제와 질문은 각각 집계합니다.</p><div id="assignment-list"></div></section>
-        </div><aside class="side-note" aria-label="질문 운영 도구"><div class="surface"><h3>답변을 남기기 전에</h3><ul><li>질문 의도를 한 문장으로 정리합니다.</li><li>참고할 근거와 다음 행동을 함께 적습니다.</li><li>가상 사례와 공개된 예시만 사용합니다.</li></ul></div><div class="surface"><h3>이번 실습의 기록</h3><label class="storage-option" style="margin-block-start:14px"><input type="checkbox" id="persist-answers"><span>새로고침 뒤에도 답변 보존</span></label><p id="storage-status" class="storage-copy">현재 창에서만 유지됩니다. 새로고침하면 원래 예시로 돌아갑니다.</p><div style="display:grid;gap:12px;margin-block-start:18px"><button type="button" id="export-posts" class="button">질문·과제 전체 CSV</button><button type="button" id="reset-answers" class="button quiet danger">답변 초기화</button></div><p class="storage-copy" style="margin-block-start:14px">기본 화면과 완성 화면은 저장 상태를 각각 관리합니다.</p></div></aside></div>
+          <section class="assignment-section" aria-labelledby="assignment-heading"><h3 id="assignment-heading">과제 제출 <span id="assignment-count">1</span>건</h3><p class="hint" style="margin-block-end:12px">제출된 과제는 이곳에서 확인하세요.</p><div id="assignment-list"></div></section>
+        </div><aside class="side-note" aria-label="질문 운영 도구"><div class="surface"><h3>답변을 남기기 전에</h3><ul><li>질문자가 어디에서 막혔는지 확인하세요.</li><li>어떤 자료를 보고 무엇부터 시도하면 좋을지 적어 주세요.</li><li>가상 사례와 공개된 예시만 사용합니다.</li></ul></div><div class="surface"><h3>이번 실습의 기록</h3><label class="storage-option" style="margin-block-start:14px"><input type="checkbox" id="persist-answers"><span>새로고침 뒤에도 답변 보존</span></label><p id="storage-status" class="storage-copy">현재 창에서만 유지됩니다. 새로고침하면 원래 예시로 돌아갑니다.</p><div style="display:grid;gap:12px;margin-block-start:18px"><button type="button" id="export-posts" class="button">질문·과제 전체 CSV</button><button type="button" id="reset-answers" class="button quiet danger">답변 초기화</button></div><p class="storage-copy" style="margin-block-start:14px">기본 화면과 완성 화면은 저장 상태를 각각 관리합니다.</p></div></aside></div>
       </section>
     </main>
   </div>

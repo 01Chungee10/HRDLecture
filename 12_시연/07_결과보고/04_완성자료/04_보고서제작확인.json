@@ -7,10 +7,10 @@
     "numeric_cross_check": "PASS",
     "interpretation_conditions_review": "PASS",
     "markdown_html_docx_body_and_table_match": "PASS",
-    "body_bullet_count": 32,
+    "body_bullet_count": 30,
     "docx_source_hyperlinks": 9,
     "table_row_split_prevented": true,
-    "docx_visual_review": "현재 개정본 페이지 렌더링 미검증",
+    "docx_visual_review": "독립 Word 렌더러로 5쪽 확인. 글머리표·9절 문단 배치·4개 표 78개 셀의 출력 확인.",
     "source_comment_match": "PASS",
     "source_comment_ids": [
       "AX_S004",
@@ -29,15 +29,15 @@
   "artifacts": [
     {
       "path": "04_완성자료/01_최종결과보고서.md",
-      "sha256": "2fa514dced63978d0e3e75f17bf7f89eebb58ff28746e14afedda7d636878afc"
+      "sha256": "181cc7f4b092642e6be89b2aaac1920d00e673380076ba7e50affb6430eacbd8"
     },
     {
       "path": "04_완성자료/02_최종결과보고서.html",
-      "sha256": "49e6f043d559766371309d614b14a2542b00c622cf37f2963066d12e66dd3d40"
+      "sha256": "753aed1c24f39a9224d3ec8d9b92838938521c4be0eb5cfa3b37f3e88364f4c0"
     },
     {
       "path": "04_완성자료/03_최종결과보고서.docx",
-      "sha256": "f68cba4d5b74d298e020410b5b63c26d18b716cd6b0c713b2a5c0bc41c873384"
+      "sha256": "9215cd03049f1c09ec1c885a7db05da64f7314870fe925fac6d2dc4499bfa406"
     }
   ],
   "interpretation_scope": [
@@ -57,15 +57,15 @@
     },
     {
       "path": "02_준비자료/01_교육요구분석_보고서.md",
-      "sha256": "6465b54df85421288addefc440544414e6baeb9e3110565a18083c790f940d60"
+      "sha256": "a02a9a996e2479c8f0aea18333f1ba11266910e53de40a2c127817ff02eecfc7"
     },
     {
       "path": "02_준비자료/02_교육과정_설계안.md",
-      "sha256": "2aaa9e7533f469d82f512115d2aefc003521be6aca9e4aac9937baf403c672b5"
+      "sha256": "26b1394dc594130055aaed412e4cdbfc55a2bdb5ec6fee4c4ece3811ede285aa"
     },
     {
       "path": "02_준비자료/07_후기프로파일_분석요약.json",
-      "sha256": "9fbdf39f62a1c42c2761afab2d53e128be5573832f82fd0d6be2708e92651e4c"
+      "sha256": "a2cdfa61b6c188b17a5232e17b5654cf21ce9fb14389620d7d7a2810721cebe9"
     },
     {
       "path": "02_준비자료/08_후기별_모델결과.csv",

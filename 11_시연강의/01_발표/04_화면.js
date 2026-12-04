@@ -48,17 +48,17 @@ async function copyItem(key,trigger) {
   const field=$('prompt-text');
   field.focus();
   field.select();
-  $('prompt-status').textContent='전체 선택됨 · Ctrl+C 또는 ⌘C로 복사한 뒤 '+item.target+'에 붙여넣으세요.';
+  $('prompt-status').textContent='본문을 선택했습니다. Ctrl+C 또는 ⌘C로 복사한 뒤 '+item.target+'에 붙여넣으세요.';
  }
 }
 document.querySelectorAll('[data-copy-key]').forEach(b=>b.addEventListener('click',()=>copyItem(b.dataset.copyKey,b)));
 document.querySelectorAll('[data-prompt]').forEach(b=>b.addEventListener('click',()=>showPrompt(b.dataset.prompt,b)));
 $('copy-prompt').addEventListener('click',e=>copyItem($('prompt-dialog').dataset.key,e.currentTarget));
-$('select-prompt').addEventListener('click',()=>{$('prompt-text').focus();$('prompt-text').select();$('prompt-status').textContent='Ctrl+C 또는 Command+C로 선택한 본문 복사.';});
+$('select-prompt').addEventListener('click',()=>{$('prompt-text').focus();$('prompt-text').select();$('prompt-status').textContent='선택한 본문을 Ctrl+C 또는 Command+C로 복사하세요.';});
 $('prev-btn').addEventListener('click',()=>update(current-1,{scroll:true}));$('next-btn').addEventListener('click',()=>update(current+1,{scroll:true}));
 $('notes-btn').addEventListener('click',e=>showNotes(e.currentTarget));$('toc-btn').addEventListener('click',e=>showToc(e.currentTarget));
 $('reading-btn').addEventListener('click',()=>{userModeChosen=true;setReading(!reading);});
-async function fullscreen(){try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else throw Error('unsupported');}catch{toast('현재 브라우저에서 전체 화면 전환을 지원하지 않음.');}}
+async function fullscreen(){try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else throw Error('unsupported');}catch{toast('이 브라우저에서는 전체 화면을 열 수 없습니다.');}}
 $('fullscreen-btn').addEventListener('click',fullscreen);
 document.addEventListener('fullscreenchange',()=>{$('fullscreen-btn').textContent=document.fullscreenElement?'전체 화면 닫기':'전체 화면';});
 slides.forEach((s,i)=>{const b=document.createElement('button');b.type='button';const n=document.createElement('span');n.textContent=String(i+1).padStart(2,'0');b.append(n,document.createTextNode(s.dataset.title));b.onclick=()=>{returnFocus=null;$('toc-dialog').close();update(i,{scroll:true,focus:true});};$('toc-list').append(b);});

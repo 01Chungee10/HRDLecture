@@ -27,39 +27,39 @@ replace("2027 AI 활용 리더십 과정","우리 팀 AX 과제 도출 및 수�
 replace("2027년 가상 AI 활용 리더십 과정","2027년 가상 AX 과제 도출 및 수행 과정")
 replace("2027 LEADERSHIP DEVELOPMENT","2027 AX LEARNING PROGRAM")
 replace("AI 활용<br>리더십 과정","우리 팀의 AX 과제<br>도출 및 수행")
-replace("AI 결과의 근거 검토와<br>리더의 판단·코칭·협업 역량 개발","반복 업무의 후보 비교부터<br>작은 시험과 결과 확인까지")
-replace("가상 8개 업무 맥락의 리더","교육용 가상 팀장·리더")
-replace("근거 검토 · 대안 비교<br>행동 피드백 · 협업 계획","과제 도출 · 시험 설계<br>결과 검토 · 정착·측정")
-replace("차시별 3시간 운영 · 학습 목표와 제출물 연계","차시별 3시간 · 목표와 개인 작성 결과 연결")
+replace("AI 결과의 근거 검토와<br>리더의 판단·코칭·협업 역량 개발","매달 되풀이하는 일 중 하나를 골라<br>AI로 4주 동안 시험해 봅니다.")
+replace("가상 8개 업무 맥락의 리더","가상 사례의 팀장과 리더")
+replace("근거 검토 · 대안 비교<br>행동 피드백 · 협업 계획","먼저 바꿀 업무 고르기<br>4주 동안 시간과 오류 비교")
+replace("차시별 3시간 운영 · 학습 목표와 제출물 연계","한 차시는 3시간입니다. 매 차시 활동지를 이어서 작성합니다.")
 sessions=[
-("1차시","8. 3.","우리 팀의 AX 과제 찾기","업무 문제·자료·원인을 확인하고 세 후보 비교","업무 단계표·세 후보 비교·선택 이유"),
-("2차시","8. 4.","작은 시험과 실행계획 세우기","완성 사례를 보고 과제 선택 이유·4주 계획 작성","4주 실행계획·지원 요청 목록"),
-("3차시","8. 6.","AI 결과 확인하고 고치기","원문·수치·예외를 대조하고 검토 기준 수정","수정 기록·검토 체크리스트"),
-("4차시","8. 7.","현업에서 적용하고 성과 살피기","담당·지원·지표를 정하고 후속 판단 계획","측정·점검 계획·유지·수정·중단 조건")]
+("1차시","8. 3.","우리 팀의 AX 과제 찾기","실적 보고의 어느 단계에 시간이 많이 드는지 살펴봅니다.","업무 단계표·세 후보 비교·선택 이유"),
+("2차시","8. 4.","작은 시험과 실행계획 세우기","취합 사례를 참고해 내 과제의 범위와 4주 일정을 정합니다.","4주 실행계획·지원 요청 목록"),
+("3차시","8. 6.","AI 결과 확인하고 고치기","AI 초안의 숫자와 설명을 원문과 대조해 고칩니다.","수정 기록·검토 체크리스트"),
+("4차시","8. 7.","현업에서 적용하고 성과 살피기","담당자와 점검일을 정하고 시험을 계속할 조건을 적습니다.","측정·점검 계획·유지·수정·중단 조건")]
 schedule="".join('<article class="schedule-item"><div class="schedule-date"><span>%s</span><strong>%s</strong></div><div><h3>%s</h3><p>%s</p></div><div class="deliverable"><span>개인 작성 결과</span><strong>%s</strong></div></article>'%s for s in sessions)
 page,n=re.subn(r'(<div class="schedule-list">).*?(</div><p class="small">사례의 교육 일정)',lambda m:m[1]+schedule+m[2],page,count=1,flags=re.S);assert n==1
-materials='''<section class="course-section" id="materials" aria-labelledby="materials-title"><div class="section-heading"><p class="eyebrow">LEARNING RESOURCES</p><h2 id="materials-title">학습자료</h2><p>대표 30분 학습 구간 · 우리 팀 AX 과제 선정과 실행계획 작성</p></div><div class="resource-grid">
-<a class="resource" href="../../04_교육자료제작/04_완성자료/01_AX과제선정_강의자료.pptx"><span>PPTX 강의자료</span><h3>9개 장면으로 보는 과제 선택</h3><p>완성 사례 · 비교 · 작성 · 기준 검토</p></a>
-<a class="resource" href="../../04_교육자료제작/04_완성자료/02_AX과제선정_학습활동.html" target="_blank" rel="noopener"><span>HTML 학습활동</span><h3>나의 과제와 실행계획</h3><p>직접 선택·작성 후 개인 파일 저장</p></a>
-<a class="resource" href="../../04_교육자료제작/02_준비자료/04_AX과제선정_빈활동지.md" target="_blank" rel="noopener"><span>빈 활동지</span><h3>선택 이유와 4주 계획</h3><p>작성 양식을 내려받아 개인 보관</p></a>
+materials='''<section class="course-section" id="materials" aria-labelledby="materials-title"><div class="section-heading"><p class="eyebrow">LEARNING RESOURCES</p><h2 id="materials-title">학습자료</h2><p>2차시에는 운영지원팀의 사례를 보고 내 과제와 4주 계획을 작성합니다.</p></div><div class="resource-grid">
+<a class="resource" href="../../04_교육자료제작/04_완성자료/01_AX과제선정_강의자료.pptx"><span>PPTX 강의자료</span><h3>강의자료 9장</h3><p>자료 취합을 먼저 고른 이유와 시험 계획 예시</p></a>
+<a class="resource" href="../../04_교육자료제작/04_완성자료/02_AX과제선정_학습활동.html" target="_blank" rel="noopener"><span>HTML 학습활동</span><h3>나의 과제와 실행계획</h3><p>브라우저에서 과제를 고르고 계획을 저장하세요.</p></a>
+<a class="resource" href="../../04_교육자료제작/02_준비자료/04_AX과제선정_빈활동지.md" target="_blank" rel="noopener"><span>빈 활동지</span><h3>선택 이유와 4주 계획</h3><p>파일에 직접 작성할 때 쓰세요.</p></a>
 <a class="resource" href="../../03_교육과정설계/04_완성자료/01_교육과정_설계안.md" target="_blank" rel="noopener"><span>과정 설계안</span><h3>목표와 차시별 활동</h3><p>4차시·12시간의 목표와 확인 기준</p></a></div></section>'''
 page,n=re.subn(r'<section class="course-section" id="materials".*?(?=<section class="course-section" id="activities")',lambda _:materials+"\n",page,count=1,flags=re.S);assert n==1
 replace("기준 검토, 사례 판단, 피드백과 수정에 필요한 자료","기준 검토, 후보 비교와 실행계획 작성에 필요한 자료") if "기준 검토, 사례 판단, 피드백과 수정에 필요한 자료" in page else None
-replace("완성 예시 검토 후 새로운 사례에 적용하고 판단 수정","완성 사례 확인 → 일부 작성 → 직접 작성 → 기준 검토")
-replace("근거의 위치, 누락 정보, 적용 조건 검토","C1 선택 이유와 시험 조건 확인")
-replace("대안 비교와 검토 의견을 활동지에 기록","C1·C2·C3 비교 후 선택 이유와 조건 작성")
+replace("완성 예시 검토 후 새로운 사례에 적용하고 판단 수정","자료 취합 사례를 읽고 다른 후보의 계획을 직접 써 봅니다.")
+replace("근거의 위치, 누락 정보, 적용 조건 검토","자료 취합(C1)을 고른 이유를 표에서 찾습니다.")
+replace("대안 비교와 검토 의견을 활동지에 기록","세 후보를 비교해 내 선택과 아직 궁금한 점을 적습니다.")
 replace("피드백·수정","기준 검토·수정")
-replace("동료 의견 반영 후 업무 적용 계획 보완","다섯 기준으로 검토하고 계획 한 곳 수정")
-replace('<ol class="preparation-list">','<aside class="panel" aria-labelledby="announcement-title"><h3 id="announcement-title">운영공지</h3><p>2차시에는 가상 대표팀의 취합·초안·검토 업무를 비교합니다. 개인 활동지에 교육으로 연습할 행동과 접근 승인·서식을 맡을 담당 역할을 적고 파일로 저장하세요.</p><p>교육 내용 질문은 같은 시연방의 질문 게시판을 이용합니다.</p></aside><ol class="preparation-list">')
+replace("동료 의견 반영 후 업무 적용 계획 보완","다섯 기준에 비춰 계획에서 한 곳을 고칩니다.")
+replace('<ol class="preparation-list">','<aside class="panel" aria-labelledby="announcement-title"><h3 id="announcement-title">운영공지</h3><p>2차시에는 자료 취합, 보고 초안, 검토 중 먼저 시험할 일을 고릅니다. 활동지에 내가 연습할 일과 자료 사용 승인이나 공통 양식을 맡아 줄 사람을 적어 주세요.</p><p>질문은 아래 게시판에 남겨 주세요.</p></aside><ol class="preparation-list">')
 replace("QUESTIONS & FEEDBACK","QUESTIONS & PARTICIPATION")
 replace("우선 적용 업무","먼저 시험할 AX 후보")
-replace("만족도가 높으면 현업 행동도 바뀌었다고 판단할 수 있는가?","작업시간이 줄면 품질 확인 없이 과제를 확대해도 되는가?")
+replace("만족도가 높으면 현업 행동도 바뀌었다고 판단할 수 있는가?","보고 시간이 줄었습니다. 다음 달 적용 범위를 정하기 전에 무엇을 확인할까요?")
 replace("응답은 현재 시연방에 저장됩니다.","응답은 현재 시연방에 저장됩니다.")
-replace("출석, 학습활동, 현업 행동을 각각 확인","참여 현황, 개인 계획, 현업 적용 결과 확인")
-replace("총 12시간 중 9.6시간 이상 참석 시 수료 처리","4차시·12시간의 참여 기록은 별도 출석 자료로 확인")
+replace("출석, 학습활동, 현업 행동을 각각 확인","수업이 끝나면 내 계획과 첫 점검일을 다시 보세요.")
+replace("총 12시간 중 9.6시간 이상 참석 시 수료 처리","4차시 총 12시간의 참여 여부는 출석 기록에서 확인합니다.")
 replace("출석 기준","참여 기록")
-replace("근거의 적절성, 판단 이유, 피드백 반영 여부 확인","선택 이유·자료·담당·기간·측정 조건을 개인 파일에서 확인")
-replace("적용 과제, 담당, 기한, 완료 기준을 실행표에 기록","4주 뒤 건당 총시간과 최종 오류 문서 비율을 사전 132분/건·4/20건과 대조. 수신팀과 재사용할 항목·예외 확인. 가상 추적평가일 2027. 11. 2.")
+replace("근거의 적절성, 판단 이유, 피드백 반영 여부 확인","내 파일에서 선택 이유와 사용할 자료, 담당자, 일정, 측정 방법을 확인하세요.")
+replace("적용 과제, 담당, 기한, 완료 기준을 실행표에 기록","4주 뒤에는 보고 한 건에 걸린 시간과 최종 오류율을 시험 전(건당 132분, 20건 중 4건)과 비교합니다. 다른 팀에 양식을 건넬 때는 그대로 쓸 항목과 예외를 함께 표시하세요. 가상 추적평가일은 2027. 11. 2.입니다.")
 replace("2027년 가상 교육과정의 학습자료와 참여 안내","우리 팀 AX 과제 도출 및 수행 · 2027년 가상 교육과정")
 replace("제작·시연 안내","제작·운영 안내")
 replace("강의 화면","시연 따라보기")
@@ -69,12 +69,12 @@ page=re.sub(r'<section ((?:class="[^"]+" )?id="(?:overview|schedule|participatio
 js=(OLD/"02_운영.js").read_text()
 replacements={
 "const pollLabels=['요구분석','콘텐츠','교육운영','평가'];":"const pollLabels=['자료 취합','보고 초안','검토 지원','조건 확인 먼저'];",
-"['판단 가능','행동 자료의 별도 확인 필요']":"['바로 확대 가능','최종 오류와 검토 조건 확인 필요']",
-"정답. 교육 반응과 현업 행동은 별도 자료로 확인.":"시간 감소와 최종 오류를 함께 확인하고, 예외와 담당자의 검토 조건을 충족한 뒤 다음 시험을 판단합니다.",
-"만족도는 교육에 대한 반응. 현업 행동의 변화는 별도 측정 필요.":"시간이 줄어도 오류가 늘 수 있습니다. 최종 오류와 검토 조건을 함께 확인합니다.",
+"['판단 가능','행동 자료의 별도 확인 필요']":"['줄어든 시간만 확인한다','최종 오류와 검토 조건도 확인한다']",
+"맞습니다. 현업에서 행동이 바뀌었는지는 별도 행동 기록을 살펴봐야 합니다.":"맞습니다. 최종 오류가 늘었는지, 예외 문서를 담당자가 검토할 수 있는지 확인하고 다음 시험 범위를 정하세요.",
+"만족도는 수업을 어떻게 느꼈는지 알려 줍니다. 실제 행동이 달라졌는지는 따로 측정하세요.":"보고서는 빨리 만들었어도 오류가 늘었을 수 있습니다. 최종 문서와 담당자의 검토 기록을 열어 보세요.",
 "2027 AI 활용 리더십 과정":"우리 팀 AX 과제 도출 및 수행",
 "AI가 추천한 교육이 실제 문제를 해결할지 어떻게 확인하나요?":"C1 자료 취합을 먼저 시험하려면 어떤 조건을 확인해야 하나요?",
-"수행 격차와 원인 확인 후 학습이 필요한 행동과 업무 환경의 개선 항목 구분.":"자료 접근 허용·항목 정의·예외 처리와 최종검토자를 확인합니다.",
+"어디에서 일이 막혔나요? 연습하면 나아질 일과 권한이나 도구를 바꿔야 풀릴 일을 각각 찾아보세요.":"원본 실적표를 열 수 있나요? 팀마다 같은 단위를 쓰는지, 예외 문서는 누가 최종 검토할지도 확인해 보세요.",
 "synthetic_course_id:null,note:":"synthetic_course_id:null,course_context_id:'SYN_AX_PRODUCTIVITY_2027_01',note:",
 "지금 운영 화면의 집계·질문 기록. 240명 가상 리더 평가와 별도.":"현재 시연방의 질문·답변과 응답 집계"
 }

@@ -1,7 +1,7 @@
 window.HRD_GUIDE = {
   "version": 1,
   "title": "HRD AI 실습실",
-  "subtitle": "화면을 보며 한 가지씩 해 볼게요. 결과를 읽고, 내 판단을 남겨 주세요.",
+  "subtitle": "교육 요청을 분석하고, 검토한 결과를 내 PC에 저장하세요.",
   "course": {
     "id": "SYN_COURSE_AI_LEADER_2026_01",
     "title": "AI로 판단·코칭·협업을 개선하는 리더 업무활용 과정",
@@ -27,13 +27,13 @@ window.HRD_GUIDE = {
       "number": "00",
       "title": "준비 · Windows와 Codex CLI",
       "duration": "수업 전 · 30~60분 + 회사 PC 사전 점검",
-      "goal": "교육 요청을 읽고 → AI 초안을 내 판단으로 고치고 → 개인 파일에서 확인하는 실습을 준비해 볼게요.",
+      "goal": "Codex가 실습 자료를 읽고 파일을 저장하는지 확인합니다.",
       "goals": [
-        "가이드·VS Code·개인 결과 파일을 오가며 어디에서 무엇을 할지 익혀요.",
-        "Python 3.11.9·Node.js 26.13.1·Codex CLI 0.166.0과 Git·VS Code를 실제로 실행해 봐요.",
-        "회사 계정과 허용된 권한으로 가상자료를 읽고 FAKE 파일을 저장한 뒤 본문을 확인해요."
+        "가이드에서 안내한 동작을 VS Code에서 실행하고 결과 파일을 다시 엽니다.",
+        "Python 3.11.9, Node.js 26.13.1, Codex CLI 0.166.0, Git, VS Code의 실행을 확인합니다.",
+        "회사 계정으로 가상자료를 읽고 환경 확인용 FAKE 파일을 저장합니다."
       ],
-      "context": "오늘 수업은 HRD 담당자 6명이 180분 동안 함께해요. 사례 속 교육은 가상 리더 240명을 위한 12시간 과정이에요. 준비는 Windows 11 x64와 회사에서 승인한 설치 환경을 기준으로 해요. 이미 설치한 도구는 결과를 보고 건너뛸 수 있어요. 로그인·파일 권한·DRM/DLP는 각 PC에서 실제로 확인해 주세요.",
+      "context": "이 상세 실습은 HRD 담당자 6명이 180분 동안 진행하는 구성입니다. 사례 속 교육은 리더 240명 대상의 12시간 과정입니다. Windows 11 x64에서 회사가 승인한 도구를 사용하세요. 이미 설치한 도구는 버전만 확인하면 됩니다. 로그인, 파일 권한, DRM/DLP 적용 여부는 실습할 PC에서 확인하세요.",
       "inputs": [
         {
           "label": "설치 중 막혔을 때 보는 안내",
@@ -64,14 +64,14 @@ window.HRD_GUIDE = {
         {
           "id": "setup-welcome",
           "legacyIndex": 0,
-          "title": "오늘은 교육 요청을 내 결과로 만들어볼게요",
+          "title": "이 PC에서 어디부터 시작할까요?",
           "surface": "browser",
           "location": "지금 보고 있는 가이드 창",
-          "before": "이 가이드를 처음 열었거나, 이전 실습을 이어서 하려는 화면이에요.",
-          "body": "먼저 교육 요청을 읽고, AI가 쓴 초안을 내 판단으로 고친 뒤, 내 파일에 저장해 볼 거예요. 처음이라면 준비부터 함께 해요. 이미 이 PC에서 가상자료 읽기와 FAKE 파일 저장·본문 확인까지 마쳤다면 준비 마무리로 갈 수 있어요.",
-          "why": "무슨 프로그램을 설치하는지보다, 그 준비로 어떤 일을 할 수 있는지 먼저 알아볼게요.",
+          "before": "이 PC에서 실습할 준비가 되었는지 확인하세요.",
+          "body": "처음이라면 Windows 시작 메뉴부터 따라오세요. 이미 이 PC에서 가상자료를 읽고 FAKE 파일을 저장한 뒤 본문까지 확인했다면 요구분석으로 넘어가세요.",
+          "why": "파일을 읽고 저장할 수 있어야 다음 단계에서 내 요구분석을 다시 열 수 있습니다.",
           "commands": [],
-          "expected": "아래에서 내 상태를 골라 주세요. 설치만 마친 경우에는 읽기·쓰기 확인도 이어서 해야 해요.",
+          "expected": "두 선택지 중 이 PC에 해당하는 항목을 고르세요.",
           "recovery": [
             {
               "symptom": "전에 어디까지 했는지 기억나지 않나요?",
@@ -79,35 +79,35 @@ window.HRD_GUIDE = {
               "target": "setup-start-menu"
             }
           ],
-          "group": "먼저, 오늘 할 일을 볼게요",
+          "group": "실습 준비",
           "choices": [
             {
-              "label": "처음이에요 · 준비부터 함께 할게요",
+              "label": "처음 사용 · 준비 시작",
               "target": "setup-start-menu"
             },
             {
-              "label": "이 PC에서 자료 읽기·FAKE 저장·본문 확인까지 마쳤어요",
+              "label": "읽기·저장·본문 확인 완료 · 요구분석으로",
               "target": "setup-ready-for-analysis"
             }
           ],
           "scene": {
             "kind": "flow",
-            "title": "안내를 보고, AI와 작업하고, 내 결과를 확인해요",
+            "title": "가이드, Codex, 결과 파일",
             "caption": "설명도 · 실습의 전체 흐름.",
             "items": [
               {
                 "label": "① 지금 보는 가이드",
-                "text": "무엇을 어디에 입력할지 한 가지씩 따라가요.",
+                "text": "명령과 입력 위치를 확인합니다.",
                 "active": true
               },
               {
                 "label": "② VS Code의 AI 대화",
-                "text": "교육 요청을 읽고 초안을 만들게 해요. 결정과 이유는 내가 적어요.",
+                "text": "초안을 받고 채택할 내용과 이유를 적습니다.",
                 "active": false
               },
               {
                 "label": "③ 내 결과 파일",
-                "text": "내 판단이 실제로 저장됐는지 열어서 확인해요.",
+                "text": "파일을 다시 열어 내 판단이 남았는지 확인합니다.",
                 "active": false
               }
             ]
@@ -116,7 +116,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-start-menu",
           "legacyIndex": 0,
-          "title": "Windows 시작 메뉴를 열어 볼게요",
+          "title": "Windows 시작 메뉴 열기",
           "surface": "windows",
           "location": "Windows 바탕화면 또는 설치 창",
           "before": "Windows 바탕화면이 보여요. 가이드 창은 그대로 열어 두세요.",
@@ -135,7 +135,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-search-powershell",
           "legacyIndex": 0,
-          "title": "Windows PowerShell을 찾아볼게요",
+          "title": "Windows PowerShell 찾기",
           "surface": "windows",
           "location": "Windows 바탕화면 또는 설치 창",
           "before": "시작 메뉴가 열려 있어요.",
@@ -155,7 +155,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-open-powershell",
           "legacyIndex": 0,
-          "title": "Windows PowerShell을 열어 볼게요",
+          "title": "Windows PowerShell 열기",
           "surface": "windows",
           "location": "Windows 바탕화면 또는 설치 창",
           "before": "Windows PowerShell 검색 결과가 선택되어 있어요.",
@@ -181,7 +181,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-powershell-copy",
           "legacyIndex": 0,
-          "title": "첫 명령을 복사해 볼게요",
+          "title": "첫 명령 복사",
           "surface": "browser",
           "location": "지금 보고 있는 가이드 창",
           "before": "Windows PowerShell 창을 열어 둔 상태예요. 지금은 이 안내 화면을 보고 있어요.",
@@ -230,7 +230,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-powershell-focus",
           "legacyIndex": 0,
-          "title": "명령을 넣을 창을 선택해 주세요",
+          "title": "PowerShell 창 선택",
           "surface": "windows",
           "location": "Windows 작업 표시줄 → Windows PowerShell",
           "before": "명령을 복사했어요. 앞에서 열어 둔 Windows PowerShell 창이 있어요.",
@@ -267,7 +267,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-powershell-paste",
           "legacyIndex": 0,
-          "title": "복사한 명령을 붙여넣어 주세요",
+          "title": "명령 붙여넣기",
           "surface": "powershell",
           "location": "별도 Windows PowerShell 창 · 일반 권한",
           "before": "명령을 복사해 둔 상태이고 Windows PowerShell 창도 열려 있어요. 지금은 이 안내를 보고 있어요.",
@@ -305,7 +305,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-powershell-enter",
           "legacyIndex": 0,
-          "title": "Enter를 눌러 실행해 볼게요",
+          "title": "Enter로 명령 실행",
           "surface": "powershell",
           "location": "별도 Windows PowerShell 창 · 일반 권한",
           "before": "PowerShell에 명령을 붙여넣었고, 다음 순서를 보려고 이 가이드로 돌아왔어요.",
@@ -326,7 +326,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-powershell-version",
           "legacyIndex": 0,
-          "title": "표에서 5와 1을 찾아볼게요",
+          "title": "버전 표에서 5와 1 확인",
           "surface": "powershell",
           "location": "별도 Windows PowerShell 창 · 일반 권한",
           "before": "Enter를 눌렀고, PowerShell 창에 Major와 Minor 표가 나왔어요.",
@@ -384,7 +384,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-system-about",
           "legacyIndex": 0,
-          "title": "PC 정보 화면을 열어 볼게요",
+          "title": "PC 정보 열기",
           "surface": "powershell",
           "location": "별도 Windows PowerShell 창 · 일반 권한",
           "before": "일반 권한 Windows PowerShell에 PS …>가 보여요.",
@@ -411,7 +411,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-system-check",
           "legacyIndex": 0,
-          "title": "Windows 11과 x64를 확인해 볼게요",
+          "title": "Windows 11과 x64 확인",
           "surface": "windows",
           "location": "Windows 바탕화면 또는 설치 창",
           "before": "설정 → 시스템 → 정보가 열려 있어요.",
@@ -444,7 +444,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-winget-version",
           "legacyIndex": 0,
-          "title": "WinGet 실행 여부를 확인해 볼게요",
+          "title": "WinGet 버전 확인",
           "surface": "powershell",
           "location": "별도 Windows PowerShell 창 · 일반 권한",
           "before": "일반 권한 Windows PowerShell에 PS …>가 보여요.",
@@ -481,11 +481,11 @@ window.HRD_GUIDE = {
         {
           "id": "setup-python-check",
           "legacyIndex": 1,
-          "title": "Python이 이미 있는지 확인해 볼게요",
+          "title": "Python 설치 여부 확인",
           "surface": "powershell",
           "location": "별도 Windows PowerShell 창 · 일반 권한",
           "before": "일반 권한 Windows PowerShell에 PS …>가 보여요.",
-          "body": "아래 한 줄을 실행하고, 나온 결과에 맞는 버튼을 골라 주세요. 이미 준비된 도구는 설치를 건너뛸 수 있어요.",
+          "body": "명령을 실행해 버전을 확인하세요. 수업에서 쓸 버전이 맞다면 설치를 건너뛰세요.",
           "expected": "버전 또는 오류 메시지를 읽고 아래에서 현재 상태에 맞는 안내를 선택합니다.",
           "why": "Python은 CSV와 개인 결과 파일을 읽는 실습 도우미를 실행할 때 써요.",
           "commands": [
@@ -545,7 +545,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-python-download",
           "legacyIndex": 1,
-          "title": "Python 3.11.9 파일을 내려받을게요",
+          "title": "Python 3.11.9 내려받기",
           "surface": "browser",
           "location": "브라우저",
           "before": "Python을 설치해야 하는 상태예요.",
@@ -574,7 +574,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-python-download-list",
           "legacyIndex": 1,
-          "title": "내려받은 Python 파일을 찾아 볼게요",
+          "title": "다운로드 폴더에서 Python 찾기",
           "surface": "browser",
           "location": "브라우저",
           "before": "설치 파일을 내려받았어요.",
@@ -593,7 +593,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-python-open",
           "legacyIndex": 1,
-          "title": "Python 설치 파일을 실행해 볼게요",
+          "title": "Python 설치 파일 실행",
           "surface": "browser",
           "location": "브라우저",
           "before": "다운로드 목록에 정확한 파일이 보여요.",
@@ -612,7 +612,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-python-path",
           "legacyIndex": 1,
-          "title": "Python PATH 옵션을 선택해 주세요",
+          "title": "Python PATH 옵션 선택",
           "surface": "windows",
           "location": "Windows 바탕화면 또는 설치 창",
           "before": "Python 설치의 첫 화면이에요.",
@@ -654,7 +654,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-python-install",
           "legacyIndex": 1,
-          "title": "Python 설치를 시작해 볼게요",
+          "title": "Python 설치 시작",
           "surface": "windows",
           "location": "Windows 바탕화면 또는 설치 창",
           "before": "설치 옵션을 확인했어요.",
@@ -678,7 +678,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-python-finish",
           "legacyIndex": 1,
-          "title": "Python 완료 창을 닫아 주세요",
+          "title": "Python 완료 창 닫기",
           "surface": "windows",
           "location": "Windows 바탕화면 또는 설치 창",
           "before": "Setup was successful이 보여요.",
@@ -698,11 +698,11 @@ window.HRD_GUIDE = {
         {
           "id": "setup-node-check",
           "legacyIndex": 2,
-          "title": "Node.js가 이미 있는지 확인해 볼게요",
+          "title": "Node.js 설치 여부 확인",
           "surface": "powershell",
           "location": "별도 Windows PowerShell 창 · 일반 권한",
           "before": "일반 권한 Windows PowerShell에 PS …>가 보여요.",
-          "body": "아래 한 줄을 실행하고, 나온 결과에 맞는 버튼을 골라 주세요. 이미 준비된 도구는 설치를 건너뛸 수 있어요.",
+          "body": "명령을 실행해 버전을 확인하세요. 수업에서 쓸 버전이 맞다면 설치를 건너뛰세요.",
           "expected": "버전 또는 오류 메시지를 읽고 아래에서 현재 상태에 맞는 안내를 선택합니다.",
           "why": "Node.js는 Codex를 설치하고, 개발한 화면의 코드를 검사할 때 필요해요.",
           "commands": [
@@ -740,7 +740,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-node-download",
           "legacyIndex": 2,
-          "title": "Node.js 설치 파일을 내려받을게요",
+          "title": "Node.js 설치 파일 내려받기",
           "surface": "browser",
           "location": "브라우저",
           "before": "Node.js 설치가 필요한 상태예요.",
@@ -769,7 +769,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-node-open",
           "legacyIndex": 2,
-          "title": "Node.js 설치 파일을 실행해 볼게요",
+          "title": "Node.js 설치 파일 실행",
           "surface": "browser",
           "location": "브라우저",
           "before": "다운로드가 끝났어요.",
@@ -788,13 +788,13 @@ window.HRD_GUIDE = {
         {
           "id": "setup-node-welcome",
           "legacyIndex": 2,
-          "title": "Node.js 설치를 시작해 볼게요",
+          "title": "Node.js 설치 시작",
           "surface": "windows",
           "location": "Windows 바탕화면 또는 설치 창",
           "before": "Node.js Setup이 보여요.",
           "body": "Next를 클릭해 주세요.",
           "expected": "사용권 안내 화면이 보여요.",
-          "why": "지금 보이는 화면을 확인하고 한 단계씩 진행해요.",
+          "why": "설치 프로그램의 화면 제목을 안내와 맞춰 보세요.",
           "commands": [],
           "group": "Node.js 설치",
           "recovery": [
@@ -808,13 +808,13 @@ window.HRD_GUIDE = {
         {
           "id": "setup-node-license",
           "legacyIndex": 2,
-          "title": "Node.js 사용권 안내를 읽어 주세요",
+          "title": "Node.js 사용권 확인",
           "surface": "windows",
           "location": "Windows 바탕화면 또는 설치 창",
           "before": "End-User License Agreement이 보여요.",
           "body": "내용을 확인하고 회사에서 허용한 설치라면 동의 항목을 선택한 뒤 Next로 이동해 주세요.",
           "expected": "설치 위치 화면이 보여요.",
-          "why": "지금 보이는 화면을 확인하고 한 단계씩 진행해요.",
+          "why": "설치 프로그램의 화면 제목을 안내와 맞춰 보세요.",
           "commands": [],
           "group": "Node.js 설치",
           "recovery": [
@@ -828,13 +828,13 @@ window.HRD_GUIDE = {
         {
           "id": "setup-node-folder",
           "legacyIndex": 2,
-          "title": "Node.js를 둘 위치를 확인해 주세요",
+          "title": "Node.js 설치 위치 확인",
           "surface": "windows",
           "location": "Windows 바탕화면 또는 설치 창",
           "before": "Destination Folder이 보여요.",
           "body": "회사 지정 경로 또는 기본 경로를 확인하고 Next를 클릭해 주세요.",
           "expected": "구성 요소 화면이 보여요.",
-          "why": "지금 보이는 화면을 확인하고 한 단계씩 진행해요.",
+          "why": "설치 프로그램의 화면 제목을 안내와 맞춰 보세요.",
           "commands": [],
           "group": "Node.js 설치",
           "recovery": [
@@ -848,7 +848,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-node-components",
           "legacyIndex": 2,
-          "title": "Node.js의 기본 구성을 그대로 둘게요",
+          "title": "Node.js 기본 구성 유지",
           "surface": "windows",
           "location": "Windows 바탕화면 또는 설치 창",
           "before": "Custom Setup이 보여요.",
@@ -868,7 +868,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-node-extra-tools",
           "legacyIndex": 2,
-          "title": "추가 빌드 도구는 설치하지 않을게요",
+          "title": "추가 빌드 도구 건너뛰기",
           "surface": "windows",
           "location": "Windows 바탕화면 또는 설치 창",
           "before": "Tools for Native Modules이 보여요.",
@@ -888,13 +888,13 @@ window.HRD_GUIDE = {
         {
           "id": "setup-node-install",
           "legacyIndex": 2,
-          "title": "Node.js 설치 버튼을 눌러 주세요",
+          "title": "Node.js 설치 버튼 누르기",
           "surface": "windows",
           "location": "Windows 바탕화면 또는 설치 창",
           "before": "Ready to install이 보여요.",
           "body": "Install을 클릭해 주세요. 관리자 승인이 필요하면 회사 절차를 따릅니다.",
           "expected": "설치 진행 뒤 완료 화면이 보여요.",
-          "why": "지금 보이는 화면을 확인하고 한 단계씩 진행해요.",
+          "why": "설치 프로그램의 화면 제목을 안내와 맞춰 보세요.",
           "commands": [],
           "group": "Node.js 설치",
           "recovery": [
@@ -908,13 +908,13 @@ window.HRD_GUIDE = {
         {
           "id": "setup-node-finish",
           "legacyIndex": 2,
-          "title": "Node.js 설치를 마칠게요",
+          "title": "Node.js 설치 마치기",
           "surface": "windows",
           "location": "Windows 바탕화면 또는 설치 창",
           "before": "Completed the Node.js Setup Wizard이 보여요.",
           "body": "Finish를 클릭해 주세요.",
           "expected": "설치 창이 닫히고 바탕화면이 보여요.",
-          "why": "지금 보이는 화면을 확인하고 한 단계씩 진행해요.",
+          "why": "설치 프로그램의 화면 제목을 안내와 맞춰 보세요.",
           "commands": [],
           "group": "Node.js 설치",
           "recovery": [
@@ -928,11 +928,11 @@ window.HRD_GUIDE = {
         {
           "id": "setup-git-check",
           "legacyIndex": 3,
-          "title": "Git이 이미 있는지 확인해 볼게요",
+          "title": "Git 설치 여부 확인",
           "surface": "powershell",
           "location": "별도 Windows PowerShell 창 · 일반 권한",
           "before": "일반 권한 Windows PowerShell에 PS …>가 보여요.",
-          "body": "아래 한 줄을 실행하고, 나온 결과에 맞는 버튼을 골라 주세요. 이미 준비된 도구는 설치를 건너뛸 수 있어요.",
+          "body": "명령을 실행해 버전을 확인하세요. 수업에서 쓸 버전이 맞다면 설치를 건너뛰세요.",
           "expected": "버전 또는 오류 메시지를 읽고 아래에서 현재 상태에 맞는 안내를 선택합니다.",
           "why": "Git은 공개된 교육자료를 내 PC에 같은 폴더 구조로 가져올 때 써요.",
           "commands": [
@@ -969,7 +969,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-git-download",
           "legacyIndex": 3,
-          "title": "Git for Windows를 내려받을게요",
+          "title": "Git for Windows 내려받기",
           "surface": "browser",
           "location": "브라우저",
           "before": "Git 설치가 필요한 상태예요.",
@@ -994,7 +994,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-git-open",
           "legacyIndex": 3,
-          "title": "Git 설치 파일을 실행해 볼게요",
+          "title": "Git 설치 파일 실행",
           "surface": "browser",
           "location": "브라우저",
           "before": "Git 파일 다운로드가 끝났어요.",
@@ -1013,7 +1013,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-git-license",
           "legacyIndex": 3,
-          "title": "Git 사용권 안내를 읽어 주세요",
+          "title": "Git 사용권 확인",
           "surface": "windows",
           "location": "Windows 바탕화면 또는 설치 창",
           "before": "Information 또는 GNU General Public License이 보여요. 설치 버전에 따라 일부 화면은 생략될 수 있어요.",
@@ -1032,7 +1032,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-git-folder",
           "legacyIndex": 3,
-          "title": "Git 설치 위치를 확인해 주세요",
+          "title": "Git 설치 위치 확인",
           "surface": "windows",
           "location": "Windows 바탕화면 또는 설치 창",
           "before": "Select Destination Location이 보여요. 설치 버전에 따라 일부 화면은 생략될 수 있어요.",
@@ -1051,7 +1051,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-git-components",
           "legacyIndex": 3,
-          "title": "Git의 기본 구성을 그대로 둘게요",
+          "title": "Git 기본 구성 유지",
           "surface": "windows",
           "location": "Windows 바탕화면 또는 설치 창",
           "before": "Select Components이 보여요. 설치 버전에 따라 일부 화면은 생략될 수 있어요.",
@@ -1070,7 +1070,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-git-start-menu",
           "legacyIndex": 3,
-          "title": "시작 메뉴 이름을 확인해 주세요",
+          "title": "시작 메뉴 이름 확인",
           "surface": "windows",
           "location": "Windows 바탕화면 또는 설치 창",
           "before": "Select Start Menu Folder이 보여요. 설치 버전에 따라 일부 화면은 생략될 수 있어요.",
@@ -1089,7 +1089,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-git-editor",
           "legacyIndex": 3,
-          "title": "Git 편집기 설정은 그대로 둘게요",
+          "title": "Git 기본 편집기 확인",
           "surface": "windows",
           "location": "Windows 바탕화면 또는 설치 창",
           "before": "Choosing the default editor used by Git이 보여요. 설치 버전에 따라 일부 화면은 생략될 수 있어요.",
@@ -1108,7 +1108,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-git-initial-branch",
           "legacyIndex": 3,
-          "title": "새 저장소 이름 설정은 그대로 둘게요",
+          "title": "기본 브랜치 이름 확인",
           "surface": "windows",
           "location": "Windows 바탕화면 또는 설치 창",
           "before": "Adjusting the name of the initial branch이 보여요. 설치 버전에 따라 일부 화면은 생략될 수 있어요.",
@@ -1127,7 +1127,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-git-path",
           "legacyIndex": 3,
-          "title": "PowerShell에서도 Git을 쓰도록 골라 주세요",
+          "title": "PowerShell에서 Git을 쓰는 옵션 선택",
           "surface": "windows",
           "location": "Windows 바탕화면 또는 설치 창",
           "before": "Adjusting your PATH environment이 보여요. 설치 버전에 따라 일부 화면은 생략될 수 있어요.",
@@ -1146,7 +1146,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-git-ssh",
           "legacyIndex": 3,
-          "title": "SSH 설정은 기본값으로 둘게요",
+          "title": "SSH 기본값 유지",
           "surface": "windows",
           "location": "Windows 바탕화면 또는 설치 창",
           "before": "Choosing the SSH executable이 보여요. 설치 버전에 따라 일부 화면은 생략될 수 있어요.",
@@ -1165,7 +1165,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-git-https",
           "legacyIndex": 3,
-          "title": "회사에서 쓰는 인증서 설정을 확인해 주세요",
+          "title": "회사 인증서 설정 확인",
           "surface": "windows",
           "location": "Windows 바탕화면 또는 설치 창",
           "before": "Choosing HTTPS transport backend이 보여요. 설치 버전에 따라 일부 화면은 생략될 수 있어요.",
@@ -1184,7 +1184,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-git-line-endings",
           "legacyIndex": 3,
-          "title": "줄바꿈 설정은 그대로 둘게요",
+          "title": "줄바꿈 기본값 유지",
           "surface": "windows",
           "location": "Windows 바탕화면 또는 설치 창",
           "before": "Configuring the line ending conversions이 보여요. 설치 버전에 따라 일부 화면은 생략될 수 있어요.",
@@ -1203,7 +1203,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-git-terminal",
           "legacyIndex": 3,
-          "title": "Git Bash 설정은 그대로 둘게요",
+          "title": "Git Bash 기본값 유지",
           "surface": "windows",
           "location": "Windows 바탕화면 또는 설치 창",
           "before": "Configuring the terminal emulator이 보여요. 설치 버전에 따라 일부 화면은 생략될 수 있어요.",
@@ -1222,7 +1222,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-git-pull",
           "legacyIndex": 3,
-          "title": "git pull 설정은 그대로 둘게요",
+          "title": "git pull 기본값 유지",
           "surface": "windows",
           "location": "Windows 바탕화면 또는 설치 창",
           "before": "Choose the default behavior of git pull이 보여요. 설치 버전에 따라 일부 화면은 생략될 수 있어요.",
@@ -1241,7 +1241,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-git-credentials",
           "legacyIndex": 3,
-          "title": "로그인 정보 설정을 확인해 주세요",
+          "title": "로그인 정보 저장 방식 확인",
           "surface": "windows",
           "location": "Windows 바탕화면 또는 설치 창",
           "before": "Choose a credential helper이 보여요. 설치 버전에 따라 일부 화면은 생략될 수 있어요.",
@@ -1260,7 +1260,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-git-extra",
           "legacyIndex": 3,
-          "title": "마지막 옵션을 보고 설치해 주세요",
+          "title": "마지막 옵션 확인 후 설치",
           "surface": "windows",
           "location": "Windows 바탕화면 또는 설치 창",
           "before": "Configuring extra options이 보여요. 설치 버전에 따라 일부 화면은 생략될 수 있어요.",
@@ -1279,7 +1279,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-git-finish",
           "legacyIndex": 3,
-          "title": "Git 설치를 마칠게요",
+          "title": "Git 설치 마치기",
           "surface": "windows",
           "location": "Windows 바탕화면 또는 설치 창",
           "before": "Completing the Git Setup Wizard가 보여요.",
@@ -1299,11 +1299,11 @@ window.HRD_GUIDE = {
         {
           "id": "setup-vscode-check",
           "legacyIndex": 4,
-          "title": "VS Code가 이미 있는지 확인해 볼게요",
+          "title": "VS Code 설치 여부 확인",
           "surface": "powershell",
           "location": "별도 Windows PowerShell 창 · 일반 권한",
           "before": "일반 권한 Windows PowerShell에 PS …>가 보여요.",
-          "body": "아래 한 줄을 실행하고, 나온 결과에 맞는 버튼을 골라 주세요. 이미 준비된 도구는 설치를 건너뛸 수 있어요.",
+          "body": "명령을 실행해 버전을 확인하세요. 수업에서 쓸 버전이 맞다면 설치를 건너뛰세요.",
           "expected": "버전 또는 오류 메시지를 읽고 아래에서 현재 상태에 맞는 안내를 선택합니다.",
           "why": "VS Code는 자료를 읽고 AI와 작업하고 개인 파일을 확인할 작업창이에요.",
           "commands": [
@@ -1340,7 +1340,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-vscode-download",
           "legacyIndex": 4,
-          "title": "VS Code 설치 파일을 내려받을게요",
+          "title": "VS Code 설치 파일 내려받기",
           "surface": "browser",
           "location": "브라우저",
           "before": "VS Code 설치가 필요한 상태예요.",
@@ -1369,7 +1369,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-vscode-open",
           "legacyIndex": 4,
-          "title": "VS Code 설치 파일을 실행해 볼게요",
+          "title": "VS Code 설치 파일 실행",
           "surface": "browser",
           "location": "브라우저",
           "before": "다운로드 목록에 받은 VS Code 파일이 있어요.",
@@ -1388,13 +1388,13 @@ window.HRD_GUIDE = {
         {
           "id": "setup-vscode-license",
           "legacyIndex": 4,
-          "title": "VS Code 사용권 안내를 읽어 주세요",
+          "title": "VS Code 사용권 확인",
           "surface": "windows",
           "location": "Windows 바탕화면 또는 설치 창",
           "before": "License Agreement 화면이 보여요.",
           "body": "내용을 확인하고 동의할 수 있으면 I accept the agreement를 선택한 뒤 Next로 이동해 주세요.",
           "expected": "설치 위치 화면을 확인해요.",
-          "why": "현재 화면의 선택을 확인하고 진행해요.",
+          "why": "회사에서 지정한 설정이 있으면 그 값을 사용하세요.",
           "commands": [],
           "group": "VS Code 설치",
           "recovery": [
@@ -1408,13 +1408,13 @@ window.HRD_GUIDE = {
         {
           "id": "setup-vscode-folder",
           "legacyIndex": 4,
-          "title": "VS Code 설치 위치를 확인해 주세요",
+          "title": "VS Code 설치 위치 확인",
           "surface": "windows",
           "location": "Windows 바탕화면 또는 설치 창",
           "before": "Select Destination Location 화면이 보여요.",
           "body": "회사 지정 경로 또는 기본 경로를 확인하고 Next를 클릭해 주세요.",
           "expected": "시작 메뉴 폴더 화면을 확인해요.",
-          "why": "현재 화면의 선택을 확인하고 진행해요.",
+          "why": "회사에서 지정한 설정이 있으면 그 값을 사용하세요.",
           "commands": [],
           "group": "VS Code 설치",
           "recovery": [
@@ -1428,13 +1428,13 @@ window.HRD_GUIDE = {
         {
           "id": "setup-vscode-start-menu",
           "legacyIndex": 4,
-          "title": "VS Code의 시작 메뉴 이름을 확인해 주세요",
+          "title": "시작 메뉴의 VS Code 이름 확인",
           "surface": "windows",
           "location": "Windows 바탕화면 또는 설치 창",
           "before": "Select Start Menu Folder 화면이 보여요.",
           "body": "기본 이름을 유지하고 Next를 클릭해 주세요.",
           "expected": "추가 작업 또는 CLI 선택 화면을 확인해요.",
-          "why": "현재 화면의 선택을 확인하고 진행해요.",
+          "why": "회사에서 지정한 설정이 있으면 그 값을 사용하세요.",
           "commands": [],
           "group": "VS Code 설치",
           "recovery": [
@@ -1448,7 +1448,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-vscode-copilot-cli",
           "legacyIndex": 4,
-          "title": "추가 명령은 설치하지 않을게요",
+          "title": "추가 명령 설치 건너뛰기",
           "surface": "windows",
           "location": "Windows 바탕화면 또는 설치 창",
           "before": "설치 중 Copilot CLI 선택 화면이 보이는 경우예요.",
@@ -1468,7 +1468,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-vscode-path",
           "legacyIndex": 4,
-          "title": "터미널에서 VS Code를 열 수 있게 해요",
+          "title": "터미널에서 VS Code를 여는 옵션 선택",
           "surface": "windows",
           "location": "Windows 바탕화면 또는 설치 창",
           "before": "Select Additional Tasks 화면이 보여요.",
@@ -1488,13 +1488,13 @@ window.HRD_GUIDE = {
         {
           "id": "setup-vscode-install",
           "legacyIndex": 4,
-          "title": "VS Code 설치를 시작해 주세요",
+          "title": "VS Code 설치 시작",
           "surface": "windows",
           "location": "Windows 바탕화면 또는 설치 창",
           "before": "Ready to Install 화면이 보여요.",
           "body": "Install을 클릭해 주세요.",
           "expected": "설치 진행 뒤 완료 화면을 확인해요.",
-          "why": "현재 화면의 선택을 확인하고 진행해요.",
+          "why": "회사에서 지정한 설정이 있으면 그 값을 사용하세요.",
           "commands": [],
           "group": "VS Code 설치",
           "recovery": [
@@ -1508,13 +1508,13 @@ window.HRD_GUIDE = {
         {
           "id": "setup-vscode-finish",
           "legacyIndex": 4,
-          "title": "VS Code 설치를 마칠게요",
+          "title": "VS Code 설치 마치기",
           "surface": "windows",
           "location": "Windows 바탕화면 또는 설치 창",
           "before": "Completing the Visual Studio Code Setup Wizard 화면이 보여요.",
           "body": "Finish를 클릭해 주세요. VS Code가 열리면 시작 화면으로 두세요.",
           "expected": "설치 창이 닫힘을 확인해요.",
-          "why": "현재 화면의 선택을 확인하고 진행해요.",
+          "why": "회사에서 지정한 설정이 있으면 그 값을 사용하세요.",
           "commands": [],
           "group": "VS Code 설치",
           "recovery": [
@@ -1528,7 +1528,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-new-powershell",
           "legacyIndex": 5,
-          "title": "새 PowerShell 창을 열어 볼게요",
+          "title": "새 PowerShell 창 열기",
           "surface": "windows",
           "location": "Windows 바탕화면 또는 설치 창",
           "before": "도구 설치를 마쳤어요.",
@@ -1547,7 +1547,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-verify-python",
           "legacyIndex": 5,
-          "title": "Python 정확한 버전을 확인해 볼게요",
+          "title": "Python 버전 확인",
           "surface": "powershell",
           "location": "별도 Windows PowerShell 창 · 일반 권한",
           "before": "일반 권한 Windows PowerShell에 PS …>가 보여요.",
@@ -1585,7 +1585,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-verify-node",
           "legacyIndex": 5,
-          "title": "Node.js 버전을 확인해 볼게요",
+          "title": "Node.js 버전 확인",
           "surface": "powershell",
           "location": "별도 Windows PowerShell 창 · 일반 권한",
           "before": "일반 권한 Windows PowerShell에 PS …>가 보여요.",
@@ -1623,7 +1623,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-verify-npm",
           "legacyIndex": 5,
-          "title": "npm 실행을 확인해 볼게요",
+          "title": "npm 실행 확인",
           "surface": "powershell",
           "location": "별도 Windows PowerShell 창 · 일반 권한",
           "before": "일반 권한 Windows PowerShell에 PS …>가 보여요.",
@@ -1661,7 +1661,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-verify-git",
           "legacyIndex": 5,
-          "title": "Git 실행을 확인해 볼게요",
+          "title": "Git 실행 확인",
           "surface": "powershell",
           "location": "별도 Windows PowerShell 창 · 일반 권한",
           "before": "일반 권한 Windows PowerShell에 PS …>가 보여요.",
@@ -1699,7 +1699,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-verify-code",
           "legacyIndex": 5,
-          "title": "VS Code 실행을 확인해 볼게요",
+          "title": "VS Code 실행 확인",
           "surface": "powershell",
           "location": "별도 Windows PowerShell 창 · 일반 권한",
           "before": "일반 권한 Windows PowerShell에 PS …>가 보여요.",
@@ -1737,11 +1737,11 @@ window.HRD_GUIDE = {
         {
           "id": "setup-codex-check",
           "legacyIndex": 6,
-          "title": "기존 Codex 버전을 확인해 볼게요",
+          "title": "기존 Codex 버전 확인",
           "surface": "powershell",
           "location": "별도 Windows PowerShell 창 · 일반 권한",
           "before": "일반 권한 Windows PowerShell에 PS …>가 보여요.",
-          "body": "아래 한 줄을 실행하고, 나온 결과에 맞는 버튼을 골라 주세요. 이미 준비된 도구는 설치를 건너뛸 수 있어요.",
+          "body": "명령을 실행해 버전을 확인하세요. 수업에서 쓸 버전이 맞다면 설치를 건너뛰세요.",
           "expected": "버전 또는 오류 메시지를 읽고 아래에서 현재 상태에 맞는 안내를 선택합니다.",
           "why": "이미 쓰던 Codex가 있다면 지우거나 다시 설치하기 전에 버전부터 볼게요.",
           "commands": [
@@ -1778,7 +1778,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-codex-install",
           "legacyIndex": 6,
-          "title": "수업에서 쓸 Codex를 설치해 볼게요",
+          "title": "강의용 Codex 버전 설치",
           "surface": "powershell",
           "location": "별도 Windows PowerShell 창 · 일반 권한",
           "before": "Node.js와 npm 실행을 확인했고 Codex 신규 설치가 필요해요.",
@@ -1815,7 +1815,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-codex-version",
           "legacyIndex": 6,
-          "title": "설치한 Codex 버전을 확인해 볼게요",
+          "title": "설치한 Codex 버전 확인",
           "surface": "powershell",
           "location": "별도 Windows PowerShell 창 · 일반 권한",
           "before": "설치가 끝났어요. 필요하면 PowerShell을 새로 열었어요.",
@@ -1852,7 +1852,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-codex-login",
           "legacyIndex": 7,
-          "title": "Codex 로그인을 시작해 볼게요",
+          "title": "Codex 로그인 시작",
           "surface": "powershell",
           "location": "별도 Windows PowerShell 창 · 일반 권한",
           "before": "Codex 버전 확인을 마쳤어요.",
@@ -1878,7 +1878,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-codex-authenticate",
           "legacyIndex": 7,
-          "title": "회사 계정으로 인증해 주세요",
+          "title": "회사 계정 인증",
           "surface": "browser",
           "location": "브라우저",
           "before": "Codex가 연 공식 로그인 화면이에요.",
@@ -1897,7 +1897,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-codex-login-status",
           "legacyIndex": 7,
-          "title": "로그인 상태를 확인해 볼게요",
+          "title": "로그인 상태 확인",
           "surface": "powershell",
           "location": "별도 Windows PowerShell 창 · 일반 권한",
           "before": "인증 뒤 PowerShell로 돌아왔어요.",
@@ -1938,7 +1938,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-repository-open",
           "legacyIndex": 8,
-          "title": "교육용 저장소를 열어 볼게요",
+          "title": "교육자료 저장소 열기",
           "surface": "browser",
           "location": "브라우저",
           "before": "공개 교육자료 주소를 확인해요.",
@@ -1963,7 +1963,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-workspace-folder",
           "legacyIndex": 9,
-          "title": "교육자료를 둘 폴더를 준비해 볼게요",
+          "title": "교육자료를 받을 폴더 만들기",
           "surface": "powershell",
           "location": "별도 Windows PowerShell 창 · 일반 권한",
           "before": "일반 권한 Windows PowerShell에 PS …>가 보여요.",
@@ -1989,7 +1989,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-workspace-enter",
           "legacyIndex": 9,
-          "title": "복제할 위치로 이동할게요",
+          "title": "복제할 폴더로 이동",
           "surface": "powershell",
           "location": "별도 Windows PowerShell 창 · 일반 권한",
           "before": "일반 권한 Windows PowerShell에 PS …>가 보여요.",
@@ -2016,7 +2016,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-existing-folder",
           "legacyIndex": 9,
-          "title": "기존 실습 폴더를 확인해 볼게요",
+          "title": "기존 실습 폴더 찾기",
           "surface": "powershell",
           "location": "별도 Windows PowerShell 창 · 일반 권한",
           "before": "현재 위치가 사용자 폴더 아래 Github예요.",
@@ -2053,7 +2053,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-repository-clone",
           "legacyIndex": 9,
-          "title": "교육자료를 내 PC로 가져올게요",
+          "title": "교육자료를 PC로 복제",
           "surface": "powershell",
           "location": "별도 Windows PowerShell 창 · 일반 권한",
           "before": "Github 안에 HRDLecture가 없음을 확인했어요.",
@@ -2085,7 +2085,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-repository-enter",
           "legacyIndex": 9,
-          "title": "HRDLecture 폴더로 이동할게요",
+          "title": "HRDLecture 폴더로 이동",
           "surface": "powershell",
           "location": "별도 Windows PowerShell 창 · 일반 권한",
           "before": "Clone이 끝났거나 기존 폴더를 확인했어요.",
@@ -2112,7 +2112,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-repository-origin",
           "legacyIndex": 9,
-          "title": "사본의 원본 주소를 확인해 볼게요",
+          "title": "복제한 저장소의 원본 주소 확인",
           "surface": "powershell",
           "location": "별도 Windows PowerShell 창 · 일반 권한",
           "before": "현재 위치가 HRDLecture예요.",
@@ -2139,7 +2139,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-practice-branch",
           "legacyIndex": 9,
-          "title": "개인 실습 브랜치를 만들어 볼게요",
+          "title": "개인 실습 브랜치 만들기",
           "surface": "powershell",
           "location": "별도 Windows PowerShell 창 · 일반 권한",
           "before": "원본 주소를 확인했어요.",
@@ -2165,7 +2165,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-vscode-repository",
           "legacyIndex": 9,
-          "title": "VS Code에서 실습 폴더를 열어 볼게요",
+          "title": "VS Code에서 실습 폴더 열기",
           "surface": "powershell",
           "location": "별도 Windows PowerShell 창 · 일반 권한",
           "before": "HRDLecture 폴더에서 개인 브랜치를 준비했어요.",
@@ -2214,7 +2214,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-vscode-trust",
           "legacyIndex": 10,
-          "title": "실습 폴더의 출처를 확인해 볼게요",
+          "title": "열려는 폴더의 출처 확인",
           "surface": "editor",
           "location": "VS Code",
           "before": "VS Code가 HRDLecture를 열었어요.",
@@ -2233,7 +2233,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-vscode-profile",
           "legacyIndex": 10,
-          "title": "명령 팔레트를 열어 볼게요",
+          "title": "명령 팔레트 열기",
           "surface": "editor",
           "location": "VS Code",
           "before": "VS Code에 HRDLecture 교육자료가 보여요.",
@@ -2252,7 +2252,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-vscode-profile-command",
           "legacyIndex": 10,
-          "title": "기본 프로필 선택 명령을 실행해 볼게요",
+          "title": "기본 프로필 선택 명령 실행",
           "surface": "editor",
           "location": "VS Code",
           "before": "명령 팔레트가 열려 있어요.",
@@ -2277,7 +2277,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-vscode-profile-select",
           "legacyIndex": 10,
-          "title": "Windows PowerShell을 선택해 주세요",
+          "title": "Windows PowerShell 선택",
           "surface": "editor",
           "location": "VS Code",
           "before": "기본 프로필 선택 목록이 열려 있어요.",
@@ -2296,7 +2296,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-vscode-terminal",
           "legacyIndex": 10,
-          "title": "명령 실행용 터미널을 열어 볼게요",
+          "title": "명령을 실행할 터미널 열기",
           "surface": "editor",
           "location": "VS Code",
           "before": "Windows PowerShell 프로필을 선택했어요.",
@@ -2315,7 +2315,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-name-command-terminal",
           "legacyIndex": 10,
-          "title": "터미널 이름 변경용 팔레트를 열어 볼게요",
+          "title": "터미널 이름을 바꿀 명령 팔레트 열기",
           "surface": "editor",
           "location": "VS Code",
           "before": "이름을 바꿀 새 PowerShell 터미널이 선택되어 있어요.",
@@ -2334,7 +2334,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-rename-command-command",
           "legacyIndex": 10,
-          "title": "터미널 이름 변경 명령을 실행해 볼게요",
+          "title": "터미널 이름 변경 명령 실행",
           "surface": "editor",
           "location": "VS Code",
           "before": "명령 팔레트가 열려 있어요.",
@@ -2353,7 +2353,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-rename-command-value",
           "legacyIndex": 10,
-          "title": "터미널 이름을 명령 실행으로 정해 볼게요",
+          "title": "터미널 이름을 ‘명령 실행’으로 변경",
           "surface": "editor",
           "location": "VS Code",
           "before": "새 터미널 이름 입력칸이 열려 있어요.",
@@ -2372,7 +2372,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-vscode-location",
           "legacyIndex": 10,
-          "title": "명령 실행의 폴더를 확인해 볼게요",
+          "title": "‘명령 실행’ 터미널의 현재 폴더 확인",
           "surface": "powershell",
           "location": "VS Code → 명령 실행 터미널",
           "before": "명령 실행 터미널이 선택되어 있어요.",
@@ -2400,7 +2400,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-vscode-shell-version",
           "legacyIndex": 10,
-          "title": "VS Code 터미널도 5.1인지 확인해 볼게요",
+          "title": "VS Code 터미널의 PowerShell 5.1 확인",
           "surface": "powershell",
           "location": "VS Code → 명령 실행 터미널",
           "before": "명령 실행의 현재 위치를 확인했어요.",
@@ -2437,7 +2437,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-environment-check",
           "legacyIndex": 10,
-          "title": "이제 준비 상태를 한 번 모아 볼게요",
+          "title": "설치 결과 한 번에 확인",
           "surface": "powershell",
           "location": "VS Code → 명령 실행 터미널",
           "before": "명령 실행이 HRDLecture 루트에 있어요.",
@@ -2483,7 +2483,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-new-ai-terminal",
           "legacyIndex": 11,
-          "title": "AI 대화용 터미널을 더 열어 볼게요",
+          "title": "AI 대화용 터미널 열기",
           "surface": "editor",
           "location": "VS Code",
           "before": "명령 실행 터미널과 환경 점검을 준비했어요.",
@@ -2508,7 +2508,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-name-ai-terminal",
           "legacyIndex": 11,
-          "title": "터미널 이름 변경용 팔레트를 열어 볼게요",
+          "title": "새 터미널에서 명령 팔레트 열기",
           "surface": "editor",
           "location": "VS Code",
           "before": "이름을 바꿀 새 PowerShell 터미널이 선택되어 있어요.",
@@ -2527,7 +2527,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-rename-ai-command",
           "legacyIndex": 11,
-          "title": "터미널 이름 변경 명령을 실행해 볼게요",
+          "title": "터미널 이름 변경 명령 실행",
           "surface": "editor",
           "location": "VS Code",
           "before": "명령 팔레트가 열려 있어요.",
@@ -2546,7 +2546,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-rename-ai-value",
           "legacyIndex": 11,
-          "title": "새 터미널 이름을 AI 대화로 정해 주세요",
+          "title": "새 터미널 이름을 ‘AI 대화’로 변경",
           "surface": "editor",
           "location": "VS Code",
           "before": "새 터미널 이름 입력칸이 열려 있어요.",
@@ -2582,7 +2582,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-ai-location",
           "legacyIndex": 11,
-          "title": "AI 대화 터미널의 폴더를 확인해 볼게요",
+          "title": "‘AI 대화’ 터미널의 현재 폴더 확인",
           "surface": "powershell",
           "location": "VS Code → AI 대화 터미널 · 아직 PowerShell",
           "before": "AI 대화에 아직 PS …>가 보여요.",
@@ -2609,7 +2609,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-codex-start",
           "legacyIndex": 11,
-          "title": "Codex를 시작해 볼게요",
+          "title": "Codex 시작",
           "surface": "powershell",
           "location": "VS Code → AI 대화 터미널 · PowerShell에서 실행",
           "before": "AI 대화의 경로가 HRDLecture임을 확인했어요.",
@@ -2662,7 +2662,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-codex-status",
           "legacyIndex": 11,
-          "title": "Codex의 작업 상태를 읽어 볼게요",
+          "title": "Codex 작업 상태 확인",
           "surface": "codex",
           "location": "VS Code → AI 대화 터미널",
           "before": "Codex 입력창이 보여요.",
@@ -2689,7 +2689,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-read-fake-data",
           "legacyIndex": 12,
-          "title": "가상자료 읽기를 요청해 볼게요",
+          "title": "Codex로 가상자료 읽기",
           "surface": "codex",
           "location": "VS Code → AI 대화 터미널",
           "before": "Codex의 현재 작업 경로를 확인했어요.",
@@ -2727,7 +2727,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-write-fake-file",
           "legacyIndex": 13,
-          "title": "환경 확인용 파일을 만들어 볼게요",
+          "title": "환경 확인용 파일 만들기",
           "surface": "codex",
           "location": "VS Code → AI 대화 터미널",
           "before": "지정한 가상자료 읽기를 확인했어요.",
@@ -2787,7 +2787,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-read-fake-file",
           "legacyIndex": 14,
-          "title": "파일 본문을 직접 읽어 볼게요",
+          "title": "파일 본문 읽기",
           "surface": "powershell",
           "location": "VS Code → 명령 실행 터미널",
           "before": "AI 요청이 끝났어요. 명령 실행을 선택해 주세요.",
@@ -2837,7 +2837,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-open-fake-file",
           "legacyIndex": 14,
-          "title": "탐색기에서 생성된 파일을 열어 볼게요",
+          "title": "탐색기에서 새 파일 열기",
           "surface": "editor",
           "location": "VS Code",
           "before": "명령 실행 탭에서 파일의 두 줄을 읽었어요.",
@@ -2857,7 +2857,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-local-guide",
           "legacyIndex": 15,
-          "title": "지금 보고 있는 가이드를 계속 쓸게요",
+          "title": "현재 가이드에서 실습 계속하기",
           "surface": "browser",
           "location": "지금 보고 있는 가이드 창",
           "before": "VS Code에서 가상자료를 읽고 FAKE 파일도 확인했어요.",
@@ -2876,7 +2876,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-local-guide-read",
           "legacyIndex": 15,
-          "title": "자료를 본 뒤 이 안내로 돌아와 볼게요",
+          "title": "자료를 읽고 가이드로 돌아오기",
           "surface": "browser",
           "location": "브라우저",
           "before": "지금까지 사용한 가이드 창이 열려 있어요.",
@@ -2931,7 +2931,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-server-terminal",
           "legacyIndex": 16,
-          "title": "선택 · 가이드 서버용 터미널을 열어 볼게요",
+          "title": "선택 · 가이드 서버용 터미널 열기",
           "surface": "editor",
           "location": "VS Code → 가이드 서버 터미널 준비",
           "before": "인터넷 없이 내 PC의 자료로 가이드를 열어야 하고, 회사에서 로컬 서버 사용을 허용한 경우에만 따라 해 주세요.",
@@ -2954,7 +2954,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-server-rename-palette",
           "legacyIndex": 16,
-          "title": "선택 · 서버 터미널 이름 변경을 준비해 볼게요",
+          "title": "선택 · 서버 터미널에서 명령 팔레트 열기",
           "surface": "editor",
           "location": "VS Code → 가이드 서버 터미널 준비",
           "before": "방금 만든 세 번째 터미널이 선택되어 있어요.",
@@ -2977,7 +2977,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-server-rename-command",
           "legacyIndex": 16,
-          "title": "선택 · 서버 터미널 이름 변경 명령을 골라 볼게요",
+          "title": "선택 · 터미널 이름 변경 명령 실행",
           "surface": "editor",
           "location": "VS Code → 가이드 서버 터미널 준비",
           "before": "명령 팔레트가 열려 있어요.",
@@ -3000,7 +3000,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-server-rename-value",
           "legacyIndex": 16,
-          "title": "선택 · 이름을 가이드 서버로 정해 볼게요",
+          "title": "선택 · 이름을 ‘가이드 서버’로 변경",
           "surface": "editor",
           "location": "VS Code → 가이드 서버 터미널 준비",
           "before": "선택한 터미널의 이름 입력칸이 열려 있어요.",
@@ -3023,7 +3023,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-local-server",
           "legacyIndex": 16,
-          "title": "필요할 때만 로컬 서버를 실행해 볼게요",
+          "title": "선택 · 로컬 서버 실행",
           "surface": "powershell",
           "location": "VS Code → 가이드 서버 터미널",
           "before": "가이드 서버 터미널의 PS 입력줄이 선택되어 있고 현재 폴더는 HRDLecture예요.",
@@ -3052,7 +3052,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-local-server-browser",
           "legacyIndex": 16,
-          "title": "로컬 서버 주소를 열어 볼게요",
+          "title": "로컬 서버 주소 열기",
           "surface": "browser",
           "location": "브라우저",
           "before": "서버가 실습 주소를 출력했어요.",
@@ -3075,7 +3075,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-close-setup-chat",
           "legacyIndex": 17,
-          "title": "준비 단계 AI 대화를 마칠게요",
+          "title": "준비 단계의 Codex 대화 닫기",
           "surface": "codex",
           "location": "VS Code → AI 대화 터미널",
           "before": "가상자료 읽기·쓰기와 파일 본문을 확인했어요.",
@@ -3102,7 +3102,7 @@ window.HRD_GUIDE = {
         {
           "id": "setup-ready-for-analysis",
           "legacyIndex": 17,
-          "title": "요구분석으로 이동할게요",
+          "title": "요구분석으로 이동",
           "surface": "browser",
           "location": "브라우저",
           "before": "도구 실행과 FAKE 파일을 실제로 확인했어요.",
@@ -3206,8 +3206,8 @@ window.HRD_GUIDE = {
       "number": "01",
       "title": "요구분석 · 근거와 가정",
       "duration": "25분 · 입력 확인 5분 + 초안 10분 + 판단 5분 + 저장 확인 5분",
-      "goal": "교육 요청에서 확인한 사실과 아직 모르는 것을 나누고, 내 판단을 요구분석 파일에 남겨볼게요.",
-      "context": "기획 기준일은 2026-07-27입니다. 사전 명부와 교육 요청을 읽고, 11/30에 확인한 공개 사업 배경을 사례의 참고 맥락으로 사용합니다.",
+      "goal": "교육 요청 하나를 골라 어떤 행동을 바꿔야 하는지 요구분석에 적습니다.",
+      "context": "기획 기준일은 2026-07-27입니다. 사전명부와 교육 요청을 읽으세요. 11월 30일에 확인한 공개 사업 자료는 가상 사례의 배경을 이해할 때 참고합니다.",
       "inputs": [
         {
           "label": "사업 배경은 어디까지 참고할까요?",
@@ -3250,12 +3250,12 @@ window.HRD_GUIDE = {
         {
           "id": "analysis-inspect",
           "legacyIndex": 0,
-          "title": "사전명부와 교육 요청을 읽어 볼게요",
+          "title": "사전명부와 교육 요청 읽기",
           "location": "VS Code → 명령 실행 터미널",
           "surface": "powershell",
-          "before": "VS Code의 명령 실행 탭을 골랐어요. PS 입력줄의 현재 폴더가 HRDLecture예요.",
-          "body": "아래 한 줄을 실행해 주세요. 도우미가 지정된 자료를 읽고 끝나면, 나온 숫자와 문장을 함께 살펴볼게요.",
-          "why": "긴 집계 명령을 직접 쓰는 대신, 실제 파일에서 읽은 근거를 보고 판단하는 데 집중해요.",
+          "before": "VS Code에서 ‘명령 실행’ 탭을 선택하세요. PS 입력줄 끝에 HRDLecture가 보이면 됩니다.",
+          "body": "아래 명령을 실행하세요. 결과에는 파일 이름과 해당 파일에서 읽은 값이 함께 나옵니다.",
+          "why": "집계 결과 옆에 표시된 파일명으로 원자료를 다시 찾을 수 있습니다.",
           "commands": [
             {
               "label": "명령 실행 터미널 · PowerShell",
@@ -3303,7 +3303,7 @@ window.HRD_GUIDE = {
         {
           "id": "analysis-read-background",
           "legacyIndex": 0,
-          "title": "사업 배경에서 사실과 요청을 구분해 볼게요",
+          "title": "사업 배경에서 사실과 요청 구분하기",
           "location": "VS Code → 파일 편집기",
           "surface": "editor",
           "before": "VS Code가 HRDLecture 폴더를 열고 있어요.",
@@ -3323,12 +3323,12 @@ window.HRD_GUIDE = {
         {
           "id": "analysis-start-ai",
           "legacyIndex": 1,
-          "title": "이번 단계의 새 AI 대화를 열어볼게요",
+          "title": "새 Codex 대화 열기",
           "location": "VS Code → AI 대화 터미널 → PowerShell",
           "surface": "powershell",
           "before": "VS Code의 AI 대화 탭을 골랐어요. 아직 PS 입력줄이고 현재 폴더는 HRDLecture예요.",
-          "body": "아래 한 줄을 실행해 주세요. Codex 입력창이 나오면 다음 행동의 한국어 요청을 보낼 수 있어요.",
-          "why": "이번 단계에서 읽을 자료와 저장할 파일을 새 대화에 정확히 알려줄 거예요.",
+          "body": "아래 명령으로 Codex를 시작하세요. 입력창이 열리면 다음 요청을 보낼 수 있습니다.",
+          "why": "새 대화에는 이번 단계의 자료와 이전에 저장한 결과를 지정합니다.",
           "commands": [
             {
               "label": "AI 대화 터미널 · PowerShell",
@@ -3336,7 +3336,7 @@ window.HRD_GUIDE = {
               "code": "codex.cmd --sandbox workspace-write --ask-for-approval on-request"
             }
           ],
-          "expected": "Codex의 입력창이 보이면 됐어요. 명령 실행 탭은 그대로 두고, 한국어 요청은 이 AI 대화에 넣어요.",
+          "expected": "Codex 입력창에 커서가 보이면 한국어 요청을 입력할 수 있습니다.",
           "recovery": [
             {
               "symptom": "아직 앞 단계의 Codex 대화가 보여요.",
@@ -3353,12 +3353,12 @@ window.HRD_GUIDE = {
         {
           "id": "analysis-draft",
           "legacyIndex": 2,
-          "title": "사전 근거로 요구분석 초안을 요청해 볼게요",
+          "title": "사전자료로 요구분석 요청",
           "location": "VS Code → AI 대화 터미널 → Codex 입력창",
           "surface": "codex",
-          "before": "이번 단계의 새 Codex 입력창이 보여요.",
-          "body": "아래 요청을 읽고 AI 대화에 보내 주세요. AI가 읽을 자료와 저장할 파일을 함께 알려주는 요청이에요. 저장이 끝났다고 답하면 실제 파일도 열어볼게요. 7/27의 가상 명부·요청과 11/30에 확인한 공개 시나리오 배경은 구분해 달라고 할게요.",
-          "why": "대화에 초안이 나온 것만으로 끝내지 않고, 내 PC에서 다시 읽을 수 있는 파일로 남겨요.",
+          "before": "새 Codex 대화가 열려 있습니다.",
+          "body": "요청문에서 읽을 자료와 저장할 위치를 확인한 뒤 AI 대화에 보내세요. 7/27의 가상 명부·요청과 11/30에 확인한 공개 시나리오 배경은 구분해 달라고 할게요.",
+          "why": "이 파일을 다음 단계의 입력 자료로 사용합니다.",
           "commands": [
             {
               "label": "AI 대화 터미널 · Codex 요청 · PowerShell 명령 아님",
@@ -3366,7 +3366,7 @@ window.HRD_GUIDE = {
               "code": "지금 VS Code에서 연 HRDLecture 저장소로 함께 작업해 주세요.\n가상 과정 ID는 SYN_COURSE_AI_LEADER_2026_01이며 가상 명부·교육 요청의 기준일은 2026-07-27입니다.\n공개 사업 배경은 2026-11-30에 확인한 시나리오 설명입니다. 공개 자료는 사례의 사업 맥락으로 사용해 주세요.\n다음 파일 3개만 직접 읽고, 사업 배경의 시나리오 설명과 가상 명부·요청의 사전 정보를 구분해 주세요.\n- 01_요구분석/01_사업과조직_배경.md\n- 01_요구분석/02_전체리더_사전명부.csv\n- 01_요구분석/03_교육요구_요청.csv\n작성 구조만 참고할 파일: 01_요구분석/05_요구분석_작성양식.md\n쓰기 허용 파일: 08_실습산출물/01_요구분석_내결과.md\n그 파일이 있으면 먼저 읽고 내가 작성한 판단을 보존하며 보완해 주세요.\n\nleader_id 고유 수, 중복, baseline_date, business_context_code별 수, request_id 수를 실제로 확인해 주세요.\n가상 리더 240명·8개 맥락별 30명과 실제 HRD 특강 학습자 6명을 구분해 주세요.\n모든 집계에는 사용 파일·열·분모를 적고 실행하지 못한 확인은 미확인으로 남겨 주세요.\n8월 출결·수료·사후 퀴즈·POST 평가·분석결과와 교수자 자료는 읽거나 추측하지 말아 주세요.\n요청에서 원하는 행동을 도출하고 현재 수행 수준·원인을 확인할 질문을 작성해 주세요.\n\n공통 요구를 최대 4개 우선순위로 묶어 다음 표를 작성해 주세요.\n요청 ID / 원하는 행동 / 확인한 사실·요청·설계 가정 / 미확인 격차와 원인 /\n교육에서 연습할 일 / 교육 외 조치·담당 역할 / 추가 확인 질문.\n8개 맥락에서 달리 쓸 과제 소재와 공통으로 유지할 행동을 구분해 주세요.\n교육 외 확인사항 3개 이상, 설계에 넘길 범위와 아직 주장할 수 없는 내용을 적어 주세요.\n가상 사례의 조직·요구·평가라는 자료 성격을 유지해 주세요.\n\n초안을 위 쓰기 허용 파일에 실제로 저장하고 저장 경로와 핵심 판단을 보여 주세요.\n내가 검토할 쟁점 1개를 질문해 주세요. 내가 뒤이어 수정 판단을 보내면 같은 파일에 반영해 주세요.\n다른 원본·CSV·예시답안은 수정하지 말아 주세요. Git 커밋과 외부 전송은 수행하지 말아 주세요.\n\n산출 보고서·기획안·운영 기록·분석 메모는 전문적인 명사형 개조식으로 작성해 주세요. 핵심 판단·근거 수치·후속 조치를 간결하게 구분하고 출처·원문 인용·해석 조건을 유지해 주세요."
             }
           ],
-          "expected": "AI가 지정된 개인 결과에 저장했다고 알려주면 다음으로 가요. 읽지 못한 자료나 저장 오류가 있다면 그 내용을 먼저 확인해 주세요.",
+          "expected": "응답에서 저장한 파일 이름을 찾으세요. 오류가 나오면 읽지 못한 파일이나 저장 위치를 확인하세요.",
           "recovery": [
             {
               "symptom": "답변은 있지만 파일을 저장하지 않았어요.",
@@ -3397,12 +3397,12 @@ window.HRD_GUIDE = {
         {
           "id": "analysis-review-request",
           "legacyIndex": 3,
-          "title": "SYN_REQ_06을 반영한 문장을 읽어 볼게요",
+          "title": "요구분석에서 SYN_REQ_06 찾기",
           "location": "VS Code → 파일 편집기",
           "surface": "editor",
           "before": "VS Code 편집기가 보여요. AI가 개인 결과 파일을 저장한 뒤예요.",
           "body": "Ctrl+P를 누르고 08_실습산출물/01_요구분석_내결과.md를 입력한 다음 Enter로 열어 주세요. 파일에서 Ctrl+F로 SYN_REQ_06을 찾으세요. 원인이나 수행 부족을 단정한 문장이 있는지 한 문장을 고릅니다.",
-          "why": "AI가 실제로 저장한 문장을 사람이 읽고 다음 판단을 고릅니다.",
+          "why": "이 문장을 채택할지 고칠지 결정하는 단계입니다.",
           "commands": [],
           "expected": "요청 ID와 연결된 행, 교육에서 연습할 행동, 교육 외 조치, 추가 질문이 구분되어 있어요. 문제가 없다면 유지할 이유를 고릅니다.",
           "recovery": [
@@ -3439,12 +3439,12 @@ window.HRD_GUIDE = {
         {
           "id": "analysis-revise-judgment",
           "legacyIndex": 3,
-          "title": "내 근거와 이유를 먼저 적어볼게요",
+          "title": "근거를 읽고 채택 여부 결정",
           "location": "이 웹 가이드의 판단 입력칸 → 작성 후 VS Code의 AI 대화 탭",
           "surface": "codex",
           "before": "요청의 원문과 내 초안에서 검토할 부분을 읽었어요. 이제 이 가이드의 입력칸에 내 판단을 적어볼게요.",
-          "body": "먼저 아래에서 채택·보류·수정 중 하나를 골라 주세요. 직접 읽은 근거와 이유를 내 말로 적으면 AI에게 보낼 요청이 만들어져요. 내용을 읽은 뒤 AI 대화 탭에 보내 주세요.",
-          "why": "결정과 이유는 내가 남기고, AI에게는 그 판단이 근거에 맞는지 확인하고 문장을 정리하게 할 거예요.",
+          "body": "채택·보류·수정 중 하나를 고르고 근거와 이유를 적으세요. 완성된 요청을 읽고 AI 대화 탭으로 보내세요.",
+          "why": "원자료와 내 판단이 일치하는지 AI에 검토를 맡깁니다.",
           "commands": [
             {
               "label": "내 판단을 담아 AI 대화에 보낼 요청",
@@ -3452,7 +3452,7 @@ window.HRD_GUIDE = {
               "code": "방금 만든 초안을 제 판단으로 함께 검토해 주세요.\n내 결정: {{decision}}\n직접 확인한 근거: {{evidence}}\n내가 이렇게 결정한 이유: {{reason}}\n추가로 남길 내용: {{question}}\n\nSYN_REQ_06의 원문과 내 초안 행을 대조해 주세요. 교육 요청만으로 현재 수행 실패나 원인을 단정하지 말아 주세요. 내가 고른 교육 행동·교육 외 조치·추가 질문을 구분해 정리해 주세요.\n내 결정을 임의로 대신 정하지 말고, 근거와 맞지 않는 부분이 있다면 이유를 설명해 주세요.\n수정 전·후 또는 유지한 문장과 이유를 08_실습산출물/01_요구분석_내결과.md에 실제로 저장해 주세요.\n기존의 내 판단과 수행 기록은 보존하고, 입력하지 않은 관찰은 만들지 말아 주세요.\n이번 개인 결과 외의 파일은 수정하지 말아 주세요. Git 커밋·외부 전송·메시지 발송은 하지 말아 주세요.\n\n산출 보고서·기획안·운영 기록·분석 메모는 전문적인 명사형 개조식으로 작성해 주세요. 핵심 판단·근거 수치·후속 조치를 간결하게 구분하고 출처·원문 인용·해석 조건을 유지해 주세요."
             }
           ],
-          "expected": "내가 입력한 결정·근거·이유와 AI의 대조 결과가 같은 개인 파일에 남아야 해요. AI가 다르게 판단했다면 이유를 읽고 채택 여부를 다시 정해 주세요.",
+          "expected": "결과 파일에는 내가 쓴 판단과 근거, AI가 원자료와 대조한 결과가 남습니다. 두 판단이 다르면 이유를 읽고 선택하세요.",
           "recovery": [
             {
               "symptom": "근거 칸에 무엇을 적을지 막히나요?",
@@ -3491,12 +3491,12 @@ window.HRD_GUIDE = {
         {
           "id": "analysis-exit-ai",
           "legacyIndex": 4,
-          "title": "저장을 마쳤으면 AI 대화를 닫을게요",
+          "title": "저장 후 Codex 종료",
           "location": "VS Code → AI 대화 터미널 → Codex 입력창",
           "surface": "codex",
           "before": "AI가 저장을 마쳤다고 답했고, 아직 실행 중인 작업은 없어요.",
-          "body": "AI 대화 입력창에 아래 /exit를 넣어 주세요.",
-          "why": "다음 단계에서는 그 단계의 자료로 새 대화를 시작해요.",
+          "body": "AI 대화 입력창에서 /exit를 실행하세요.",
+          "why": "다음 단계는 저장한 파일을 첨부한 새 대화에서 시작합니다.",
           "commands": [
             {
               "label": "AI 대화 터미널 · Codex 요청 · PowerShell 명령 아님",
@@ -3504,7 +3504,7 @@ window.HRD_GUIDE = {
               "code": "/exit"
             }
           ],
-          "expected": "AI 대화 탭이 PS 입력줄로 돌아오면 됐어요. 파일과 명령 실행 탭은 그대로 있어요.",
+          "expected": "AI 대화 탭에 PS 입력줄이 다시 나타납니다.",
           "recovery": [
             {
               "symptom": "저장 작업이 진행 중이에요.",
@@ -3521,12 +3521,12 @@ window.HRD_GUIDE = {
         {
           "id": "analysis-read-result",
           "legacyIndex": 5,
-          "title": "내 파일에 무엇이 남았는지 읽어볼게요",
+          "title": "저장한 결과 다시 읽기",
           "location": "VS Code → 명령 실행 터미널",
           "surface": "powershell",
           "before": "명령 실행 탭의 PS 입력줄이 보여요.",
-          "body": "아래 한 줄을 실행해 주세요. 파일 이름 아래에 나오는 본문에서 내 판단과 이유, 아직 못 한 일이 남아 있는지 읽어볼게요.",
-          "why": "AI의 저장 답변과 실제 파일 내용을 따로 확인하는 습관을 익혀요.",
+          "body": "아래 명령으로 파일을 여세요. 본문에서 내가 내린 판단과 그 이유를 찾으세요.",
+          "why": "다음 대화는 이 파일에 남은 내용을 읽습니다.",
           "commands": [
             {
               "label": "명령 실행 터미널 · PowerShell",
@@ -3534,7 +3534,7 @@ window.HRD_GUIDE = {
               "code": "py -3.11 \"09_실습가이드/13_실습도우미.py\" result analysis"
             }
           ],
-          "expected": "[읽기 확인 · 내용 검토 필요]와 실제 본문이 나오면 파일을 읽은 거예요. 내용까지 완성됐다는 뜻은 아니니 내 판단이 맞게 남았는지 직접 읽어 주세요.",
+          "expected": "[읽기 확인 · 내용 검토 필요] 아래의 본문에서 내 판단이 제대로 저장됐는지 확인하세요.",
           "recovery": [
             {
               "symptom": "파일이 없거나 비어 있다는 오류가 나오나요?",
@@ -3553,12 +3553,12 @@ window.HRD_GUIDE = {
         {
           "id": "analysis-check-changes",
           "legacyIndex": 5,
-          "title": "내가 바꾼 파일 이름을 확인해 볼게요",
+          "title": "변경한 파일 이름 확인",
           "location": "VS Code → 명령 실행 터미널",
           "surface": "powershell",
           "before": "명령 실행 탭에서 개인 결과의 실제 본문을 읽었어요.",
-          "body": "아래 한 줄을 실행하고 파일 이름을 읽어 주세요. 내 개인 파일과 원래 있던 변경을 구분해 볼게요.",
-          "why": "잘못해서 원본을 바꾸지는 않았는지 확인하고, 전에 하던 작업도 그대로 지켜요.",
+          "body": "아래 명령을 실행하고 변경 목록에서 방금 저장한 파일을 찾으세요.",
+          "why": "변경 목록에서 제공 자료까지 수정됐는지 알 수 있습니다.",
           "commands": [
             {
               "label": "명령 실행 터미널 · PowerShell",
@@ -3566,7 +3566,7 @@ window.HRD_GUIDE = {
               "code": "git status --short --untracked-files=all"
             }
           ],
-          "expected": "새 파일 앞의 ??는 아직 Git이 추적하지 않는다는 뜻이에요. 새 파일은 git diff에 안 보여도 괜찮아요. 원래 있던 변경은 이번 작업과 구분하고 임의로 되돌리지 않아요.",
+          "expected": "새 파일 앞의 ??는 Git이 아직 추적하지 않는다는 표시입니다. 이 파일은 git diff에 나오지 않습니다. 기존 변경 내용은 보존하세요.",
           "recovery": [
             {
               "symptom": "원본 파일에도 M이 표시돼요.",
@@ -3583,7 +3583,7 @@ window.HRD_GUIDE = {
         {
           "id": "analysis-compare-example",
           "legacyIndex": 6,
-          "title": "내 초안을 만든 뒤 예시와 비교해 볼게요",
+          "title": "내 초안과 예시 비교",
           "location": "VS Code → 파일 편집기",
           "surface": "editor",
           "before": "01_요구분석_내결과.md가 실제 저장되어 있고 내 수정 이유까지 확인했어요.",
@@ -3603,7 +3603,7 @@ window.HRD_GUIDE = {
         {
           "id": "analysis-reopen-personal",
           "legacyIndex": 6,
-          "title": "비교를 마치고 내 요구분석 파일로 돌아갈게요",
+          "title": "내 요구분석 파일 다시 열기",
           "location": "VS Code → 파일 편집기",
           "surface": "editor",
           "before": "01_요구분석/06_요구분석_예시답안.md를 비교한 상태예요.",
@@ -3640,7 +3640,7 @@ window.HRD_GUIDE = {
         {
           "id": "analysis-save-handoff",
           "legacyIndex": 6,
-          "title": "설계에 넘길 판단을 한 줄 남겨 볼게요",
+          "title": "설계에 넘길 판단 기록",
           "location": "VS Code → 파일 편집기",
           "surface": "editor",
           "before": "바로 앞 행동에서 08_실습산출물/01_요구분석_내결과.md를 다시 열었고, 편집기 탭 이름에도 내결과가 표시되어 있어요.",
@@ -3716,8 +3716,8 @@ window.HRD_GUIDE = {
       "number": "02",
       "title": "설계 · 목표와 평가 연결",
       "duration": "20분 · 입력 3분 + 초안 8분 + 목표 수정 4분 + 확인 5분",
-      "goal": "내가 고른 요구를 행동목표·활동·산출물로 연결하고, 달성 여부를 어떻게 볼지 정해볼게요.",
-      "context": "앞에서 저장한 내 요구분석을 이어서 써요. 가상 교육은 8/3·4·6·7에 하루 3시간씩 진행하고, 96명을 초대할 계획이에요. 지금은 교육 전에 정할 목표·활동·출결 규칙을 만들어요. 실제 참석과 수료는 운영 단계에서 확인할게요.",
+      "goal": "선택한 요구를 학습목표로 바꾸고, 목표를 달성했는지 확인할 과제를 정합니다.",
+      "context": "앞서 저장한 요구분석을 여세요. 가상 교육은 8월 3·4·6·7일에 하루 3시간씩 진행하고 96명을 초대할 예정입니다. 이번에는 목표와 활동, 출결 기준을 정합니다. 참석·수료 인원은 운영 단계에서 집계합니다.",
       "inputs": [
         {
           "label": "가상 교육의 큰 틀",
@@ -3772,12 +3772,12 @@ window.HRD_GUIDE = {
         {
           "id": "design-inspect",
           "legacyIndex": 0,
-          "title": "내 요구분석과 설계 규칙을 읽어 볼게요",
+          "title": "내 요구분석과 설계 조건 읽기",
           "location": "VS Code → 명령 실행 터미널",
           "surface": "powershell",
-          "before": "VS Code의 명령 실행 탭을 골랐어요. PS 입력줄의 현재 폴더가 HRDLecture예요.",
-          "body": "아래 한 줄을 실행해 주세요. 도우미가 지정된 자료를 읽고 끝나면, 나온 숫자와 문장을 함께 살펴볼게요.",
-          "why": "긴 집계 명령을 직접 쓰는 대신, 실제 파일에서 읽은 근거를 보고 판단하는 데 집중해요.",
+          "before": "VS Code에서 ‘명령 실행’ 탭을 선택하세요. PS 입력줄 끝에 HRDLecture가 보이면 됩니다.",
+          "body": "아래 명령을 실행하세요. 결과에는 파일 이름과 해당 파일에서 읽은 값이 함께 나옵니다.",
+          "why": "집계 결과 옆에 표시된 파일명으로 원자료를 다시 찾을 수 있습니다.",
           "commands": [
             {
               "label": "명령 실행 터미널 · PowerShell",
@@ -3803,7 +3803,7 @@ window.HRD_GUIDE = {
         {
           "id": "design-read-plan",
           "legacyIndex": 0,
-          "title": "기획안의 활동·시간 기준을 읽어 볼게요",
+          "title": "차시별 활동과 시간 확인",
           "location": "VS Code → 파일 편집기",
           "surface": "editor",
           "before": "사전 규칙과 내 요구분석을 읽었어요.",
@@ -3823,12 +3823,12 @@ window.HRD_GUIDE = {
         {
           "id": "design-start-ai",
           "legacyIndex": 1,
-          "title": "이번 단계의 새 AI 대화를 열어볼게요",
+          "title": "새 Codex 대화 열기",
           "location": "VS Code → AI 대화 터미널 → PowerShell",
           "surface": "powershell",
           "before": "VS Code의 AI 대화 탭을 골랐어요. 아직 PS 입력줄이고 현재 폴더는 HRDLecture예요.",
-          "body": "아래 한 줄을 실행해 주세요. Codex 입력창이 나오면 다음 행동의 한국어 요청을 보낼 수 있어요.",
-          "why": "이번 단계에서 읽을 자료와 저장할 파일을 새 대화에 정확히 알려줄 거예요.",
+          "body": "아래 명령으로 Codex를 시작하세요. 입력창이 열리면 다음 요청을 보낼 수 있습니다.",
+          "why": "새 대화에는 이번 단계의 자료와 이전에 저장한 결과를 지정합니다.",
           "commands": [
             {
               "label": "AI 대화 터미널 · PowerShell",
@@ -3836,7 +3836,7 @@ window.HRD_GUIDE = {
               "code": "codex.cmd --sandbox workspace-write --ask-for-approval on-request"
             }
           ],
-          "expected": "Codex의 입력창이 보이면 됐어요. 명령 실행 탭은 그대로 두고, 한국어 요청은 이 AI 대화에 넣어요.",
+          "expected": "Codex 입력창에 커서가 보이면 한국어 요청을 입력할 수 있습니다.",
           "recovery": [
             {
               "symptom": "아직 앞 단계의 Codex 대화가 보여요.",
@@ -3853,12 +3853,12 @@ window.HRD_GUIDE = {
         {
           "id": "design-draft",
           "legacyIndex": 2,
-          "title": "내 요구를 목표·활동·평가로 연결해 볼게요",
+          "title": "선택한 요구로 목표·활동 설계",
           "location": "VS Code → AI 대화 터미널 → Codex 입력창",
           "surface": "codex",
-          "before": "이번 단계의 새 Codex 입력창이 보여요.",
-          "body": "아래 요청을 읽고 AI 대화에 보내 주세요. AI가 읽을 자료와 저장할 파일을 함께 알려주는 요청이에요. 저장이 끝났다고 답하면 실제 파일도 열어볼게요.",
-          "why": "대화에 초안이 나온 것만으로 끝내지 않고, 내 PC에서 다시 읽을 수 있는 파일로 남겨요.",
+          "before": "새 Codex 대화가 열려 있습니다.",
+          "body": "요청문에서 읽을 자료와 저장할 위치를 확인한 뒤 AI 대화에 보내세요.",
+          "why": "이 파일을 다음 단계의 입력 자료로 사용합니다.",
           "commands": [
             {
               "label": "AI 대화 터미널 · Codex 요청 · PowerShell 명령 아님",
@@ -3866,7 +3866,7 @@ window.HRD_GUIDE = {
               "code": "HRDLecture 저장소에서 내 요구분석을 다음 단계의 기획안으로 연결해 주세요.\n먼저 08_실습산출물/01_요구분석_내결과.md의 존재와 내용을 확인해 주세요.\n파일이 없으면 01 단계의 작성·저장을 먼저 안내해 주세요.\n내 결과를 읽은 다음 아래 설계 입력을 직접 읽어 주세요.\n- 02_설계/01_교육과정_설계서.md\n- 02_설계/02_목표활동평가_정렬표.md\n- 02_설계/03_다면평가_문항.csv\n- 02_설계/04_측정시점_계획.csv\n- 02_설계/08_참석과수료_판정기준.md의 1~3절 사전 규칙만\n- 02_설계/06_한장기획안_작성양식.md의 작성 구조\n쓰기 허용 파일: 08_실습산출물/02_과정기획_내결과.md\n기존 결과가 있으면 먼저 읽고 내 판단을 보존하며 보완해 주세요.\n\n과정 ID는 SYN_COURSE_AI_LEADER_2026_01입니다.\n사례 시점은 2026-07-27이며 가상 리더 240명·8개 맥락별 30명, 초대 계획은 96명입니다.\n8/3·4·6·7 각 180분, 4차시 합계 720분=12시간으로 기획해 주세요.\n기획 근거는 기준일의 사전 자료로 한정해 주세요.\n요구 ID→행동목표→차시 활동→산출물→판정 기준→q문항 ID를 4행으로 연결해 주세요.\n목표에는 조건·관찰할 수 있는 행동·산출물을 넣고 각 차시의 활동 시간 합을 확인해 주세요.\n출결상 수료(9.6시간 이상), 과제 성취, 현업 행동 평가를 따로 적어 주세요.\nPRE1·PRE2·PRE3·POST1·POST2의 날짜를 원본 계획에서 확인해 주세요.\n자기평가와 외부 다면평가를 분리하고 문항이 가상 척도임을 표시해 주세요.\n개발에 넘길 것은 과정 정보·일정·자료·질문/과제 화면과 미답변 목록·건수·답변 후 갱신 요구예요.\n교육 외 확인사항과 설계 가정을 남겨 주세요.\n\n위 쓰기 허용 파일에 기획안 초안을 실제로 저장하고 저장 경로와 검토할 목표 1개를 보여 주세요.\n내가 보내는 목표 수정 판단을 같은 파일에 반영해 주세요. 원본·CSV·앞 단계 결과는 수정하지 말아 주세요.\nGit 커밋과 외부 전송은 수행하지 말아 주세요.\n앞 단계 결과 08_실습산출물/01_요구분석_내결과.md가 없거나 비어 있거나 읽기 오류가 나면 이 단계 초안을 만들지 말고 중단해 주세요. 오류와 앞 단계에서 해결할 일을 알려라.\n\n산출 보고서·기획안·운영 기록·분석 메모는 전문적인 명사형 개조식으로 작성해 주세요. 핵심 판단·근거 수치·후속 조치를 간결하게 구분하고 출처·원문 인용·해석 조건을 유지해 주세요."
             }
           ],
-          "expected": "AI가 지정된 개인 결과에 저장했다고 알려주면 다음으로 가요. 읽지 못한 자료나 저장 오류가 있다면 그 내용을 먼저 확인해 주세요.",
+          "expected": "응답에서 저장한 파일 이름을 찾으세요. 오류가 나오면 읽지 못한 파일이나 저장 위치를 확인하세요.",
           "recovery": [
             {
               "symptom": "답변은 있지만 파일을 저장하지 않았어요.",
@@ -3897,12 +3897,12 @@ window.HRD_GUIDE = {
         {
           "id": "design-review-goal",
           "legacyIndex": 3,
-          "title": "관찰 가능한 행동목표인지 읽어 볼게요",
+          "title": "목표 행동을 어디서 관찰할지 확인",
           "location": "VS Code → 파일 편집기",
           "surface": "editor",
           "before": "VS Code 편집기가 보여요. AI가 개인 결과 파일을 저장한 뒤예요.",
           "body": "Ctrl+P를 누르고 08_실습산출물/02_과정기획_내결과.md를 입력한 다음 Enter로 열어 주세요. “이해한다”처럼 결과를 확인하기 어려운 표현 한 가지를 찾으세요. 연결된 요구 ID와 산출물·판정기준을 함께 읽어요.",
-          "why": "AI가 실제로 저장한 문장을 사람이 읽고 다음 판단을 고릅니다.",
+          "why": "이 문장을 채택할지 고칠지 결정하는 단계입니다.",
           "commands": [],
           "expected": "조건·행동·산출물·판정기준으로 바꿀 대상 또는 현재 표현을 유지할 이유가 정해집니다.",
           "recovery": [
@@ -3939,12 +3939,12 @@ window.HRD_GUIDE = {
         {
           "id": "design-revise-goal",
           "legacyIndex": 3,
-          "title": "내가 채택할 목표인지 결정해 볼게요",
+          "title": "학습목표 채택 여부 결정",
           "location": "이 웹 가이드의 판단 입력칸 → 작성 후 VS Code의 AI 대화 탭",
           "surface": "codex",
           "before": "내 기획안에서 검토할 목표를 골랐어요. 이제 이 가이드에서 근거와 이유를 적어볼게요.",
-          "body": "먼저 아래에서 채택·보류·수정 중 하나를 골라 주세요. 직접 읽은 근거와 이유를 내 말로 적으면 AI에게 보낼 요청이 만들어져요. 내용을 읽은 뒤 AI 대화 탭에 보내 주세요.",
-          "why": "결정과 이유는 내가 남기고, AI에게는 그 판단이 근거에 맞는지 확인하고 문장을 정리하게 할 거예요.",
+          "body": "채택·보류·수정 중 하나를 고르고 근거와 이유를 적으세요. 완성된 요청을 읽고 AI 대화 탭으로 보내세요.",
+          "why": "원자료와 내 판단이 일치하는지 AI에 검토를 맡깁니다.",
           "commands": [
             {
               "label": "내 판단을 담아 AI 대화에 보낼 요청",
@@ -3952,7 +3952,7 @@ window.HRD_GUIDE = {
               "code": "방금 만든 초안을 제 판단으로 함께 검토해 주세요.\n내 결정: {{decision}}\n직접 확인한 근거: {{evidence}}\n내가 이렇게 결정한 이유: {{reason}}\n추가로 남길 내용: {{question}}\n\n내 목표가 요구 ID에 연결되고, 조건·관찰 가능한 행동·산출물·판정기준을 갖췄는지 대조해 주세요. 각 차시 180분과 전체 720분, 사전 입력의 범위를 유지해 주세요.\n내 결정을 임의로 대신 정하지 말고, 근거와 맞지 않는 부분이 있다면 이유를 설명해 주세요.\n수정 전·후 또는 유지한 문장과 이유를 08_실습산출물/02_과정기획_내결과.md에 실제로 저장해 주세요.\n기존의 내 판단과 수행 기록은 보존하고, 입력하지 않은 관찰은 만들지 말아 주세요.\n이번 개인 결과 외의 파일은 수정하지 말아 주세요. Git 커밋·외부 전송·메시지 발송은 하지 말아 주세요.\n\n산출 보고서·기획안·운영 기록·분석 메모는 전문적인 명사형 개조식으로 작성해 주세요. 핵심 판단·근거 수치·후속 조치를 간결하게 구분하고 출처·원문 인용·해석 조건을 유지해 주세요."
             }
           ],
-          "expected": "내가 입력한 결정·근거·이유와 AI의 대조 결과가 같은 개인 파일에 남아야 해요. AI가 다르게 판단했다면 이유를 읽고 채택 여부를 다시 정해 주세요.",
+          "expected": "결과 파일에는 내가 쓴 판단과 근거, AI가 원자료와 대조한 결과가 남습니다. 두 판단이 다르면 이유를 읽고 선택하세요.",
           "recovery": [
             {
               "symptom": "근거 칸에 무엇을 적을지 막히나요?",
@@ -3991,12 +3991,12 @@ window.HRD_GUIDE = {
         {
           "id": "design-exit-ai",
           "legacyIndex": 4,
-          "title": "저장을 마쳤으면 AI 대화를 닫을게요",
+          "title": "저장 후 Codex 종료",
           "location": "VS Code → AI 대화 터미널 → Codex 입력창",
           "surface": "codex",
           "before": "AI가 저장을 마쳤다고 답했고, 아직 실행 중인 작업은 없어요.",
-          "body": "AI 대화 입력창에 아래 /exit를 넣어 주세요.",
-          "why": "다음 단계에서는 그 단계의 자료로 새 대화를 시작해요.",
+          "body": "AI 대화 입력창에서 /exit를 실행하세요.",
+          "why": "다음 단계는 저장한 파일을 첨부한 새 대화에서 시작합니다.",
           "commands": [
             {
               "label": "AI 대화 터미널 · Codex 요청 · PowerShell 명령 아님",
@@ -4004,7 +4004,7 @@ window.HRD_GUIDE = {
               "code": "/exit"
             }
           ],
-          "expected": "AI 대화 탭이 PS 입력줄로 돌아오면 됐어요. 파일과 명령 실행 탭은 그대로 있어요.",
+          "expected": "AI 대화 탭에 PS 입력줄이 다시 나타납니다.",
           "recovery": [
             {
               "symptom": "저장 작업이 진행 중이에요.",
@@ -4021,12 +4021,12 @@ window.HRD_GUIDE = {
         {
           "id": "design-read-result",
           "legacyIndex": 5,
-          "title": "내 파일에 무엇이 남았는지 읽어볼게요",
+          "title": "저장한 설계안 다시 읽기",
           "location": "VS Code → 명령 실행 터미널",
           "surface": "powershell",
           "before": "명령 실행 탭의 PS 입력줄이 보여요.",
-          "body": "아래 한 줄을 실행해 주세요. 파일 이름 아래에 나오는 본문에서 내 판단과 이유, 아직 못 한 일이 남아 있는지 읽어볼게요.",
-          "why": "AI의 저장 답변과 실제 파일 내용을 따로 확인하는 습관을 익혀요.",
+          "body": "아래 명령으로 파일을 여세요. 본문에서 내가 내린 판단과 그 이유를 찾으세요.",
+          "why": "다음 대화는 이 파일에 남은 내용을 읽습니다.",
           "commands": [
             {
               "label": "명령 실행 터미널 · PowerShell",
@@ -4034,7 +4034,7 @@ window.HRD_GUIDE = {
               "code": "py -3.11 \"09_실습가이드/13_실습도우미.py\" result design"
             }
           ],
-          "expected": "[읽기 확인 · 내용 검토 필요]와 실제 본문이 나오면 파일을 읽은 거예요. 내용까지 완성됐다는 뜻은 아니니 내 판단이 맞게 남았는지 직접 읽어 주세요.",
+          "expected": "[읽기 확인 · 내용 검토 필요] 아래의 본문에서 내 판단이 제대로 저장됐는지 확인하세요.",
           "recovery": [
             {
               "symptom": "파일이 없거나 비어 있다는 오류가 나오나요?",
@@ -4053,12 +4053,12 @@ window.HRD_GUIDE = {
         {
           "id": "design-check-changes",
           "legacyIndex": 5,
-          "title": "내가 바꾼 파일 이름을 확인해 볼게요",
+          "title": "변경한 파일 이름 확인",
           "location": "VS Code → 명령 실행 터미널",
           "surface": "powershell",
           "before": "명령 실행 탭에서 개인 결과의 실제 본문을 읽었어요.",
-          "body": "아래 한 줄을 실행하고 파일 이름을 읽어 주세요. 내 개인 파일과 원래 있던 변경을 구분해 볼게요.",
-          "why": "잘못해서 원본을 바꾸지는 않았는지 확인하고, 전에 하던 작업도 그대로 지켜요.",
+          "body": "아래 명령을 실행하고 변경 목록에서 방금 저장한 파일을 찾으세요.",
+          "why": "변경 목록에서 제공 자료까지 수정됐는지 알 수 있습니다.",
           "commands": [
             {
               "label": "명령 실행 터미널 · PowerShell",
@@ -4066,7 +4066,7 @@ window.HRD_GUIDE = {
               "code": "git status --short --untracked-files=all"
             }
           ],
-          "expected": "새 파일 앞의 ??는 아직 Git이 추적하지 않는다는 뜻이에요. 새 파일은 git diff에 안 보여도 괜찮아요. 원래 있던 변경은 이번 작업과 구분하고 임의로 되돌리지 않아요.",
+          "expected": "새 파일 앞의 ??는 Git이 아직 추적하지 않는다는 표시입니다. 이 파일은 git diff에 나오지 않습니다. 기존 변경 내용은 보존하세요.",
           "recovery": [
             {
               "symptom": "원본 파일에도 M이 표시돼요.",
@@ -4083,7 +4083,7 @@ window.HRD_GUIDE = {
         {
           "id": "design-read-handoff",
           "legacyIndex": 5,
-          "title": "개발에 넘길 기능의 완료 기준을 읽어 볼게요",
+          "title": "개발할 기능의 완료 기준 확인",
           "location": "VS Code → 파일 편집기",
           "surface": "editor",
           "before": "내 기획안 08_실습산출물/02_과정기획_내결과.md가 열려 있어요.",
@@ -4159,8 +4159,8 @@ window.HRD_GUIDE = {
       "number": "03",
       "title": "개발 · 미답변 기능 추가",
       "duration": "35분 · 사본 3분 + 기능 추가 12분 + 코드 검사 5분 + 화면 관찰 10분 + 기록 5분",
-      "goal": "내 화면에 미답변 기능 하나를 추가하고, 실제로 잘 작동하는지 확인해 볼게요.",
-      "context": "앞에서 정한 기능을 화면으로 만들어볼 차례예요. 동작을 확인하려고 운영이 끝난 상태의 가상 자료를 미리 써요. 여기서 보이는 참석 90명·불참 150명을 앞 단계의 사전 판단 근거로 되돌려 쓰지는 않아요.",
+      "goal": "운영 화면에 미답변 질문을 모아 보는 기능을 추가하고 직접 답변을 저장합니다.",
+      "context": "앞에서 정한 기능을 화면에 구현합니다. 화면 시험에는 운영이 끝난 시점의 가상 자료(참석 90명, 불참 150명)를 씁니다. 기획 시점의 근거는 사전명부와 교육 요청입니다.",
       "inputs": [
         {
           "label": "운영자는 어떤 기능이 필요할까요?",
@@ -4209,7 +4209,7 @@ window.HRD_GUIDE = {
         {
           "id": "development-prepare-copy",
           "legacyIndex": 0,
-          "title": "기본 화면의 개인 사본을 준비해 볼게요",
+          "title": "기본 화면의 개인 사본 만들기",
           "location": "VS Code → 명령 실행 터미널",
           "surface": "powershell",
           "before": "명령 실행 탭의 PS 입력줄이 보이고 HRDLecture 폴더에 있어요.",
@@ -4266,7 +4266,7 @@ window.HRD_GUIDE = {
         {
           "id": "development-open-copy",
           "legacyIndex": 0,
-          "title": "수정할 개인 HTML을 편집기에서 확인해 볼게요",
+          "title": "편집기에서 수정할 HTML 확인",
           "location": "VS Code → 파일 편집기",
           "surface": "editor",
           "before": "개인 사본 준비가 성공했어요.",
@@ -4286,12 +4286,12 @@ window.HRD_GUIDE = {
         {
           "id": "development-start-ai",
           "legacyIndex": 1,
-          "title": "이번 단계의 새 AI 대화를 열어볼게요",
+          "title": "새 Codex 대화 열기",
           "location": "VS Code → AI 대화 터미널 → PowerShell",
           "surface": "powershell",
           "before": "VS Code의 AI 대화 탭을 골랐어요. 아직 PS 입력줄이고 현재 폴더는 HRDLecture예요.",
-          "body": "아래 한 줄을 실행해 주세요. Codex 입력창이 나오면 다음 행동의 한국어 요청을 보낼 수 있어요.",
-          "why": "이번 단계에서 읽을 자료와 저장할 파일을 새 대화에 정확히 알려줄 거예요.",
+          "body": "아래 명령으로 Codex를 시작하세요. 입력창이 열리면 다음 요청을 보낼 수 있습니다.",
+          "why": "새 대화에는 이번 단계의 자료와 이전에 저장한 결과를 지정합니다.",
           "commands": [
             {
               "label": "AI 대화 터미널 · PowerShell",
@@ -4299,7 +4299,7 @@ window.HRD_GUIDE = {
               "code": "codex.cmd --sandbox workspace-write --ask-for-approval on-request"
             }
           ],
-          "expected": "Codex의 입력창이 보이면 됐어요. 명령 실행 탭은 그대로 두고, 한국어 요청은 이 AI 대화에 넣어요.",
+          "expected": "Codex 입력창에 커서가 보이면 한국어 요청을 입력할 수 있습니다.",
           "recovery": [
             {
               "symptom": "아직 앞 단계의 Codex 대화가 보여요.",
@@ -4316,12 +4316,12 @@ window.HRD_GUIDE = {
         {
           "id": "development-draft",
           "legacyIndex": 2,
-          "title": "내 화면에 미답변 기능 하나를 부탁해 볼게요",
+          "title": "미답변 질문 표시 기능 요청",
           "location": "VS Code → AI 대화 터미널 → Codex 입력창",
           "surface": "codex",
-          "before": "이번 단계의 새 Codex 입력창이 보여요.",
-          "body": "아래 요청을 읽고 AI 대화에 보내 주세요. AI가 읽을 자료와 저장할 파일을 함께 알려주는 요청이에요. 저장이 끝났다고 답하면 실제 파일도 열어볼게요.",
-          "why": "대화에 초안이 나온 것만으로 끝내지 않고, 내 PC에서 다시 읽을 수 있는 파일로 남겨요.",
+          "before": "새 Codex 대화가 열려 있습니다.",
+          "body": "요청문에서 읽을 자료와 저장할 위치를 확인한 뒤 AI 대화에 보내세요.",
+          "why": "이 파일을 다음 단계의 입력 자료로 사용합니다.",
           "commands": [
             {
               "label": "AI 대화 터미널 · Codex 요청 · PowerShell 명령 아님",
@@ -4329,7 +4329,7 @@ window.HRD_GUIDE = {
               "code": "HRDLecture 저장소에서 기본 화면의 개인 사본에 미답변 질문 필터를 추가해 주세요.\n먼저 아래 파일을 직접 읽어 기존 구조를 확인해 주세요.\n- 08_실습산출물/02_과정기획_내결과.md\n- 03_개발/01_운영웹_요구명세.md\n- 03_개발/02_기본화면_내수정.html\n- 03_개발/06_실습화면_데이터.js\n- 03_개발/03_기능추가_실습.md\n- 03_개발/05_기능확인_체크리스트.md\n- 03_개발/07_기능검증.mjs\n내수정 HTML이 없으면 멈추고 같은 폴더에 기본 화면을 복사하는 단계로 안내해 주세요.\n수정할 코드는 03_개발/02_기본화면_내수정.html 하나입니다.\n기록할 Markdown은 08_실습산출물/03_기능수정_내기록.md 하나입니다.\n기본 원본 02_기본화면.html, 비교용 04_완성화면.html, 공통 데이터와 CSV는 보존해 주세요.\n\n실습 A·B·C·D 표식과 filterQuestions()/renderQuestions() 흐름을 읽어 주세요.\n1. 전체 질문/미답변 버튼, 실제 건수, aria-pressed 선택 표시를 추가해 주세요.\n2. 전체는 type==='question'인 5건, 미답변은 질문이면서 answered===false인 3건입니다.\n3. 미답변에서 답변 1건 저장 후 목록·버튼·요약이 즉시 3→2로 바뀌게 해 주세요.\n4. 전체로 돌아가면 같은 질문 ID에 답변이 있고 전체 5건을 유지해야 합니다.\n5. 모두 답변하면 0건과 다음 행동 안내를 보이세요. 과제 1건은 질문 건수에서 제외해 주세요.\n공백 답변 거부, 확인 후 초기화, 기존 CSV·검색·명부·선택형 답변 보존을 유지해 주세요.\n같은 폴더의 ./06_실습화면_데이터.js를 classic script로 읽는 file:// 실행을 유지해 주세요.\n외부 패키지·CDN·서버·API는 추가하지 마세요.\n과정 ID SYN_COURSE_AI_LEADER_2026_01과 고정 집계 240=90+150, 90=74+16, 150=6+144, 초대 96을 유지해 주세요.\n\nHTML을 저장한 뒤 다음 기존 검사만 실행해 주세요.\nnode \"03_개발/07_기능검증.mjs\" --candidate \"03_개발/02_기본화면_내수정.html\"\n실행한 명령·종료 결과·수정 이유를 기록 파일에 실제로 저장해 주세요.\n미실행이면 미실행이라고 쓰고 오류를 숨기지 마세요. 새 검사 파일을 만들지 마세요.\n브라우저 클릭·다운로드·저장 정책은 아직 미검증으로 남기고 제가 관찰해 채울 항목을 마련해 주세요.\n기존 기록이 있으면 먼저 읽고 보존해 주세요. Git 커밋과 외부 전송은 수행하지 마세요.\n앞 단계 결과 08_실습산출물/02_과정기획_내결과.md가 없거나 비어 있거나 읽기 오류가 나면 이 단계 초안을 만들지 말고 중단해 주세요. 오류와 앞 단계에서 해결할 일을 알려라.\n\n산출 보고서·기획안·운영 기록·분석 메모는 전문적인 명사형 개조식으로 작성해 주세요. 핵심 판단·근거 수치·후속 조치를 간결하게 구분하고 출처·원문 인용·해석 조건을 유지해 주세요."
             }
           ],
-          "expected": "AI가 지정된 개인 결과에 저장했다고 알려주면 다음으로 가요. 읽지 못한 자료나 저장 오류가 있다면 그 내용을 먼저 확인해 주세요.",
+          "expected": "응답에서 저장한 파일 이름을 찾으세요. 오류가 나오면 읽지 못한 파일이나 저장 위치를 확인하세요.",
           "recovery": [
             {
               "symptom": "답변은 있지만 파일을 저장하지 않았어요.",
@@ -4364,7 +4364,7 @@ window.HRD_GUIDE = {
         {
           "id": "development-test-candidate",
           "legacyIndex": 4,
-          "title": "내 수정본을 기존 검사로 실행해 볼게요",
+          "title": "수정본 검사 실행",
           "location": "VS Code → 명령 실행 터미널",
           "surface": "powershell",
           "before": "AI가 저장을 마쳤어요. 명령 실행 탭의 PS 입력줄을 선택한 상태예요.",
@@ -4396,7 +4396,7 @@ window.HRD_GUIDE = {
         {
           "id": "development-read-exit-code",
           "legacyIndex": 4,
-          "title": "방금 검사의 종료코드를 읽어 볼게요",
+          "title": "종료 코드 확인",
           "location": "VS Code → 명령 실행 터미널",
           "surface": "powershell",
           "before": "Node 검사 뒤에 PS 입력줄이 다시 나타났고, 다른 외부 명령은 아직 실행하지 않았어요.",
@@ -4446,12 +4446,12 @@ window.HRD_GUIDE = {
         {
           "id": "development-review-test",
           "legacyIndex": 2,
-          "title": "검사 결과를 보고 내 판단을 적어볼게요",
+          "title": "검사 결과를 보고 채택 여부 결정",
           "location": "이 웹 가이드의 판단 입력칸 → 작성 후 VS Code의 AI 대화 탭",
           "surface": "codex",
           "before": "Node 검사 결과를 읽었거나, 실행하지 못한 이유를 확인했어요. 이제 이 가이드에 내 판단을 남겨볼게요.",
-          "body": "먼저 아래에서 채택·보류·수정 중 하나를 골라 주세요. 직접 읽은 근거와 이유를 내 말로 적으면 AI에게 보낼 요청이 만들어져요. 내용을 읽은 뒤 AI 대화 탭에 보내 주세요.",
-          "why": "결정과 이유는 내가 남기고, AI에게는 그 판단이 근거에 맞는지 확인하고 문장을 정리하게 할 거예요.",
+          "body": "채택·보류·수정 중 하나를 고르고 근거와 이유를 적으세요. 완성된 요청을 읽고 AI 대화 탭으로 보내세요.",
+          "why": "원자료와 내 판단이 일치하는지 AI에 검토를 맡깁니다.",
           "commands": [
             {
               "label": "내 판단을 담아 AI 대화에 보낼 요청",
@@ -4459,7 +4459,7 @@ window.HRD_GUIDE = {
               "code": "방금 만든 초안을 제 판단으로 함께 검토해 주세요.\n내 결정: {{decision}}\n직접 확인한 근거: {{evidence}}\n내가 이렇게 결정한 이유: {{reason}}\n추가로 남길 내용: {{question}}\n\n검사에 실패했다면 실제 오류를 설명하고 03_개발/02_기본화면_내수정.html만 보완해 주세요. 기존 node \"03_개발/07_기능검증.mjs\" --candidate \"03_개발/02_기본화면_내수정.html\" 검사만 다시 실행해 주세요. 이미 통과했다면 내 기준을 충족하는 위치와 유지 이유를 설명해 주세요. 아직 사람이 보지 않은 브라우저 조작·다운로드는 미검증으로 남겨 주세요. 원본·완성 예시·검사 파일·CSV·공통 데이터는 수정하지 말아 주세요.\n내 결정을 임의로 대신 정하지 말고, 근거와 맞지 않는 부분이 있다면 이유를 설명해 주세요.\n수정 전·후 또는 유지한 문장과 이유를 08_실습산출물/03_기능수정_내기록.md에 실제로 저장해 주세요.\n기존의 내 판단과 수행 기록은 보존하고, 입력하지 않은 관찰은 만들지 말아 주세요.\n이번 개인 결과와 개인 HTML 외의 파일은 수정하지 말아 주세요. Git 커밋·외부 전송·메시지 발송은 하지 말아 주세요.\n\n산출 보고서·기획안·운영 기록·분석 메모는 전문적인 명사형 개조식으로 작성해 주세요. 핵심 판단·근거 수치·후속 조치를 간결하게 구분하고 출처·원문 인용·해석 조건을 유지해 주세요."
             }
           ],
-          "expected": "내가 입력한 결정·근거·이유와 AI의 대조 결과가 같은 개인 파일에 남아야 해요. AI가 다르게 판단했다면 이유를 읽고 채택 여부를 다시 정해 주세요.",
+          "expected": "결과 파일에는 내가 쓴 판단과 근거, AI가 원자료와 대조한 결과가 남습니다. 두 판단이 다르면 이유를 읽고 선택하세요.",
           "recovery": [
             {
               "symptom": "근거 칸에 무엇을 적을지 막히나요?",
@@ -4503,12 +4503,12 @@ window.HRD_GUIDE = {
         {
           "id": "development-exit-ai",
           "legacyIndex": 3,
-          "title": "저장을 마쳤으면 AI 대화를 닫을게요",
+          "title": "저장 후 Codex 종료",
           "location": "VS Code → AI 대화 터미널 → Codex 입력창",
           "surface": "codex",
           "before": "AI가 저장을 마쳤다고 답했고, 아직 실행 중인 작업은 없어요.",
-          "body": "AI 대화 입력창에 아래 /exit를 넣어 주세요.",
-          "why": "다음 단계에서는 그 단계의 자료로 새 대화를 시작해요.",
+          "body": "AI 대화 입력창에서 /exit를 실행하세요.",
+          "why": "다음 단계는 저장한 파일을 첨부한 새 대화에서 시작합니다.",
           "commands": [
             {
               "label": "AI 대화 터미널 · Codex 요청 · PowerShell 명령 아님",
@@ -4516,7 +4516,7 @@ window.HRD_GUIDE = {
               "code": "/exit"
             }
           ],
-          "expected": "AI 대화 탭이 PS 입력줄로 돌아오면 됐어요. 파일과 명령 실행 탭은 그대로 있어요.",
+          "expected": "AI 대화 탭에 PS 입력줄이 다시 나타납니다.",
           "recovery": [
             {
               "symptom": "저장 작업이 진행 중이에요.",
@@ -4533,7 +4533,7 @@ window.HRD_GUIDE = {
         {
           "id": "development-open-personal",
           "legacyIndex": 5,
-          "title": "개인 수정 화면을 브라우저에서 열어 볼게요",
+          "title": "수정한 화면을 브라우저로 열기",
           "location": "VS Code → 명령 실행 터미널",
           "surface": "powershell",
           "before": "명령 실행 탭의 PS 입력줄이 보여요. 브라우저 관찰할 개인 파일 이름을 확인했어요.",
@@ -4560,7 +4560,7 @@ window.HRD_GUIDE = {
         {
           "id": "development-open-example",
           "legacyIndex": 5,
-          "title": "선택 · 구현을 못 마쳤을 때만 완성 예시를 열어 볼게요",
+          "title": "선택 · 구현이 막히면 완성 예시 열기",
           "location": "VS Code → 명령 실행 터미널",
           "surface": "powershell",
           "before": "개인 구현을 마치지 못해 예시로 관찰을 이어가기로 한 경우예요. 개인 화면이 정상이라면 이 행동을 건너뛰어 주세요.",
@@ -4590,7 +4590,7 @@ window.HRD_GUIDE = {
         {
           "id": "development-questions-tab",
           "legacyIndex": 5,
-          "title": "질문·과제 탭을 열어 볼게요",
+          "title": "질문·과제 탭 열기",
           "location": "브라우저 → 운영 실습 화면",
           "surface": "browser",
           "before": "관찰할 운영 화면이 열려 있고 사용한 파일을 구분했어요.",
@@ -4610,7 +4610,7 @@ window.HRD_GUIDE = {
         {
           "id": "development-reset-dialog",
           "legacyIndex": 5,
-          "title": "답변 초기화 확인창을 열어 볼게요",
+          "title": "답변 초기화 창 열기",
           "location": "브라우저 → 운영 실습 화면",
           "surface": "browser",
           "before": "질문·과제 탭이 열려 있어요. 기존 답변 중 보관할 관찰 기록이 있다면 이미 내 기록에 남겼어요.",
@@ -4630,7 +4630,7 @@ window.HRD_GUIDE = {
         {
           "id": "development-confirm-reset",
           "legacyIndex": 5,
-          "title": "초기화를 확인해 볼게요",
+          "title": "답변 초기화 실행",
           "location": "브라우저 → 운영 실습 화면",
           "surface": "browser",
           "before": "답변 초기화 확인창이 열려 있어요.",
@@ -4650,7 +4650,7 @@ window.HRD_GUIDE = {
         {
           "id": "development-filter-unanswered",
           "legacyIndex": 5,
-          "title": "미답변 질문만 표시해 볼게요",
+          "title": "미답변 질문만 보기",
           "location": "브라우저 → 운영 실습 화면",
           "surface": "browser",
           "before": "초기화 후 전체 질문 5건·미답변 3건·과제 1건을 확인했어요.",
@@ -4670,12 +4670,12 @@ window.HRD_GUIDE = {
         {
           "id": "development-first-answer-open",
           "legacyIndex": 5,
-          "title": "첫 미답변 질문의 답변 입력칸을 열어 볼게요",
+          "title": "첫 질문의 답변 칸 열기",
           "location": "브라우저 → 운영 실습 화면",
           "surface": "browser",
           "before": "미답변 목록이 보여요.",
           "body": "첫 미답변 질문에서 “답변 작성”을 클릭해 주세요. 질문 위의 질문 ID(post_id)·리더 ID와 원문을 읽어요.",
-          "why": "건수만 줄이는 대신 어떤 사람의 어떤 질문에 답했는지 연결해요.",
+          "why": "질문 ID가 있어야 저장한 답변을 전체 목록에서 찾을 수 있습니다.",
           "commands": [],
           "expected": "해당 질문의 답변 입력칸과 “답변 저장” 버튼이 보여요. ID와 원문 요지를 기록할 수 있어요.",
           "recovery": [
@@ -4690,12 +4690,12 @@ window.HRD_GUIDE = {
         {
           "id": "development-first-answer-write",
           "legacyIndex": 5,
-          "title": "첫 미답변 질문에 맞는 답변을 적어 볼게요",
+          "title": "첫 질문에 답변 쓰기",
           "location": "브라우저 → 운영 실습 화면",
           "surface": "browser",
           "before": "해당 질문의 답변 입력칸이 열려 있어요.",
           "body": "입력칸에 질문 원문에 맞는 답변과 다음 행동을 적으세요. 확정하지 않은 담당·시간·지원은 확정 필요로 남깁니다.",
-          "why": "실제 질문과 연결된 운영 응대를 연습해요.",
+          "why": "답변에는 질문한 사람이 다음에 무엇을 해야 할지 드러나야 합니다.",
           "commands": [],
           "expected": "내가 작성한 답변이 입력칸에 보여요. 아직 저장 전이므로 미답변 수는 변하지 않아요.",
           "recovery": [
@@ -4710,7 +4710,7 @@ window.HRD_GUIDE = {
         {
           "id": "development-first-answer-save",
           "legacyIndex": 5,
-          "title": "첫 미답변 질문의 답변을 저장해 볼게요",
+          "title": "첫 답변 저장",
           "location": "브라우저 → 운영 실습 화면",
           "surface": "browser",
           "before": "답변 입력칸에 내가 작성한 문장이 보여요.",
@@ -4751,7 +4751,7 @@ window.HRD_GUIDE = {
         {
           "id": "development-check-all",
           "legacyIndex": 5,
-          "title": "전체 질문에서 같은 ID의 답변을 확인해 볼게요",
+          "title": "전체 목록에서 같은 ID의 답변 확인",
           "location": "브라우저 → 운영 실습 화면",
           "surface": "browser",
           "before": "한 건을 답변해 미답변이 2건인 상태예요.",
@@ -4771,7 +4771,7 @@ window.HRD_GUIDE = {
         {
           "id": "development-filter-remaining",
           "legacyIndex": 5,
-          "title": "남은 미답변 목록으로 돌아갈게요",
+          "title": "남은 미답변 목록 열기",
           "location": "브라우저 → 운영 실습 화면",
           "surface": "browser",
           "before": "전체 질문에서 방금 답한 ID를 확인했어요.",
@@ -4791,12 +4791,12 @@ window.HRD_GUIDE = {
         {
           "id": "development-second-answer-open",
           "legacyIndex": 5,
-          "title": "남은 첫 질문의 답변 입력칸을 열어 볼게요",
+          "title": "다음 질문의 답변 칸 열기",
           "location": "브라우저 → 운영 실습 화면",
           "surface": "browser",
           "before": "미답변 목록이 보여요.",
           "body": "남은 첫 질문에서 “답변 작성”을 클릭해 주세요. 질문 위의 질문 ID(post_id)·리더 ID와 원문을 읽어요.",
-          "why": "건수만 줄이는 대신 어떤 사람의 어떤 질문에 답했는지 연결해요.",
+          "why": "질문 ID가 있어야 저장한 답변을 전체 목록에서 찾을 수 있습니다.",
           "commands": [],
           "expected": "해당 질문의 답변 입력칸과 “답변 저장” 버튼이 보여요. ID와 원문 요지를 기록할 수 있어요.",
           "recovery": [
@@ -4811,12 +4811,12 @@ window.HRD_GUIDE = {
         {
           "id": "development-second-answer-write",
           "legacyIndex": 5,
-          "title": "남은 첫 질문에 맞는 답변을 적어 볼게요",
+          "title": "다음 질문에 답변 쓰기",
           "location": "브라우저 → 운영 실습 화면",
           "surface": "browser",
           "before": "해당 질문의 답변 입력칸이 열려 있어요.",
           "body": "입력칸에 질문 원문에 맞는 답변과 다음 행동을 적으세요. 확정하지 않은 담당·시간·지원은 확정 필요로 남깁니다.",
-          "why": "실제 질문과 연결된 운영 응대를 연습해요.",
+          "why": "답변에는 질문한 사람이 다음에 무엇을 해야 할지 드러나야 합니다.",
           "commands": [],
           "expected": "내가 작성한 답변이 입력칸에 보여요. 아직 저장 전이므로 미답변 수는 변하지 않아요.",
           "recovery": [
@@ -4831,7 +4831,7 @@ window.HRD_GUIDE = {
         {
           "id": "development-second-answer-save",
           "legacyIndex": 5,
-          "title": "남은 첫 질문의 답변을 저장해 볼게요",
+          "title": "두 번째 답변 저장",
           "location": "브라우저 → 운영 실습 화면",
           "surface": "browser",
           "before": "답변 입력칸에 내가 작성한 문장이 보여요.",
@@ -4850,12 +4850,12 @@ window.HRD_GUIDE = {
         {
           "id": "development-third-answer-open",
           "legacyIndex": 5,
-          "title": "마지막 미답변 질문의 답변 입력칸을 열어 볼게요",
+          "title": "마지막 질문의 답변 칸 열기",
           "location": "브라우저 → 운영 실습 화면",
           "surface": "browser",
           "before": "미답변 목록이 보여요.",
           "body": "마지막 미답변 질문에서 “답변 작성”을 클릭해 주세요. 질문 위의 질문 ID(post_id)·리더 ID와 원문을 읽어요.",
-          "why": "건수만 줄이는 대신 어떤 사람의 어떤 질문에 답했는지 연결해요.",
+          "why": "질문 ID가 있어야 저장한 답변을 전체 목록에서 찾을 수 있습니다.",
           "commands": [],
           "expected": "해당 질문의 답변 입력칸과 “답변 저장” 버튼이 보여요. ID와 원문 요지를 기록할 수 있어요.",
           "recovery": [
@@ -4870,12 +4870,12 @@ window.HRD_GUIDE = {
         {
           "id": "development-third-answer-write",
           "legacyIndex": 5,
-          "title": "마지막 미답변 질문에 맞는 답변을 적어 볼게요",
+          "title": "마지막 질문에 답변 쓰기",
           "location": "브라우저 → 운영 실습 화면",
           "surface": "browser",
           "before": "해당 질문의 답변 입력칸이 열려 있어요.",
           "body": "입력칸에 질문 원문에 맞는 답변과 다음 행동을 적으세요. 확정하지 않은 담당·시간·지원은 확정 필요로 남깁니다.",
-          "why": "실제 질문과 연결된 운영 응대를 연습해요.",
+          "why": "답변에는 질문한 사람이 다음에 무엇을 해야 할지 드러나야 합니다.",
           "commands": [],
           "expected": "내가 작성한 답변이 입력칸에 보여요. 아직 저장 전이므로 미답변 수는 변하지 않아요.",
           "recovery": [
@@ -4890,7 +4890,7 @@ window.HRD_GUIDE = {
         {
           "id": "development-third-answer-save",
           "legacyIndex": 5,
-          "title": "마지막 미답변 질문의 답변을 저장해 볼게요",
+          "title": "마지막 답변 저장",
           "location": "브라우저 → 운영 실습 화면",
           "surface": "browser",
           "before": "답변 입력칸에 내가 작성한 문장이 보여요.",
@@ -4909,7 +4909,7 @@ window.HRD_GUIDE = {
         {
           "id": "development-reset-cancel-dialog",
           "legacyIndex": 5,
-          "title": "초기화 취소를 시험할 확인창을 열어 볼게요",
+          "title": "답변 초기화 창 다시 열기",
           "location": "브라우저 → 운영 실습 화면",
           "surface": "browser",
           "before": "모든 질문을 답해 미답변 0건 안내가 보여요.",
@@ -4929,7 +4929,7 @@ window.HRD_GUIDE = {
         {
           "id": "development-cancel-reset",
           "legacyIndex": 5,
-          "title": "초기화를 취소해 주세요",
+          "title": "초기화 취소",
           "location": "브라우저 → 운영 실습 화면",
           "surface": "browser",
           "before": "초기화 확인창이 열려 있어요.",
@@ -4949,7 +4949,7 @@ window.HRD_GUIDE = {
         {
           "id": "development-reset-again-dialog",
           "legacyIndex": 5,
-          "title": "공백 답변 검사를 위해 초기화 창을 열어 볼게요",
+          "title": "빈 답변 검사를 위해 초기화 창 열기",
           "location": "브라우저 → 운영 실습 화면",
           "surface": "browser",
           "before": "초기화를 취소해 미답변 0건을 유지한 화면이에요.",
@@ -4969,7 +4969,7 @@ window.HRD_GUIDE = {
         {
           "id": "development-confirm-reset-again",
           "legacyIndex": 5,
-          "title": "다시 초기화해 미답변 3건으로 돌려 볼게요",
+          "title": "미답변 3건으로 초기화",
           "location": "브라우저 → 운영 실습 화면",
           "surface": "browser",
           "before": "초기화 확인창이 열려 있어요.",
@@ -4989,7 +4989,7 @@ window.HRD_GUIDE = {
         {
           "id": "development-blank-answer-open",
           "legacyIndex": 5,
-          "title": "미답변의 빈 입력칸을 열어 볼게요",
+          "title": "미답변 질문의 입력칸 열기",
           "location": "브라우저 → 운영 실습 화면",
           "surface": "browser",
           "before": "초기화한 미답변 질문이 보여요.",
@@ -5009,7 +5009,7 @@ window.HRD_GUIDE = {
         {
           "id": "development-reject-blank",
           "legacyIndex": 5,
-          "title": "아무 글 없이 저장해 거부되는지 볼게요",
+          "title": "빈 답변으로 저장 시도",
           "location": "브라우저 → 운영 실습 화면",
           "surface": "browser",
           "before": "답변 입력칸이 비어 있어요.",
@@ -5029,7 +5029,7 @@ window.HRD_GUIDE = {
         {
           "id": "development-record-observations",
           "legacyIndex": 5,
-          "title": "브라우저 관찰을 내 기록에 저장해 볼게요",
+          "title": "브라우저에서 본 결과 기록",
           "location": "VS Code → 파일 편집기",
           "surface": "editor",
           "before": "브라우저 조작을 마쳤고 어떤 파일을 사용했는지 알고 있어요.",
@@ -5050,12 +5050,12 @@ window.HRD_GUIDE = {
         {
           "id": "development-read-result",
           "legacyIndex": 6,
-          "title": "내 파일에 무엇이 남았는지 읽어볼게요",
+          "title": "저장한 제작 기록 다시 읽기",
           "location": "VS Code → 명령 실행 터미널",
           "surface": "powershell",
           "before": "명령 실행 탭의 PS 입력줄이 보여요.",
-          "body": "아래 한 줄을 실행해 주세요. 파일 이름 아래에 나오는 본문에서 내 판단과 이유, 아직 못 한 일이 남아 있는지 읽어볼게요.",
-          "why": "AI의 저장 답변과 실제 파일 내용을 따로 확인하는 습관을 익혀요.",
+          "body": "아래 명령으로 파일을 여세요. 본문에서 내가 내린 판단과 그 이유를 찾으세요.",
+          "why": "다음 대화는 이 파일에 남은 내용을 읽습니다.",
           "commands": [
             {
               "label": "명령 실행 터미널 · PowerShell",
@@ -5063,7 +5063,7 @@ window.HRD_GUIDE = {
               "code": "py -3.11 \"09_실습가이드/13_실습도우미.py\" result development"
             }
           ],
-          "expected": "[읽기 확인 · 내용 검토 필요]와 실제 본문이 나오면 파일을 읽은 거예요. 내용까지 완성됐다는 뜻은 아니니 내 판단이 맞게 남았는지 직접 읽어 주세요.",
+          "expected": "[읽기 확인 · 내용 검토 필요] 아래의 본문에서 내 판단이 제대로 저장됐는지 확인하세요.",
           "recovery": [
             {
               "symptom": "파일이 없거나 비어 있다는 오류가 나오나요?",
@@ -5082,12 +5082,12 @@ window.HRD_GUIDE = {
         {
           "id": "development-check-changes",
           "legacyIndex": 6,
-          "title": "내가 바꾼 파일 이름을 확인해 볼게요",
+          "title": "변경한 파일 이름 확인",
           "location": "VS Code → 명령 실행 터미널",
           "surface": "powershell",
           "before": "명령 실행 탭에서 개인 결과의 실제 본문을 읽었어요.",
-          "body": "아래 한 줄을 실행하고 파일 이름을 읽어 주세요. 내 개인 파일과 원래 있던 변경을 구분해 볼게요.",
-          "why": "잘못해서 원본을 바꾸지는 않았는지 확인하고, 전에 하던 작업도 그대로 지켜요.",
+          "body": "아래 명령을 실행하고 변경 목록에서 방금 저장한 파일을 찾으세요.",
+          "why": "변경 목록에서 제공 자료까지 수정됐는지 알 수 있습니다.",
           "commands": [
             {
               "label": "명령 실행 터미널 · PowerShell",
@@ -5095,7 +5095,7 @@ window.HRD_GUIDE = {
               "code": "git status --short --untracked-files=all"
             }
           ],
-          "expected": "새 파일 앞의 ??는 아직 Git이 추적하지 않는다는 뜻이에요. 새 파일은 git diff에 안 보여도 괜찮아요. 원래 있던 변경은 이번 작업과 구분하고 임의로 되돌리지 않아요.",
+          "expected": "새 파일 앞의 ??는 Git이 아직 추적하지 않는다는 표시입니다. 이 파일은 git diff에 나오지 않습니다. 기존 변경 내용은 보존하세요.",
           "recovery": [
             {
               "symptom": "원본 파일에도 M이 표시돼요.",
@@ -5169,8 +5169,8 @@ window.HRD_GUIDE = {
       "number": "04",
       "title": "운영 · 인원과 질문 처리",
       "duration": "20분 · 인원 3분 + 화면·CSV 7분 + 운영일지 7분 + 저장 확인 3분",
-      "goal": "누구를 기준으로 보고할지 정하고, 질문 응대와 대상별 공지를 내 운영일지에 남겨볼게요.",
-      "context": "이제 가상 교육의 8월 운영이 끝났어요. 초대한 사람, 실제 참석한 사람, 수료한 사람을 각각 살펴볼게요. 화면에서 답변을 남기는 것은 이 기기에서 하는 연습이고, 공지는 아직 보내지 않은 문안이에요.",
+      "goal": "초대·참석·수료 인원을 집계하고, 교육생의 질문에 답한 뒤 대상별 공지 초안을 씁니다.",
+      "context": "가상 교육의 8월 운영이 끝났습니다. 초대자와 참석자 중 누구를 기준으로 수료율을 계산할지 정하세요. 화면에 쓰는 답변은 이 기기에 기록됩니다. 공지는 발송 전 초안으로 저장하세요.",
       "inputs": [
         {
           "label": "전체 리더가 실제로 어떻게 참석했을까요?",
@@ -5237,12 +5237,12 @@ window.HRD_GUIDE = {
         {
           "id": "operations-inspect",
           "legacyIndex": 0,
-          "title": "누구를 기준으로 센 숫자인지 읽어볼게요",
+          "title": "초대·참석·수료 인원 확인",
           "location": "VS Code → 명령 실행 터미널",
           "surface": "powershell",
-          "before": "VS Code의 명령 실행 탭을 골랐어요. PS 입력줄의 현재 폴더가 HRDLecture예요.",
-          "body": "아래 한 줄을 실행해 주세요. 도우미가 지정된 자료를 읽고 끝나면, 나온 숫자와 문장을 함께 살펴볼게요.",
-          "why": "긴 집계 명령을 직접 쓰는 대신, 실제 파일에서 읽은 근거를 보고 판단하는 데 집중해요.",
+          "before": "VS Code에서 ‘명령 실행’ 탭을 선택하세요. PS 입력줄 끝에 HRDLecture가 보이면 됩니다.",
+          "body": "아래 명령을 실행하세요. 결과에는 파일 이름과 해당 파일에서 읽은 값이 함께 나옵니다.",
+          "why": "집계 결과 옆에 표시된 파일명으로 원자료를 다시 찾을 수 있습니다.",
           "commands": [
             {
               "label": "명령 실행 터미널 · PowerShell",
@@ -5290,7 +5290,7 @@ window.HRD_GUIDE = {
         {
           "id": "operations-open-personal",
           "legacyIndex": 1,
-          "title": "개인 수정 화면을 브라우저에서 열어 볼게요",
+          "title": "내 운영 화면을 브라우저로 열기",
           "location": "VS Code → 명령 실행 터미널",
           "surface": "powershell",
           "before": "명령 실행 탭의 PS 입력줄이 보여요. 브라우저 관찰할 개인 파일 이름을 확인했어요.",
@@ -5317,7 +5317,7 @@ window.HRD_GUIDE = {
         {
           "id": "operations-open-example",
           "legacyIndex": 1,
-          "title": "선택 · 구현을 못 마쳤을 때만 완성 예시를 열어 볼게요",
+          "title": "선택 · 구현이 막히면 완성 예시 열기",
           "location": "VS Code → 명령 실행 터미널",
           "surface": "powershell",
           "before": "개인 구현을 마치지 못해 예시로 관찰을 이어가기로 한 경우예요. 개인 화면이 정상이라면 이 행동을 건너뛰어 주세요.",
@@ -5347,7 +5347,7 @@ window.HRD_GUIDE = {
         {
           "id": "operations-questions-tab",
           "legacyIndex": 1,
-          "title": "질문·과제 탭을 열어 볼게요",
+          "title": "질문·과제 탭 열기",
           "location": "브라우저 → 운영 실습 화면",
           "surface": "browser",
           "before": "관찰할 운영 화면이 열려 있고 사용한 파일을 구분했어요.",
@@ -5367,7 +5367,7 @@ window.HRD_GUIDE = {
         {
           "id": "operations-reset-dialog",
           "legacyIndex": 1,
-          "title": "답변 초기화 확인창을 열어 볼게요",
+          "title": "답변 초기화 창 열기",
           "location": "브라우저 → 운영 실습 화면",
           "surface": "browser",
           "before": "질문·과제 탭이 열려 있어요. 기존 답변 중 보관할 관찰 기록이 있다면 이미 내 기록에 남겼어요.",
@@ -5387,7 +5387,7 @@ window.HRD_GUIDE = {
         {
           "id": "operations-confirm-reset",
           "legacyIndex": 1,
-          "title": "초기화를 확인해 볼게요",
+          "title": "답변 초기화 실행",
           "location": "브라우저 → 운영 실습 화면",
           "surface": "browser",
           "before": "답변 초기화 확인창이 열려 있어요.",
@@ -5407,7 +5407,7 @@ window.HRD_GUIDE = {
         {
           "id": "operations-filter-unanswered",
           "legacyIndex": 1,
-          "title": "미답변 질문만 표시해 볼게요",
+          "title": "미답변 질문만 보기",
           "location": "브라우저 → 운영 실습 화면",
           "surface": "browser",
           "before": "초기화 후 전체 질문 5건·미답변 3건·과제 1건을 확인했어요.",
@@ -5427,12 +5427,12 @@ window.HRD_GUIDE = {
         {
           "id": "operations-first-answer-open",
           "legacyIndex": 1,
-          "title": "응대할 미답변 질문의 답변 입력칸을 열어 볼게요",
+          "title": "답변할 질문 열기",
           "location": "브라우저 → 운영 실습 화면",
           "surface": "browser",
           "before": "미답변 목록이 보여요.",
           "body": "응대할 미답변 질문에서 “답변 작성”을 클릭해 주세요. 질문 위의 질문 ID(post_id)·리더 ID와 원문을 읽어요.",
-          "why": "건수만 줄이는 대신 어떤 사람의 어떤 질문에 답했는지 연결해요.",
+          "why": "질문 ID가 있어야 저장한 답변을 전체 목록에서 찾을 수 있습니다.",
           "commands": [],
           "expected": "해당 질문의 답변 입력칸과 “답변 저장” 버튼이 보여요. ID와 원문 요지를 기록할 수 있어요.",
           "recovery": [
@@ -5447,12 +5447,12 @@ window.HRD_GUIDE = {
         {
           "id": "operations-first-answer-write",
           "legacyIndex": 1,
-          "title": "응대할 미답변 질문에 맞는 답변을 적어 볼게요",
+          "title": "질문을 읽고 답변 쓰기",
           "location": "브라우저 → 운영 실습 화면",
           "surface": "browser",
           "before": "해당 질문의 답변 입력칸이 열려 있어요.",
           "body": "입력칸에 질문 원문에 맞는 답변과 다음 행동을 적으세요. 확정하지 않은 담당·시간·지원은 확정 필요로 남깁니다.",
-          "why": "실제 질문과 연결된 운영 응대를 연습해요.",
+          "why": "답변에는 질문한 사람이 다음에 무엇을 해야 할지 드러나야 합니다.",
           "commands": [],
           "expected": "내가 작성한 답변이 입력칸에 보여요. 아직 저장 전이므로 미답변 수는 변하지 않아요.",
           "recovery": [
@@ -5467,7 +5467,7 @@ window.HRD_GUIDE = {
         {
           "id": "operations-first-answer-save",
           "legacyIndex": 1,
-          "title": "응대할 미답변 질문의 답변을 저장해 볼게요",
+          "title": "답변 저장",
           "location": "브라우저 → 운영 실습 화면",
           "surface": "browser",
           "before": "답변 입력칸에 내가 작성한 문장이 보여요.",
@@ -5486,7 +5486,7 @@ window.HRD_GUIDE = {
         {
           "id": "operations-roster-tab",
           "legacyIndex": 1,
-          "title": "전체 리더 명부를 열어 볼게요",
+          "title": "전체 리더 명부 열기",
           "location": "브라우저 → 운영 실습 화면",
           "surface": "browser",
           "before": "질문 한 건을 답하고 질문 ID·리더 ID·답변·전후 건수를 확인했어요.",
@@ -5506,7 +5506,7 @@ window.HRD_GUIDE = {
         {
           "id": "operations-attendee-filter",
           "legacyIndex": 1,
-          "title": "참석한 리더 조건을 선택해 주세요",
+          "title": "참석자만 표시",
           "location": "브라우저 → 운영 실습 화면",
           "surface": "browser",
           "before": "전체 리더 탭의 참석·수료 구분 선택상자가 보여요.",
@@ -5526,7 +5526,7 @@ window.HRD_GUIDE = {
         {
           "id": "operations-context-filter",
           "legacyIndex": 1,
-          "title": "사업 맥락을 전체로 맞춰 주세요",
+          "title": "사업 맥락을 전체로 설정",
           "location": "브라우저 → 운영 실습 화면",
           "surface": "browser",
           "before": "교육 참석 조건을 선택한 명부 화면이에요.",
@@ -5546,7 +5546,7 @@ window.HRD_GUIDE = {
         {
           "id": "operations-clear-search",
           "legacyIndex": 1,
-          "title": "검색어를 비워 주세요",
+          "title": "검색어 지우기",
           "location": "브라우저 → 운영 실습 화면",
           "surface": "browser",
           "before": "교육 참석·모든 사업 맥락 조건이 선택되어 있어요.",
@@ -5566,7 +5566,7 @@ window.HRD_GUIDE = {
         {
           "id": "operations-download-csv",
           "legacyIndex": 1,
-          "title": "현재 조건의 CSV를 내려받을게요",
+          "title": "현재 조건의 CSV 내려받기",
           "location": "브라우저 → 운영 실습 화면",
           "surface": "browser",
           "before": "교육 참석·모든 사업 맥락·검색어 없음이며 조회 결과 90명을 확인했어요.",
@@ -5585,7 +5585,7 @@ window.HRD_GUIDE = {
         {
           "id": "operations-show-download",
           "legacyIndex": 2,
-          "title": "방금 받은 CSV의 폴더를 열어 볼게요",
+          "title": "다운로드 폴더 열기",
           "location": "브라우저 → 운영 실습 화면",
           "surface": "browser",
           "before": "CSV 내보내기를 누른 브라우저가 열려 있어요.",
@@ -5605,7 +5605,7 @@ window.HRD_GUIDE = {
         {
           "id": "operations-ask-csv-path",
           "legacyIndex": 2,
-          "title": "CSV 경로를 입력받는 명령을 시작해 볼게요",
+          "title": "CSV 경로 입력 명령 실행",
           "location": "VS Code → 명령 실행 터미널",
           "surface": "powershell",
           "before": "방금 받은 CSV가 파일 탐색기에 보여요. VS Code의 명령 실행 탭으로 돌아오면 PS 입력줄이 보여요. 경로는 다음 행동에서 복사해요.",
@@ -5663,7 +5663,7 @@ window.HRD_GUIDE = {
         {
           "id": "operations-copy-csv-path",
           "legacyIndex": 2,
-          "title": "실제 CSV의 전체 경로를 복사해 주세요",
+          "title": "내려받은 CSV의 전체 경로 복사",
           "location": "Windows → 파일 탐색기",
           "surface": "windows",
           "before": "명령 실행 탭은 CSV file path:에서 기다리고 있어요. 방금 받은 CSV를 선택했던 파일 탐색기도 열려 있어요.",
@@ -5687,7 +5687,7 @@ window.HRD_GUIDE = {
         {
           "id": "operations-paste-csv-path",
           "legacyIndex": 2,
-          "title": "복사한 실제 경로를 넣고 행 수를 읽어 볼게요",
+          "title": "경로를 붙여넣고 행 수 확인",
           "location": "VS Code → 명령 실행 터미널",
           "surface": "powershell",
           "before": "실제 CSV 경로가 클립보드에 있고, 명령 실행 탭은 여전히 CSV file path:에서 기다려 주세요.",
@@ -5741,12 +5741,12 @@ window.HRD_GUIDE = {
         {
           "id": "operations-start-ai",
           "legacyIndex": 3,
-          "title": "이번 단계의 새 AI 대화를 열어볼게요",
+          "title": "새 Codex 대화 열기",
           "location": "VS Code → AI 대화 터미널 → PowerShell",
           "surface": "powershell",
           "before": "VS Code의 AI 대화 탭을 골랐어요. 아직 PS 입력줄이고 현재 폴더는 HRDLecture예요.",
-          "body": "아래 한 줄을 실행해 주세요. Codex 입력창이 나오면 다음 행동의 한국어 요청을 보낼 수 있어요.",
-          "why": "이번 단계에서 읽을 자료와 저장할 파일을 새 대화에 정확히 알려줄 거예요.",
+          "body": "아래 명령으로 Codex를 시작하세요. 입력창이 열리면 다음 요청을 보낼 수 있습니다.",
+          "why": "새 대화에는 이번 단계의 자료와 이전에 저장한 결과를 지정합니다.",
           "commands": [
             {
               "label": "AI 대화 터미널 · PowerShell",
@@ -5754,7 +5754,7 @@ window.HRD_GUIDE = {
               "code": "codex.cmd --sandbox workspace-write --ask-for-approval on-request"
             }
           ],
-          "expected": "Codex의 입력창이 보이면 됐어요. 명령 실행 탭은 그대로 두고, 한국어 요청은 이 AI 대화에 넣어요.",
+          "expected": "Codex 입력창에 커서가 보이면 한국어 요청을 입력할 수 있습니다.",
           "recovery": [
             {
               "symptom": "아직 앞 단계의 Codex 대화가 보여요.",
@@ -5771,12 +5771,12 @@ window.HRD_GUIDE = {
         {
           "id": "operations-draft",
           "legacyIndex": 4,
-          "title": "운영일지와 대상별 공지 초안을 요청해 볼게요",
+          "title": "운영일지와 대상별 공지 요청",
           "location": "VS Code → AI 대화 터미널 → Codex 입력창",
           "surface": "codex",
-          "before": "이번 단계의 새 Codex 입력창이 보여요.",
-          "body": "아래 요청을 읽고 AI 대화에 보내 주세요. AI가 읽을 자료와 저장할 파일을 함께 알려주는 요청이에요. 저장이 끝났다고 답하면 실제 파일도 열어볼게요.",
-          "why": "대화에 초안이 나온 것만으로 끝내지 않고, 내 PC에서 다시 읽을 수 있는 파일로 남겨요.",
+          "before": "새 Codex 대화가 열려 있습니다.",
+          "body": "요청문에서 읽을 자료와 저장할 위치를 확인한 뒤 AI 대화에 보내세요.",
+          "why": "이 파일을 다음 단계의 입력 자료로 사용합니다.",
           "commands": [
             {
               "label": "AI 대화 터미널 · Codex 요청 · PowerShell 명령 아님",
@@ -5784,7 +5784,7 @@ window.HRD_GUIDE = {
               "code": "HRDLecture 저장소의 단일 가상 과정 SYN_COURSE_AI_LEADER_2026_01에 대한 운영일지를 작성해 주세요.\n이제 8월 운영 종료 시점입니다. 아래 운영 파일을 직접 읽어 주세요.\n- 04_운영/01_전체리더_참석현황.csv의 초대·출결·수료 열\n- 04_운영/02_교육참석자_명부.csv\n- 04_운영/03_교육불참자_명부.csv\n- 04_운영/04_출결수료_기록.csv\n- 04_운영/05_차시별출결_기록.csv\n- 04_운영/09_질문과과제_운영기록.csv\n- 04_운영/06_안내와공지_문안.md\n- 08_실습산출물/03_기능수정_내기록.md\n04_운영/01 파일의 사후 퀴즈·추적 평가 열은 이 운영 판단에 사용하지 마세요.\n쓰기 허용 파일: 08_실습산출물/04_운영일지_내결과.md\n기존 결과가 있으면 먼저 읽고 내 관찰을 보존하며 보완해 주세요.\n\n원본을 집계하여 240=90+150, 초대 96=90+6, 참석 90=74+16, 불참 150=6+144를 확인해 주세요.\n참석은 attendance_hours>0, 수료는 총 12시간 중 9.6시간 이상입니다.\n집계마다 파일·사용 열을, 비율마다 분자·분모를 적으세요.\n전체 대비 참석 90/240, 초대자 중 참석 90/96, 참석자 중 수료 74/90을 구분해 주세요.\n차시별 출결 960행과 합산 시간·출결 판정의 관계도 확인 가능한 범위에서 설명해 주세요.\n\n운영일지에 인원·판정기준·분모, 명부 내보내기 조건과 실제 행 수,\n질문 ID·리더 ID·답변·다음 행동, 질문/미답변 전후 수를 기록할 칸을 만드세요.\n현재 화면에서 제가 관찰한 값은 뒤이어 보내겠습니다. 원본 CSV의 초기값을 새 관찰인 것처럼 쓰지 마세요.\n부분참석·미수료 16명과 초대 후 불참 6명에게 서로 다른 공지 초안을 적어 주세요.\n확정되지 않은 시간·담당·지원은 [확정 필요]로 남기고 발송 상태는 미발송 / 문안 작성만으로 적으세요.\n실제 수행·제안·미검증과 평가 단계로 넘길 질문을 구분해 주세요.\n위 쓰기 허용 파일에 초안을 실제로 저장하고, 추가로 필요한 제 화면 관찰 항목을 보여 주세요.\n원본 CSV·출결·점수는 수정하지 마세요. 메시지 발송, 외부 전송, Git 커밋은 수행하지 마세요.\n앞 단계 결과 08_실습산출물/03_기능수정_내기록.md가 없거나 비어 있거나 읽기 오류가 나면 이 단계 초안을 만들지 말고 중단해 주세요. 오류와 앞 단계에서 해결할 일을 알려라.\n\n산출 보고서·기획안·운영 기록·분석 메모는 전문적인 명사형 개조식으로 작성해 주세요. 핵심 판단·근거 수치·후속 조치를 간결하게 구분하고 출처·원문 인용·해석 조건을 유지해 주세요."
             }
           ],
-          "expected": "AI가 지정된 개인 결과에 저장했다고 알려주면 다음으로 가요. 읽지 못한 자료나 저장 오류가 있다면 그 내용을 먼저 확인해 주세요.",
+          "expected": "응답에서 저장한 파일 이름을 찾으세요. 오류가 나오면 읽지 못한 파일이나 저장 위치를 확인하세요.",
           "recovery": [
             {
               "symptom": "답변은 있지만 파일을 저장하지 않았어요.",
@@ -5815,12 +5815,12 @@ window.HRD_GUIDE = {
         {
           "id": "operations-review-log",
           "legacyIndex": 5,
-          "title": "관찰칸과 공지 대상이 구분되어 있는지 읽어 볼게요",
+          "title": "내가 본 내용과 공지 대상 확인",
           "location": "VS Code → 파일 편집기",
           "surface": "editor",
           "before": "VS Code 편집기가 보여요. AI가 개인 결과 파일을 저장한 뒤예요.",
           "body": "Ctrl+P를 누르고 08_실습산출물/04_운영일지_내결과.md를 입력한 다음 Enter로 열어 주세요. 내보내기·질문 처리 칸이 실제 관찰을 기다리는지 확인해 주세요. 부분참석 미수료 16명과 초대 후 불참 6명의 공지가 다른 목적을 갖는지도 읽어요.",
-          "why": "AI가 실제로 저장한 문장을 사람이 읽고 다음 판단을 고릅니다.",
+          "why": "이 문장을 채택할지 고칠지 결정하는 단계입니다.",
           "commands": [],
           "expected": "원본의 초기 수와 내 화면 관찰값을 구분할 위치가 보여요. 공지는 미발송·문안 작성만으로 표시되어 있어요.",
           "recovery": [
@@ -5835,12 +5835,12 @@ window.HRD_GUIDE = {
         {
           "id": "operations-save-observations",
           "legacyIndex": 5,
-          "title": "내 관찰로 운영일지를 판단해 볼게요",
+          "title": "관찰 결과로 운영일지 검토",
           "location": "이 웹 가이드의 판단 입력칸 → 작성 후 VS Code의 AI 대화 탭",
           "surface": "codex",
           "before": "운영일지 초안을 읽었어요. 이제 이 가이드에 내 화면과 CSV에서 실제로 확인한 내용을 적어볼게요.",
-          "body": "먼저 아래에서 채택·보류·수정 중 하나를 골라 주세요. 직접 읽은 근거와 이유를 내 말로 적으면 AI에게 보낼 요청이 만들어져요. 내용을 읽은 뒤 AI 대화 탭에 보내 주세요.",
-          "why": "결정과 이유는 내가 남기고, AI에게는 그 판단이 근거에 맞는지 확인하고 문장을 정리하게 할 거예요.",
+          "body": "채택·보류·수정 중 하나를 고르고 근거와 이유를 적으세요. 완성된 요청을 읽고 AI 대화 탭으로 보내세요.",
+          "why": "원자료와 내 판단이 일치하는지 AI에 검토를 맡깁니다.",
           "commands": [
             {
               "label": "내 판단을 담아 AI 대화에 보낼 요청",
@@ -5848,7 +5848,7 @@ window.HRD_GUIDE = {
               "code": "방금 만든 초안을 제 판단으로 함께 검토해 주세요.\n내 결정: {{decision}}\n직접 확인한 근거: {{evidence}}\n내가 이렇게 결정한 이유: {{reason}}\n추가로 남길 내용: {{question}}\n\n내 화면 관찰과 원본 CSV의 초기 상태를 구분해 주세요. 기대값을 내 실제 관찰로 채우지 말아 주세요. 예시 화면을 썼다면 EXAMPLE_ONLY·내수정 구현 미완료를 남겨 주세요. 공지는 미발송·문안 작성만으로 표시하고, 확정하지 않은 일정·담당·지원은 확정 필요로 남겨 주세요.\n내 결정을 임의로 대신 정하지 말고, 근거와 맞지 않는 부분이 있다면 이유를 설명해 주세요.\n수정 전·후 또는 유지한 문장과 이유를 08_실습산출물/04_운영일지_내결과.md에 실제로 저장해 주세요.\n기존의 내 판단과 수행 기록은 보존하고, 입력하지 않은 관찰은 만들지 말아 주세요.\n이번 개인 결과 외의 파일은 수정하지 말아 주세요. Git 커밋·외부 전송·메시지 발송은 하지 말아 주세요.\n\n산출 보고서·기획안·운영 기록·분석 메모는 전문적인 명사형 개조식으로 작성해 주세요. 핵심 판단·근거 수치·후속 조치를 간결하게 구분하고 출처·원문 인용·해석 조건을 유지해 주세요."
             }
           ],
-          "expected": "내가 입력한 결정·근거·이유와 AI의 대조 결과가 같은 개인 파일에 남아야 해요. AI가 다르게 판단했다면 이유를 읽고 채택 여부를 다시 정해 주세요.",
+          "expected": "결과 파일에는 내가 쓴 판단과 근거, AI가 원자료와 대조한 결과가 남습니다. 두 판단이 다르면 이유를 읽고 선택하세요.",
           "recovery": [
             {
               "symptom": "근거 칸에 무엇을 적을지 막히나요?",
@@ -5888,12 +5888,12 @@ window.HRD_GUIDE = {
         {
           "id": "operations-exit-ai",
           "legacyIndex": 6,
-          "title": "저장을 마쳤으면 AI 대화를 닫을게요",
+          "title": "저장 후 Codex 종료",
           "location": "VS Code → AI 대화 터미널 → Codex 입력창",
           "surface": "codex",
           "before": "AI가 저장을 마쳤다고 답했고, 아직 실행 중인 작업은 없어요.",
-          "body": "AI 대화 입력창에 아래 /exit를 넣어 주세요.",
-          "why": "다음 단계에서는 그 단계의 자료로 새 대화를 시작해요.",
+          "body": "AI 대화 입력창에서 /exit를 실행하세요.",
+          "why": "다음 단계는 저장한 파일을 첨부한 새 대화에서 시작합니다.",
           "commands": [
             {
               "label": "AI 대화 터미널 · Codex 요청 · PowerShell 명령 아님",
@@ -5901,7 +5901,7 @@ window.HRD_GUIDE = {
               "code": "/exit"
             }
           ],
-          "expected": "AI 대화 탭이 PS 입력줄로 돌아오면 됐어요. 파일과 명령 실행 탭은 그대로 있어요.",
+          "expected": "AI 대화 탭에 PS 입력줄이 다시 나타납니다.",
           "recovery": [
             {
               "symptom": "저장 작업이 진행 중이에요.",
@@ -5918,12 +5918,12 @@ window.HRD_GUIDE = {
         {
           "id": "operations-read-result",
           "legacyIndex": 7,
-          "title": "내 파일에 무엇이 남았는지 읽어볼게요",
+          "title": "저장한 운영일지 다시 읽기",
           "location": "VS Code → 명령 실행 터미널",
           "surface": "powershell",
           "before": "명령 실행 탭의 PS 입력줄이 보여요.",
-          "body": "아래 한 줄을 실행해 주세요. 파일 이름 아래에 나오는 본문에서 내 판단과 이유, 아직 못 한 일이 남아 있는지 읽어볼게요.",
-          "why": "AI의 저장 답변과 실제 파일 내용을 따로 확인하는 습관을 익혀요.",
+          "body": "아래 명령으로 파일을 여세요. 본문에서 내가 내린 판단과 그 이유를 찾으세요.",
+          "why": "다음 대화는 이 파일에 남은 내용을 읽습니다.",
           "commands": [
             {
               "label": "명령 실행 터미널 · PowerShell",
@@ -5931,7 +5931,7 @@ window.HRD_GUIDE = {
               "code": "py -3.11 \"09_실습가이드/13_실습도우미.py\" result operations"
             }
           ],
-          "expected": "[읽기 확인 · 내용 검토 필요]와 실제 본문이 나오면 파일을 읽은 거예요. 내용까지 완성됐다는 뜻은 아니니 내 판단이 맞게 남았는지 직접 읽어 주세요.",
+          "expected": "[읽기 확인 · 내용 검토 필요] 아래의 본문에서 내 판단이 제대로 저장됐는지 확인하세요.",
           "recovery": [
             {
               "symptom": "파일이 없거나 비어 있다는 오류가 나오나요?",
@@ -5950,12 +5950,12 @@ window.HRD_GUIDE = {
         {
           "id": "operations-check-changes",
           "legacyIndex": 7,
-          "title": "내가 바꾼 파일 이름을 확인해 볼게요",
+          "title": "변경한 파일 이름 확인",
           "location": "VS Code → 명령 실행 터미널",
           "surface": "powershell",
           "before": "명령 실행 탭에서 개인 결과의 실제 본문을 읽었어요.",
-          "body": "아래 한 줄을 실행하고 파일 이름을 읽어 주세요. 내 개인 파일과 원래 있던 변경을 구분해 볼게요.",
-          "why": "잘못해서 원본을 바꾸지는 않았는지 확인하고, 전에 하던 작업도 그대로 지켜요.",
+          "body": "아래 명령을 실행하고 변경 목록에서 방금 저장한 파일을 찾으세요.",
+          "why": "변경 목록에서 제공 자료까지 수정됐는지 알 수 있습니다.",
           "commands": [
             {
               "label": "명령 실행 터미널 · PowerShell",
@@ -5963,7 +5963,7 @@ window.HRD_GUIDE = {
               "code": "git status --short --untracked-files=all"
             }
           ],
-          "expected": "새 파일 앞의 ??는 아직 Git이 추적하지 않는다는 뜻이에요. 새 파일은 git diff에 안 보여도 괜찮아요. 원래 있던 변경은 이번 작업과 구분하고 임의로 되돌리지 않아요.",
+          "expected": "새 파일 앞의 ??는 Git이 아직 추적하지 않는다는 표시입니다. 이 파일은 git diff에 나오지 않습니다. 기존 변경 내용은 보존하세요.",
           "recovery": [
             {
               "symptom": "원본 파일에도 M이 표시돼요.",
@@ -6036,8 +6036,8 @@ window.HRD_GUIDE = {
       "number": "05",
       "title": "평가 · 수치와 한계 보고",
       "duration": "45분 · 결과표 10분 + 원문 8분 + 보고 15분 + 판단·확인 12분",
-      "goal": "누구의 결과인지, 얼마나 달랐는지, 어디까지 말할 수 있는지를 읽고 내 보고 문장을 만들어볼게요.",
-      "context": "이제 가상 사례의 11/2 추적 자료까지 모였어요. 참석 90명과 불참 150명에서 시작해, 비교할 수 있는 사람을 추린 결과를 읽을 거예요. 준비된 R 결과표를 사용하므로 R을 설치하거나 통계를 다시 계산하지 않아도 돼요.",
+      "goal": "참석자와 불참자의 점수 변화를 비교하고, 결과를 어디까지 보고할 수 있을지 판단합니다.",
+      "context": "11월 2일 추적 조사까지 마친 가상 사례입니다. 참석 90명과 불참 150명 가운데 실제로 비교한 사람을 결과표에서 찾으세요. 이 실습에는 미리 계산한 R 결과표를 사용합니다.",
       "inputs": [
         {
           "label": "어떤 기준으로 분석했을까요?",
@@ -6122,12 +6122,12 @@ window.HRD_GUIDE = {
         {
           "id": "evaluation-inspect",
           "legacyIndex": 0,
-          "title": "분석 결과와 원문 연결을 읽어 볼게요",
+          "title": "분석 결과표와 의견 원문 열기",
           "location": "VS Code → 명령 실행 터미널",
           "surface": "powershell",
-          "before": "VS Code의 명령 실행 탭을 골랐어요. PS 입력줄의 현재 폴더가 HRDLecture예요.",
-          "body": "아래 한 줄을 실행해 주세요. 도우미가 지정된 자료를 읽고 끝나면, 나온 숫자와 문장을 함께 살펴볼게요.",
-          "why": "긴 집계 명령을 직접 쓰는 대신, 실제 파일에서 읽은 근거를 보고 판단하는 데 집중해요.",
+          "before": "VS Code에서 ‘명령 실행’ 탭을 선택하세요. PS 입력줄 끝에 HRDLecture가 보이면 됩니다.",
+          "body": "아래 명령을 실행하세요. 결과에는 파일 이름과 해당 파일에서 읽은 값이 함께 나옵니다.",
+          "why": "집계 결과 옆에 표시된 파일명으로 원자료를 다시 찾을 수 있습니다.",
           "commands": [
             {
               "label": "명령 실행 터미널 · PowerShell",
@@ -6153,7 +6153,7 @@ window.HRD_GUIDE = {
         {
           "id": "evaluation-read-primary",
           "legacyIndex": 0,
-          "title": "먼저, 누구의 결과인지 볼게요",
+          "title": "분석에 포함된 사람은 누구인가요?",
           "location": "VS Code → 명령 실행 터미널",
           "surface": "powershell",
           "before": "inspect evaluation의 출력이 명령 실행 탭에 남아 있어요.",
@@ -6196,7 +6196,7 @@ window.HRD_GUIDE = {
         {
           "id": "evaluation-read-difference",
           "legacyIndex": 0,
-          "title": "다음은, 얼마나 달랐는지 볼게요",
+          "title": "참석자와 불참자의 변화는 얼마나 다른가요?",
           "location": "VS Code → 명령 실행 터미널",
           "surface": "powershell",
           "before": "누구의 결과인지 읽었어요. 같은 출력에서 mean_change와 did_points 줄을 찾아볼게요.",
@@ -6244,7 +6244,7 @@ window.HRD_GUIDE = {
         {
           "id": "evaluation-read-diagnostics",
           "legacyIndex": 1,
-          "title": "짝을 맞춘 뒤에도 차이가 남았을까요?",
+          "title": "매칭 후에도 다른 특성 찾기",
           "location": "VS Code → 명령 실행 터미널",
           "surface": "powershell",
           "before": "누구의 결과인지와 점수 차이를 읽었어요.",
@@ -6265,7 +6265,7 @@ window.HRD_GUIDE = {
         {
           "id": "evaluation-read-missing",
           "legacyIndex": 1,
-          "title": "빠진 자료 때문에 누가 달라졌을까요?",
+          "title": "점수가 빠져 비교에서 제외된 사람 확인",
           "location": "VS Code → 명령 실행 터미널",
           "surface": "powershell",
           "before": "고정 33쌍과 최종 26쌍의 차이를 다시 볼게요.",
@@ -6286,7 +6286,7 @@ window.HRD_GUIDE = {
         {
           "id": "evaluation-read-sensitivity",
           "legacyIndex": 1,
-          "title": "다른 비교에서도 같은 해석이 가능한지 볼게요",
+          "title": "다른 조건에서 계산한 결과 비교",
           "location": "VS Code → 명령 실행 터미널",
           "surface": "powershell",
           "before": "최종표본에서 남은 차이와 빠진 자료를 읽었어요.",
@@ -6307,7 +6307,7 @@ window.HRD_GUIDE = {
         {
           "id": "evaluation-read-interval",
           "legacyIndex": 1,
-          "title": "이 구간에 담긴 불확실성의 범위를 볼게요",
+          "title": "95% 구간을 해석할 조건 확인",
           "location": "VS Code → 명령 실행 터미널",
           "surface": "powershell",
           "before": "점수 차이 3.98점과 조건부 95% 구간 1.94~6.02점을 읽었어요.",
@@ -6328,7 +6328,7 @@ window.HRD_GUIDE = {
         {
           "id": "evaluation-read-comments",
           "legacyIndex": 1,
-          "title": "두 의견의 원문과 실제 참석 여부를 읽어 볼게요",
+          "title": "후기 두 건을 실제 참석 여부와 대조",
           "location": "VS Code → 명령 실행 터미널",
           "surface": "powershell",
           "before": "도우미 출력 아래쪽에 의견 ID와 원문 대조가 표시되어 있어요.",
@@ -6371,12 +6371,12 @@ window.HRD_GUIDE = {
         {
           "id": "evaluation-start-ai",
           "legacyIndex": 2,
-          "title": "이번 단계의 새 AI 대화를 열어볼게요",
+          "title": "새 Codex 대화 열기",
           "location": "VS Code → AI 대화 터미널 → PowerShell",
           "surface": "powershell",
           "before": "VS Code의 AI 대화 탭을 골랐어요. 아직 PS 입력줄이고 현재 폴더는 HRDLecture예요.",
-          "body": "아래 한 줄을 실행해 주세요. Codex 입력창이 나오면 다음 행동의 한국어 요청을 보낼 수 있어요.",
-          "why": "이번 단계에서 읽을 자료와 저장할 파일을 새 대화에 정확히 알려줄 거예요.",
+          "body": "아래 명령으로 Codex를 시작하세요. 입력창이 열리면 다음 요청을 보낼 수 있습니다.",
+          "why": "새 대화에는 이번 단계의 자료와 이전에 저장한 결과를 지정합니다.",
           "commands": [
             {
               "label": "AI 대화 터미널 · PowerShell",
@@ -6384,7 +6384,7 @@ window.HRD_GUIDE = {
               "code": "codex.cmd --sandbox workspace-write --ask-for-approval on-request"
             }
           ],
-          "expected": "Codex의 입력창이 보이면 됐어요. 명령 실행 탭은 그대로 두고, 한국어 요청은 이 AI 대화에 넣어요.",
+          "expected": "Codex 입력창에 커서가 보이면 한국어 요청을 입력할 수 있습니다.",
           "recovery": [
             {
               "symptom": "아직 앞 단계의 Codex 대화가 보여요.",
@@ -6401,12 +6401,12 @@ window.HRD_GUIDE = {
         {
           "id": "evaluation-draft",
           "legacyIndex": 3,
-          "title": "준비된 분석 결과로 평가보고 초안을 요청해 볼게요",
+          "title": "분석 결과로 평가보고서 요청",
           "location": "VS Code → AI 대화 터미널 → Codex 입력창",
           "surface": "codex",
-          "before": "이번 단계의 새 Codex 입력창이 보여요.",
-          "body": "아래 요청을 읽고 AI 대화에 보내 주세요. AI가 읽을 자료와 저장할 파일을 함께 알려주는 요청이에요. 저장이 끝났다고 답하면 실제 파일도 열어볼게요.",
-          "why": "대화에 초안이 나온 것만으로 끝내지 않고, 내 PC에서 다시 읽을 수 있는 파일로 남겨요.",
+          "before": "새 Codex 대화가 열려 있습니다.",
+          "body": "요청문에서 읽을 자료와 저장할 위치를 확인한 뒤 AI 대화에 보내세요.",
+          "why": "이 파일을 다음 단계의 입력 자료로 사용합니다.",
           "commands": [
             {
               "label": "AI 대화 터미널 · Codex 요청 · PowerShell 명령 아님",
@@ -6414,7 +6414,7 @@ window.HRD_GUIDE = {
               "code": "HRDLecture 저장소의 준비된 R 분석 결과와 주관식 원문으로 한 장 평가보고를 작성해 주세요.\n기준 명세: 05_평가/01_평가설계_명세.md\n정량 입력은 다음 파일을 직접 읽어 주세요.\n- 04_운영/01_전체리더_참석현황.csv\n- 05_평가/06_분석결과/10_참석불참_기술통계.csv\n- 05_평가/06_분석결과/08_매칭요약.csv\n- 05_평가/06_분석결과/03_공변량균형.csv\n- 05_평가/06_분석결과/09_최종표본균형.csv\n- 05_평가/06_분석결과/05_DID결과.csv\n- 05_평가/06_분석결과/07_결측탈락.csv\n- 05_평가/06_분석결과/00_결과요약.md\n주관식 입력:\n- 05_평가/06_분석결과/11_주관식_코딩예시.csv\n- 05_평가/05_원자료/01_주관식의견.csv\n작성 구조: 05_평가/04_결과보고_작성양식.md\n운영에서 넘긴 질문: 08_실습산출물/04_운영일지_내결과.md\n쓰기 허용 파일: 08_실습산출물/05_평가보고_내결과.md\n원본과 분석결과는 읽기만 해 주세요. R 실행·통계 재계산·패키지 설치·모형 조정은 하지 말아 주세요.\n기존 결과가 있으면 먼저 읽고 내 판단을 보존하며 보완해 주세요.\n\n첫 문장에 전량 가상 사례이며 실제 기업의 교육효과가 아님을 밝혀라.\n수료 74명만이 아니라 실제 참석 90명과 불참 150명에서 시작하는 비교예요.\n매칭요약 scope=global과 DID comparison_id=primary_post2를 직접 읽어\n고정 매칭쌍·완전쌍·분석 리더·운영단위 수를 제시해 주세요.\nmean_change_attendee, mean_change_nonattendee, did_points, ci95_low, ci95_high를\n파일·행 조건·열과 함께 쓰고 0~100 척도의 점수 차이를 백분율로 바꾸지 마라.\n연속형 7변수의 매칭 직후와 최종표본 균형을 대조해 남은 차이를 적어 주세요.\n결측으로 제외된 쌍, 두 사전 비교, 동일 22쌍의 동일평가자/전체평가자 민감도를 구분해 주세요.\n조건부 구간은 운영단위 CR1·t(G-1)이며 추정 PS·고정 매칭·완전관측 표본에 조건부예요.\nPS 추정과 매칭 선택의 모든 불확실성을 반영하지 않는다고 밝혀라.\n사전 비교의 비유의성은 평행추세의 증명이 아니며 전체 240명의 확정적 인과효과로 일반화하지 말아 주세요.\n\n주관식 SYN_COMMENT_00138과 SYN_COMMENT_00014를 원문과 대조해 주세요.\ncomment_id·form_id·leader_id·wave_id·실제 참석 여부를 보존해 주세요.\n00138의 지원 요구를 교육 참석자의 수강 피드백으로 바꾸지 마라.\n00014의 관찰 부족을 부정평가나 무효과로 단정하지 말아 주세요.\n선정 8건은 모두 EDU 맥락·참석 관련 3건/불참 관련 5건이며 전수 빈도·대표표본이 아닙니다.\n짧은 원문 근거, 구체적인 지원 제안 1개, 추가 확인자료 1개를 연결해 주세요.\n확인하지 못한 값은 확인 필요로 남겨 주세요.\n위 쓰기 허용 파일에 보고 초안을 실제로 저장하고 검토할 해석 1개를 보여 주세요.\n내가 뒤이어 보내는 판단을 같은 파일에 반영해 주세요. Git 커밋과 외부 전송은 수행하지 말아 주세요.\n앞 단계 결과 08_실습산출물/04_운영일지_내결과.md가 없거나 비어 있거나 읽기 오류가 나면 이 단계 초안을 만들지 말고 중단해 주세요. 오류와 앞 단계에서 해결할 일을 알려라.\n\n산출 보고서·기획안·운영 기록·분석 메모는 전문적인 명사형 개조식으로 작성해 주세요. 핵심 판단·근거 수치·후속 조치를 간결하게 구분하고 출처·원문 인용·해석 조건을 유지해 주세요."
             }
           ],
-          "expected": "AI가 지정된 개인 결과에 저장했다고 알려주면 다음으로 가요. 읽지 못한 자료나 저장 오류가 있다면 그 내용을 먼저 확인해 주세요.",
+          "expected": "응답에서 저장한 파일 이름을 찾으세요. 오류가 나오면 읽지 못한 파일이나 저장 위치를 확인하세요.",
           "recovery": [
             {
               "symptom": "답변은 있지만 파일을 저장하지 않았어요.",
@@ -6445,12 +6445,12 @@ window.HRD_GUIDE = {
         {
           "id": "evaluation-review-claim",
           "legacyIndex": 4,
-          "title": "내 보고서에서 과장된 해석을 찾는다",
+          "title": "근거보다 강하게 쓴 문장 찾기",
           "location": "VS Code → 파일 편집기",
           "surface": "editor",
           "before": "VS Code 편집기가 보여요. AI가 개인 결과 파일을 저장한 뒤예요.",
           "body": "Ctrl+P를 누르고 08_실습산출물/05_평가보고_내결과.md를 입력한 다음 Enter로 열어 주세요. 3.98의 단위, 최종 26쌍의 범위, 조건부 구간의 한계를 읽어 주세요. “교육효과가 입증됐다”처럼 원본이 뒷받침하지 않는 문장 한 가지를 고릅니다.",
-          "why": "AI가 실제로 저장한 문장을 사람이 읽고 다음 판단을 고릅니다.",
+          "why": "이 문장을 채택할지 고칠지 결정하는 단계입니다.",
           "commands": [],
           "expected": "고칠 문장 또는 유지할 표현과 그 이유가 정해집니다. 보고서에는 원문 ID와 실제 참석 여부도 남아 있어야 해요.",
           "recovery": [
@@ -6465,12 +6465,12 @@ window.HRD_GUIDE = {
         {
           "id": "evaluation-revise-interpretation",
           "legacyIndex": 4,
-          "title": "보고 문장에 대한 내 판단을 적어볼게요",
+          "title": "유지하거나 고칠 문장 선택",
           "location": "이 웹 가이드의 판단 입력칸 → 작성 후 VS Code의 AI 대화 탭",
           "surface": "codex",
           "before": "내 보고서에서 검토할 문장을 골랐어요. 이제 이 가이드에 근거와 내 판단을 적어볼게요.",
-          "body": "먼저 아래에서 채택·보류·수정 중 하나를 골라 주세요. 직접 읽은 근거와 이유를 내 말로 적으면 AI에게 보낼 요청이 만들어져요. 내용을 읽은 뒤 AI 대화 탭에 보내 주세요.",
-          "why": "결정과 이유는 내가 남기고, AI에게는 그 판단이 근거에 맞는지 확인하고 문장을 정리하게 할 거예요.",
+          "body": "채택·보류·수정 중 하나를 고르고 근거와 이유를 적으세요. 완성된 요청을 읽고 AI 대화 탭으로 보내세요.",
+          "why": "원자료와 내 판단이 일치하는지 AI에 검토를 맡깁니다.",
           "commands": [
             {
               "label": "내 판단을 담아 AI 대화에 보낼 요청",
@@ -6478,7 +6478,7 @@ window.HRD_GUIDE = {
               "code": "방금 만든 초안을 제 판단으로 함께 검토해 주세요.\n내 결정: {{decision}}\n직접 확인한 근거: {{evidence}}\n내가 이렇게 결정한 이유: {{reason}}\n추가로 남길 내용: {{question}}\n\n내 근거를 원본 결과표와 의견에 대조해 주세요. 주 결과는 고정 33쌍 중 PRE3·POST2가 완전한 26쌍·52명·19단위의 비교예요. 3.98은 0~100 척도의 점수 차이이며 백분율이 아니에요. 전체 240명의 확정적 인과효과나 평행추세의 증명으로 쓰지 말아 주세요. 조건부 95% 구간에는 PS 추정·매칭 선택의 모든 불확실성이 포함되지 않는다는 한계를 유지해 주세요. 선정 의견 8건의 전체 빈도·대표성을 주장하지 말고, 불참 리더의 지원 요구를 수강 피드백으로 바꾸지 말아 주세요.\n내 결정을 임의로 대신 정하지 말고, 근거와 맞지 않는 부분이 있다면 이유를 설명해 주세요.\n수정 전·후 또는 유지한 문장과 이유를 08_실습산출물/05_평가보고_내결과.md에 실제로 저장해 주세요.\n기존의 내 판단과 수행 기록은 보존하고, 입력하지 않은 관찰은 만들지 말아 주세요.\n이번 개인 결과 외의 파일은 수정하지 말아 주세요. Git 커밋·외부 전송·메시지 발송은 하지 말아 주세요.\n\n산출 보고서·기획안·운영 기록·분석 메모는 전문적인 명사형 개조식으로 작성해 주세요. 핵심 판단·근거 수치·후속 조치를 간결하게 구분하고 출처·원문 인용·해석 조건을 유지해 주세요."
             }
           ],
-          "expected": "내가 입력한 결정·근거·이유와 AI의 대조 결과가 같은 개인 파일에 남아야 해요. AI가 다르게 판단했다면 이유를 읽고 채택 여부를 다시 정해 주세요.",
+          "expected": "결과 파일에는 내가 쓴 판단과 근거, AI가 원자료와 대조한 결과가 남습니다. 두 판단이 다르면 이유를 읽고 선택하세요.",
           "recovery": [
             {
               "symptom": "근거 칸에 무엇을 적을지 막히나요?",
@@ -6518,12 +6518,12 @@ window.HRD_GUIDE = {
         {
           "id": "evaluation-exit-ai",
           "legacyIndex": 5,
-          "title": "저장을 마쳤으면 AI 대화를 닫을게요",
+          "title": "저장 후 Codex 종료",
           "location": "VS Code → AI 대화 터미널 → Codex 입력창",
           "surface": "codex",
           "before": "AI가 저장을 마쳤다고 답했고, 아직 실행 중인 작업은 없어요.",
-          "body": "AI 대화 입력창에 아래 /exit를 넣어 주세요.",
-          "why": "다음 단계에서는 그 단계의 자료로 새 대화를 시작해요.",
+          "body": "AI 대화 입력창에서 /exit를 실행하세요.",
+          "why": "다음 단계는 저장한 파일을 첨부한 새 대화에서 시작합니다.",
           "commands": [
             {
               "label": "AI 대화 터미널 · Codex 요청 · PowerShell 명령 아님",
@@ -6531,7 +6531,7 @@ window.HRD_GUIDE = {
               "code": "/exit"
             }
           ],
-          "expected": "AI 대화 탭이 PS 입력줄로 돌아오면 됐어요. 파일과 명령 실행 탭은 그대로 있어요.",
+          "expected": "AI 대화 탭에 PS 입력줄이 다시 나타납니다.",
           "recovery": [
             {
               "symptom": "저장 작업이 진행 중이에요.",
@@ -6548,12 +6548,12 @@ window.HRD_GUIDE = {
         {
           "id": "evaluation-read-result",
           "legacyIndex": 6,
-          "title": "내 파일에 무엇이 남았는지 읽어볼게요",
+          "title": "저장한 평가보고서 다시 읽기",
           "location": "VS Code → 명령 실행 터미널",
           "surface": "powershell",
           "before": "명령 실행 탭의 PS 입력줄이 보여요.",
-          "body": "아래 한 줄을 실행해 주세요. 파일 이름 아래에 나오는 본문에서 내 판단과 이유, 아직 못 한 일이 남아 있는지 읽어볼게요.",
-          "why": "AI의 저장 답변과 실제 파일 내용을 따로 확인하는 습관을 익혀요.",
+          "body": "아래 명령으로 파일을 여세요. 본문에서 내가 내린 판단과 그 이유를 찾으세요.",
+          "why": "다음 대화는 이 파일에 남은 내용을 읽습니다.",
           "commands": [
             {
               "label": "명령 실행 터미널 · PowerShell",
@@ -6561,7 +6561,7 @@ window.HRD_GUIDE = {
               "code": "py -3.11 \"09_실습가이드/13_실습도우미.py\" result evaluation"
             }
           ],
-          "expected": "[읽기 확인 · 내용 검토 필요]와 실제 본문이 나오면 파일을 읽은 거예요. 내용까지 완성됐다는 뜻은 아니니 내 판단이 맞게 남았는지 직접 읽어 주세요.",
+          "expected": "[읽기 확인 · 내용 검토 필요] 아래의 본문에서 내 판단이 제대로 저장됐는지 확인하세요.",
           "recovery": [
             {
               "symptom": "파일이 없거나 비어 있다는 오류가 나오나요?",
@@ -6580,12 +6580,12 @@ window.HRD_GUIDE = {
         {
           "id": "evaluation-check-changes",
           "legacyIndex": 6,
-          "title": "내가 바꾼 파일 이름을 확인해 볼게요",
+          "title": "변경한 파일 이름 확인",
           "location": "VS Code → 명령 실행 터미널",
           "surface": "powershell",
           "before": "명령 실행 탭에서 개인 결과의 실제 본문을 읽었어요.",
-          "body": "아래 한 줄을 실행하고 파일 이름을 읽어 주세요. 내 개인 파일과 원래 있던 변경을 구분해 볼게요.",
-          "why": "잘못해서 원본을 바꾸지는 않았는지 확인하고, 전에 하던 작업도 그대로 지켜요.",
+          "body": "아래 명령을 실행하고 변경 목록에서 방금 저장한 파일을 찾으세요.",
+          "why": "변경 목록에서 제공 자료까지 수정됐는지 알 수 있습니다.",
           "commands": [
             {
               "label": "명령 실행 터미널 · PowerShell",
@@ -6593,7 +6593,7 @@ window.HRD_GUIDE = {
               "code": "git status --short --untracked-files=all"
             }
           ],
-          "expected": "새 파일 앞의 ??는 아직 Git이 추적하지 않는다는 뜻이에요. 새 파일은 git diff에 안 보여도 괜찮아요. 원래 있던 변경은 이번 작업과 구분하고 임의로 되돌리지 않아요.",
+          "expected": "새 파일 앞의 ??는 Git이 아직 추적하지 않는다는 표시입니다. 이 파일은 git diff에 나오지 않습니다. 기존 변경 내용은 보존하세요.",
           "recovery": [
             {
               "symptom": "원본 파일에도 M이 표시돼요.",
@@ -6610,7 +6610,7 @@ window.HRD_GUIDE = {
         {
           "id": "evaluation-read-proposal",
           "legacyIndex": 6,
-          "title": "지원 제안과 추가 확인자료를 짝지어 읽어 볼게요",
+          "title": "지원 방안별로 더 필요한 자료 찾기",
           "location": "VS Code → 파일 편집기",
           "surface": "editor",
           "before": "내 평가보고 08_실습산출물/05_평가보고_내결과.md가 열려 있어요.",
@@ -6691,8 +6691,8 @@ window.HRD_GUIDE = {
       "number": "06",
       "title": "정리 · 현업 적용계획",
       "duration": "15분 · 결과 연결 5분 + 적용계획 7분 + 최종 확인 3분",
-      "goal": "다섯 결과를 돌아보고, 내 업무에서 AI와 함께 해 볼 첫 행동 하나를 정해볼게요.",
-      "context": "각 단계에서 AI가 정리한 것과 내가 결정한 것을 돌아볼게요. 이제 내 HRD 업무 하나를 골라 적용계획을 적어요. 가상 리더 240명의 결과를 우리 조직에서 실제 일어난 일처럼 옮기지는 않아요.",
+      "goal": "다섯 단계에서 내린 판단을 다시 보고 다음 업무에 적용할 한 가지를 정합니다.",
+      "context": "내가 작성한 파일을 다시 열고 AI의 초안에서 무엇을 바꿨는지 살펴보세요. 같은 방법을 써 보고 싶은 실제 HRD 업무 하나를 골라 첫 행동을 정합니다.",
       "inputs": [
         {
           "label": "필요하면 다시 볼 요구분석 예시",
@@ -6729,12 +6729,12 @@ window.HRD_GUIDE = {
         {
           "id": "finish-inspect",
           "legacyIndex": 0,
-          "title": "내 결과 다섯 파일을 읽어 볼게요",
+          "title": "내 결과 파일 다섯 개 읽기",
           "location": "VS Code → 명령 실행 터미널",
           "surface": "powershell",
-          "before": "VS Code의 명령 실행 탭을 골랐어요. PS 입력줄의 현재 폴더가 HRDLecture예요.",
-          "body": "아래 한 줄을 실행해 주세요. 도우미가 지정된 자료를 읽고 끝나면, 나온 숫자와 문장을 함께 살펴볼게요.",
-          "why": "긴 집계 명령을 직접 쓰는 대신, 실제 파일에서 읽은 근거를 보고 판단하는 데 집중해요.",
+          "before": "VS Code에서 ‘명령 실행’ 탭을 선택하세요. PS 입력줄 끝에 HRDLecture가 보이면 됩니다.",
+          "body": "아래 명령을 실행하세요. 결과에는 파일 이름과 해당 파일에서 읽은 값이 함께 나옵니다.",
+          "why": "집계 결과 옆에 표시된 파일명으로 원자료를 다시 찾을 수 있습니다.",
           "commands": [
             {
               "label": "명령 실행 터미널 · PowerShell",
@@ -6760,7 +6760,7 @@ window.HRD_GUIDE = {
         {
           "id": "finish-read-completion-scope",
           "legacyIndex": 0,
-          "title": "구현·예시검토·미검증 범위를 읽어 볼게요",
+          "title": "직접 구현한 부분과 확인이 남은 부분 구분",
           "location": "VS Code → 명령 실행 터미널",
           "surface": "powershell",
           "before": "내 결과 다섯 파일의 본문을 확인한 상태예요.",
@@ -6781,12 +6781,12 @@ window.HRD_GUIDE = {
         {
           "id": "finish-start-ai",
           "legacyIndex": 1,
-          "title": "이번 단계의 새 AI 대화를 열어볼게요",
+          "title": "새 Codex 대화 열기",
           "location": "VS Code → AI 대화 터미널 → PowerShell",
           "surface": "powershell",
           "before": "VS Code의 AI 대화 탭을 골랐어요. 아직 PS 입력줄이고 현재 폴더는 HRDLecture예요.",
-          "body": "아래 한 줄을 실행해 주세요. Codex 입력창이 나오면 다음 행동의 한국어 요청을 보낼 수 있어요.",
-          "why": "이번 단계에서 읽을 자료와 저장할 파일을 새 대화에 정확히 알려줄 거예요.",
+          "body": "아래 명령으로 Codex를 시작하세요. 입력창이 열리면 다음 요청을 보낼 수 있습니다.",
+          "why": "새 대화에는 이번 단계의 자료와 이전에 저장한 결과를 지정합니다.",
           "commands": [
             {
               "label": "AI 대화 터미널 · PowerShell",
@@ -6794,7 +6794,7 @@ window.HRD_GUIDE = {
               "code": "codex.cmd --sandbox workspace-write --ask-for-approval on-request"
             }
           ],
-          "expected": "Codex의 입력창이 보이면 됐어요. 명령 실행 탭은 그대로 두고, 한국어 요청은 이 AI 대화에 넣어요.",
+          "expected": "Codex 입력창에 커서가 보이면 한국어 요청을 입력할 수 있습니다.",
           "recovery": [
             {
               "symptom": "아직 앞 단계의 Codex 대화가 보여요.",
@@ -6811,12 +6811,12 @@ window.HRD_GUIDE = {
         {
           "id": "finish-draft",
           "legacyIndex": 2,
-          "title": "다섯 결과를 연결해 적용계획 초안을 요청해 볼게요",
+          "title": "내 결과로 업무 적용계획 요청",
           "location": "VS Code → AI 대화 터미널 → Codex 입력창",
           "surface": "codex",
-          "before": "이번 단계의 새 Codex 입력창이 보여요.",
-          "body": "아래 요청을 읽고 AI 대화에 보내 주세요. AI가 읽을 자료와 저장할 파일을 함께 알려주는 요청이에요. 저장이 끝났다고 답하면 실제 파일도 열어볼게요.",
-          "why": "대화에 초안이 나온 것만으로 끝내지 않고, 내 PC에서 다시 읽을 수 있는 파일로 남겨요.",
+          "before": "새 Codex 대화가 열려 있습니다.",
+          "body": "요청문에서 읽을 자료와 저장할 위치를 확인한 뒤 AI 대화에 보내세요.",
+          "why": "이 파일을 다음 단계의 입력 자료로 사용합니다.",
           "commands": [
             {
               "label": "AI 대화 터미널 · Codex 요청 · PowerShell 명령 아님",
@@ -6824,7 +6824,7 @@ window.HRD_GUIDE = {
               "code": "HRDLecture 저장소에서 내가 작성한 결과 5개를 순서대로 검토해 주세요.\n- 08_실습산출물/01_요구분석_내결과.md\n- 08_실습산출물/02_과정기획_내결과.md\n- 08_실습산출물/03_기능수정_내기록.md\n- 08_실습산출물/04_운영일지_내결과.md\n- 08_실습산출물/05_평가보고_내결과.md\n쓰기 허용 파일: 08_실습산출물/06_적용계획_내결과.md\n기존 적용계획이 있으면 먼저 읽고 내 판단을 보존하며 보완해 주세요.\n없는 결과를 만들어 완료로 표시하지 말고 파일별 존재·직접실행·예시검토·미검증을 구분해 주세요.\n이전 결과 파일은 수정하지 말아 주세요.\n\n요구분석의 요청 근거가 설계의 행동목표·과제·평가로 이어지는지,\n개발 완료기준이 실제 운영 관찰과 연결되는지,\n평가보고가 최종표본·점수단위·조건부구간·진단·원문 근거를 지키는지 확인해 주세요.\n가상 과정 ID SYN_COURSE_AI_LEADER_2026_01의 리더 240명·12시간과\n실제 특강 학습자 6명·180분을 구분해 주세요.\n가상 교육의 비교 표본과 해석 조건을 유지해 주세요.\n\n내 업무 적용계획에는 아래 항목을 넣어라.\n업무·문제 / 필요한 입력과 사용 허용 범위 / Codex CLI에 맡길 일 /\n사람이 판단할 일 / 산출물 / 완료 기준 / 첫 실행일 / 점검 역할과 방법 /\n아직 확인할 조건과 수정 기준.\n업무 선택과 날짜·담당은 내가 이어서 보내겠다. 그 전에는 [확인 필요]로 남겨 주세요.\n실제 개인정보를 요청하거나 추가하지 말아 주세요. 자동 검사·본인 체크·브라우저 관찰을 구분해 주세요.\n위 쓰기 허용 파일에 검토표와 적용계획 초안을 실제로 저장해 주세요.\nGit 커밋·외부 전송·메시지 발송·자동 일정 예약은 수행하지 말아 주세요.\n\n산출 보고서·기획안·운영 기록·분석 메모는 전문적인 명사형 개조식으로 작성해 주세요. 핵심 판단·근거 수치·후속 조치를 간결하게 구분하고 출처·원문 인용·해석 조건을 유지해 주세요."
             }
           ],
-          "expected": "AI가 지정된 개인 결과에 저장했다고 알려주면 다음으로 가요. 읽지 못한 자료나 저장 오류가 있다면 그 내용을 먼저 확인해 주세요.",
+          "expected": "응답에서 저장한 파일 이름을 찾으세요. 오류가 나오면 읽지 못한 파일이나 저장 위치를 확인하세요.",
           "recovery": [
             {
               "symptom": "답변은 있지만 파일을 저장하지 않았어요.",
@@ -6854,12 +6854,12 @@ window.HRD_GUIDE = {
         {
           "id": "finish-review-plan",
           "legacyIndex": 3,
-          "title": "업무 적용계획의 빈칸을 읽어 볼게요",
+          "title": "적용계획의 빈칸 확인",
           "location": "VS Code → 파일 편집기",
           "surface": "editor",
           "before": "VS Code 편집기가 보여요. AI가 개인 결과 파일을 저장한 뒤예요.",
           "body": "Ctrl+P를 누르고 08_실습산출물/06_적용계획_내결과.md를 입력한 다음 Enter로 열어 주세요. 업무·입력 사용 범위·AI에 맡길 일·사람의 판단·산출물·완료 기준·첫 실행일·점검 역할을 읽어 주세요. 내 업무로 정할 한 가지를 고릅니다.",
-          "why": "AI가 실제로 저장한 문장을 사람이 읽고 다음 판단을 고릅니다.",
+          "why": "이 문장을 채택할지 고칠지 결정하는 단계입니다.",
           "commands": [],
           "expected": "AI가 임의로 정하지 않은 날짜·담당은 확인 필요로 남아 있어요. 이 계획을 실제 업무 완료로 기록하지 않아요.",
           "recovery": [
@@ -6896,12 +6896,12 @@ window.HRD_GUIDE = {
         {
           "id": "finish-choose-work",
           "legacyIndex": 3,
-          "title": "내가 할 업무와 첫 행동을 정해 볼게요",
+          "title": "다음에 할 업무와 첫 행동 선택",
           "location": "이 웹 가이드의 판단 입력칸 → 작성 후 VS Code의 AI 대화 탭",
           "surface": "codex",
           "before": "적용계획 초안을 읽었어요. 이제 이 가이드에서 내가 할 업무와 첫 행동을 정리해 볼게요.",
-          "body": "먼저 아래에서 채택·보류·수정 중 하나를 골라 주세요. 직접 읽은 근거와 이유를 내 말로 적으면 AI에게 보낼 요청이 만들어져요. 내용을 읽은 뒤 AI 대화 탭에 보내 주세요.",
-          "why": "결정과 이유는 내가 남기고, AI에게는 그 판단이 근거에 맞는지 확인하고 문장을 정리하게 할 거예요.",
+          "body": "채택·보류·수정 중 하나를 고르고 근거와 이유를 적으세요. 완성된 요청을 읽고 AI 대화 탭으로 보내세요.",
+          "why": "원자료와 내 판단이 일치하는지 AI에 검토를 맡깁니다.",
           "commands": [
             {
               "label": "내 판단을 담아 AI 대화에 보낼 요청",
@@ -6909,7 +6909,7 @@ window.HRD_GUIDE = {
               "code": "방금 만든 초안을 제 판단으로 함께 검토해 주세요.\n내 결정: {{decision}}\n직접 확인한 근거: {{evidence}}\n내가 이렇게 결정한 이유: {{reason}}\n추가로 남길 내용: {{question}}\n\n업무 선택과 날짜·역할은 내가 입력한 범위에서만 반영해 주세요. 정하지 못한 것은 확인 필요로 남겨 주세요. 이것은 적용계획이며 실제 업무를 이미 수행했다고 쓰지 말아 주세요. 이전 결과의 미완료·예시검토·미검증도 그대로 남겨 주세요. 실제 개인정보를 요청하지 말아 주세요.\n내 결정을 임의로 대신 정하지 말고, 근거와 맞지 않는 부분이 있다면 이유를 설명해 주세요.\n수정 전·후 또는 유지한 문장과 이유를 08_실습산출물/06_적용계획_내결과.md에 실제로 저장해 주세요.\n기존의 내 판단과 수행 기록은 보존하고, 입력하지 않은 관찰은 만들지 말아 주세요.\n이번 개인 결과 외의 파일은 수정하지 말아 주세요. Git 커밋·외부 전송·메시지 발송은 하지 말아 주세요.\n\n산출 보고서·기획안·운영 기록·분석 메모는 전문적인 명사형 개조식으로 작성해 주세요. 핵심 판단·근거 수치·후속 조치를 간결하게 구분하고 출처·원문 인용·해석 조건을 유지해 주세요."
             }
           ],
-          "expected": "내가 입력한 결정·근거·이유와 AI의 대조 결과가 같은 개인 파일에 남아야 해요. AI가 다르게 판단했다면 이유를 읽고 채택 여부를 다시 정해 주세요.",
+          "expected": "결과 파일에는 내가 쓴 판단과 근거, AI가 원자료와 대조한 결과가 남습니다. 두 판단이 다르면 이유를 읽고 선택하세요.",
           "recovery": [
             {
               "symptom": "근거 칸에 무엇을 적을지 막히나요?",
@@ -6949,12 +6949,12 @@ window.HRD_GUIDE = {
         {
           "id": "finish-exit-ai",
           "legacyIndex": 4,
-          "title": "저장을 마쳤으면 AI 대화를 닫을게요",
+          "title": "저장 후 Codex 종료",
           "location": "VS Code → AI 대화 터미널 → Codex 입력창",
           "surface": "codex",
           "before": "AI가 저장을 마쳤다고 답했고, 아직 실행 중인 작업은 없어요.",
-          "body": "AI 대화 입력창에 아래 /exit를 넣어 주세요.",
-          "why": "다음 단계에서는 그 단계의 자료로 새 대화를 시작해요.",
+          "body": "AI 대화 입력창에서 /exit를 실행하세요.",
+          "why": "다음 단계는 저장한 파일을 첨부한 새 대화에서 시작합니다.",
           "commands": [
             {
               "label": "AI 대화 터미널 · Codex 요청 · PowerShell 명령 아님",
@@ -6962,7 +6962,7 @@ window.HRD_GUIDE = {
               "code": "/exit"
             }
           ],
-          "expected": "AI 대화 탭이 PS 입력줄로 돌아오면 됐어요. 파일과 명령 실행 탭은 그대로 있어요.",
+          "expected": "AI 대화 탭에 PS 입력줄이 다시 나타납니다.",
           "recovery": [
             {
               "symptom": "저장 작업이 진행 중이에요.",
@@ -6979,12 +6979,12 @@ window.HRD_GUIDE = {
         {
           "id": "finish-read-result",
           "legacyIndex": 5,
-          "title": "내 파일에 무엇이 남았는지 읽어볼게요",
+          "title": "저장한 적용계획 다시 읽기",
           "location": "VS Code → 명령 실행 터미널",
           "surface": "powershell",
           "before": "명령 실행 탭의 PS 입력줄이 보여요.",
-          "body": "아래 한 줄을 실행해 주세요. 파일 이름 아래에 나오는 본문에서 내 판단과 이유, 아직 못 한 일이 남아 있는지 읽어볼게요.",
-          "why": "AI의 저장 답변과 실제 파일 내용을 따로 확인하는 습관을 익혀요.",
+          "body": "아래 명령으로 파일을 여세요. 본문에서 내가 내린 판단과 그 이유를 찾으세요.",
+          "why": "다음 대화는 이 파일에 남은 내용을 읽습니다.",
           "commands": [
             {
               "label": "명령 실행 터미널 · PowerShell",
@@ -6992,7 +6992,7 @@ window.HRD_GUIDE = {
               "code": "py -3.11 \"09_실습가이드/13_실습도우미.py\" result finish"
             }
           ],
-          "expected": "[읽기 확인 · 내용 검토 필요]와 실제 본문이 나오면 파일을 읽은 거예요. 내용까지 완성됐다는 뜻은 아니니 내 판단이 맞게 남았는지 직접 읽어 주세요.",
+          "expected": "[읽기 확인 · 내용 검토 필요] 아래의 본문에서 내 판단이 제대로 저장됐는지 확인하세요.",
           "recovery": [
             {
               "symptom": "파일이 없거나 비어 있다는 오류가 나오나요?",
@@ -7011,12 +7011,12 @@ window.HRD_GUIDE = {
         {
           "id": "finish-check-changes",
           "legacyIndex": 5,
-          "title": "내가 바꾼 파일 이름을 확인해 볼게요",
+          "title": "변경한 파일 이름 확인",
           "location": "VS Code → 명령 실행 터미널",
           "surface": "powershell",
           "before": "명령 실행 탭에서 개인 결과의 실제 본문을 읽었어요.",
-          "body": "아래 한 줄을 실행하고 파일 이름을 읽어 주세요. 내 개인 파일과 원래 있던 변경을 구분해 볼게요.",
-          "why": "잘못해서 원본을 바꾸지는 않았는지 확인하고, 전에 하던 작업도 그대로 지켜요.",
+          "body": "아래 명령을 실행하고 변경 목록에서 방금 저장한 파일을 찾으세요.",
+          "why": "변경 목록에서 제공 자료까지 수정됐는지 알 수 있습니다.",
           "commands": [
             {
               "label": "명령 실행 터미널 · PowerShell",
@@ -7024,7 +7024,7 @@ window.HRD_GUIDE = {
               "code": "git status --short --untracked-files=all"
             }
           ],
-          "expected": "새 파일 앞의 ??는 아직 Git이 추적하지 않는다는 뜻이에요. 새 파일은 git diff에 안 보여도 괜찮아요. 원래 있던 변경은 이번 작업과 구분하고 임의로 되돌리지 않아요.",
+          "expected": "새 파일 앞의 ??는 Git이 아직 추적하지 않는다는 표시입니다. 이 파일은 git diff에 나오지 않습니다. 기존 변경 내용은 보존하세요.",
           "recovery": [
             {
               "symptom": "원본 파일에도 M이 표시돼요.",
@@ -7041,7 +7041,7 @@ window.HRD_GUIDE = {
         {
           "id": "finish-save-next-action",
           "legacyIndex": 5,
-          "title": "첫 행동과 미완료 항목을 최종 확인해 볼게요",
+          "title": "첫 행동과 남은 작업 확인",
           "location": "VS Code → 파일 편집기",
           "surface": "editor",
           "before": "08_실습산출물/06_적용계획_내결과.md가 저장된 상태로 열려 있어요.",

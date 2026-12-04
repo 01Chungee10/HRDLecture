@@ -28,7 +28,7 @@ function copyPanel(stage) {
   const python = snippets.filter(part => part.kind === 'python');
   const choices = [...prompts, ...commands, ...python];
   const panel = el('div',null,'copy-panel');
-  const title = el('h3',python.length ? '시연에 사용할 요청문·Python 코드·명령' : '시연에 사용할 요청문과 명령');
+  const title = el('h3',python.length ? '요청문과 실행 코드' : '요청문과 실행 명령');
   const label = el('label','복사할 항목');
   const select = el('select');
   select.id='demo-source-'+stage.id;
@@ -76,14 +76,14 @@ const section=el('section',null,'stage-section');section.id=stage.id;section.tab
 const kicker=el('p',null,'stage-kicker');kicker.append(el('span',stage.number));if(Number.isFinite(stage.minutes))kicker.append(el('span',stage.minutes+'분'));section.append(kicker);
 const heading=el(stage.id==='start'?'h1':'h2',stage.title);heading.id=stage.id+'-title';section.append(heading);
 if(stage.goal)section.append(el('p',stage.goal,'stage-goal'));
-if(stage.id==='start'){const w=flow.workshop||{};if(flow.title)section.append(el('p','가상 교육 사례 · '+flow.title,'course-context'));section.append(el('p','워크숍 · '+[w.date,w.start&&w.end?w.start+'–'+w.end:'',Number.isFinite(w.minutes)?w.minutes+'분':''].filter(Boolean).join(' · ')));section.append(el('p','강의 후에는 ChatGPT Enterprise에서 실제 파일을 첨부해 같은 흐름을 따라갈 수 있습니다.'));}
-const tasks=Array.isArray(stage.task)?stage.task:stage.task?[stage.task]:[];if(tasks.length){const list=el('ol',null,'task-list');tasks.forEach(t=>list.append(el('li',t)));section.append(list);}
-if(stage.inputs && stage.inputs.length){const material=disclosure('사용할 자료 · '+stage.inputs.length+'개');material.body.append(fileList(stage.inputs));material.body.append(el('p',stage.id==='evaluation' ? 'AI 요청에는 자료를 첨부하고, Python 실습은 코드에 표시된 위치에 입력 파일을 둡니다.' : 'ChatGPT의 첨부 메뉴에서 필요한 파일을 선택합니다.'));section.append(material.d);}
+if(stage.id==='start'){const w=flow.workshop||{};if(flow.title)section.append(el('p','가상 교육 사례 · '+flow.title,'course-context'));section.append(el('p','워크숍 · '+[w.date,w.start&&w.end?w.start+'–'+w.end:'',Number.isFinite(w.minutes)?w.minutes+'분':''].filter(Boolean).join(' · ')));section.append(el('p','복습할 때는 ChatGPT Enterprise에 아래 자료를 첨부하세요. 직접 작성한 결과를 다음 단계에 사용합니다.'));}
+const tasks=Array.isArray(stage.task)?stage.task:stage.task?[stage.task]:[];if(tasks.length){tasks.forEach(t=>section.append(el('p',t,'stage-description')));}
+if(stage.inputs && stage.inputs.length){const material=disclosure('사용할 자료 · '+stage.inputs.length+'개');material.body.append(fileList(stage.inputs));if(stage.id==='evaluation')material.body.append(el('p','Python으로 실행할 때는 코드에 적힌 폴더에 설문과 벡터 파일을 넣으세요.'));section.append(material.d);}
 if(requestParts(stage.prompt).length || stage.snippets?.length)section.append(copyPanel(stage));
 const results=stage.results||[];
 if(results.length){const zone=el('div',null,'result-zone');zone.append(el('h3','미리 준비한 결과'));const first=resultLink(results[0],stage,0);if(first)zone.append(first);if(results.length>1){const more=disclosure('함께 볼 결과 '+(results.length-1)+'개');results.slice(1).forEach((r,i)=>{const item=resultLink(r,stage,i+1);if(item)more.body.append(item);});zone.append(more.d);}section.append(zone);}
-const help=disclosure('직접 따라 하기');const guides=[];if(stage.guide)guides.push({label:'진행안내',path:stage.guide});if(stage.reproduce)guides.push({label:'직접 실행 절차',path:stage.reproduce});if(guides.length){help.body.append(fileList(guides));help.body.append(el('p','결과를 검토해 저장하고 다음 단계에 첨부합니다.'));section.append(help.d);}
-if(stage.nextFiles && stage.nextFiles.length){const next=el('div',null,'handoff');next.append(el('h3',stage.id==='report'?'차기 설계에 사용할 파일':'예시로 이어갈 때 열 파일'));next.append(fileList(stage.nextFiles,true));section.append(next);}
+const help=disclosure('직접 따라 하기');const guides=[];if(stage.guide)guides.push({label:'단계별 안내',path:stage.guide});if(stage.reproduce)guides.push({label:'내 컴퓨터에서 실행하기',path:stage.reproduce});if(guides.length){help.body.append(fileList(guides));section.append(help.d);}
+if(stage.nextFiles && stage.nextFiles.length){const next=el('div',null,'handoff');next.append(el('h3',stage.id==='report'?'차기 설계에 사용할 파일':'다음 단계에 쓸 파일'));next.append(fileList(stage.nextFiles,true));section.append(next);}
 const breakMinutes=stage.breakAfterMinutes||(flow.break?.afterStage===stage.id?flow.break.minutes:0);if(breakMinutes)section.append(el('p',breakMinutes+'분 휴식 후 교육운영을 이어갑니다.','break-note'));
 return section;
 }

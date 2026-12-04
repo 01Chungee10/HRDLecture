@@ -27,43 +27,43 @@
     {
       "source": "01_교육동향조사/04_완성자료/01_교육동향_조사보고서.md",
       "input_copy": "02_교육요구분석/02_준비자료/07_교육동향_조사보고서.md",
-      "sha256": "b2258899b2bd2aae45446a16cfbef42f1aca34ada5465349241c4a35e11c6e06",
+      "sha256": "0684b5321ae7d77d503472e89092780ace625512d589259adb5e96a01ff4ac07",
       "identical": true
     },
     {
       "source": "02_교육요구분석/04_완성자료/01_교육요구분석_보고서.md",
       "input_copy": "03_교육과정설계/02_준비자료/01_교육요구분석_보고서.md",
-      "sha256": "6465b54df85421288addefc440544414e6baeb9e3110565a18083c790f940d60",
+      "sha256": "a02a9a996e2479c8f0aea18333f1ba11266910e53de40a2c127817ff02eecfc7",
       "identical": true
     },
     {
       "source": "02_교육요구분석/04_완성자료/02_개입선정_검토표.md",
       "input_copy": "03_교육과정설계/02_준비자료/02_개입선정_검토표.md",
-      "sha256": "1da50c18172202496d977d2b2571fda8256492e7c199db1c5f7363a6dea7ca11",
+      "sha256": "948efc406489306e1b9982e8a77a081c8a57179f45c8a9a3c3834fd6ebc1552b",
       "identical": true
     },
     {
       "source": "03_교육과정설계/04_완성자료/01_교육과정_설계안.md",
       "input_copy": "04_교육자료제작/02_준비자료/02_교육과정_설계안.md",
-      "sha256": "2aaa9e7533f469d82f512115d2aefc003521be6aca9e4aac9937baf403c672b5",
+      "sha256": "26b1394dc594130055aaed412e4cdbfc55a2bdb5ec6fee4c4ece3811ede285aa",
       "identical": true
     },
     {
       "source": "03_교육과정설계/04_완성자료/03_교육자료_구성.json",
       "input_copy": "04_교육자료제작/02_준비자료/01_교육자료_구성.json",
-      "sha256": "abf652fb8f97050f7a49d91f591ade29802a5086aa9ad41657b7a4df8c838180",
+      "sha256": "2a9bd484957ad37e8fbf6578a3dea7dba0d3bd09ee5b45e8ebe47aaa3267d3e4",
       "identical": true
     },
     {
       "source": "02_교육요구분석/04_완성자료/01_교육요구분석_보고서.md",
       "input_copy": "07_결과보고/02_준비자료/01_교육요구분석_보고서.md",
-      "sha256": "6465b54df85421288addefc440544414e6baeb9e3110565a18083c790f940d60",
+      "sha256": "a02a9a996e2479c8f0aea18333f1ba11266910e53de40a2c127817ff02eecfc7",
       "identical": true
     },
     {
       "source": "03_교육과정설계/04_완성자료/01_교육과정_설계안.md",
       "input_copy": "07_결과보고/02_준비자료/02_교육과정_설계안.md",
-      "sha256": "2aaa9e7533f469d82f512115d2aefc003521be6aca9e4aac9937baf403c672b5",
+      "sha256": "26b1394dc594130055aaed412e4cdbfc55a2bdb5ec6fee4c4ece3811ede285aa",
       "identical": true
     }
   ],
@@ -108,7 +108,7 @@
   "wording_review": {
     "protected_files_unchanged": 34,
     "json_numeric_values_unchanged": true,
-    "slide_ids_titles_minutes_unchanged": true
+    "slide_ids_and_minutes_unchanged": true
   },
   "report_style_review": {
     "date": "2026-12-04",

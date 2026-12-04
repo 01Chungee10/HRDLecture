@@ -90,15 +90,15 @@ def render(s, features, by_text, prompt, command, powershell, survey_href, visua
                         [(m["example_id"], m["text"], m["n_responses"]) for m in p["members"]])
         cards.append(f"""<article><p class="kicker">{p['id']} · 고유 {p['n_unique']}문장 · {p['n_responses']}건</p>
 <h3>{escape(p['name'])}</h3><blockquote>{escape(p['representative_text'])}</blockquote>
-<p class="meta">중심에 가장 가까운 원문 · {escape(p['representative_id'])}</p><p>{escape(p['interpretation'])}</p>
+<p class="meta">군집 안의 다른 후기들과 평균 거리가 가장 짧은 문장 · {escape(p['representative_id'])}</p><p>{escape(p['interpretation'])}</p>
 <dl><dt>개선 후보</dt><dd>{escape(p['action'])}</dd><dt>담당 역할</dt><dd>{escape(p['owner'])}</dd>
-<dt>30일 후 확인 지표안</dt><dd>{escape(p['indicator'])}</dd></dl><details><summary>이 군집의 모든 고유 문장</summary>{members}</details></article>""")
+<dt>30일 뒤에 확인할 지표</dt><dd>{escape(p['indicator'])}</dd></dl><details><summary>이 군집의 모든 고유 문장</summary>{members}</details></article>""")
     sens = []
     for entry in [kote, *kote["sensitivity"]]:
         counts = {item["label"]: item["n_responses"] for item in entry["top_labels"]}
         sens.append((entry["threshold"], entry["n_unlabeled"], entry["n_multilabel"],
                      entry["n_none_with_others"], counts.get("안타까움/실망", 0)))
-    sensitivity = table(["임계값", "무라벨", "복수 라벨", "‘없음’과 타 라벨 동시", "안타까움/실망"], sens)
+    sensitivity = table(["임계값", "기준을 넘은 감정 없음", "복수 라벨", "‘없음’과 다른 감정 동시", "안타까움/실망"], sens)
     candidates = table(["군집 수", "최소 군집 크기(고유 문장)", "평균 실루엣"],
                        [(r["k"], r["min_unique"], f"{r['silhouette']:.3f}") for r in cluster["candidates"]])
     label_table = table(["시연 임계값 이상 라벨", "응답 건수", "고유 문장 수"],
@@ -111,22 +111,21 @@ def render(s, features, by_text, prompt, command, powershell, survey_href, visua
         sentence = features["texts"][example]
         reading = ""
         if sentence == "연습은 유용했지만 화면 전환이 빨라 다시 확인할 시간이 부족했습니다.":
-            reading = "<p><strong>원문 검토</strong>　연습의 유용성과 복습 시간 부족 동시 언급. 실습 유지, 화면 전환 전 재확인 시간 배정 검토.</p>"
+            reading = "<p>이 응답자는 연습이 유용했다고 했습니다. 부족했던 건 다음 화면으로 넘어가기 전에 결과를 다시 볼 시간입니다. 다음 기수에서는 같은 연습을 두고 화면을 넘기는 시점을 바꿔 볼 수 있습니다.</p>"
         mixed = f'<blockquote>{escape(sentence)}</blockquote><p class="meta">AX_S004 · 임계값 이상 {escape(votes)}</p>{reading}'
     p = s['provenance']
     return f"""<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AX 후기의 정서와 현업 적용 조건</title><style>{CSS}\n{chart_css}</style></head><body><main>
 <header><p class="kicker">교원그룹 AX 특강 · 가상 자료 시연</p><h1>후기에서 현업 적용 조건 읽기</h1>
-<p>설문 {s['n_total']}건 중 유효 후기 {s['n_valid']}건, 무응답 {s['n_missing']}건. 반복 원문을 묶은 분석 단위 {s['n_unique']}문장.</p></header>
+<p>설문 {s['n_total']}건 중 주관식 답변은 {s['n_valid']}건이고 {s['n_missing']}건은 빈칸입니다. 이 가상 자료에서 반복된 문장을 한 번씩만 세면 {s['n_unique']}개입니다.</p></header>
 <section><h2>한 문장에 담긴 두 가지 평가</h2>{mixed}
 <details><summary>KOTE 집계와 임계값별 변화</summary>
-<p>44개 정서 출력별 독립 sigmoid 점수. 임계값 {kote['threshold']}에서 복수 라벨 {kote['n_multilabel']}건.
-‘없음’은 모델의 독립 라벨로 타 라벨과 동시 선택 가능. 응답 건수는 같은 원문의 반복 횟수 포함.</p>
+<p>KOTE는 감정 44개에 각각 점수(sigmoid)를 매깁니다. {kote['threshold']}점 이상을 후보로 잡으면 한 후기에 두 개 이상이 표시되는 경우가 {kote['n_multilabel']}건입니다. ‘없음’도 독립된 후보이므로 다른 감정과 함께 나올 수 있습니다. 응답 건수에는 같은 문장이 나온 횟수도 포함합니다.</p>
 {label_table}<figure><figcaption>임계값 민감도 · 유효 후기 {s['n_valid']}건 기준</figcaption>{sensitivity}</figure>
-<p class="note">한국어 온라인 댓글 학습 모델의 교육 후기 영역 정확도 미검증. 점수의 용도는 원문 재검토 후보 선별.</p></details></section>
+<p class="note">이 모델은 한국어 온라인 댓글로 학습했습니다. 교육 후기에서의 정확도는 검증되지 않았으므로, 점수가 높게 나온 문장을 골라 원문을 다시 읽는 데 사용합니다.</p></details></section>
 <section id="run-clusters"><h2>문장 임베딩으로 후기 군집 직접 계산</h2>
-<p>제공된 E5 벡터와 설문 원문을 읽어 코사인 거리를 계산하고, 평균연결법으로 가장 가까운 문장 묶음부터 합칩니다. 고유 문장으로 군집을 선정한 뒤 원래 응답 수와 대표 문장을 확인합니다.</p>
+<p>아래 버튼을 눌러 보세요. Python이 E5 문장 벡터 사이의 코사인 거리를 구하고, 평균연결법으로 가까운 문장부터 묶습니다. 군집도의 점을 누르면 그 후기가 몇 번 나왔는지 알 수 있습니다.</p>
 <div class="run-zone"><button id="run-python-cluster" type="button" data-runtime-url="12_Pyodide/">이 페이지에서 Python 실행</button>
 <p id="cluster-run-status" role="status"></p>
 <div class="cluster-downloads"><a id="cluster-run-download" hidden download="문장별_군집.csv">결과 CSV 저장</a>
@@ -146,31 +145,29 @@ VS Code에서는 <code>.py</code> 파일에 붙여넣어 저장하고 <strong>Ru
 <p>파일로 실행하려면 내려받은 Python·CSV·JSON 파일이 있는 폴더에서 터미널을 열고, 운영체제에 맞는 명령을 복사합니다.</p>
 {terminal_commands("cluster-file", CLUSTER_FILE)}</details>
 </section><section><h2>비슷한 후기의 업무 조건</h2>
-<p>E5 임베딩 384차원 · 코사인 거리 · 평균연결 군집. 고유 문장 기준 {cluster['k']}개 군집.
-실루엣 {cluster['silhouette']:.3f}으로 군집 간 구분 약함. 원문 근거와 함께 검토할 잠정 프로파일.</p>
+<p>384차원 E5 문장 벡터에 코사인 거리와 평균연결법을 적용해 {cluster['k']}개 묶음을 얻었습니다. 군집들이 얼마나 잘 나뉘었는지를 나타내는 실루엣 값은 {cluster['silhouette']:.3f}으로 낮습니다. 아래 대표 후기와 같은 묶음의 다른 후기를 읽고, 제안한 지원이 어느 문장에 들어맞는지 살펴보세요.</p>
 <div class="profiles">{''.join(cards)}</div>
 <details><summary>군집 수 선정과 민감도</summary>{candidates}
-<p>{escape(cluster['selection'])} 각 고유 문장을 한 번씩 제외하고 같은 군집 수로 재적합.
-남은 문장 사이의 분할 일치도(조정 랜드지수, ARI) 평균 {cluster['loo_ari_mean']:.3f}, 범위 {cluster['loo_ari_min']:.3f}~{cluster['loo_ari_max']:.3f}.</p>
-<p class="note">ARI 1은 두 분할의 완전 일치. 특정 문장 제외 시 구성 변화. 분석 대상은 후기 문장에 나타난 업무 조건.</p></details></section>
+<p>{escape(cluster['selection'])} 문장을 하나씩 빼고 같은 수의 군집으로 다시 묶었습니다. 남은 문장이 기존과 얼마나 비슷하게 묶였는지 나타내는 조정 랜드지수(ARI)는 평균 {cluster['loo_ari_mean']:.3f}, 범위 {cluster['loo_ari_min']:.3f}~{cluster['loo_ari_max']:.3f}입니다.</p>
+<p class="note">ARI가 1이면 남은 문장이 처음과 똑같이 묶였다는 뜻입니다. 어떤 후기를 뺐느냐에 따라 구성이 바뀌므로 군집 이름은 참고용으로 읽으세요.</p></details></section>
 <section id="embed-text"><h2>원문에서 문장 임베딩 재생성</h2>
-<p>원 설문의 비어 있지 않은 고유 문장에 multilingual-e5-small을 적용합니다. 새로 저장한 <code>내_문장임베딩.json</code>을 위 군집 코드가 우선 읽습니다.</p>
+<p>설문에서 빈칸과 중복 문장을 빼고 multilingual-e5-small로 문장 벡터를 만듭니다. 새로 저장한 <code>내_문장임베딩.json</code>을 위 군집 코드가 우선 읽습니다.</p>
 {code_panel("embedding-python", EMBED_FILE, "E5 임베딩")}
 <details><summary>모델 준비와 실행 방법</summary>
 <p>로컬 Python 환경에서 torch·transformers를 준비합니다. 이번 시연 환경은 Python {escape(str(p['python']))}, torch {escape(str(p['versions']['torch']))}, transformers {escape(str(p['versions']['transformers']))}입니다.
 복제한 저장소의 루트 또는 설문 CSV가 있는 폴더에서 실행합니다. 모델이 로컬에 있으면 그대로 실행하고, 처음 받을 때는 노트북의 <code>allow_download</code>를 <code>True</code>로 바꾸거나 실행 명령 끝에 <code>--download-model</code>을 붙입니다.
 15개 문장 × 384차원 출력 후 <a href="#run-clusters">군집 코드</a>를 같은 환경에서 실행합니다.</p>
-<p>Python 파일과 CSV를 저장한 폴더에서 실행. 모델을 처음 받을 때</p>
+<p>Python 파일과 CSV를 같은 폴더에 둡니다. 모델을 처음 받을 때는 아래 명령을 실행하세요.</p>
 {terminal_commands("first-e5", EMBED_FILE, " --download-model")}
-<p>모델을 보유한 환경에서 다시 실행할 때</p>
+<p>모델을 이미 받아 두었다면 다음 명령을 사용하세요.</p>
 {terminal_commands("cached-e5", EMBED_FILE)}</details>
 </section><section><h2>최종보고서로 넘길 개선안</h2>
-<p>아래 분석요약·후기별 결과와 직접 계산한 문장별 군집 CSV, 앞 단계 운영일지·과정 설계안 첨부. 제안한 조치의 담당과 30일 후 확인 지표 결정.</p>
+<p>아래 두 파일과 직접 계산한 문장별 군집 CSV를 내려받으세요. 앞 단계의 운영일지와 설계안도 첨부한 뒤 후속 요청문을 입력합니다. 바꾸기로 한 일은 누가 맡고, 30일 뒤 무엇을 확인할지 평가 메모에 적습니다.</p>
 <p><a href="02_분석요약.json" download>분석요약 JSON</a>　<a href="03_후기별결과.csv" download>후기별 근거 CSV</a></p>
 {copy_panel('next-prompt','후속 요청문 복사',prompt)}
-<details><summary>강사용 군집 재실행</summary><p>저장소 루트에서 실행. 보관한 실제 모델 출력으로 동일 군집·후기별 결과 재계산.</p>
+<details><summary>강사용 군집 재실행</summary><p>저장소의 첫 폴더에서 아래 명령을 실행하면 보관된 모델 출력으로 군집과 후기별 결과를 다시 계산합니다.</p>
 {copy_panel('run-command','macOS 명령 복사',command)}
-<p>Windows PowerShell · Python 환경 활성화 후 실행.</p>
+<p>Windows에서는 Python 환경을 활성화한 뒤 PowerShell에서 실행하세요.</p>
 {copy_panel('run-powershell','Windows PowerShell 명령 복사',powershell)}</details></section>
 <footer><p>모델 출처　<a href="https://huggingface.co/{s['kote_model']}/tree/{p['kote_revision']}">KOTE 분류기</a> ·
 <a href="https://huggingface.co/{s['embedding_model']}/tree/{p['embedding_revision']}">multilingual-e5-small</a> · <a href="12_Pyodide/LICENSE-Pyodide">Pyodide 0.27.7 라이선스</a></p></footer>

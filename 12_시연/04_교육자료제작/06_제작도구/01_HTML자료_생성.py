@@ -35,28 +35,26 @@ for s in slides:
     part.append('<ul class="task-list">'+"".join("<li>%s</li>"%esc(t) for t in s["body"])+"</ul>")
     if "table" in s: part.append(table(s["table"],s["title"]))
     if sid=="AX01":
-        part.append('<p class="status-tag">교육용 가상 사례</p><p>2차시의 30분 학습활동입니다.</p><div class="stage-tools">'+button("download-case","가상 기초자료 받기")+button("download-blank","빈 활동지 받기")+'</div>')
+        part.append('<p class="status-tag">교육용 가상 사례</p><p>2차시에서 이 활동에 30분을 씁니다.</p><div class="stage-tools">'+button("download-case","가상 기초자료 받기")+button("download-blank","빈 활동지 받기")+'</div>')
     elif sid=="AX02":
-        part.append('<details><summary>수치를 읽을 때 확인할 점</summary><div class="detail-body"><p>%s</p><p>보고 건수는 세 단계가 공유하는 월간 업무량 20건입니다.</p></div></details>'%esc(data["caution"]))
+        part.append('<details><summary>수치를 읽을 때 확인할 점</summary><div class="detail-body"><p>%s</p><p>같은 보고서 20건이 취합, 초안, 검토를 차례로 거칩니다.</p></div></details>'%esc(data["caution"]))
     elif sid=="AX03":
         cards=[]
         for c in data["candidates"]:
-            cards.append('<article class="candidate"><h3>%s · %s</h3><p>%s</p><p><strong>시험할 가설</strong><br>%s</p><p><strong>먼저 확인할 조건</strong><br>%s</p></article>'%(esc(c["id"]),esc(c["name"]),esc(c["example"]),esc(c["hypothesis"]),esc(c["unknown"])))
-        part.append('<div class="candidate-grid">'+"".join(cards)+'</div><p class="field-hint">작업량·자료 준비도·실행 가능성을 함께 검토해 후보를 선택합니다.</p>')
-    elif sid=="AX04":
-        part.append('<p class="example-note">C1의 선택 이유와 시험 조건을 확인합니다.</p>')
+            cards.append('<article class="candidate"><h3>%s · %s</h3><p>%s</p><p><strong>시험으로 알아볼 점</strong><br>%s</p><p><strong>먼저 확인할 조건</strong><br>%s</p></article>'%(esc(c["id"]),esc(c["name"]),esc(c["example"]),esc(c["hypothesis"]),esc(c["unknown"])))
+        part.append('<div class="candidate-grid">'+"".join(cards)+'</div>')
     elif sid=="AX05":
-        part.append('<div class="form-stack">'+field("practice_data","1. 초안 작성 전에 확정할 자료")+field("practice_review","2. 사람이 확인할 내용")+field("practice_decision","3. 계속·수정·중단을 정할 기준")+'</div><details><summary>작성한 뒤 확인 예시 열기</summary><div class="detail-body"><ol>'+"".join("<li>%s</li>"%esc(t) for t in s["sample_answer"])+'</ol><p>자료·검토·후속 판단 조건을 내 작성 내용과 비교합니다.</p></div></details>')
+        part.append('<div class="form-stack">'+field("practice_data","1. 초안 작성 전에 확정할 자료")+field("practice_review","2. 사람이 확인할 내용")+field("practice_decision","3. 계속·수정·중단을 정할 기준")+'</div><details><summary>작성한 뒤 확인 예시 열기</summary><div class="detail-body"><ol>'+"".join("<li>%s</li>"%esc(t) for t in s["sample_answer"])+'</ol><p>내 답에서 빠진 점이 있으면 위 칸에 덧붙이세요.</p></div></details>')
     elif sid=="AX06":
         choices="".join('<label class="choice"><input type="radio" name="candidate" data-field="candidate" value="%s"><span>%s · %s</span></label>'%(c["id"],c["id"],esc(c["name"])) for c in data["candidates"])
-        part.append('<fieldset><legend>첫 시험에 사용할 과제 하나</legend><div class="choice-grid">'+choices+'</div></fieldset><div class="form-stack">'+field("reason_one","선택 이유 1","업무 영향이나 반복 작업량과 연결합니다.")+field("reason_two","선택 이유 2","자료 준비와 실행 조건을 함께 생각합니다.")+field("unconfirmed","아직 확인할 조건 한 가지")+'</div>')
+        part.append('<fieldset><legend>먼저 시험할 업무</legend><div class="choice-grid">'+choices+'</div></fieldset><div class="form-stack">'+field("reason_one","선택 이유 1","한 달에 얼마나 자주 하는 일인가요?")+field("reason_two","선택 이유 2","쓸 수 있는 자료나 함께할 담당자가 있나요?")+field("unconfirmed","담당자에게 먼저 물어볼 것")+'</div>')
     elif sid=="AX07":
-        part.append('<p class="selection-note" id="chosen-project">앞 장면에서 과제를 선택하면 이곳에 표시됩니다.</p><div class="plan-grid">'+field("plan_scope","과제·범위","바꿀 단계, 사용할 가상 자료와 제외할 예외를 적습니다.")+field("plan_roles","담당·지원","실행자·최종검토자와 4주 일정을 적습니다. 접근권한·공통 양식이 막히면 누가 조치할지 정합니다.")+field("plan_measure","확인","4주 뒤 건당 총시간과 최종 오류 문서 비율을 누가 비교할지 적습니다. 사전 기준은 132분/건과 4/20건입니다.")+field("plan_decision","후속 결정","유지·수정·중단 조건과 다음 점검일을 적습니다.")+'</div>')
+        part.append('<p class="selection-note" id="chosen-project">위에서 먼저 시험할 과제를 골라 주세요.</p><div class="plan-grid">'+field("plan_scope","과제·범위","어느 단계의 어떤 문서로 시험하나요? 제외할 문서도 적어 주세요.")+field("plan_roles","담당·지원","누가 실행하고 누가 최종 검토하나요? 4주 일정과 함께 자료 사용 승인과 공통 양식을 맡을 사람도 적어 주세요.")+field("plan_measure","확인","시험 전에는 한 건에 132분이 걸렸고 20건 중 4건에 최종 오류가 남았습니다. 4주 뒤 누가 같은 기준으로 두 값을 다시 잴까요?")+field("plan_decision","후속 결정","어떤 결과면 계속하고, 어떤 결과면 바꾸거나 멈출까요? 다음 점검일도 적어 주세요.")+'</div>')
     elif sid=="AX08":
         checks="".join('<label class="check"><input type="checkbox" data-field="self_%s"><span>%s</span></label>'%(i,esc(t)) for i,t in enumerate(data["assessment_criteria"]))
-        part.append('<fieldset><legend>내가 직접 확인한 항목에 표시</legend><div class="form-stack">'+checks+'</div></fieldset><p class="field-hint">다섯 기준으로 계획을 검토하고 보완할 곳을 적습니다.</p>'+field("revision","검토 후 바꾼 한 곳","확인한 자료와 수정 내용을 적습니다. 추가로 검토할 조건도 기록합니다."))
+        part.append('<fieldset><legend>내가 직접 확인한 항목에 표시</legend><div class="form-stack">'+checks+'</div></fieldset>'+field("revision","검토 후 바꾼 한 곳","어떤 질문을 받고 무엇을 고쳤나요? 더 확인할 조건이 있으면 함께 적어 주세요."))
     elif sid=="AX09":
-        part.append('<div class="plan-grid">'+field("next_indicator","다음 보고 주기에 확인할 지표")+field("next_review","첫 점검 시점과 담당")+field("reuse_scope","다른 팀에 적용할 때","적용 후보 업무와 수신팀을 적습니다. 수신팀 검토 후 재사용 가능 항목 수/검토 항목 수와 예외를 기록합니다.")+'</div><div class="stage-tools">'+button("download-plan","내 실행계획 내려받기","primary")+button("download-json","작성 내용 JSON 받기")+'</div><p id="save-state" role="status">작성 내용은 이 브라우저에 임시 보관합니다. 보관할 결과는 파일로 내려받습니다.</p>')
+        part.append('<div class="plan-grid">'+field("next_indicator","다음 보고 주기에 확인할 지표")+field("next_review","첫 점검 시점과 담당")+field("reuse_scope","다른 팀도 이 방법을 쓰려면","업무와 팀 이름을 적으세요. 그 팀이 양식에서 살펴본 항목 수, 그대로 쓸 수 있는 항목 수, 따로 처리할 예외를 남기세요.")+'</div><div class="stage-tools">'+button("download-plan","내 실행계획 내려받기","primary")+button("download-json","작성 내용 JSON 받기")+'</div><p id="save-state" role="status">이 브라우저에 임시 저장됩니다. 다른 기기에서 보려면 파일을 내려받으세요.</p>')
     part.append('<p class="activity-cue"><strong>할 일</strong> '+esc(s["activity"])+'</p></section>')
     sections.append("".join(part))
 stream=io.StringIO(newline="")
@@ -107,12 +105,12 @@ const allowed=new Set(inputs.map(n=>n.dataset.field));
 let values={},canStore=true,timer;
 try{const saved=JSON.parse(localStorage.getItem(key)||'{}');if(saved&&typeof saved==='object'&&!Array.isArray(saved))Object.keys(saved).forEach(k=>{if(allowed.has(k)){if(k==='candidate'){if(['C1','C2','C3'].includes(saved[k]))values[k]=saved[k];}else if(k.startsWith('self_'))values[k]=saved[k]===true;else if(typeof saved[k]==='string')values[k]=saved[k].slice(0,4000);}});}catch(_){canStore=false;}
 const byId=id=>document.getElementById(id);
-function updateSelection(){const c=course.candidates.find(c=>c.id===values.candidate);byId('chosen-project').textContent=c?'선택한 과제: '+c.id+' · '+c.name:'앞 장면에서 과제를 선택하면 이곳에 표시됩니다.';}
-function save(){try{localStorage.setItem(key,JSON.stringify(values));canStore=true;}catch(_){canStore=false;}byId('save-state').textContent=canStore?'현재 입력을 이 브라우저에 임시 보관했습니다. 보관할 결과는 파일로 내려받습니다.':'이 브라우저에서는 임시 보관을 사용할 수 없습니다. 입력한 뒤 파일을 내려받습니다.';}
+function updateSelection(){const c=course.candidates.find(c=>c.id===values.candidate);byId('chosen-project').textContent=c?'선택한 과제: '+c.id+' · '+c.name:'위에서 먼저 시험할 과제를 골라 주세요.';}
+function save(){try{localStorage.setItem(key,JSON.stringify(values));canStore=true;}catch(_){canStore=false;}byId('save-state').textContent=canStore?'이 브라우저에 임시 저장했습니다. 다른 기기에서 보려면 파일을 내려받으세요.':'임시 저장이 꺼져 있습니다. 창을 닫기 전에 파일을 내려받으세요.';}
 inputs.forEach(n=>{const k=n.dataset.field;if(n.type==='radio')n.checked=values[k]===n.value;else if(n.type==='checkbox')n.checked=values[k]===true;else n.value=typeof values[k]==='string'?values[k]:'';n.addEventListener(n.type==='checkbox'||n.type==='radio'?'change':'input',()=>{values[k]=n.type==='checkbox'?n.checked:n.value;updateSelection();save();});});
-updateSelection();if(!canStore)byId('save-state').textContent='이 브라우저에서는 임시 보관을 사용할 수 없습니다. 입력한 뒤 파일을 내려받습니다.';
+updateSelection();if(!canStore)byId('save-state').textContent='임시 저장이 꺼져 있습니다. 창을 닫기 전에 파일을 내려받으세요.';
 function notify(t){byId('toast').textContent=t;byId('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>byId('toast').hidden=true,5000);}
-function download(name,type,text){const blob=new Blob([text],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);notify('다운로드를 요청했습니다. 내려받은 파일을 열어 내용을 확인합니다.');}
+function download(name,type,text){const blob=new Blob([text],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);notify('다운로드를 시작했습니다. 파일을 열어 작성한 내용을 확인해 보세요.');}
 function markdown(blank){const v=blank?{}:values,get=k=>v[k]||'(미작성)',c=course.candidates.find(c=>c.id===v.candidate);
 const lines=['# 우리 팀 AX 과제 선정과 실행계획 작성','','교육용 가상 사례 · 개인 활동지','작성 상태: '+(blank?'빈 양식':'개인 작성 결과'),'과정: '+course.course_id,'대표팀: AX_T001 · 2027-07-27 사전자료','월 보고 20건, 24+12+8=44시간, 재작업 6시간은 44시간에 포함','최종 오류 문서 4/20건=20%.','','## 일부 완성 과제: C2 보고 초안','확정할 자료: '+get('practice_data'),'사람의 검토: '+get('practice_review'),'후속 판단: '+get('practice_decision'),'','## 선택','과제: '+(c?c.id+' '+c.name:'(미선택)'),'이유 1: '+get('reason_one'),'이유 2: '+get('reason_two'),'확인할 조건: '+get('unconfirmed'),'','## 4주 실행계획','과제·범위: '+get('plan_scope'),'담당·지원: '+get('plan_roles'),'확인: '+get('plan_measure'),'후속 결정: '+get('plan_decision'),'','## 자기 확인'];
 course.assessment_criteria.forEach((t,i)=>lines.push('- ['+(v['self_'+i]?'x':' ')+'] '+t));
@@ -137,7 +135,7 @@ license_text=(DESIGN/"03_OFL.txt").read_text()
 document='''<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>우리 팀 AX 과제 선정과 실행계획 작성</title><style>'''+styles+'''</style></head>
-<body class="ax-page activity-page"><a class="skip-link" href="#AX01">본문으로 이동</a><header class="site-header"><a class="wordmark" href="#AX01">HRD <strong>× AI</strong></a><p>우리 팀 AX 과제 선정 · 학습활동</p></header><div class="page-shell"><aside class="toc-shell"><nav class="toc" aria-label="학습 순서"><p class="eyebrow">30분 학습활동</p><ol>'''+"".join(nav)+'''</ol><p class="toc-hint">목차를 선택하면 해당 내용으로 이동합니다.</p></nav></aside><main>'''+"".join(sections)+'''</main></div>
+<body class="ax-page activity-page"><a class="skip-link" href="#AX01">본문으로 이동</a><header class="site-header"><a class="wordmark" href="#AX01">HRD <strong>× AI</strong></a><p>우리 팀 AX 과제 선정 · 학습활동</p></header><div class="page-shell"><aside class="toc-shell"><nav class="toc" aria-label="학습 순서"><p class="eyebrow">30분 학습활동</p><ol>'''+"".join(nav)+'''</ol></nav></aside><main>'''+"".join(sections)+'''</main></div>
 <footer class="page-footer"><details><summary>자료 출처와 사용 안내</summary><p>공통 설계: 03_교육과정설계/04_완성자료/03_교육자료_구성.json</p><p>기초 수치: 02_교육요구분석/02_준비자료/05_가상팀업무_사전기록.csv의 AX_T001 / PRE2. 내려받는 기초자료는 공통 설계에서 추린 학습용 표입니다.</p><p>Noto Sans KR 글꼴과 Astryx 0.7.17 구성요소를 포함한 단일 HTML입니다.</p><p>설계 SHA-256: '''+source_hash+'''</p></details><details><summary>글꼴 이용조건</summary><pre>'''+esc(license_text)+'''</pre></details></footer><p id="toast" class="toast" role="status" aria-live="polite" hidden></p><script id="activity-data" type="application/json">'''+json.dumps(payload,ensure_ascii=False).replace("</","<\\/")+'''</script><script>'''+bundle+'''</script><script>'''+script.replace("</script","<\\/script")+'''</script></body></html>'''
 DEST.parent.mkdir(parents=True,exist_ok=True)
 DEST.write_text(document,encoding="utf-8")

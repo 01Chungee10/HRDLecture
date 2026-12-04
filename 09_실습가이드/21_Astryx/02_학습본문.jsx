@@ -6,37 +6,37 @@ import { Collapsible } from '@astryxdesign/core/Collapsible';
 
 export const STAGE_COPY = {
   setup: {
-    goal: '실제 첨부 파일의 읽기 확인',
+    goal: 'ChatGPT가 교육 요청 8건을 모두 읽었나요?',
     steps: ['회사 ChatGPT Enterprise 실행', '교육요구 CSV 첨부', '응답과 원본 파일의 내용 대조', '산출물 저장 폴더 확인'],
     result: '파일 읽기 확인',
   },
   analysis: {
-    goal: '수행 격차와 개입 필요성 검토',
-    steps: ['외부 자료·가상 니즈 첨부', '요구분석 요청문 입력', '우선 요구의 근거 확인', '교육·비교육 조치 검토 및 저장'],
+    goal: '리더가 연습할 일과 현업에서 지원할 일을 나눕니다.',
+    steps: ['외부 자료·가상 니즈 첨부', '요구분석 요청문 입력', '우선 요구의 근거 확인', '교육과 현업 지원의 담당을 나누어 저장'],
     result: '요구분석 문서 → 설계에 첨부',
   },
   design: {
-    goal: '요구분석과 목표·활동·평가의 연결',
-    steps: ['요구분석·설계 조건 첨부', '과정 설계 요청문 입력', '목표·활동·평가 기준 대조', '제작 구간과 초보자 지원 선정'],
+    goal: '수업이 끝나면 리더가 무엇을 할 수 있어야 할까요?',
+    steps: ['요구분석·설계 조건 첨부', '과정 설계 요청문 입력', '목표·활동·평가 기준 대조', '제작할 구간과 초보자에게 줄 예시 선택'],
     result: '과정 설계서 → 개발에 첨부',
   },
   development: {
-    goal: '학습 구간 제작·사용·수정',
-    steps: ['설계·제작 자료 첨부', 'HTML 또는 PowerPoint 제작', '학습 활동 사용 후 수정 요청', '수정본 확인 및 변경 내용 기록'],
+    goal: '한 가지 목표를 골라 10~15분짜리 실습을 만듭니다.',
+    steps: ['설계·제작 자료 첨부', 'HTML 또는 PowerPoint 제작', '교육생 입장에서 실습하고 어려웠던 부분 수정 요청', '수정본 확인 및 변경 내용 기록'],
     result: '콘텐츠 파일·제작 기록 → 운영에 첨부',
   },
   operations: {
-    goal: '콘텐츠 연결과 질문·답변의 실시간 전달 확인',
+    goal: '교육생이 자료를 열고 질문할 수 있는 운영 페이지를 만듭니다.',
     steps: ['설계·콘텐츠·운영 자료 첨부', '운영 페이지 제작 및 콘텐츠 확인', '공유 게시판 연결 및 두 화면 접속', '질문·답변 전달 확인 및 CSV 저장'],
     result: '운영 페이지·운영일지 → 일지를 평가에 첨부',
   },
   evaluation: {
-    goal: '반응과 행동 변화 분석',
+    goal: '교육생은 수업을 어떻게 평가했나요? 현업 행동에는 어떤 변화가 있었나요?',
     steps: ['첫 대화에서 반응·의견 분석', '분포·원문 대조 후 메모 저장', '새 대화에 메모 첨부 후 PSM·DID 실행', '동일 표본의 변화량과 해석 조건 검토'],
     result: '반응 메모·평가 문서·실제 분석 파일',
   },
   report: {
-    goal: '단계별 결과와 근거를 통합한 보고서 작성',
+    goal: '다음 교육에서 무엇을 바꿀지, 어떤 근거로 그렇게 판단했는지 보고합니다.',
     steps: ['단계별 결과 5개·보고 조건 첨부', '최종보고 요청문 입력', '수치·출처·해석 조건 확인', '보고서 저장 및 열람 확인'],
     result: '최종 결과보고서',
   },
@@ -67,7 +67,7 @@ function FileItem({ path, copy, output = false }) {
         {raw && <a href={raw} download={base(path)}>파일 내려받기</a>}
         {read && !/\.csv$/i.test(path) && <a href={read} target="_blank" rel="noopener noreferrer">내용 보기 ↗</a>}
       </HStack>
-      {own && <Text as="p" type="supporting" color="secondary">{output ? 'ChatGPT에서 생성한 실제 파일을 지정된 이름으로 저장한 뒤 열람 확인.' : '학습자가 PC에 저장한 산출물. 해당 파일을 직접 첨부.'}</Text>}
+      {own && <Text as="p" type="supporting" color="secondary">{output ? '아래 이름으로 저장한 뒤 파일을 다시 열어 보세요.' : '앞 단계에서 PC에 저장한 파일을 첨부하세요.'}</Text>}
     </VStack>
   );
 }
@@ -85,7 +85,7 @@ function Files({ title, paths = [], copy, output = false }) {
 function Choices({ choices = [], copy, output = false }) {
   return choices.map((choice, index) => (
     <VStack gap={1} key={choice.label || index}>
-      <Text as="p" type="supporting">{choice.label || '선택한 콘텐츠'} · 실제로 제작한 파일 한 개 사용.</Text>
+      <Text as="p" type="supporting">{choice.label || '선택한 콘텐츠'} 중에서 직접 만든 파일 하나를 고르세요.</Text>
       <Files paths={choice.oneOf || []} copy={copy} output={output} />
     </VStack>
   ));
@@ -98,7 +98,7 @@ function Materials({ phase, copy }) {
       <Choices choices={phase.previousOutputChoices} copy={copy} />
       <Files title="이번에 첨부할 제공 자료" paths={phase.provided} copy={copy} />
       <Files title="필요하면 추가할 자료" paths={phase.optionalProvided} copy={copy} />
-      <Text as="p" type="supporting" color="secondary">첨부 메뉴에서 파일 선택 후 업로드 완료 확인.</Text>
+      <Text as="p" type="supporting" color="secondary">파일 이름이 입력창에 모두 보이면 요청문을 보내세요.</Text>
     </VStack>
   );
 }
@@ -141,7 +141,7 @@ function Sources({ stage, state, copy }) {
       {phases.map((phase, index) => (
         <VStack key={phase.id} gap={3} className="request-group" data-phase-id={phase.id}>
           {phases.length > 1 && <Heading level={3}>{index === 0 ? '① 반응·의견 분석 대화' : '② 새 대화에서 PSM·DID'}</Heading>}
-          {phase.id === 'psm_did' && <Text as="p" type="supporting">반응 분석 메모 저장 후 새 대화에 첨부.</Text>}
+          {phase.id === 'psm_did' && <Text as="p" type="supporting">새 대화를 열고 앞에서 저장한 반응 분석 메모를 첨부하세요.</Text>}
           <Materials phase={phase} copy={copy} />
           <Collapsible className="stage-detail" trigger={trigger('보낼 요청문 전문')} defaultIsOpen={false}>
             <Prompt path={phase.path} state={state} copy={copy} />
@@ -154,7 +154,7 @@ function Sources({ stage, state, copy }) {
       {phases.length > 1 && <Files title="추가로 살펴볼 자료" paths={(stage.optionalProvided || []).filter(path => !phases.some(phase => (phase.optionalProvided || []).includes(path)))} copy={copy} />}
       <Files title="저장할 내 결과" paths={stage.outputs} copy={copy} output />
       <Choices choices={stage.outputChoices} copy={copy} output />
-      {stage.optionalOutputs?.length > 0 && <Text as="p" type="supporting">아래 파일은 실제 생성된 경우에만 보관.</Text>}
+      {stage.optionalOutputs?.length > 0 && <Text as="p" type="supporting">아래 파일도 만들었다면 함께 보관하세요.</Text>}
       <Files title="선택 결과" paths={stage.optionalOutputs} copy={copy} output />
       <Files title="보고서와 함께 확인할 내 파일" paths={stage.optionalPreviousOutputs} copy={copy} />
       {stage.id === 'analysis' && <Files title="보도자료 원본" paths={['10_시나리오실습/01_외부환경/04_고용노동부_AI기초역량_2026_보도자료원본.pdf']} copy={copy} />}
@@ -171,9 +171,9 @@ function Recovery({ stage, copy }) {
     <VStack gap={3}>
       <Heading level={3}>예시로 이어가기</Heading>
       <ol className="recovery-steps">
-        <li><Text as="span" type="body">필요한 예시의 내용 확인.</Text></li>
-        <li><Text as="span" type="body">아래 개인 파일명으로 사본 저장.</Text></li>
-        <li><Text as="span" type="body">사용한 예시와 직접 수행 범위 기록 후 다음 대화에 첨부.</Text></li>
+        <li><Text as="span" type="body">이어갈 단계의 예시를 여세요.</Text></li>
+        <li><Text as="span" type="body">아래 이름으로 사본을 저장하세요.</Text></li>
+        <li><Text as="span" type="body">사본 첫 줄에 어디까지 직접 했는지 적고 다음 대화에 첨부하세요.</Text></li>
       </ol>
       <Text as="p" type="supporting">기록 예: 제공 예시로 재개함 / 내가 직접 수행한 범위: … / 내가 수정한 판단: …</Text>
       {copies.map(item => (
@@ -184,7 +184,7 @@ function Recovery({ stage, copy }) {
         </VStack>
       ))}
       <Files title="비교해서 읽을 제공 예시" paths={others} copy={copy} />
-      <Text as="p" type="supporting" color="secondary">예시를 참고해 작업 재개. 파일명 변경 시 콘텐츠 링크 확인.</Text>
+      <Text as="p" type="supporting" color="secondary">HTML 이름을 바꿨다면 운영 페이지에서 콘텐츠 링크가 열리는지도 확인하세요.</Text>
       {href(data().recoveryGuide) && <a href={href(data().recoveryGuide)} target="_blank" rel="noopener noreferrer">예시 사용 안내 ↗</a>}
     </VStack>
   );
@@ -211,12 +211,12 @@ function ActionContent({ action, stage, state, copy, onJump }) {
       {action.phaseTitle && <Text as="p" type="supporting">{action.phaseTitle}{action.inputNumber ? ` · 제공 자료 ${action.inputNumber}/${action.inputTotal}` : ''}</Text>}
       {action.type === 'phase' && <Materials phase={action.phase} copy={copy} />}
       {action.path && <Files paths={[action.path]} copy={copy} output={action.type === 'save'} />}
-      {action.choices && <VStack gap={1}><Text as="p" type="supporting">실제로 제작한 형식 한 개 선택.</Text><Files paths={action.choices} copy={copy} output={action.type === 'savechoice'} /></VStack>}
+      {action.choices && <VStack gap={1}><Text as="p" type="supporting">직접 만든 HTML 또는 PowerPoint를 고르세요.</Text><Files paths={action.choices} copy={copy} output={action.type === 'savechoice'} /></VStack>}
       {action.type === 'prompt' && <VStack gap={3}>
         {action.requestBrief?.ai && <Text as="p" type="body">AI 요청 작업: {action.requestBrief.ai}</Text>}
         {action.requestBrief?.learner && <Text as="p" type="body">담당자 검토: {action.requestBrief.learner}</Text>}
         <Materials phase={action} copy={copy} />
-        {action.formatChoice && <Text as="p" type="supporting">현재 선택한 형식: {state.contentFormat}. 단계 상단에서 형식 변경 가능.</Text>}
+        {action.formatChoice && <Text as="p" type="supporting">현재 선택한 형식: {state.contentFormat}. 단계 맨 위에서 바꿀 수 있습니다.</Text>}
         <Prompt path={action.promptPath} state={state} copy={copy} />
       </VStack>}
       {action.checks?.length > 0 && <ul>{action.checks.map(check => <li key={check}><Text as="span" type="body">{check}</Text></li>)}</ul>}
@@ -224,15 +224,15 @@ function ActionContent({ action, stage, state, copy, onJump }) {
       {action.type === 'visualization' && <VStack gap={2}>
         <Text as="p" type="label">내가 실제로 실행해 만든 파일: {action.resultFile}</Text>
         <ul>{(action.questions || []).map(question => <li key={question}><Text as="span" type="body">{question}</Text></li>)}</ul>
-        <Text as="p" type="supporting">직접 실행하지 않은 경우 “제공 예시 열람 / 직접 미실행”으로 기록.</Text>
+        <Text as="p" type="supporting">제공된 그래프를 열어 봤다면 메모에 ‘예시 열람’이라고 적으세요.</Text>
         <Files paths={action.examplePath ? [action.examplePath] : []} copy={copy} />
       </VStack>}
       {action.type === 'comparison' && <VStack gap={2} className="instruction-diagram">
         <Text as="p" type="label">PSM · 비교집단 구성</Text>
-        <Text as="p" type="body">교육 전 특성이 유사한 참석자와 불참자를 매칭.</Text>
+        <Text as="p" type="body">교육 전에 특성이 비슷했던 참석자와 불참자를 한 쌍씩 짝짓습니다.</Text>
         <Text as="p" type="label">DID · 집단별 변화량 비교</Text>
         <Text as="p" type="body">참석자의 전후 변화 A − 불참자의 같은 기간 변화 B = 두 변화의 차이</Text>
-        <Text as="p" type="supporting">설명용 비교. 매칭 후 잔여 불균형·결측·사전 추세·평가자 구성 확인.</Text>
+        <Text as="p" type="supporting">짝을 지은 뒤에도 두 집단의 사전 점수가 다른지, 빠진 점수나 바뀐 평가자가 있는지 살펴보세요.</Text>
       </VStack>}
       {action.outputs && <Files title="다음에 가져갈 내 파일" paths={action.outputs} copy={copy} output />}
       <Choices choices={action.outputChoices} copy={copy} output />
@@ -242,7 +242,7 @@ function ActionContent({ action, stage, state, copy, onJump }) {
       {action.links?.length > 0 && <HStack gap={2} wrap="wrap">{action.links.filter(link => /^https:\/\//.test(link.url)).map(link => <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer">{link.label} ↗</a>)}</HStack>}
       {action.legacy && <a href="19_이전실습페이지.html#setup" target="_blank" rel="noopener noreferrer">Git·VS Code 설치 안내 ↗</a>}
       {action.jump && stage.actions.some(item => item.id === action.jump) && <a href={`#detail-${action.jump}`} onClick={() => onJump(action.jump)}>{action.jumpLabel}</a>}
-      {action.breakMinutes > 0 && <Text as="p" type="body">파일 저장 후 {action.breakMinutes}분 휴식.</Text>}
+      {action.breakMinutes > 0 && <Text as="p" type="body">파일을 저장하고 {action.breakMinutes}분간 쉬세요.</Text>}
       {action.nextStage && <Text as="p" type="supporting">다음: {action.nextStage}</Text>}
       <VStack gap={1} className="action-expected">
         <Text as="p" type="label">직접 확인할 결과</Text>
@@ -269,7 +269,7 @@ function DetailedActions({ stage, state, update, copy }) {
   return (
     <VStack gap={3}>
       <Heading level={3}>한 행동씩 자세히 · {stage.actions.length}개</Heading>
-      <Text as="p" type="supporting">수행 결과를 확인한 뒤 완료 항목 체크.</Text>
+      <Text as="p" type="supporting">직접 해 본 항목에 체크하세요.</Text>
       <ol className="detailed-actions">{stage.actions.map((action, index) => (
         <li key={action.id} id={`detail-${action.id}`} className="detail-action">
           <label htmlFor={`check-${action.id}`} className="action-check">
@@ -299,11 +299,11 @@ function Notes({ stage, state, update }) {
         <option value="hold">추가 확인 후 결정</option>
       </select>
       <label htmlFor={`note-${stage.id}`}><Text as="span" type="label">내 근거와 다음에 확인할 점</Text></label>
-      <textarea id={`note-${stage.id}`} rows={4} maxLength={20000} value={state.notes[stage.id] || ''} placeholder="근거 자료·관찰 내용·판단 이유 기록" onChange={event => {
+      <textarea id={`note-${stage.id}`} rows={4} maxLength={20000} value={state.notes[stage.id] || ''} placeholder="어떤 자료를 보고 무엇을 바꾸기로 했나요?" onChange={event => {
         const value = event.target.value.slice(0, 20000);
         update(prev => ({ ...prev, notes: { ...prev.notes, [stage.id]: value } }));
       }} />
-      <Text as="p" type="supporting" color="secondary">메모는 현재 브라우저에 저장. 필요한 판단은 결과 파일에도 기록.</Text>
+      <Text as="p" type="supporting" color="secondary">메모는 이 브라우저에 저장됩니다. 다음 단계에 전달할 결정은 결과 파일에도 적으세요.</Text>
     </VStack>
   );
 }
@@ -341,7 +341,7 @@ export function Stage({ stage, state, update, copy }) {
             <Notes stage={stage} state={state} update={update} />
           </Collapsible>
         </VStack>
-        {stage.breakAfterMinutes > 0 && <Text as="p" type="label" className="stage-break">{stage.breakAfterMinutes}분 휴식 · 파일 저장 후 휴식.</Text>}
+        {stage.breakAfterMinutes > 0 && <Text as="p" type="label" className="stage-break">{stage.breakAfterMinutes}분 휴식 · 콘텐츠와 제작 기록을 저장해 두세요.</Text>}
       </VStack>
     </section>
   );

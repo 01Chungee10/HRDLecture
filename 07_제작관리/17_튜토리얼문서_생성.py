@@ -89,7 +89,7 @@ def scene_lines(scene):
     if kind not in SCENES:
         raise ValueError("지원하지 않는 화면 설명 종류입니다: " + str(kind))
     output = [f"#### {SCENES[kind]} · {scene['title']}", "",
-              "설명도 · 화면의 위치와 행동 안내.", ""]
+              "설명도", ""]
     output += quote_lines(scene["caption"]) + [""]
     for item in scene["items"]:
         active = " · **지금 살펴볼 곳**" if item["active"] else ""
@@ -107,7 +107,7 @@ def reflection_lines(action):
     for field in ("decision", "evidence", "reason"):
         if "{{" + field + "}}" not in template:
             raise ValueError("판단 요청 템플릿의 작성 표시가 없습니다: " + action["id"] + " / " + field)
-    output = ["#### 잠깐, 내 판단을 정해 볼까요?", "", reflection["question"], "",
+    output = ["#### 초안에서 채택하거나 고칠 부분", "", reflection["question"], "",
               "먼저 아래 칸을 자신의 말로 적어 주세요. 근거는 어떤 자료나 문장을 보았는지, 이유는 그것을 어떻게 판단했는지 적는 칸입니다.", "",
               "- **내 판단:** [채택 / 보류 / 수정 중 하나]",
               f"- **{reflection['evidenceLabel']}:** [{reflection['evidencePlaceholder']}]",
@@ -149,7 +149,7 @@ def action_lines(action, index, step):
         output += [f"[{link['label']}]({link['url']})", ""]
     if action.get("requestSummary"):
         summary = action["requestSummary"]
-        output += ["**AI에게 부탁할 범위를 먼저 살펴볼게요.**", ""]
+        output += ["**요청할 작업**", ""]
         if summary.get("inputs"):
             output += ["읽을 자료:", ""]
             output += ["- " + item for item in summary["inputs"]]
@@ -199,9 +199,9 @@ def step_lines(step):
     if step.get("output", {}).get("path"):
         output += [f"**남길 실제 파일:** `{step['output']['path']}`", ""]
     if step.get("milestones"):
-        output += ["### 이 단계는 이렇게 진행해 볼게요", ""]
+        output += ["### 진행 순서", ""]
         for milestone in step["milestones"]:
-            output += [f"- **{milestone['title']}** — {milestone['description']} 시작하실 곳은 {destination_text(step, milestone['startAction'])} 행동입니다."]
+            output += [f"- **{milestone['title']}** — {milestone['description']} 시작 위치: {destination_text(step, milestone['startAction'])}."]
         output += [""]
     for index, action in enumerate(step["actions"]):
         output += action_lines(action, index, step)
@@ -229,9 +229,9 @@ def step_lines(step):
 def render_setup(guide):
     intro = """# Windows 환경설정 · 한 화면, 한 행동
 
-Windows 11 x64에서 설치 화면의 버튼을 누르는 과정부터 VS Code에서 Codex로 파일을 읽고 쓰는 과정까지 함께 확인해 볼게요. 준비는 수업 전에 진행해 주세요. 회사 PC의 설치·로그인 조건도 미리 확인하시면 좋습니다.
+수업 전에 Windows 11 x64 PC에서 아래 도구를 설치하세요. 마지막에는 Codex로 가상자료를 읽고 시험 파일을 저장합니다. 회사 PC라면 설치와 로그인이 가능한지 먼저 확인하세요.
 
-각 행동에서 시작 화면을 확인하고, 안내한 내용을 실행한 뒤, 실제 결과를 읽어 주세요. 이미 설치한 도구는 버전 확인 결과에 맞는 선택지를 골라 다음 도구로 이동하시면 됩니다. 설치 성공·로그인·샌드박스 권한은 각각 따로 확인해 주세요.
+이미 설치한 도구는 버전부터 확인하세요. 수업에서 쓸 버전과 같으면 다음 도구로 넘어갑니다. 설치를 마친 뒤에는 로그인과 파일 읽기·쓰기를 시험합니다.
 
 | 기준 | 수업에서 사용할 값 |
 |---|---|
@@ -256,7 +256,7 @@ Windows 11 x64에서 설치 화면의 버튼을 누르는 과정부터 VS Code�
 def render_practice(guide):
     intro = """# Clone 후 단계별 실습 · 한 화면, 한 행동
 
-[Windows 환경설정](07_Windows_환경설정.md)을 마치셨다면 VS Code에서 `HRDLecture` 폴더를 열어 주세요. **명령 실행** 터미널과 **AI 대화** 터미널을 구분하면서 시작해 볼게요. 각 행동을 마친 뒤 실제 결과를 읽고 다음으로 이동해 주세요.
+[Windows 환경설정](07_Windows_환경설정.md)을 마치셨다면 VS Code에서 `HRDLecture` 폴더를 열어 주세요. PowerShell 명령은 **명령 실행** 탭에, Codex 요청은 **AI 대화** 탭에 입력하세요.
 
 실제 특강은 HRD 학습자 6명·180분입니다. 가상 사례의 리더 240명·4차시·12시간 과정과 구분해 주세요.
 

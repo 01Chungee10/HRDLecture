@@ -14,29 +14,29 @@ OUTPUT = ROOT / "09_실습가이드/16_시나리오콘텐츠.js"
 
 REVIEW_CHECKS = {
     "analysis": [
-        "실제 외부 근거와 가상 내부 니즈의 구분",
-        "우선 요구의 근거 ID와 원자료 대조",
-        "교육 외 조치와 담당자의 판단 근거 기록"
+        "외부 기관이 발표한 사실과 가상 리더가 말한 어려움을 각각 표시했나요?",
+        "가장 먼저 다룰 요구의 근거를 원자료에서 찾을 수 있나요?",
+        "업무 시간이나 자료 접근은 누가 지원해야 하나요?"
     ],
     "design": [
-        "요구 ID와 목표·활동·평가의 연결",
-        "4차시 각 180분과 현장 특강 시간 구분",
-        "내용 특성에 맞는 학습전략과 초보자 지원 선정"
+        "교육생이 어떤 활동을 하면 해당 요구를 해결할 수 있나요?",
+        "가상 교육 네 차시의 시간이 각각 180분인가요?",
+        "처음 하는 사람이 어느 예시를 보고 시작할 수 있나요?"
     ],
     "development": [
-        "설계 목표와 실제 학습 행동의 일치",
-        "상황·예시·활동·확인 기준의 구분",
-        "설계 변경 사항과 미검증 항목 기록"
+        "실습에서 교육생이 목표 행동을 직접 해 보나요?",
+        "예시를 본 뒤 어디에 답을 쓰고 무엇을 확인하나요?",
+        "제작하면서 바꾼 점과 아직 시험할 부분을 적었나요?"
     ],
     "operations": [
-        "과정 ID·일정·운영 집계 분모의 일치",
-        "서버 미연결 시 연결 전 상태 표시",
-        "가상 운영 기록과 직접 시연 기록의 구분"
+        "과정과 차시가 맞나요? 수료율은 몇 명을 기준으로 계산했나요?",
+        "서버를 켜기 전에 화면은 어떤 상태를 표시하나요?",
+        "시연 중에 쓴 질문은 어느 파일에 남았나요?"
     ],
     "report": [
-        "요구분석부터 개선 제안까지의 근거 연결",
-        "사용 자료·실행 결과·후속 과제 확인",
-        "수치의 분모·출처·해석 범위·인용 위치 확인"
+        "개선 제안을 하나 골랐을 때 처음의 요구까지 거슬러 갈 수 있나요?",
+        "직접 확인한 결과와 다음에 조사할 일이 구분되나요?",
+        "보고서에서 수치를 하나 골라 분모와 원자료를 찾을 수 있나요?"
     ]
 }
 
@@ -46,7 +46,7 @@ REQUEST_BRIEFS = {
         "learner": "원본 값과 응답 대조"
     },
     "analysis": {
-        "ai": "외부·내부 자료를 결합하여 수행 격차·원인·개입 우선순위 검토",
+        "ai": "기관 자료에서 바뀐 업무를 찾고, 사내 설문과 인터뷰에서 연습할 행동 선정",
         "learner": "우선 요구의 근거와 교육 외 지원 필요성 확인"
     },
     "design": {
@@ -55,7 +55,7 @@ REQUEST_BRIEFS = {
     },
     "development": {
         "ai": "선정한 구간의 콘텐츠와 제작 기록 작성",
-        "learner": "활동 사용 후 수정 사항 선정, 수정본 재확인"
+        "learner": "직접 풀어 보기, 어려웠던 설명 한 곳 수정 후 다시 풀기"
     },
     "operations": {
         "ai": "콘텐츠·운영 자료를 연결한 페이지와 운영일지 작성",
@@ -70,7 +70,7 @@ REQUEST_BRIEFS = {
         "learner": "최종 분석 표본·변화량·해석 조건 확인"
     },
     "report": {
-        "ai": "단계별 근거·결과·한계·개선 조치 통합",
+        "ai": "기획부터 평가까지의 결과로 다음 교육 운영안 작성",
         "learner": "결론의 근거·분모·미확인 사항을 이전 결과와 대조"
     }
 }
@@ -146,22 +146,22 @@ def make_data():
             provided = phase.get("provided", [])
             choices = phase.get("previousOutputChoices", [])
             if stage["id"] != "setup":
-                actions.append(action(prefix+"-start", "새 대화에서 " + ("반응 분석 시작" if phase["id"] == "reaction" else "PSM·DID 분석 시작" if phase["id"] == "psm_did" else "단계별 분석 시작"), "브라우저 · ChatGPT Enterprise", "이 단계에서는 앞에서 저장한 결과와 지금 필요한 제공 자료를 함께 읽는다. 새 대화를 연다. 이어지는 화면에서 파일을 하나씩 첨부한 다음 프롬프트를 전송한다.", "새 대화가 열렸고 이번에 첨부할 파일 종류를 확인했다.", type="phase", phase=phase))
+                actions.append(action(prefix+"-start", "새 대화에서 " + ("반응 분석 시작" if phase["id"] == "reaction" else "PSM·DID 분석 시작" if phase["id"] == "psm_did" else "단계별 분석 시작"), "브라우저 · ChatGPT Enterprise", "새 대화를 열고 아래 자료를 첨부하세요. 앞 단계에서 만든 파일은 가장 최근에 저장한 버전을 고르세요.", "입력창에 커서가 보이면 파일을 첨부할 수 있습니다.", type="phase", phase=phase))
                 if phase["id"] == "psm_did":
-                    actions.append(action("evaluation-compare-meaning", "PSM과 DID의 비교 목적 확인", "웹 안내 · 분석을 시작하기 전", "PSM은 교육 전에 비교할 조건을 살펴보고, DID는 두 집단이 시간에 따라 얼마나 달라졌는지 검토한다. 같은 자료라도 두 방법이 답하는 질문은 다르다.", "누구를 비교할지 정하는 것과 변화량을 비교하는 것을 구분해 설명할 수 있다.", type="comparison"))
+                    actions.append(action("evaluation-compare-meaning", "PSM과 DID의 비교 목적 확인", "웹 안내 · 분석을 시작하기 전", "PSM에서는 교육 전에 비슷했던 리더를 찾습니다. DID에서는 이렇게 짝지은 참석자와 불참자의 점수가 같은 기간에 각각 얼마나 변했는지 비교합니다.", "누구를 비교할지 정하는 것과 변화량을 비교하는 것을 구분해 설명할 수 있다.", type="comparison"))
                 for i, path in enumerate(own):
-                    actions.append(action(prefix+"-own-"+str(i+1), "이전 단계의 산출물 첨부", "ChatGPT · 첨부 메뉴", "앞 단계에서 직접 저장하고 읽어 본 파일이다. 파일 선택창에서 이 파일을 찾아 첨부한다. 파일이 없다면 앞 단계로 돌아가 저장을 먼저 완료한다.", Path(path).name+" 파일명이 현재 대화의 입력창에 표시된다.", type="attachment", path=path, own=True, phaseTitle=phase["title"]))
+                    actions.append(action(prefix+"-own-"+str(i+1), "이전 단계의 산출물 첨부", "ChatGPT · 첨부 메뉴", "파일 선택창에서 앞 단계의 결과를 찾아 첨부하세요. 아직 저장하지 않았다면 앞 대화에서 먼저 내려받으세요.", Path(path).name+" 파일명이 현재 대화의 입력창에 표시된다.", type="attachment", path=path, own=True, phaseTitle=phase["title"]))
                 for i, choice in enumerate(choices):
                     actions.append(action(prefix+"-choice-"+str(i+1), "제작한 콘텐츠 파일 첨부", "ChatGPT · 첨부 메뉴", "앞 단계에서 만든 HTML 또는 PowerPoint 파일을 선택한다.", "내가 열어 본 콘텐츠 파일 하나가 첨부되었다.", type="choice", choices=choice["oneOf"]))
                 for i, path in enumerate(provided):
                     real = "/01_외부환경/" in path
-                    actions.append(action(prefix+"-input-"+str(i+1), "추가 입력 자료 첨부", "ChatGPT · 첨부 메뉴", "같은 대화에서 + 메뉴를 다시 눌러 아래 파일을 선택한다. 이미 붙인 파일은 그대로 둔다.", Path(path).name+" 파일명이 입력창에 추가되었다.", type="attachment", path=path, own=False, real=real, phaseTitle=phase["title"], inputNumber=i+1, inputTotal=len(provided)))
-            actions.append(action(prefix+"-prompt", "프롬프트 입력 및 전송", "ChatGPT · 메시지 입력창", "복사 버튼을 누르고 ChatGPT 입력창에 붙여넣는다. 첨부 파일명을 한 번 더 살펴본 뒤 보내기 버튼을 누른다.", "ChatGPT가 첨부 파일을 읽은 범위를 알리고 결과를 보여 준다. 파일이 없다는 답변이면 해당 파일부터 다시 첨부한다.", type="prompt", promptPath=phase["path"], provided=provided, previousOutputs=own, previousOutputChoices=choices, formatChoice=stage["id"]=="development", requestBrief=REQUEST_BRIEFS[phase["id"] if stage["id"] == "evaluation" else stage["id"]]))
+                    actions.append(action(prefix+"-input-"+str(i+1), "추가 입력 자료 첨부", "ChatGPT · 첨부 메뉴", "입력창 옆 +를 눌러 아래 파일을 추가하세요.", Path(path).name+" 파일명이 입력창에 추가되었다.", type="attachment", path=path, own=False, real=real, phaseTitle=phase["title"], inputNumber=i+1, inputTotal=len(provided)))
+            actions.append(action(prefix+"-prompt", "프롬프트 입력 및 전송", "ChatGPT · 메시지 입력창", "요청문을 복사해 입력창에 붙여넣으세요. 첨부 파일명이 모두 보이면 보내기를 누르세요.", "ChatGPT가 첨부 파일을 읽은 범위를 알리고 결과를 보여 준다. 파일이 없다는 답변이면 해당 파일부터 다시 첨부한다.", type="prompt", promptPath=phase["path"], provided=provided, previousOutputs=own, previousOutputChoices=choices, formatChoice=stage["id"]=="development", requestBrief=REQUEST_BRIEFS[phase["id"] if stage["id"] == "evaluation" else stage["id"]]))
             if stage["id"] == "setup":
-                actions.append(action("setup-read-answer", "AI 응답과 원자료 대조", "ChatGPT 응답 ↔ VS Code CSV", "응답의 행 수가 8개인지, 과정 ID가 SYN_COURSE_AI_LEADER_2027_01인지 비교한다. CSV의 첫 줄은 열 이름이라 행 수에 넣지 않는다.", "같은 파일의 실제 내용과 응답이 일치한다. 잘못 읽었다면 요구분석을 시작하기 전에 첨부를 다시 확인했다.", type="review", checks=stage["checks"][:2], promptPath=phase["path"]))
+                actions.append(action("setup-read-answer", "AI 응답과 원자료 대조", "ChatGPT 응답 ↔ VS Code CSV", "응답에 요청 8건과 과정 ID SYN_COURSE_AI_LEADER_2027_01이 나왔는지 원본과 비교하세요. 첫 줄은 열 이름이므로 행을 셀 때 빼세요.", "같은 파일의 실제 내용과 응답이 일치한다. 잘못 읽었다면 요구분석을 시작하기 전에 첨부를 다시 확인했다.", type="review", checks=stage["checks"][:2], promptPath=phase["path"]))
                 actions.append(action("setup-result-folder", "산출물 저장 위치 확인", "VS Code · 탐색기", "08_실습산출물 안의 01_Enterprise 폴더를 펼친다. 그 안에 00_저장안내.md가 표시된다. 앞으로 만든 파일은 이 폴더에 모아 둔다.", "결과를 저장할 폴더의 위치를 알고 있다.", copy="08_실습산출물/01_Enterprise/", diagram="save"))
             else:
-                actions.append(action(prefix+"-review", "초안의 근거와 해석 검토", "ChatGPT 응답 · 원자료 · 내 판단", "아래 기준을 하나씩 확인한다. 필요한 곳은 원자료를 다시 열어 보고, 채택·수정·보류한 이유를 이 단계 메모와 결과 본문에 기록한다.", "근거를 대조하고 수정 사항·추가 확인 질문을 기록했다.", type="review", checks=(stage["checks"][:2] + ["반응분석 초안에 근거·내 판단·추가 확인 질문을 기록했다."] if phase["id"] == "reaction" else [stage["checks"][2], "처치 이전 변수만으로 성향점수를 추정했다.", "잔여 불균형·결측·사전 경로와 평가자 민감도를 결과와 함께 읽었다."] if phase["id"] == "psm_did" else REVIEW_CHECKS.get(stage["id"], stage["checks"])), promptPath=phase["path"]))
+                actions.append(action(prefix+"-review", "초안의 근거와 해석 검토", "ChatGPT 응답 · 원자료 · 내 판단", "아래 질문에서 하나를 골라 원자료를 여세요. 초안을 채택할지, 고칠지, 판단을 미룰지 정하고 이유를 결과 파일에 적으세요.", "결과 파일에서 내 판단과 그 근거를 찾을 수 있습니다.", type="review", checks=(stage["checks"][:2] + ["반응분석 초안에 근거·내 판단·추가 확인 질문을 기록했다."] if phase["id"] == "reaction" else [stage["checks"][2], "처치 이전 변수만으로 성향점수를 추정했다.", "잔여 불균형·결측·사전 경로와 평가자 민감도를 결과와 함께 읽었다."] if phase["id"] == "psm_did" else REVIEW_CHECKS.get(stage["id"], stage["checks"])), promptPath=phase["path"]))
                 if stage["id"] == "evaluation":
                     reaction = phase["id"] == "reaction"
                     filename = "18_반응분포_시각화.html" if reaction else "19_DID변화_시각화.html"
@@ -171,7 +171,7 @@ def make_data():
                 for i, choice in enumerate(phase.get("outputChoices", [])):
                     actions.append(action(prefix+"-save-choice-"+str(i+1), "콘텐츠 파일의 동작 확인", "내 PC · 브라우저 또는 PowerPoint", "제작 기록과 콘텐츠를 같은 폴더에 저장하고 학습 활동을 수행한다.", "HTML 또는 PPTX를 실제로 열어 본 결과와 남은 문제를 제작 기록에 남겼다.", type="savechoice", choices=choice["oneOf"]))
         if stage["id"] == "development":
-            actions.append(action("development-revise-content", "콘텐츠 수정 요청", "실제로 연 콘텐츠 → ChatGPT의 제작 대화", "앞 화면에서 직접 해본 활동 하나를 선택한다. 질문을 더 분명하게 하거나, 예시를 보기 전에 생각할 시간을 주거나, 피드백을 읽기 쉽게 수정한다. 아래 요청문의 대괄호를 내가 본 장면과 원하는 변경으로 채워서 전송한다.", "실제 관찰한 한 부분의 수정 요청을 보냈고, 수정된 콘텐츠 파일과 제작 기록을 받았다.", copy=prompts[stage["prompts"][0]]["revision"], note="업무 사례나 질문 한 개를 내 설계에 맞게 수정하고 변경 결과를 확인한다."))
+            actions.append(action("development-revise-content", "콘텐츠 수정 요청", "실제로 연 콘텐츠 → ChatGPT의 제작 대화", "직접 풀다가 망설인 장면을 하나 고르세요. 질문이 모호했는지, 예시가 너무 일찍 보였는지, 피드백을 읽고도 다음 행동을 모르겠는지 적어서 보내세요.", "실제 관찰한 한 부분의 수정 요청을 보냈고, 수정된 콘텐츠 파일과 제작 기록을 받았다.", copy=prompts[stage["prompts"][0]]["revision"], note="업무 사례나 질문 한 개를 내 설계에 맞게 수정하고 변경 결과를 확인한다."))
             actions.append(action("development-reopen-content", "수정본의 동일 활동 재확인", "내 PC · 브라우저 또는 PowerPoint", "수정본을 내려받아 열고 방금 바꾼 활동을 다시 수행한다. 설명·선택·입력·피드백 중 무엇이 달라졌는지 확인한다. 03_콘텐츠제작_내기록.md에 수정 전후 차이와 남은 문제를 기록하고 저장한다.", "수정본을 다시 열어 확인했고, 실제 관찰한 차이가 제작 기록에 남아 있다."))
         if stage["id"] == "operations":
             actions.append(action("operations-open-page", "운영 페이지 실행", "내 PC · 파일 탐색기", "08_실습산출물/01_Enterprise 폴더에서 04_운영페이지.html을 찾아 더블클릭한다. 코드만 보이면 파일을 브라우저로 연다.", "과정 이름·일정·출결·질문과 게시판 연결 상태가 표시된다.", path="08_실습산출물/01_Enterprise/04_운영페이지.html", own=True))
@@ -179,7 +179,7 @@ def make_data():
             actions.append(action("operations-board-structure", "공유 게시판의 전달 구조 확인", "강사 시연 · 공유 게시판", "강사가 제공된 서버를 켜는 과정을 먼저 시연한다. A 화면에서 등록한 질문을 서버가 저장하고, 같은 주소에 접속한 B 화면에 전달한다. 학습자는 자신의 운영 페이지에 게시판 주소를 연결하고 질문·답변을 직접 확인한다.", "강사가 준비할 공유 서버와 내가 연결·확인할 운영 화면을 구분할 수 있다.", path=BASE+"08_실시간게시판/00_실행안내.md", note="준비된 서버 코드를 실행하고 실제 여러 화면의 통신을 함께 검토한다. 공유 기능에는 강사가 실행한 서버 주소가 필요하다."))
             actions.append(action("operations-live-check", "두 화면의 질문·답변 전달 확인", "실행 중인 공유 게시판 · A와 B 화면", "강사가 알려 준 게시판 주소에서 입장 코드로 입장한다. A가 질문을 쓰고 B 화면에 자동으로 나타나는지, B의 답변이 A에 돌아오는지 확인한다. CSV를 내려받아 운영일지에 관찰한 결과를 기록한다.", "같은 서버에 연결된 두 화면의 새 글·답변과 확인한 기기·브라우저를 기록했다.", path=BASE+"08_실시간게시판/00_실행안내.md", note="게시판 서버를 먼저 실행한다. 수업 중 작성한 글은 별도 CSV로 저장한다."))
         next_stage = workflow["stages"][len(stages)+1] if len(stages)+1 < len(workflow["stages"]) else None
-        actions.append(action(stage["id"]+"-handoff", "다음 단계의 입력 파일 확인" if next_stage else "요구분석부터 결과보고까지 연결 확인", "내 PC · 결과 폴더", "저장한 결과 파일을 다시 열어 검토하고 다음 단계의 새 대화에 첨부한다." if next_stage else "최종 보고서를 다시 열고 요구·목표·콘텐츠·운영·평가·개선 제안이 같은 사례로 이어지는지 확인한다. 사용한 예시와 실행 결과·후속 과제를 기록한다.", "이어갈 파일과 남겨 둔 판단을 확인했다." if next_stage else "문서의 본문·표·근거가 읽히고, 다음 실무에서 확인할 질문까지 정리했다.", type="handoff", checks=stage["checks"], outputs=stage["outputs"], outputChoices=stage.get("outputChoices", []), nextStage=next_stage["label"] if next_stage and "label" in next_stage else next_stage["title"] if next_stage else None, breakMinutes=stage.get("breakAfterMinutes",0)))
+        actions.append(action(stage["id"]+"-handoff", "다음 단계의 입력 파일 확인" if next_stage else "요구분석부터 결과보고까지 연결 확인", "내 PC · 결과 폴더", "결과 파일을 열어 방금 수정한 부분이 남았는지 확인하세요. 다음 대화에는 이 파일을 첨부합니다." if next_stage else "최종 보고서를 다시 열고 요구·목표·콘텐츠·운영·평가·개선 제안이 같은 사례로 이어지는지 확인한다. 사용한 예시와 실행 결과·후속 과제를 기록한다.", "이어갈 파일과 남겨 둔 판단을 확인했다." if next_stage else "문서의 본문·표·근거가 읽히고, 다음 실무에서 확인할 질문까지 정리했다.", type="handoff", checks=stage["checks"], outputs=stage["outputs"], outputChoices=stage.get("outputChoices", []), nextStage=next_stage["label"] if next_stage and "label" in next_stage else next_stage["title"] if next_stage else None, breakMinutes=stage.get("breakAfterMinutes",0)))
         stage["actions"] = actions
         stage["milestones"] = milestones(stage["id"], actions)
         stages.append(stage)

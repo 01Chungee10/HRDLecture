@@ -347,17 +347,17 @@ PSM·DID 구간은 고정 매칭과 완전관측 표본에 조건부다. 미측�
     (out / "16_결과읽기.md").write_text(report, encoding="utf-8")
     table_rows = "".join(f"<tr><th>{escape(r['method'])}</th><td>{r['estimate']:.2f}</td><td>{r['ci_low']:.2f}~{r['ci_high']:.2f}</td><td>{r['n']}</td><td>{escape(r['meaning'])}</td></tr>" for r in method_rows)
     gallery = "".join(f'<section id="{anchor}"><h2>{escape(title)}</h2><img src="{name}.svg" alt="{escape(title)}"><p>{escape(note)}</p></section>' for anchor, name, title, note in [
-        ("reaction", "10_반응분포", "반응평가의 응답 분포", "참석 90명 중 응답 72명. 문항별 유효 응답 수와 결측 수를 별도로 표시."),
-        ("balance", "11_매칭균형", "매칭 후 사전 특성의 잔여 차이", "완전관측 26쌍의 잔여 차이. |SMD| 0.10을 기준으로 사전 특성의 균형 점검."),
-        ("did", "12_DID변화", "동일 매칭 표본의 전후 변화", "매칭 33쌍 중 동일한 26쌍의 두 시점 비교. 분석에서 제외된 7쌍과 조건부 구간을 함께 검토."),
-        ("rdd", "13_RDD기준점", "별도 RDD 사례의 배정 기준점", "가상 800명의 배정 기준 60점 주변 국소 차이."),
+        ("reaction", "10_반응분포", "반응평가의 응답 분포", "참석자 90명 중 72명이 설문에 응답했습니다. 문항마다 답한 사람이 몇 명인지 먼저 확인하세요."),
+        ("balance", "11_매칭균형", "매칭 후 사전 특성의 잔여 차이", "최종 26쌍에서 교육 전 특성을 다시 비교합니다. |SMD|가 0.10을 넘는 변수는 두 집단 사이에 차이가 남은 항목입니다."),
+        ("did", "12_DID변화", "동일 매칭 표본의 전후 변화", "33쌍을 매칭했지만 두 시점의 점수가 모두 남은 쌍은 26쌍입니다. 선의 기울기를 비교하고 빠진 7쌍과 조건부 구간을 함께 보세요."),
+        ("rdd", "13_RDD기준점", "별도 RDD 사례의 배정 기준점", "별도 가상 사례 800명의 배정 기준은 60점입니다. 기준 바로 아래와 위에서 점수가 어떻게 달라지는지 보세요."),
         ("bandwidth", "14_RDD대역폭", "RDD 대역폭별 민감도", "사전 지정 대역폭 3개의 결과. 고정 대역폭 HC3 정규 근사 구간.")])
     theme_href = Path(os.path.relpath(HERE.parent / "08_디자인/01_교원테마.css", out)).as_posix()
     page = f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
     <title>교육 평가 결과와 해석 범위 · HRD AI</title><style>
     *{{box-sizing:border-box}}html{{scroll-behavior:smooth}}body{{margin:0;background:#fff;color:#333;font:18px/1.75 var(--font-family-body,sans-serif)}}main{{max-width:1120px;margin:auto;padding:44px 24px}}header{{padding:20px 0 28px}}h1{{font-size:clamp(2rem,4vw,3.3rem);line-height:1.25;letter-spacing:-.04em}}h2{{font-size:clamp(1.35rem,2.5vw,1.75rem);line-height:1.45}}section{{background:#fff;border:1px solid #e5e5e5;border-radius:18px;padding:28px;margin:28px 0;scroll-margin-top:100px}}img{{width:100%;height:auto;display:block}}.table{{overflow-x:auto}}table{{border-collapse:collapse;min-width:720px;width:100%;font-size:16px}}th,td{{border-bottom:1px solid #e5e5e5;text-align:left;padding:12px}}thead{{background:#f7f7f7}}.label{{color:#A43F00;font-weight:700;font-size:15px}}a{{color:#A43F00;text-underline-offset:4px}}.note{{border-left:4px solid #FF7200;padding:12px 18px;background:#fff3e8;font-size:16px}}nav{{position:sticky;top:0;z-index:3;display:flex;flex-wrap:wrap;gap:10px 22px;padding:16px 0;background:#fff;border-bottom:1px solid #e5e5e5;font-size:16px}}nav a{{text-decoration:none}}footer{{font-size:15px;color:#666;padding:20px 0 40px}}.files{{display:flex;flex-wrap:wrap;gap:12px 22px}}:focus-visible{{outline:3px solid #A43F00;outline-offset:4px}}@media(max-width:700px){{main{{padding:22px 16px}}section{{padding:20px}}nav{{gap:8px 16px;font-size:14px}}}}@media(prefers-reduced-motion:reduce){{html{{scroll-behavior:auto}}}}@media print{{nav{{position:static}}section{{break-inside:avoid}}}}
     </style><link rel="stylesheet" href="{escape(theme_href, quote=True)}"></head><body><main>
-    <header><p class="label">HRD AI · 가상 교육 평가</p><h1>교육 평가 결과와<br>해석 범위</h1><p>반응·행동 결과와 비교집단·해석조건 검토</p></header>
+    <header><p class="label">HRD AI · 가상 교육 평가</p><h1>교육 평가 결과와<br>해석 범위</h1><p>참석자들은 수업을 어떻게 경험했을까요? 교육 전후 행동 점수는 누구와 비교할 수 있을까요?</p></header>
     <nav aria-label="평가 결과 목차"><a href="#methods">방법별 비교</a><a href="#reaction">반응 분포</a><a href="#balance">매칭 균형</a><a href="#did">DID</a><a href="#rdd">RDD</a><a href="#bandwidth">대역폭</a></nav>
     <section id="methods"><h2>분석 방법별 추정값과 비교 범위</h2><div class="table"><table><thead><tr><th>방법</th><th>추정값(점)</th><th>구간(점)</th><th>인원</th><th>해석 범위</th></tr></thead><tbody>{table_rows}</tbody></table></div><p class="note">회귀·PSM·DID: 운영단위 군집을 고려한 조건부 95% 구간. RDD: 별도 표본의 고정 대역폭 HC3 근사 구간. 방법별 질문·표본·가정에 따라 해석.</p></section>{gallery}
     <footer><div class="files"><a href="01_발표용요약.json">계산값과 입력 해시</a><a href="02_모형별결과.csv" download>방법별 결과 CSV</a><a href="16_결과읽기.md">상세 결과 설명</a><a href="../05_방법과출처.md">분석 방법과 출처</a></div><p>자료: 가상 리더 240명, 별도 RDD 800명.</p></footer></main></body></html>'''
