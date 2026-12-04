@@ -51,12 +51,12 @@ for s in slides:
         choices="".join('<label class="choice"><input type="radio" name="candidate" data-field="candidate" value="%s"><span>%s · %s</span></label>'%(c["id"],c["id"],esc(c["name"])) for c in data["candidates"])
         part.append('<fieldset><legend>첫 시험에 사용할 과제 하나</legend><div class="choice-grid">'+choices+'</div></fieldset><div class="form-stack">'+field("reason_one","선택 이유 1","업무 영향이나 반복 작업량과 연결합니다.")+field("reason_two","선택 이유 2","자료 준비와 실행 조건을 함께 생각합니다.")+field("unconfirmed","아직 확인할 조건 한 가지")+'</div>')
     elif sid=="AX07":
-        part.append('<p class="selection-note" id="chosen-project">앞 장면에서 과제를 선택하면 이곳에 표시됩니다.</p><div class="plan-grid">'+field("plan_scope","과제·범위","바꿀 단계, 사용할 가상 자료와 제외할 예외를 적습니다.")+field("plan_roles","담당·지원","실행자·최종검토자, 4주 일정과 필요한 접근·시간을 적습니다.")+field("plan_measure","확인","누가 언제 작업시간·전체시간·최종 오류를 기록할지 적습니다.")+field("plan_decision","후속 결정","유지·수정·중단 조건과 다음 점검일을 적습니다.")+'</div>')
+        part.append('<p class="selection-note" id="chosen-project">앞 장면에서 과제를 선택하면 이곳에 표시됩니다.</p><div class="plan-grid">'+field("plan_scope","과제·범위","바꿀 단계, 사용할 가상 자료와 제외할 예외를 적습니다.")+field("plan_roles","담당·지원","실행자·최종검토자와 4주 일정을 적습니다. 접근권한·공통 양식이 막히면 누가 조치할지 정합니다.")+field("plan_measure","확인","4주 뒤 건당 총시간과 최종 오류 문서 비율을 누가 비교할지 적습니다. 사전 기준은 132분/건과 4/20건입니다.")+field("plan_decision","후속 결정","유지·수정·중단 조건과 다음 점검일을 적습니다.")+'</div>')
     elif sid=="AX08":
         checks="".join('<label class="check"><input type="checkbox" data-field="self_%s"><span>%s</span></label>'%(i,esc(t)) for i,t in enumerate(data["assessment_criteria"]))
         part.append('<fieldset><legend>내가 직접 확인한 항목에 표시</legend><div class="form-stack">'+checks+'</div></fieldset><p class="field-hint">다섯 기준으로 계획을 검토하고 보완할 곳을 적습니다.</p>'+field("revision","검토 후 바꾼 한 곳","확인한 자료와 수정 내용을 적습니다. 추가로 검토할 조건도 기록합니다."))
     elif sid=="AX09":
-        part.append('<div class="plan-grid">'+field("next_indicator","다음 보고 주기에 확인할 지표")+field("next_review","첫 점검 시점과 담당")+'</div><div class="stage-tools">'+button("download-plan","내 실행계획 내려받기","primary")+button("download-json","작성 내용 JSON 받기")+'</div><p id="save-state" role="status">작성 내용은 이 브라우저에 임시 보관합니다. 보관할 결과는 파일로 내려받습니다.</p>')
+        part.append('<div class="plan-grid">'+field("next_indicator","다음 보고 주기에 확인할 지표")+field("next_review","첫 점검 시점과 담당")+field("reuse_scope","다른 팀에 적용할 때","적용 후보 업무와 수신팀을 적습니다. 수신팀 검토 후 재사용 가능 항목 수/검토 항목 수와 예외를 기록합니다.")+'</div><div class="stage-tools">'+button("download-plan","내 실행계획 내려받기","primary")+button("download-json","작성 내용 JSON 받기")+'</div><p id="save-state" role="status">작성 내용은 이 브라우저에 임시 보관합니다. 보관할 결과는 파일로 내려받습니다.</p>')
     part.append('<p class="activity-cue"><strong>할 일</strong> '+esc(s["activity"])+'</p></section>')
     sections.append("".join(part))
 stream=io.StringIO(newline="")
@@ -116,7 +116,7 @@ function download(name,type,text){const blob=new Blob([text],{type}),url=URL.cre
 function markdown(blank){const v=blank?{}:values,get=k=>v[k]||'(미작성)',c=course.candidates.find(c=>c.id===v.candidate);
 const lines=['# 우리 팀 AX 과제 선정과 실행계획 작성','','교육용 가상 사례 · 개인 활동지','작성 상태: '+(blank?'빈 양식':'개인 작성 결과'),'과정: '+course.course_id,'대표팀: AX_T001 · 2027-07-27 사전자료','월 보고 20건, 24+12+8=44시간, 재작업 6시간은 44시간에 포함','최종 오류 문서 4/20건=20%.','','## 일부 완성 과제: C2 보고 초안','확정할 자료: '+get('practice_data'),'사람의 검토: '+get('practice_review'),'후속 판단: '+get('practice_decision'),'','## 선택','과제: '+(c?c.id+' '+c.name:'(미선택)'),'이유 1: '+get('reason_one'),'이유 2: '+get('reason_two'),'확인할 조건: '+get('unconfirmed'),'','## 4주 실행계획','과제·범위: '+get('plan_scope'),'담당·지원: '+get('plan_roles'),'확인: '+get('plan_measure'),'후속 결정: '+get('plan_decision'),'','## 자기 확인'];
 course.assessment_criteria.forEach((t,i)=>lines.push('- ['+(v['self_'+i]?'x':' ')+'] '+t));
-lines.push('','검토 후 바꾼 곳: '+get('revision'),'','## 다음 점검','지표: '+get('next_indicator'),'시점·담당: '+get('next_review'),'','공통 설계: 03_교육과정설계/04_완성자료/03_교육자료_구성.json','원본 SHA-256: '+payload.sourceHash,'','');return lines.join('\n');}
+lines.push('','검토 후 바꾼 곳: '+get('revision'),'','## 다음 점검','지표: '+get('next_indicator'),'시점·담당: '+get('next_review'),'다른 업무 적용·수신팀·재사용 범위: '+get('reuse_scope'),'','공통 설계: 03_교육과정설계/04_완성자료/03_교육자료_구성.json','원본 SHA-256: '+payload.sourceHash,'','');return lines.join('\n');}
 if(window.HRD_ASTRYX)window.HRD_ASTRYX.upgradeButtons(document.querySelectorAll('button'));
 byId('download-case').addEventListener('click',()=>download('03_대표팀_기초자료.csv','text/csv;charset=utf-8','\ufeff'+payload.caseCSV));
 byId('download-blank').addEventListener('click',()=>download('04_AX과제선정_빈활동지.md','text/markdown;charset=utf-8',markdown(true)));

@@ -110,6 +110,9 @@ def chart(path, prefix, label):
     return '<div class="chart-area">' + svg(path, prefix, label) + '</div>'
 
 
+kyowon_announcement = 'https://www.kyowon.co.kr/Media/News_detail?nttId=1376'
+profile_folder = '06_교육결과분석/15_후기프로파일/'
+profile_viewer = ax(profile_folder+'01_후기프로파일.html')
 source_cards = ax('01_교육동향조사/02_준비자료/05_출처카드.md')
 needs_source = ax('02_교육요구분석/04_완성자료/01_교육요구분석_보고서.md')
 quant_viewer = ax('06_교육결과분석/04_완성자료/02_평가질문별결과.html')
@@ -160,14 +163,14 @@ add('baseline','동향·요구분석','먼저 읽을 자료와 기준일',
     source=link('새 AX 사전 자료',ax('02_교육요구분석/02_준비자료/08_분석조건.md')),state='가상 자료 · 사전 분석')
 
 add('research-question','동향·요구분석','업무를 바꾸려면 무엇을 조사할까',
-    '<div class="stack-loose"><p class="quote">“팀장이 AI로 바꿀 수 있는 일과<br>사람이 확인할 일은 무엇인가?”</p><div class="grid three"><div class="step"><h3>조사 대상</h3><p>팀 리더의 반복 업무<br>AI 활용과 업무 조건</p></div><div class="step"><h3>읽을 자료</h3><p>공식 연구·정책자료<br>발표일과 확인 범위</p></div><div class="step"><h3>남길 내용</h3><p>확인한 내용<br>내부에서 더 물을 질문</p></div></div></div>'+actions(prompt_button('Enterprise 조사 요청문','research',False),action('조사보고서 예시',ax('01_교육동향조사/04_완성자료/01_교육동향_조사보고서.md'))),
-    notes('동봉한 원문 발췌와 출처 카드를 첨부한다. 조사 결과를 저장해 다음 요구분석에 사용한다.','외부 자료에서 HRD 시사점을 찾고, 우리 조직에서 확인할 질문을 작성한다.','ILO·OECD 2025 자료는 제공 발췌, OECD 2026 자료 두 건은 공식 초록을 검토한다.', resources=[('출처 카드',source_cards),('단계별 직접 실행',ax('01_교육동향조사/05_직접실행하기.md'))]),
+    '<div class="stack-loose"><p class="quote">“교육사업의 AX 방향을 읽고<br>HRD는 현업에 무엇을 물어야 할까?”</p><div class="grid three"><div class="step"><h3>조사 대상</h3><p>팀 리더의 반복 업무<br>AI 활용과 업무 조건</p></div><div class="step"><h3>읽을 자료</h3><p>경영진의 공개 발언<br>공식 연구·정책자료</p></div><div class="step"><h3>남길 내용</h3><p>확인한 내용<br>내부에서 더 물을 질문</p></div></div></div>'+actions(prompt_button('Enterprise 조사 요청문','research',False),action('조사보고서 예시',ax('01_교육동향조사/04_완성자료/01_교육동향_조사보고서.md'))),
+    notes('동봉한 원문 발췌와 출처 카드를 첨부한다. 조사 결과를 저장해 다음 요구분석에 사용한다.','교원그룹의 공개 메시지와 외부 연구를 읽는다. 사업 목표와 실행계획을 분리하고 현업이 필요로 하는 역량과 업무 조건에 대해 확인할 질문을 작성한다.','ILO·OECD 2025 자료는 제공 발췌, OECD 2026 자료 두 건은 공식 초록을 검토한다.', resources=[('출처 카드',source_cards),('단계별 직접 실행',ax('01_교육동향조사/05_직접실행하기.md'))]),
     state='첨부 → 요청 → 검토 → 저장')
 
-add('source-cards','동향·요구분석','공개자료에서 확인한 것과 남은 질문',
-    '<div class="stack"><div class="source-row"><div class="year">ILO<br>2025</div><div><h3>AI가 닿는 구체적 업무</h3><p>잠재적 과업 노출을 살핀 연구</p></div><p>우리 업무는 어느 단계가 반복되는가?</p></div><div class="source-row"><div class="year">OECD<br>2025</div><div><h3>일반 업무자의 AI 활용</h3><p>일반 업무자의 활용 역량</p></div><p>팀장이 무엇을 연습해야 하는가?</p></div><div class="source-row"><div class="year">2026<br>정책·연구</div><div><h3>자료 준비·검토·업무 방식</h3><p>사용 조건과 사람의 책임 확인</p></div><p>자료·권한·확인 기준은 준비됐는가?</p></div></div>',
-    notes('고용노동부 2026년 4월 20일 보도자료에서 자료 준비, 구체적 지시, 사람의 결과 확인에 관한 내용을 살핀다.','OECD/Eurofound 작업조직 자료는 2026년 11월 17일, OECD 조직의 에이전트 활용 자료는 9월 16일 발행했다. 두 건의 검토 범위는 공식 초록이다.','화면 오른쪽 질문을 사용해 외부 동향을 사내 업무·역량·준비 조건의 조사 항목으로 연결한다.', resources=[('원문 위치·발표일·확인 범위',source_cards)]),
-    source=link('실제 공개자료 5건',source_cards),state='원문 발췌·공식 초록 확인')
+add('source-cards','동향·요구분석','경영진의 메시지를 현업 질문으로 바꾸기',
+    '<div class="grid two"><div class="surface stack"><span class="tag">교원그룹 공식 발표 · 2026.10.08</span><h3>교육사업 방향</h3><p>장평순 회장<br>학습데이터와 AI를 활용한<br>회원 학습관리·상담 정교화</p><p class="small">그룹 추진계획 · 현장 AX 과제 발굴·검증·확산</p></div><div class="surface stack"><span class="tag">HRBP가 확인할 가설</span><h3>상담 준비가 오래 걸리는 이유는?</h3><p>최근 상담 한 건에서 자료를 찾고 해석하는 시간을 나눠 본다.</p><p class="small">자료 접근은 현업과 점검하고, 해석이 어려운 사례는 연습 과제로 검토한다.</p></div></div>'+actions(prompt_button('경영 메시지 해석','hrbp'),action('교원그룹 발표 원문',kyowon_announcement)),
+    notes('발표문에서 장 회장의 교육사업 구상과 그룹의 AX 실행계획을 각각 짚는다. 상담 준비시간은 HRBP가 제안하는 확인 지표다.','현업 책임자에게 최근 상담 사례와 준비·해석 시간을 요청한다. 데이터 접근이 먼저 막히면 권한과 제공 절차를 점검하고, 같은 자료에도 판단이 갈리면 해석 연습을 검토한다.','뒤의 가상 운영지원팀에는 월간 보고 자료 취합이라는 별도 업무로 같은 질문 방식을 적용한다. 교육 가설과 필요한 현업 지원을 검토한다.', resources=[('경영진 발언·그룹 계획의 원문 위치',source_cards),('교원그룹 2026년 10월 8일 발표',kyowon_announcement)]),
+    source=link('교원그룹 공식 발표 · 장 회장 발언 및 그룹 계획',kyowon_announcement),state='공개 발언 → HRBP 가설 → 현업 확인')
 
 add('codex-skill','동향·요구분석','공개 스킬을 준비하고 직접 호출하기',
     '<div class="grid split-even"><div class="stack-loose"><span class="tag">K-Dense · MIT · v1.11</span><h3>원본과 이용 조건 확인</h3><p>고정한 원본 13개 파일<br>프로젝트 스킬 폴더에 준비</p><button type="button" class="code-line inline-copy" data-copy-key="invoke-skill" aria-label="Codex 호출어 $literature-review 복사"><code>$literature-review</code><span>복사</span></button></div><div class="surface stack"><h3>순서대로 확인</h3><p>① 원본·LICENSE<br>② 준비 명령과 파일 확인<br>③ 명시 호출<br>④ 결과와 실행 기록</p><div class="rule"></div><p class="small">ILO·OECD 두 자료의<br>사전 실행 결과 열기</p></div></div>'+actions(prompt_button('Codex 호출 요청문','codex'),action('직접 준비·실행하기',ax('01_교육동향조사/05_직접실행하기.md')),action('기존 실제 결과',ax('01_교육동향조사/04_완성자료/03_기존스킬실행결과/01_두출처검토_실제결과.md'))),
@@ -175,8 +178,8 @@ add('codex-skill','동향·요구분석','공개 스킬을 준비하고 직접 �
     source=link('원본과 실제 실행 기록',ax('01_교육동향조사/04_완성자료/03_기존스킬실행결과/04_기존실행검증.json')),state='공개 스킬 설치와 호출')
 
 add('combine-inputs','동향·요구분석','앞의 보고서에 사전 자료를 더하기',
-    '<div class="grid two"><div class="surface stack"><h3>교육동향 보고서</h3><p>업무를 나누고<br>확인할 질문을 정함</p><span class="pill">앞 단계에서 저장한 파일</span></div><div class="surface stack"><h3>가상 내부 자료</h3><p>설문·요청·인터뷰<br>팀별 시간과 오류</p><span class="pill">사전 CSV 6개</span></div></div><p class="callout">학습할 행동과 현업의 준비 조건을 함께 확인</p>'+actions(prompt_button('요구분석 요청문','synthesis',False)),
-    notes('사전 CSV 6개, 동향 보고서, 분석조건 등 8개 파일을 첨부한다. 직접 작성한 동향 보고서를 사용하면 07번 사본을 그 파일로 교체한다.','AI가 파일 수·열·ID·결측을 먼저 확인하도록 요청하고 누락된 파일을 보완한다.','설문·업무기록·인터뷰를 함께 읽어 학습할 행동과 현업의 준비 조건을 찾는다.', resources=[('요구분석 진행 안내',ax('02_교육요구분석/01_진행안내.md')),('완성 보고서',needs_source)]),
+    '<div class="grid two"><div class="surface stack"><h3>HRBP의 업무 가설</h3><p>자료를 찾는 시간이 긴가?<br>연습·업무 지원 중 무엇이 필요한가?</p><span class="pill">앞 단계에서 저장한 파일</span></div><div class="surface stack"><h3>가상 내부 자료</h3><p>취합 24시간 / 전체 44시간<br>양식·자료 권한에 관한 인터뷰</p><span class="pill">사전 CSV 6개</span></div></div><p class="callout">가상 운영지원팀의 첫 실험과 현업 지원 결정</p>'+actions(prompt_button('요구분석 요청문','synthesis',False)),
+    notes('사전 CSV 6개, 동향 보고서, 분석조건 등 8개 파일을 첨부한다. 직접 작성한 동향 보고서를 사용하면 07번 사본을 그 파일로 교체한다.','AI가 파일 수·열·ID·결측을 먼저 확인하도록 요청하고 누락된 파일을 보완한다.','가상 자료에서 AX_R01·AX_I01의 양식·버전 문제와 AX_R04·AX_I04의 접근권한을 확인한다. 대표팀의 취합 24시간·오류 문서 4/20건을 읽고 작업시간과 품질을 기록하는 작은 실험을 설계한다.', resources=[('요구분석 진행 안내',ax('02_교육요구분석/01_진행안내.md')),('완성 보고서',needs_source)]),
     state='이전 결과를 다음 단계에 첨부')
 
 add('needs-signals','동향·요구분석','선호가 많은 일과 격차가 큰 일',
@@ -252,8 +255,8 @@ add('evaluation-cohorts','교육 결과','평가에서 답할 네 가지 질문'
     state='새 AX 자료 · 실제 계산')
 
 add('reaction','교육 결과','교육 경험과 적용 준비는 어떠했는가',
-    '<div class="chart-layout">'+chart(QDIR/'20_반응.svg','ax-reaction','새 AX 가상 반응 설문의 문항별 점수 분포')+'<div class="stack-loose">'+metric(str(q['reaction']['responses']),f'/{q["reaction"]["eligible_attendees"]}명','반응 응답 · 80%',True)+'<p>진행 속도 <strong>3.18/5</strong><br>유효 응답 67명</p><p class="small">미응답 18명<br>주관식 68건은 원문 확인 필요</p></div></div>'+actions(command_button('반응 분석 · macOS','reaction-mac','macOS 터미널'),command_button('반응 분석 · Windows','reaction-win','Windows PowerShell')),
-    notes('참석 90명 중 72명이 응답했다. 미응답 18명과 문항별 결측을 확인한다.','업무 관련성 3.85, 실습의 도움 3.44, 설명의 명확성 3.60점은 각 72명 기준이다. 진행 속도 3.18점은 67명, 적용 계획 3.47점은 68명 기준이다.','주관식 68건의 원문을 읽고 키워드 분류 초안을 검토한다. 교육 경험과 적용 준비를 바탕으로 개선 항목을 찾는다.', resources=[('문항별 실제 표',ax('06_교육결과분석/04_완성자료/03_반응_문항별집계.csv')),('주관식 원문과 분류 초안',ax('06_교육결과분석/04_완성자료/04_반응_원문검토초안.csv'))]),
+    '<div class="chart-layout">'+chart(QDIR/'20_반응.svg','ax-reaction','새 AX 가상 반응 설문의 문항별 점수 분포')+'<div class="stack-loose">'+metric(str(q['reaction']['responses']),f'/{q["reaction"]["eligible_attendees"]}명','반응 응답 · 80%',True)+'<p>진행 속도 <strong>3.18/5</strong> · 67명</p><p class="small">가상 후기 68건 · 고유 문장 15개<br>절차·양식 15건 / 적용 기대·제약 53건</p><p class="small">AX_S004 · 연습은 유용하나 복습 시간 부족<br>KOTE 안타까움/실망 점수 0.958</p></div></div>'+actions(action('AX 후기 프로파일 열기',profile_viewer),command_button('반응 분석 · macOS','reaction-mac','macOS 터미널'),command_button('반응 분석 · Windows','reaction-win','Windows PowerShell')),
+    notes('참석 90명 중 72명이 응답했다. 반응 설문 파일에서 빈 의견 4개와 동일 문장을 확인한 후 분석된 후기 프로파일을 연다.','업무 관련성 3.85, 실습의 도움 3.44, 설명의 명확성 3.60점은 각 72명 기준이다. 진행 속도 3.18점은 67명, 적용 계획 3.47점은 68명 기준이다.','AX_S004는 연습에 긍정적이면서 화면 전환 속도에 불편을 기록했다. KOTE의 안타까움/실망 0.958, 불평/불만 0.891 추정과 원문의 두 절을 대조한다. 15개 고유 문장을 임베딩으로 묶으면 업무 절차·양식 확인 15건(3문장), 실습·현업 적용에 대한 기대와 제약 53건(12문장)이다. 실루엣 0.086으로 경계가 약하고 동일 문장이 반복된다. 군집별 대표 원문을 골라 운영 장면을 확인한다.', resources=[('문항별 실제 표',ax('06_교육결과분석/04_완성자료/03_반응_문항별집계.csv')),('주관식 원문과 분류 초안',ax('06_교육결과분석/04_완성자료/04_반응_원문검토초안.csv'))]),
     source=link('문항마다 응답 수·결측 확인',quant_viewer),state='질문 1 · 반응')
 
 add('regression','교육 결과','리더의 행동은 무엇으로 확인하는가',
@@ -306,13 +309,13 @@ add('stm-content','교육 결과','선택 확장: 같은 주제의 다른 표현
     state='선택 확장 · AX 사례와 분리')
 
 add('joint-reading','교육 결과','읽은 결과를 다음 교육의 개선으로',
-    '<table class="data-table"><thead><tr><th>새 AX 자료에서 읽은 내용</th><th>제안할 개선</th><th>다시 확인할 것</th></tr></thead><tbody><tr><td>속도 3.18/5, n=67<br>화면이 빠르다는 의견 AX_S004</td><td>한 행동씩 멈추기<br>작성 뒤 확인 답 공개</td><td>멈추는 장면과 실제 작성시간</td></tr><tr><td>권한·양식 문제 의견 AX_S012</td><td>허용자료·공통 양식 준비<br>현업 담당의 지원 확인</td><td>접근·자료·시험 시간</td></tr><tr><td>시간 변화 차이 감소<br>품질 차이는 불확실</td><td>같은 업무량·오류 기준 유지<br>작은 시험과 기록 계속</td><td>잔여 집단 차이·다른 변화</td></tr></tbody></table>'+actions(prompt_button('개선안 작성 요청문','improve'),action('질문별 결과 해설',ax('06_교육결과분석/04_완성자료/02_질문별_결과해설.md'))),
-    notes('AX 과정의 반응·행동·생산성 결과를 개선할 활동과 연결한다.','AX_S004의 화면 전환 속도 의견은 단계별 멈춤과 작성시간 확보로, AX_S012의 권한·양식 의견은 현업 지원 준비로 연결한다.','개선안에 담당 역할·확인 시점·다음 측정 자료를 함께 적는다.','조건부 변화 결과와 추가 확인할 조건을 근거로 다음 교육의 실행 범위를 정한다.', resources=[('가상 원문과 분류 초안',ax('06_교육결과분석/04_완성자료/04_반응_원문검토초안.csv'))]),
+    '<table class="data-table"><thead><tr><th>새 AX 자료에서 읽은 내용</th><th>제안할 개선</th><th>다시 확인할 것</th></tr></thead><tbody><tr><td>속도 3.18/5, n=67<br>유용한 연습·빠른 화면 AX_S004</td><td>한 행동씩 멈추기<br>작성 뒤 확인 답 공개</td><td>다음 기수 실습별 작성시간</td></tr><tr><td>권한·양식 문제 의견 AX_S012</td><td>허용자료·공통 양식 준비<br>현업 담당의 지원 확인</td><td>30일 뒤 허용자료 준비율</td></tr><tr><td>시간 변화 차이 감소<br>품질 차이는 불확실</td><td>같은 업무량·오류 기준 유지<br>작은 시험과 기록 계속</td><td>잔여 집단 차이·다른 변화</td></tr></tbody></table>'+actions(prompt_button('개선안 작성 요청문','improve'),prompt_button('후기별 후속 조치','ax-profile'),action('후기와 군집 대조',profile_viewer)),
+    notes('AX 과정의 반응·행동·생산성 결과를 개선할 활동과 연결한다.','강사는 AX_S004의 원문과 작성시간을 확인한 후 멈출 장면을 정한다. 현업 담당은 AX_S012의 원문과 팀별 허용자료 목록을 대조하고 30일 뒤 준비율을 확인한다. 두 군집의 실루엣은 0.086이다. 근거 ID와 운영 기록이 일치한 조치를 선택한다.','근거가 엇갈린 의견은 다음 면담·관찰 항목으로 남긴다.','조건부 변화 결과와 추가 확인할 조건을 근거로 다음 교육의 실행 범위를 정한다.', resources=[('가상 원문과 분류 초안',ax('06_교육결과분석/04_완성자료/04_반응_원문검토초안.csv')),('AX 후기 프로파일 분석값과 원문',profile_viewer)]),
     state='질문 4 · 개선안 제안')
 
 add('report','보고·현업 적용','결과와 다음 조치를 보고서로 남기기',
     '<div class="grid split-even"><div class="stack-loose"><p class="highlight-line">무엇을 했고,<br>무엇이 달라졌으며,<br><strong class="accent">무엇을 더 확인할까</strong></p></div><div class="surface stack"><h3>질문별 결과와 조건</h3><p>반응 · 행동 · 시간·품질<br>표본·결측·남은 차이</p><div class="rule"></div><h3>다음 교육과 현업 조치</h3><p>보완할 내용·담당 역할<br>확인 시점과 다음 결정</p></div></div>'+actions(action('완성 보고서 열기',ax('07_결과보고/04_완성자료/02_최종결과보고서.html')),action('Word 내려받기',ax('07_결과보고/04_완성자료/03_최종결과보고서.docx')),prompt_button('결과보고 요청문','report')),
-    notes('요구분석·설계·가상 운영 요약·평가 요약·개선안 기준·주관식 원문 검토표를 첨부한다.','질문별 결과를 설명하고 개선안과 후속 점검 계획을 제시한다.','행동 27쌍·생산성 25쌍, 잔여 불균형, 오류율 변화의 불확실성을 보고서에 포함한다.','완성 예시와 자신의 검토 내용을 참고해 Markdown과 Word 파일을 저장하고 다시 연다.', resources=[('Markdown 보고서',ax('07_결과보고/04_완성자료/01_최종결과보고서.md'))]),
+    notes('요구분석·설계·가상 운영 요약과 평가 근거, 후기 프로파일 요약·후기별 결과를 첨부한다.','질문별 결과를 설명하고 개선안과 후속 점검 계획을 제시한다.','행동 27쌍·생산성 25쌍, 잔여 불균형, 오류율 변화의 불확실성을 보고서에 포함한다.','완성 예시와 자신의 검토 내용을 참고해 Markdown과 Word 파일을 저장하고 다시 연다.', resources=[('Markdown 보고서',ax('07_결과보고/04_완성자료/01_최종결과보고서.md'))]),
     state='가상 교육 결과보고')
 
 add('take-home','보고·현업 적용','우리 업무에서 다음 실행 준비하기',
@@ -329,6 +332,8 @@ def text_blocks(raw):
 
 prompt_specs={
     'research':('Enterprise 교육동향 조사 요청문',S1/'03_AI요청문.md',1),
+    'hrbp':('경영 메시지에서 현업 질문 도출',S1/'03_AI요청문.md',2),
+    'ax-profile':('후기 프로파일 검토와 30일 후속 조치',S6/'15_후기프로파일/00_읽기안내.md',0),
     'codex':('공개 스킬 명시 호출 요청문',S1/'03_AI요청문.md',0),
     'synthesis':('교육요구분석 요청문',S2/'03_AI요청문.md',0),
     'needs-followup':('선호·격차 후속 질문',S2/'03_AI요청문.md',2),
@@ -363,6 +368,8 @@ reaction_inputs=items('06_교육결과분석',['01_가상교육참여.csv','02_�
 quant_inputs=items('06_교육결과분석',['01_가상교육참여.csv','03_가상다면평가.csv','04_가상행동패널.csv','05_가상팀생산성패널.csv','06_사전명부_분석용.csv','07_변수와분석기준.md'])+[resource('06_분석실행.py',ax('06_교육결과분석/06_분석실행.py'))]
 prompt_inputs={
     'redesign':{'groups':[{'label':'검토한 보고서·설계안·활동지 (개인 파일 또는 아래 예시)','items':[resource('최종보고서',ax('07_결과보고/04_완성자료/01_최종결과보고서.md')),resource('교육과정 설계안',ax('03_교육과정설계/04_완성자료/01_교육과정_설계안.md')),resource('기존 활동지',ax('03_교육과정설계/04_완성자료/02_대표학습구간_활동지.md'))]}],'handoff':'08_차기활동지_내개정안.md와 설계안을 다음 기수 PPTX·HTML 제작 요청에 첨부.'},
+    'hrbp':{'groups':[{'label':'교원그룹의 공개 발언과 사업계획','items':[resource('KY01·KY02 출처 카드',source_cards),resource('KY01 공식 발표',kyowon_announcement)]}],'handoff':'발언과 계획을 구분하고, 확인할 업무 가설을 다음 요구분석에 첨부.'},
+    'ax-profile':{'groups':[{'label':'후기 분석 결과와 현업 적용 자료','items':[resource('프로파일 요약 JSON',ax(profile_folder+'02_분석요약.json')),resource('후기별 모델 결과 CSV',ax(profile_folder+'03_후기별결과.csv')),resource('내 운영일지'),resource('과정 설계안',ax('03_교육과정설계/04_완성자료/01_교육과정_설계안.md'))]}],'handoff':'근거 응답 ID를 읽고 HRD·현업 책임과 30일 확인 지표를 정해 개선안에 반영.'},
     'research':{'groups':[{'label':'첨부할 실제 공개자료와 조사 조건','items':research_inputs}],'handoff':'내려받아 01_교육동향조사_내결과.md로 저장. 확인한 결과를 다음 요구분석에 첨부.'},
     'codex':{'groups':[{'label':'먼저 원본·준비 명령·호출 위치 확인','items':[resource('05_직접실행하기.md',ax('01_교육동향조사/05_직접실행하기.md'))]},{'label':'Codex가 읽을 공개자료와 조건','items':research_inputs}],'handoff':'$literature-review 호출 후 생성 파일과 실행 상태를 기록.'},
     'needs-followup':{'groups':[{'label':'요구분석 결과를 작성한 대화','items':[resource('같은 대화에 후속 질문을 입력하고 후보별 선택 근거를 확인합니다.')]}],'handoff':'선호와 수행 격차를 구분해 대표팀의 첫 시험 과제를 선택합니다.'},
@@ -376,7 +383,7 @@ prompt_inputs={
     'reaction':{'groups':[{'label':'분석 자료 4개와 평가할 질문','items':reaction_inputs+[resource('직접 작성한 05_교육운영_내기록요약.md 또는 설계안의 평가 질문',ax('03_교육과정설계/04_완성자료/01_교육과정_설계안.md'))]}],'handoff':'reaction 모드의 실제 실행 결과를 저장. 키워드 분류는 원문을 읽고 수정할 초안.'},
     'quant':{'groups':[{'label':'행동·생산성 분석에 첨부할 파일 7개','items':quant_inputs}],'handoff':'quant 모드의 실제 결과 저장. 사전 균형·결측·표본과 함께 행동·시간·품질을 읽기.'},
     'improve':{'groups':[{'label':'계산한 결과와 내 해석 메모','items':[resource('내 평가 메모'),resource('01_평가요약.json',ax('06_교육결과분석/04_완성자료/01_평가요약.json')),resource('08_질문별_변화차이.csv',ax('06_교육결과분석/04_완성자료/08_질문별_변화차이.csv')),resource('검토한 교육설계와 실제 운영 기록')]}],'handoff':'질문별 결과와 해석 조건을 읽고, 개선할 내용·담당 역할·확인 시점을 보고에 포함.'},
-    'report':{'groups':[{'label':'기본 자료 6개와 검토한 평가 메모','items':items('07_결과보고',['01_교육요구분석_보고서.md','02_교육과정_설계안.md','03_가상교육운영_요약.json','04_평가요약.json','05_개선안_작성기준.md','06_반응_원문검토초안.csv'])+[resource('내 평가 메모 또는 예시 결과해설',ax('06_교육결과분석/04_완성자료/02_질문별_결과해설.md'))]}],'handoff':'07_최종결과보고서_내결과.md 저장. 가능하면 같은 내용의 DOCX도 만들고 실제 파일을 열어 확인.'},
+    'report':{'groups':[{'label':'기본 자료 8개와 검토한 평가 메모','items':items('07_결과보고',['01_교육요구분석_보고서.md','02_교육과정_설계안.md','03_가상교육운영_요약.json','04_평가요약.json','05_개선안_작성기준.md','06_반응_원문검토초안.csv','07_후기프로파일_분석요약.json','08_후기별_모델결과.csv'])+[resource('내 평가 메모 또는 예시 결과해설',ax('06_교육결과분석/04_완성자료/02_질문별_결과해설.md'))]}],'handoff':'07_최종결과보고서_내결과.md 저장. 가능하면 같은 내용의 DOCX도 만들고 실제 파일을 열어 확인.'},
 }
 for key,info in prompt_inputs.items():
     prompts[key].update(info)

@@ -4,12 +4,12 @@
     {
       "source": "12_시연/02_교육요구분석/04_완성자료/01_교육요구분석_보고서.md",
       "copy": "12_시연/07_결과보고/02_준비자료/01_교육요구분석_보고서.md",
-      "sha256": "fe96938d38f84020df48d3731f4c2f1f07e53471dae702f84d6f3632d006f1b7"
+      "sha256": "6465b54df85421288addefc440544414e6baeb9e3110565a18083c790f940d60"
     },
     {
       "source": "12_시연/03_교육과정설계/04_완성자료/01_교육과정_설계안.md",
       "copy": "12_시연/07_결과보고/02_준비자료/02_교육과정_설계안.md",
-      "sha256": "7452a428e7466cfd8cb69685ded9e42fdd017c095f70db43bf9697eac0444c89"
+      "sha256": "2aaa9e7533f469d82f512115d2aefc003521be6aca9e4aac9937baf403c672b5"
     },
     {
       "source": "12_시연/06_교육결과분석/04_완성자료/01_평가요약.json",
@@ -20,6 +20,16 @@
       "source": "12_시연/06_교육결과분석/04_완성자료/04_반응_원문검토초안.csv",
       "copy": "12_시연/07_결과보고/02_준비자료/06_반응_원문검토초안.csv",
       "sha256": "68ba9b02768fc458d29647fd9598d30ebcc653d62d2137319aa7d599cb24cccc"
+    },
+    {
+      "source": "12_시연/06_교육결과분석/15_후기프로파일/02_분석요약.json",
+      "copy": "12_시연/07_결과보고/02_준비자료/07_후기프로파일_분석요약.json",
+      "sha256": "9fbdf39f62a1c42c2761afab2d53e128be5573832f82fd0d6be2708e92651e4c"
+    },
+    {
+      "source": "12_시연/06_교육결과분석/15_후기프로파일/03_후기별결과.csv",
+      "copy": "12_시연/07_결과보고/02_준비자료/08_후기별_모델결과.csv",
+      "sha256": "a49403ced2d35bebc7eae3c3103ada50e6fd88afcb021a415988ffda58596620"
     }
   ],
   "reaction_text_check": {
@@ -28,5 +38,12 @@
     "empty_comments": 4,
     "unique_response_ids": 72,
     "classification_status": "keyword-rule draft; source comments and IDs must be reviewed; not validated labels"
+  },
+  "profile_check": {
+    "survey_rows": 72,
+    "valid_comments": 68,
+    "unique_texts": 15,
+    "cluster_count": 2,
+    "representative_texts_match_source": true
   }
 }

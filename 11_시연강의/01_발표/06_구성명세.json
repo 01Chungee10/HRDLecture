@@ -40,8 +40,8 @@
     {
       "id": "source-cards",
       "section": "동향·요구분석",
-      "title": "공개자료에서 확인한 것과 남은 질문",
-      "state": "원문 발췌·공식 초록 확인"
+      "title": "경영진의 메시지를 현업 질문으로 바꾸기",
+      "state": "공개 발언 → HRBP 가설 → 현업 확인"
     },
     {
       "id": "codex-skill",
@@ -214,15 +214,23 @@
   ],
   "prompts": {
     "research": {
-      "characters": 608,
+      "characters": 738,
       "source": "../../12_시연/01_교육동향조사/03_AI요청문.md"
     },
+    "hrbp": {
+      "characters": 227,
+      "source": "../../12_시연/01_교육동향조사/03_AI요청문.md"
+    },
+    "ax-profile": {
+      "characters": 394,
+      "source": "../../12_시연/06_교육결과분석/15_후기프로파일/00_읽기안내.md"
+    },
     "codex": {
-      "characters": 1466,
+      "characters": 1738,
       "source": "../../12_시연/01_교육동향조사/03_AI요청문.md"
     },
     "synthesis": {
-      "characters": 2173,
+      "characters": 2419,
       "source": "../../12_시연/02_교육요구분석/03_AI요청문.md"
     },
     "needs-followup": {
@@ -230,19 +238,19 @@
       "source": "../../12_시연/02_교육요구분석/03_AI요청문.md"
     },
     "intervention": {
-      "characters": 2173,
+      "characters": 2419,
       "source": "../../12_시연/02_교육요구분석/03_AI요청문.md"
     },
     "design": {
-      "characters": 2128,
+      "characters": 2295,
       "source": "../../12_시연/03_교육과정설계/03_AI요청문.md"
     },
     "content": {
-      "characters": 1403,
+      "characters": 1557,
       "source": "../../12_시연/04_교육자료제작/03_AI요청문.md"
     },
     "ops-build": {
-      "characters": 1102,
+      "characters": 1235,
       "source": "../../12_시연/05_교육운영/03_AI요청문.md"
     },
     "ops": {
@@ -262,7 +270,7 @@
       "source": "../../12_시연/06_교육결과분석/03_AI요청문.md"
     },
     "improve": {
-      "characters": 565,
+      "characters": 738,
       "source": "../../12_시연/06_교육결과분석/03_AI요청문.md"
     },
     "redesign": {
@@ -270,7 +278,7 @@
       "source": "../../12_시연/07_결과보고/03_AI요청문.md"
     },
     "report": {
-      "characters": 1623,
+      "characters": 1948,
       "source": "../../12_시연/07_결과보고/03_AI요청문.md"
     }
   },
@@ -323,7 +331,7 @@
       "id_prefix": "extension-stm"
     }
   ],
-  "html_bytes": 696233,
+  "html_bytes": 708141,
   "static_assets_embedded": false,
   "runtime_assets_local": true,
   "validation_scope": "정적 소스 생성. 브라우저 관찰은 별도 검증 기록을 따릅니다.",

@@ -10,6 +10,10 @@ def table(headers,rows):
 def main():
     s=json.loads((OUT/"01_평가요약.json").read_text());r=s["reaction"];b=s["behavior"];p=s["productivity"];q=s["quality"];ps=s["psm"];reg=s["regression"]
     reaction=table(["질문","평균 /5","유효 응답","결측","4~5점"],[[x["label"],f'{x["mean_1to5"]:.2f}',x["n_valid"],x["n_item_missing"],f'{x["positive_percent_valid"]:.1f}%'] for x in r["items"]])
+    profile=json.loads((HERE/"15_후기프로파일/02_분석요약.json").read_text())
+    clusters=table(["후기 프로파일","서로 다른 문장","응답 건수","대표 ID"],[
+        [item["name"],item["n_unique"],item["n_responses"],item["representative_id"]] for item in profile["profiles"]
+    ])
     rows=list(csv.DictReader((OUT/"07_공변량균형.csv").open(encoding="utf-8-sig")))
     names={"pre_minutes_per_report":"사전 분/보고건","process_standard_1to5":"업무 표준화","prior_ai_hours":"사전 AI 학습시간","pre_ax_score":"사전 행동점수","leader_tenure_years":"리더 경력","data_access_1to5":"자료 접근","manager_support_1to5":"관리자 지원","team_size":"팀 규모"}
     selected=sorted([x for x in rows if x["sample"]=="matched" and x["variable"] in names],key=lambda x:abs(float(x["smd"])),reverse=True)
@@ -53,7 +57,7 @@ ul{padding-left:22px}li{margin:8px 0}footer{padding:28px 0 50px;color:#666;font-
 <p class="intro">교육 반응·리더 행동·팀 생산성 평가 및 차기 운영 개선안</p>
 <div class="meta"><span>가상 AX 과정</span><span>240명 = 240팀 · 24개 운영단위</span><span>실제 코드 실행 결과</span></div>
 <p class="notice">해석 범위: 완전관측 표본의 조건부 비교, 매칭 후 잔여 불균형 및 결측 고려</p></header>
-<nav aria-label="평가 질문 목차"><a href="#reaction">교육 경험</a><a href="#comparison">비교 조건</a><a href="#behavior">리더 행동</a><a href="#productivity">시간과 품질</a><a href="#improve">개선과 보고</a></nav>
+<nav aria-label="평가 질문 목차"><a href="#reaction">교육 경험</a><a href="#profiles">후기 프로파일</a><a href="#comparison">비교 조건</a><a href="#behavior">리더 행동</a><a href="#productivity">시간과 품질</a><a href="#improve">개선과 보고</a></nav>
 '''
     page+=f'''<section id="reaction"><div class="question"><span class="number">질문 1</span><h2>교육 반응 및 현업 적용 준비도</h2></div>
 <div class="result"><div class="metric"><strong>72 / 90명</strong><span>반응 응답 · 응답률 80%</span></div><div class="metric"><strong>{r["items"][0]["mean_1to5"]:.2f} / 5</strong><span>업무 관련성 · 유효 72명</span></div><div class="metric"><strong>{r["items"][3]["mean_1to5"]:.2f} / 5</strong><span>진행 속도 · 유효 67명</span></div></div>
@@ -65,6 +69,11 @@ ul{padding-left:22px}li{margin:8px 0}footer{padding:28px 0 50px;color:#666;font-
 <p>키워드 분류 초안: 유효 원문 68건(긍정 18·부정 18·혼합 13·중립 10·불확실 9건), 빈 응답 4건. 주제 복수 집계 및 원문 대조 필요</p>
 <p>미응답 편향: 응답자·미응답자 사전 행동점수 평균 44.16점·39.46점, 추가 검토 필요</p>
 <div class="links"><a href="03_반응_문항별집계.csv" download>문항별 표 저장</a><a href="04_반응_원문검토초안.csv" download>원문과 검토 초안 저장</a></div></details></section>
+<section id="profiles"><h2>후기에 나타난 경험과 필요한 지원</h2>
+<p>유효 후기 {profile["n_valid"]}건 중 서로 다른 문장 {profile["n_unique"]}개에 KOTE 감정분석과 임베딩 기반 군집분석 적용. 동일 문장의 결과를 원래 응답 ID에 연결</p>
+<p>감정 후보와 원문을 대조한 뒤, 비슷한 내용을 담은 문장을 묶어 학습 활동·현업 지원의 개선 지점 확인</p>
+{clusters}<p class="limit">서로 다른 문장 {profile["n_unique"]}개의 탐색적 분류. 군집명·지원 조치는 작성자의 검토 제안이며 참여자 개개인의 특성 추정에는 사용 불가</p>
+<div class="actions"><a class="button primary" href="../15_후기프로파일/01_후기프로파일.html">군집별 대표 원문과 후속 조치 확인</a></div></section>
 <section id="comparison"><div class="question"><span class="number">비교 조건</span><h2>비교집단 구성 및 균형 진단</h2></div>
 <p>교육 전 특성 기반 성향점수 추정(참여 90명·미참여 150명), 동일 운영단위 내 근접 매칭 <strong>{ps["n_pairs"]}쌍</strong></p>
 <p class="statement">매칭 후 잔여 불균형<span class="sub">가장 큰 |SMD| {ps["balance_matched"]["max_abs_smd"]:.3f} · 사전 보고 1건당 소요시간</span></p>
@@ -103,7 +112,7 @@ ul{padding-left:22px}li{margin:8px 0}footer{padding:28px 0 50px;color:#666;font-
 <div class="next"><strong>업무 환경</strong>자료 접근권한·공통 양식 사전 준비, 관리자와 현업 실험 시간 합의</div>
 <div class="next"><strong>평가 설계</strong>교육 전 비교 가능 팀·측정 기준 확보, 시점별 결측 관리, 추가 주기의 시간·처리량·오류 동시 추적</div>
 <details><summary>최종 보고서에 넘길 파일과 검토 조건</summary>
-<ul><li>01_평가요약.json과 질문별 해설에서 실제 수치·표본을 가져옵니다.</li><li>반응, 행동, 팀 생산성을 별도 문단으로 씁니다.</li><li>매칭 후 잔여 불균형과 완전관측 탈락을 본문에 포함합니다.</li><li>이번 결과로 결정할 일과 추가 자료를 모은 뒤 결정할 일을 구분합니다.</li><li>새 목표와 비용 판단에 필요한 자료를 추가 확인 항목으로 적습니다.</li></ul>
+<ul><li>01_평가요약.json과 질문별 해설에서 실제 수치·표본을 가져옵니다.</li><li>후기 프로파일에서 선택한 출처 ID와 검토한 지원 조치를 평가 메모에 남깁니다.</li><li>업무지표와 연결할 때는 반응, 행동, 팀 생산성의 표본·측정 범위를 확인합니다.</li><li>매칭 후 잔여 불균형과 완전관측 탈락을 본문에 포함합니다.</li><li>이번 결과로 결정할 일과 추가 자료를 모은 뒤 결정할 일을 구분합니다.</li><li>새 목표와 비용 판단에 필요한 자료를 추가 확인 항목으로 적습니다.</li></ul>
 <div class="links"><a href="01_평가요약.json" download>분석 요약 JSON 저장</a><a href="02_질문별_결과해설.md" download>질문별 해설 저장</a><a href="../03_AI요청문.md">분석·개선 요청문</a><a href="../02_준비자료/07_변수와분석기준.md">변수와 방법 기준</a></div></details>
 <details><summary>선택 확장: 기존 KOTE·STM 600건과 RDD 800명</summary>
 <p>KOTE·STM과 RDD는 별도 가상 자료로 분석한 확장사례입니다. 강의에서는 결과와 해석조건을 읽고, 재실행은 각 폴더의 안내를 따릅니다.</p>

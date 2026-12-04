@@ -7,8 +7,8 @@
     "numeric_cross_check": "PASS",
     "interpretation_conditions_review": "PASS",
     "markdown_html_docx_body_and_table_match": "PASS",
-    "body_bullet_count": 26,
-    "docx_source_hyperlinks": 6,
+    "body_bullet_count": 32,
+    "docx_source_hyperlinks": 9,
     "table_row_split_prevented": true,
     "docx_visual_review": "현재 개정본 페이지 렌더링 미검증",
     "source_comment_match": "PASS",
@@ -17,26 +17,34 @@
       "AX_S012",
       "AX_S007"
     ],
-    "input_copy_sync": "정본·입력 사본·해시 동기화"
+    "input_copy_sync": "정본·입력 사본·해시 동기화",
+    "profile_check": {
+      "survey_rows": 72,
+      "valid_comments": 68,
+      "unique_texts": 15,
+      "cluster_count": 2,
+      "representative_texts_match_source": true
+    }
   },
   "artifacts": [
     {
       "path": "04_완성자료/01_최종결과보고서.md",
-      "sha256": "05a39deef744857f3afd66f247ee4e07bcd2198a93dca098cf67958da8c26914"
+      "sha256": "2fa514dced63978d0e3e75f17bf7f89eebb58ff28746e14afedda7d636878afc"
     },
     {
       "path": "04_완성자료/02_최종결과보고서.html",
-      "sha256": "7becd9f6f2a0e0b6c7df887cd757e0a56786fca1d51d7b86e9a5c517250e2e9d"
+      "sha256": "49e6f043d559766371309d614b14a2542b00c622cf37f2963066d12e66dd3d40"
     },
     {
       "path": "04_완성자료/03_최종결과보고서.docx",
-      "sha256": "75da6eac259f3ebc44bd4024f7452e5e72116b1bb8e5b28884de0b7bf06d5479"
+      "sha256": "f68cba4d5b74d298e020410b5b63c26d18b716cd6b0c713b2a5c0bc41c873384"
     }
   ],
   "interpretation_scope": [
     "완전관측 표본의 조건부 비교",
     "매칭 후 잔여 불균형·결측·평행추세 검토",
-    "주관식 키워드 분류 초안의 원문 대조"
+    "주관식 키워드 분류 초안의 원문 대조",
+    "가상 후기 68건·고유 문장 15개의 탐색적 모델 분석, 원문 재검토 및 사업지표 미측정 범위 명시"
   ],
   "source_artifacts": [
     {
@@ -49,11 +57,19 @@
     },
     {
       "path": "02_준비자료/01_교육요구분석_보고서.md",
-      "sha256": "fe96938d38f84020df48d3731f4c2f1f07e53471dae702f84d6f3632d006f1b7"
+      "sha256": "6465b54df85421288addefc440544414e6baeb9e3110565a18083c790f940d60"
     },
     {
       "path": "02_준비자료/02_교육과정_설계안.md",
-      "sha256": "7452a428e7466cfd8cb69685ded9e42fdd017c095f70db43bf9697eac0444c89"
+      "sha256": "2aaa9e7533f469d82f512115d2aefc003521be6aca9e4aac9937baf403c672b5"
+    },
+    {
+      "path": "02_준비자료/07_후기프로파일_분석요약.json",
+      "sha256": "9fbdf39f62a1c42c2761afab2d53e128be5573832f82fd0d6be2708e92651e4c"
+    },
+    {
+      "path": "02_준비자료/08_후기별_모델결과.csv",
+      "sha256": "a49403ced2d35bebc7eae3c3103ada50e6fd88afcb021a415988ffda58596620"
     }
   ]
 }
