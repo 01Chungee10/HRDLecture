@@ -31,13 +31,29 @@ function closeDialog(dialog){dialog.close();}
 document.querySelectorAll('dialog').forEach(d=>{d.addEventListener('close',()=>{const target=returnFocus;returnFocus=null;if(target?.isConnected&&!target.closest('[inert]'))target.focus({preventScroll:true});});d.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>closeDialog(d)));});
 function showNotes(trigger){$('notes-title').textContent=`${current+1}. ${slides[current].dataset.title}`;$('notes-body').innerHTML=slides[current].querySelector('template.notes').innerHTML;showDialog('notes-dialog',trigger);}
 function showToc(trigger){showDialog('toc-dialog',trigger);}
-function showPrompt(id,trigger){const p=prompts[id];if(!p)return;$('prompt-title').textContent=p.title;$('prompt-text').value=p.text;$('prompt-source').href=p.source;$('prompt-source').hidden=!p.source;
+function showPrompt(id,trigger){const p=prompts[id];if(!p)return;$('prompt-title').textContent=p.title+' · '+p.target;$('prompt-dialog').dataset.key=id;$('prompt-text').value=p.text;$('prompt-source').href=p.source;$('prompt-source').hidden=!p.source;
  const box=$('prompt-inputs');box.replaceChildren();
  (p.groups||[]).forEach(group=>{const section=document.createElement('section');section.className='input-group';const title=document.createElement('h3');title.textContent=group.label;const list=document.createElement('ul');group.items.forEach(item=>{const li=document.createElement('li');if(item.href){const a=document.createElement('a');a.href=item.href;a.target='_blank';a.rel='noopener';a.textContent=item.name;li.append(a);}else{li.textContent=item.name;li.className='my-result';}list.append(li);});section.append(title,list);box.append(section);});
  $('prompt-handoff').textContent=p.handoff||'';$('prompt-handoff').hidden=!p.handoff;
- $('prompt-status').textContent='입력 파일 첨부 후 아래 요청문 복사·입력.';showDialog('prompt-dialog',trigger);}
+ $('prompt-status').textContent=p.target+'에 붙여넣을 내용';showDialog('prompt-dialog',trigger);}
+async function copyItem(key,trigger) {
+ const item=prompts[key];
+ try {
+  await navigator.clipboard.writeText(item.text);
+  const status='복사 완료 · '+item.target+'에 붙여넣으세요.';
+  if($('prompt-dialog').open)$('prompt-status').textContent=status;
+  toast(status);
+ } catch {
+  if(!$('prompt-dialog').open)showPrompt(key,trigger);
+  const field=$('prompt-text');
+  field.focus();
+  field.select();
+  $('prompt-status').textContent='전체 선택됨 · Ctrl+C 또는 ⌘C로 복사한 뒤 '+item.target+'에 붙여넣으세요.';
+ }
+}
+document.querySelectorAll('[data-copy-key]').forEach(b=>b.addEventListener('click',()=>copyItem(b.dataset.copyKey,b)));
 document.querySelectorAll('[data-prompt]').forEach(b=>b.addEventListener('click',()=>showPrompt(b.dataset.prompt,b)));
-$('copy-prompt').addEventListener('click',async()=>{const text=$('prompt-text').value;try{if(!navigator.clipboard?.writeText)throw Error('clipboard unavailable');await navigator.clipboard.writeText(text);$('prompt-status').textContent='복사 완료. 준비한 파일과 함께 입력.';toast('전체 요청문 복사 완료.');}catch{$('prompt-text').focus();$('prompt-text').select();$('prompt-status').textContent='본문 전체 선택 완료. Ctrl+C 또는 Command+C로 복사.';}});
+$('copy-prompt').addEventListener('click',e=>copyItem($('prompt-dialog').dataset.key,e.currentTarget));
 $('select-prompt').addEventListener('click',()=>{$('prompt-text').focus();$('prompt-text').select();$('prompt-status').textContent='Ctrl+C 또는 Command+C로 선택한 본문 복사.';});
 $('prev-btn').addEventListener('click',()=>update(current-1,{scroll:true}));$('next-btn').addEventListener('click',()=>update(current+1,{scroll:true}));
 $('notes-btn').addEventListener('click',e=>showNotes(e.currentTarget));$('toc-btn').addEventListener('click',e=>showToc(e.currentTarget));

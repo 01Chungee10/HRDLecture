@@ -17,6 +17,58 @@ function disclosure(title){const d=el('details');d.append(el('summary',title));c
 function requestParts(prompt){const list=Array.isArray(prompt?.sections)&&prompt.sections.length?prompt.sections:prompt?.text?[{label:'기본 요청',text:prompt.text}]:[];return list.filter(x=>x&&typeof x.text==='string'&&x.text.trim()).map((x,i)=>({label:String(x.label||('요청 '+(i+1))),text:x.text}));}
 function labelState(value){return stateNames[value]||value||'준비 자료';}
 function resultLink(result,stage,index){const f=asFile(result);if(!f || !validPath(f.path))return null;const wrap=el('div',null,'file-row');const b=button('result-'+stage.id+'-'+index,f.label||'완성 결과 보기','open',index===0?'primary':'secondary');b.dataset.href=viewURL(f.path);wrap.append(b);wrap.append(el('p',labelState(f.status),'status-tag'));return wrap;}
+function copyPanel(stage) {
+  const prompts = requestParts(stage.prompt).map(part => {
+    const target = part.text.startsWith('$literature-review') ? 'Codex 입력창' :
+      stage.id==='start' || part.label.includes('Enterprise') ? 'ChatGPT Enterprise' : 'ChatGPT Enterprise · Codex 입력창';
+    return {...part, target, source: stage.prompt.path, kind: '요청문'};
+  });
+  const commands = (stage.snippets || []).map(part => ({...part, source: stage.reproduce, kind: '실행 명령'}));
+  const choices = [...prompts, ...commands];
+  const panel = el('div',null,'copy-panel');
+  const title = el('h3','시연에 사용할 요청문과 명령');
+  const label = el('label','복사할 항목');
+  const select = el('select');
+  select.id='demo-source-'+stage.id;
+  select.dataset.demoSource=stage.id;
+  label.htmlFor=select.id;
+  for (const [kind, entries] of [['AI 요청문',prompts],['실행 명령',commands]]) {
+    if (!entries.length) continue;
+    const group = el('optgroup');
+    group.label=kind;
+    for (const entry of entries) {
+      const option=el('option',entry.label+' · '+entry.target);
+      option.value=String(choices.indexOf(entry));
+      group.append(option);
+    }
+    select.append(group);
+  }
+  const tools=el('div',null,'demo-copy-tools');
+  const copy=button('copy-'+stage.id,'선택 항목 복사','copy','primary');
+  const hint=el('p',null,'copy-destination');
+  const preview=disclosure('복사할 원문 보기');
+  const code=el('pre',null,'prompt-text');
+  code.tabIndex=0;
+  const source=el('a','사용법과 원문 열기');
+  source.target='_blank';source.rel='noopener noreferrer';
+  function update() {
+    const choice=choices[Number(select.value)];
+    code.textContent=choice.text;
+    hint.textContent='붙여넣을 곳 · '+choice.target;
+    source.href=viewURL(choice.source);
+  }
+  select.addEventListener('change',update);
+  panel.addEventListener('click',event=>{
+    if (!event.target.closest('button[data-action="copy"]')) return;
+    const choice=choices[Number(select.value)];
+    void copyText(choice.text,choice.target);
+  });
+  preview.body.append(code,source);
+  tools.append(select,copy);
+  panel.append(title,label,tools,hint,preview.d);
+  update();
+  return panel;
+}
 function renderStage(stage){
 const section=el('section',null,'stage-section');section.id=stage.id;section.tabIndex=-1;section.setAttribute('aria-labelledby',stage.id+'-title');
 const kicker=el('p',null,'stage-kicker');kicker.append(el('span',stage.number));if(Number.isFinite(stage.minutes))kicker.append(el('span',stage.minutes+'분'));section.append(kicker);
@@ -24,28 +76,23 @@ const heading=el(stage.id==='start'?'h1':'h2',stage.title);heading.id=stage.id+'
 if(stage.goal)section.append(el('p',stage.goal,'stage-goal'));
 if(stage.id==='start'){const w=flow.workshop||{};if(flow.title)section.append(el('p','가상 교육 사례 · '+flow.title,'course-context'));section.append(el('p','워크숍 · '+[w.date,w.start&&w.end?w.start+'–'+w.end:'',Number.isFinite(w.minutes)?w.minutes+'분':''].filter(Boolean).join(' · ')));section.append(el('p','강의 후에는 ChatGPT Enterprise에서 실제 파일을 첨부해 같은 흐름을 따라갈 수 있습니다.'));}
 const tasks=Array.isArray(stage.task)?stage.task:stage.task?[stage.task]:[];if(tasks.length){const list=el('ol',null,'task-list');tasks.forEach(t=>list.append(el('li',t)));section.append(list);}
+if(stage.inputs && stage.inputs.length){const material=disclosure('사용할 자료 · '+stage.inputs.length+'개');material.body.append(fileList(stage.inputs));material.body.append(el('p','ChatGPT의 첨부 메뉴에서 필요한 파일을 선택합니다.'));section.append(material.d);}
+if(requestParts(stage.prompt).length || stage.snippets?.length)section.append(copyPanel(stage));
 const results=stage.results||[];
 if(results.length){const zone=el('div',null,'result-zone');zone.append(el('h3','미리 준비한 결과'));const first=resultLink(results[0],stage,0);if(first)zone.append(first);if(results.length>1){const more=disclosure('함께 볼 결과 '+(results.length-1)+'개');results.slice(1).forEach((r,i)=>{const item=resultLink(r,stage,i+1);if(item)more.body.append(item);});zone.append(more.d);}section.append(zone);}
-if(stage.inputs && stage.inputs.length){const material=disclosure('사용할 자료 · '+stage.inputs.length+'개');material.body.append(fileList(stage.inputs));material.body.append(el('p','ChatGPT의 첨부 메뉴에서 아래 파일을 선택합니다.'));section.append(material.d);}
-if(stage.prompt && (stage.prompt.path || requestParts(stage.prompt).length)){
-const parts=requestParts(stage.prompt),request=disclosure('AI 요청문'+(parts.length>1?' · '+parts.length+'개':''));
-if(stage.prompt.path)request.body.append(fileList([stage.prompt.path]));
-parts.forEach((part,index)=>{const group=parts.length>1?disclosure((index+1)+'. '+part.label):null,body=group?group.body:request.body;const b=button('copy-'+stage.id+'-'+index,'이 요청문 전체 복사','copy');b.dataset.stage=stage.id;b.dataset.promptIndex=String(index);b.setAttribute('aria-label',stage.title+' · '+part.label+' 전체 복사');body.append(b);const pre=el('pre',part.text,'prompt-text');pre.tabIndex=0;pre.setAttribute('aria-label',stage.title+' · '+part.label+' 전문');body.append(pre);if(group)request.body.append(group.d);});
-section.append(request.d);
-}
 const help=disclosure('직접 따라 하기');const guides=[];if(stage.guide)guides.push({label:'진행안내',path:stage.guide});if(stage.reproduce)guides.push({label:'직접 실행 절차',path:stage.reproduce});if(guides.length){help.body.append(fileList(guides));help.body.append(el('p','결과를 검토해 저장하고 다음 단계에 첨부합니다.'));section.append(help.d);}
 if(stage.nextFiles && stage.nextFiles.length){const next=el('div',null,'handoff');next.append(el('h3',stage.id==='report'?'차기 설계에 사용할 파일':'예시로 이어갈 때 열 파일'));next.append(fileList(stage.nextFiles,true));section.append(next);}
 const breakMinutes=stage.breakAfterMinutes||(flow.break?.afterStage===stage.id?flow.break.minutes:0);if(breakMinutes)section.append(el('p',breakMinutes+'분 휴식 후 교육운영을 이어갑니다.','break-note'));
 return section;
 }
 function notify(message){$('toast').textContent=message;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,5000);}
-async function copyText(text){try{if(!navigator.clipboard || !window.isSecureContext)throw new Error('manual');await navigator.clipboard.writeText(text);notify('전체 요청문을 복사했습니다. 실제 파일을 첨부한 대화에 붙여넣습니다.');}catch(_){copyOrigin=document.activeElement;$('copy-text').value=text;if(typeof $('copy-dialog').showModal==='function')$('copy-dialog').showModal();else $('copy-dialog').setAttribute('open','');$('copy-text').focus();$('copy-text').select();}}
+async function copyText(text,destination){try{if(!navigator.clipboard || !window.isSecureContext)throw new Error('manual');await navigator.clipboard.writeText(text);notify(destination+'에 붙여넣을 내용을 복사했습니다.');}catch(_){copyOrigin=document.activeElement;$('copy-text').value=text;if(typeof $('copy-dialog').showModal==='function')$('copy-dialog').showModal();else $('copy-dialog').setAttribute('open','');$('copy-text').focus();$('copy-text').select();}}
 if(!flow || !Array.isArray(flow.stages)){$('loading').textContent='시연 흐름 자료를 불러오지 못했습니다. 같은 폴더의 07_시연흐름.js 파일을 확인합니다.';return;}
 const stages=flow.stages.filter(s=>s && /^[a-z][a-z0-9_-]*$/.test(s.id));const nav=$('toc-list');const main=$('stage-list');
 stages.forEach(stage=>{const li=el('li');const a=el('a');a.href='#'+stage.id;a.append(el('span',stage.number,'nav-number'),el('span',stage.navTitle||stage.title));li.append(a);nav.append(li);main.append(renderStage(stage));});
 $('loading').hidden=true;
 if(window.HRD_ASTRYX)window.HRD_ASTRYX.upgradeButtons(document.querySelectorAll('button'));
-document.addEventListener('click',event=>{const target=event.target.closest('button');if(!target)return;if(target.id==='close-copy'){if(typeof $('copy-dialog').close==='function')$('copy-dialog').close();else $('copy-dialog').removeAttribute('open');return;}if(target.dataset.action==='copy'){const stage=stages.find(s=>s.id===target.dataset.stage);const part=stage&&requestParts(stage.prompt)[Number(target.dataset.promptIndex||0)];if(part)void copyText(part.text);}if(target.dataset.action==='open'&&target.dataset.href){const a=el('a');a.href=target.dataset.href;a.target='_blank';a.rel='noopener noreferrer';a.click();}});
+document.addEventListener('click',event=>{const target=event.target.closest('button');if(!target)return;if(target.id==='close-copy'){if(typeof $('copy-dialog').close==='function')$('copy-dialog').close();else $('copy-dialog').removeAttribute('open');return;}if(target.dataset.action==='open'&&target.dataset.href){const a=el('a');a.href=target.dataset.href;a.target='_blank';a.rel='noopener noreferrer';a.click();}});
 $('copy-dialog').addEventListener('close',()=>{if(copyOrigin)copyOrigin.focus();});
 const sections=Array.from(document.querySelectorAll('.stage-section'));
 let offset=24,queued=false,activeToc=null;

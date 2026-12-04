@@ -20,12 +20,36 @@ def item(label,path,kind=None):
     x={"label":label,"path":path}
     if kind:x["kind"]=kind
     return x
-def sections(content):
-    result=[]
-    for m in re.finditer(r"^(\x60{3}|~{3})text[ \t]*\n(.*?)^\1[ \t]*$",content,re.M|re.S):
-        headings=re.findall(r"^#{1,3}\s+(.+)$",content[:m.start()],re.M)
-        result.append({"label":headings[-1] if headings else "AI 요청문","text":m.group(2).strip()})
-    return result
+def fenced_sections(content):
+    pattern = r"^(\x60{3}|~{3})([\w-]*)[ \t]*\n(.*?)^\1[ \t]*$"
+    for match in re.finditer(pattern, content, re.M | re.S):
+        before = content[:match.start()]
+        headings = re.findall(r"^#{1,4}\s+(.+)$", before, re.M)
+        label = headings[-1] if headings else "실행"
+        yield label, match[2], match[3].removesuffix("\n")
+
+def execution_snippets(guide):
+    snippets = []
+    for heading, language, body in fenced_sections(guide.read_text()):
+        if language in ("bash", "sh", "powershell"):
+            target = "Windows PowerShell" if language == "powershell" else "macOS 터미널"
+            if language != "powershell" and (body.startswith(("python ", "git clone ")) or body in {"pwd","codex"}):
+                target = "PowerShell · macOS 터미널"
+        elif language == "text" and body == "/skills":
+            target = "Codex 입력창"
+        else:
+            continue
+        label = re.sub(r"^\d+\.\s*", "", heading)
+        if body == "pwd":
+            label = "현재 작업 폴더 확인"
+        elif body == "codex":
+            label = "Codex 시작"
+        elif body == "/skills":
+            label = "사용할 스킬 확인"
+        elif body.startswith("git clone "):
+            label = "저장소 내려받기"
+        snippets.append({"label": label, "target": target, "text": body})
+    return snippets
 stages=[]
 for sid,no,topic,minutes,goal,task,outputs in SPEC:
     base=ROOT/"12_시연"/(no+"_"+topic)
@@ -44,13 +68,14 @@ for sid,no,topic,minutes,goal,task,outputs in SPEC:
         inputs.append(item("차기 개편에 사용할 기존 활동지", "12_시연/03_교육과정설계/04_완성자료/02_대표학습구간_활동지.md","md"))
     promptfile=base/("03_진행방법.md" if sid=="start" else "03_AI요청문.md")
     raw=promptfile.read_text()
-    prompts=sections(raw)
+    prompts=[{"label":label,"text":body.strip()} for label,lang,body in fenced_sections(raw) if lang=="text"]
+    reproduce=base/("04_환경과복습.md" if sid=="start" else "05_직접실행하기.md")
     results=[dict(item(label,rel(base/"04_완성자료"/name)),status=status) for label,name,status in outputs]
     actual=base/"04_완성자료"/"05_Codex실행결과"/"01_AI작성결과.md"
     if actual.exists():
         results.extend([dict(item("Codex에서 실제 작성한 결과",rel(actual)),status="executed"),dict(item("결과 읽기 안내",rel(actual.parent/"00_읽기안내.md")),status="provided")])
     if sid=="start":results=[dict(item("16:9 강의 슬라이드","11_시연강의/01_발표/01_시연슬라이드.html"),status="author_example")]
-    stages.append({"id":sid,"number":no,"title":topic.replace("교육","교육 ",1) if topic.startswith("교육") else topic,"minutes":minutes,"goal":goal,"task":task,"guide":rel(base/"01_진행안내.md"),"reproduce":rel(base/("04_환경과복습.md" if sid=="start" else "05_직접실행하기.md")),"inputs":inputs,"prompt":{"path":rel(promptfile),"text":prompts[0]["text"] if prompts else raw,"sections":prompts},"results":results,"nextFiles":[]})
+    stages.append({"id":sid,"number":no,"title":topic.replace("교육","교육 ",1) if topic.startswith("교육") else topic,"minutes":minutes,"goal":goal,"task":task,"guide":rel(base/"01_진행안내.md"),"reproduce":rel(reproduce),"snippets":execution_snippets(reproduce),"inputs":inputs,"prompt":{"path":rel(promptfile),"text":prompts[0]["text"] if prompts else raw,"sections":prompts},"results":results,"nextFiles":[]})
 handoff={
 "research":[("다음 단계에 첨부할 조사보고서 사본","12_시연/02_교육요구분석/02_준비자료/07_교육동향_조사보고서.md")],
 "needs":[("다음 단계에 첨부할 요구분석 사본","12_시연/03_교육과정설계/02_준비자료/01_교육요구분석_보고서.md"),("교육과 업무 지원 검토표 사본","12_시연/03_교육과정설계/02_준비자료/02_개입선정_검토표.md")],

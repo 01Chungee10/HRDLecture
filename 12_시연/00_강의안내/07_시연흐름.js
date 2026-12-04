@@ -28,6 +28,13 @@ window.AX_DEMO_FLOW = {
       "task": "첨부 자료와 요청문을 확인하고, 준비된 완성본을 열어 다음 단계로 이동",
       "guide": "12_시연/00_강의안내/01_진행안내.md",
       "reproduce": "12_시연/00_강의안내/04_환경과복습.md",
+      "snippets": [
+        {
+          "label": "저장소 내려받기",
+          "target": "PowerShell · macOS 터미널",
+          "text": "git clone https://github.com/01chungee10/HRDLecture.git"
+        }
+      ],
       "inputs": [],
       "prompt": {
         "path": "12_시연/00_강의안내/03_진행방법.md",
@@ -57,6 +64,38 @@ window.AX_DEMO_FLOW = {
       "task": "동향 보고서에서 자료 준비와 사람의 검토에 관한 질문을 골라 요구분석에 넘긴다.",
       "guide": "12_시연/01_교육동향조사/01_진행안내.md",
       "reproduce": "12_시연/01_교육동향조사/05_직접실행하기.md",
+      "snippets": [
+        {
+          "label": "현재 작업 폴더 확인",
+          "target": "PowerShell · macOS 터미널",
+          "text": "pwd"
+        },
+        {
+          "label": "프로젝트에 배치",
+          "target": "macOS 터미널",
+          "text": "python3 \"12_시연/01_교육동향조사/02_준비자료/07_공개리서치스킬/01_프로젝트스킬_준비.py\""
+        },
+        {
+          "label": "프로젝트에 배치",
+          "target": "Windows PowerShell",
+          "text": "py -3.11 \"12_시연/01_교육동향조사/02_준비자료/07_공개리서치스킬/01_프로젝트스킬_준비.py\""
+        },
+        {
+          "label": "Codex 시작",
+          "target": "PowerShell · macOS 터미널",
+          "text": "codex"
+        },
+        {
+          "label": "사용할 스킬 확인",
+          "target": "Codex 입력창",
+          "text": "/skills"
+        },
+        {
+          "label": "DOI 등록 점검",
+          "target": "macOS 터미널",
+          "text": ".research-venv/bin/python -B .agents/skills/literature-review/scripts/verify_citations.py \"12_시연/01_교육동향조사/02_준비자료/07_공개리서치스킬/03_DOI확인대상.md\" -o \"08_실습산출물/05_AX시연/01_DOI검증_내결과.json\""
+        }
+      ],
       "inputs": [
         {
           "label": "ILO 생성형AI와일자리 원문발췌",
@@ -136,6 +175,7 @@ window.AX_DEMO_FLOW = {
       "task": "조사 질문에 설문·업무기록·인터뷰로 답한다. 대표팀의 첫 시험 과제와 자료 접근 조건을 개입선정표에 적어 설계에 넘긴다.",
       "guide": "12_시연/02_교육요구분석/01_진행안내.md",
       "reproduce": "12_시연/02_교육요구분석/05_직접실행하기.md",
+      "snippets": [],
       "inputs": [
         {
           "label": "가상리더팀 사전명부",
@@ -189,6 +229,10 @@ window.AX_DEMO_FLOW = {
           {
             "label": "결과 검토 요청문",
             "text": "요구분석을 첨부 원본과 대조하세요. 후보별 설문 분모, PRE2 필터, 보고 건수·최종 오류의 팀별 집계, 총시간에 포함된 재작업, 단계별 발견 문서의 제시 방식을 확인하세요. C1의 선호 인원과 C2의 자기보고 격차를 구분해 선택 이유를 검토하세요. 요청·인터뷰 ID, 현업 지원, 미응답·자기보고의 해석 조건도 확인하세요. 수정할 내용·원본 위치·이유를 제시하고 최종 보고서 전체를 같은 개인 결과 파일명으로 제공하세요. 추가 확인 사항을 마지막에 정리하세요.\n\n산출 보고서는 전문적인 한국어 명사형 개조식으로 작성하세요. 결론을 먼저 제시하고 항목별 핵심 판단·근거 수치·후속 조치를 간결하게 구분하세요. 소제목과 표는 명사구로 구성하고 서술형 종결·반복 설명을 줄이세요. 출처·원문 인용·표본·단위·분모·해석 조건은 유지하세요."
+          },
+          {
+            "label": "선호와 격차를 본 뒤 묻는 후속 질문",
+            "text": "방금 만든 표에서 자료 취합을 고른 사람은 62명이고, 스스로 느낀 역량 격차는 보고 초안에서 가장 컸습니다. 가상 운영지원팀이 첫 실습 과제를 정할 때 두 결과를 어떻게 사용하면 좋을까요? 후보별 응답자 수와 대표팀의 사전 작업시간을 구분해 설명해 주세요. 추천할 후보 한 개와, 선택 전에 현업 담당자에게 물어볼 질문 한 개를 적어 주세요."
           }
         ]
       },
@@ -234,6 +278,7 @@ window.AX_DEMO_FLOW = {
       "task": "개입선정표의 자료 취합 과제를 완성 사례로, 보고 초안을 일부 완성 연습으로 설계한다. 30분 장면별 행동과 검토 기준을 제작에 넘긴다.",
       "guide": "12_시연/03_교육과정설계/01_진행안내.md",
       "reproduce": "12_시연/03_교육과정설계/05_직접실행하기.md",
+      "snippets": [],
       "inputs": [
         {
           "label": "교육요구분석 보고서",
@@ -317,6 +362,18 @@ window.AX_DEMO_FLOW = {
       "task": "설계안의 같은 장면을 PPTX와 HTML에서 연다. 활동지에 4주 계획을 작성·저장해 본 뒤 두 자료를 운영 공지에 연결한다.",
       "guide": "12_시연/04_교육자료제작/01_진행안내.md",
       "reproduce": "12_시연/04_교육자료제작/05_직접실행하기.md",
+      "snippets": [
+        {
+          "label": "준비된 HTML의 제작 경로 재현",
+          "target": "macOS 터미널",
+          "text": "python3 12_시연/04_교육자료제작/06_제작도구/01_HTML자료_생성.py"
+        },
+        {
+          "label": "준비된 HTML의 제작 경로 재현",
+          "target": "Windows PowerShell",
+          "text": "python 12_시연/04_교육자료제작/06_제작도구/01_HTML자료_생성.py"
+        }
+      ],
       "inputs": [
         {
           "label": "교육자료 구성",
@@ -385,6 +442,18 @@ window.AX_DEMO_FLOW = {
       "task": "운영 공지에서 제작한 자료를 열고 질문을 받는다. 내보낸 기록에서 후속 공지와 평가에서 확인할 질문을 한 가지씩 작성한다.",
       "guide": "12_시연/05_교육운영/01_진행안내.md",
       "reproduce": "12_시연/05_교육운영/05_직접실행하기.md",
+      "snippets": [
+        {
+          "label": "화면을 다시 만드는 경로",
+          "target": "macOS 터미널",
+          "text": "python3 12_시연/05_교육운영/06_제작도구/01_운영화면_생성.py"
+        },
+        {
+          "label": "화면을 다시 만드는 경로",
+          "target": "Windows PowerShell",
+          "text": "python 12_시연/05_교육운영/06_제작도구/01_운영화면_생성.py"
+        }
+      ],
       "inputs": [
         {
           "label": "운영안내 초안",
@@ -437,7 +506,7 @@ window.AX_DEMO_FLOW = {
           },
           {
             "label": "공지 한 곳 수정 요청",
-            "text": "운영공지의 “[현재 문장]”을 “[수정할 문장]”으로 바꿔 주세요. 실시간 동작과 공개 설정은 유지하세요.\n\n수정 파일과 변경 위치를 알려 주세요. 로컬 화면에서 문장과 기능을 확인하고, 게시 후에는 공개 주소에서 같은 위치를 확인하겠습니다."
+            "text": "운영공지에서 “2차시에는 제공된 가상 자료로 후보를 비교합니다.”를 찾아 “2차시에는 학습자료의 빈 활동지를 열고, 제공된 가상 실적표로 세 후보를 비교합니다.”로 바꿔 주세요. 작업용 사본에 반영하고 변경 전후의 문장을 보여 주세요. 현재 문구가 다르면 해당 위치를 먼저 보여 주세요. 실시간 동작과 공개 설정은 유지하세요.\n\n수정 파일과 변경 위치를 알려 주세요. 로컬 화면에서 문장과 기능을 확인하고, 게시 후에는 공개 주소에서 같은 위치를 확인하겠습니다."
           },
           {
             "label": "운영 기록 요약 요청",
@@ -476,6 +545,38 @@ window.AX_DEMO_FLOW = {
       "task": "운영에서 남긴 질문에 맞는 설문 문항이나 원문을 찾는다. 가상 과정의 계산 결과와 해석 조건을 검토해 개선안을 보고서에 넘긴다.",
       "guide": "12_시연/06_교육결과분석/01_진행안내.md",
       "reproduce": "12_시연/06_교육결과분석/05_직접실행하기.md",
+      "snippets": [
+        {
+          "label": "가상환경 생성과 활성화",
+          "target": "macOS 터미널",
+          "text": "python3.12 -m venv .venv-ax\nsource .venv-ax/bin/activate"
+        },
+        {
+          "label": "가상환경 생성과 활성화",
+          "target": "Windows PowerShell",
+          "text": "py -3.12 -m venv .venv-ax\n./.venv-ax/Scripts/Activate.ps1"
+        },
+        {
+          "label": "패키지 설치",
+          "target": "PowerShell · macOS 터미널",
+          "text": "python -m pip install numpy==2.3.5 pandas==2.2.3 scipy==1.17.0 matplotlib==3.10.8"
+        },
+        {
+          "label": "분석 실행",
+          "target": "PowerShell · macOS 터미널",
+          "text": "python \"12_시연/06_교육결과분석/06_분석실행.py\" --mode all --output-dir \"12_시연/06_교육결과분석/내_재실행결과\""
+        },
+        {
+          "label": "CSV가 다른 폴더에 있는 경우",
+          "target": "PowerShell · macOS 터미널",
+          "text": "python \"06_분석실행.py\" --mode all --input-dir \"첨부자료\" --output-dir \"새_분석결과\""
+        },
+        {
+          "label": "검증",
+          "target": "PowerShell · macOS 터미널",
+          "text": "python \"12_시연/06_교육결과분석/11_독립검증.py\""
+        }
+      ],
       "inputs": [
         {
           "label": "가상교육참여",
@@ -573,6 +674,28 @@ window.AX_DEMO_FLOW = {
       "task": "평가 메모의 개선안과 근거를 보고서에 반영한다. 보고서와 기존 활동지를 함께 열어 다음 기수에 바꿀 장면을 작성한다.",
       "guide": "12_시연/07_결과보고/01_진행안내.md",
       "reproduce": "12_시연/07_결과보고/05_직접실행하기.md",
+      "snippets": [
+        {
+          "label": "Markdown·HTML 재생성",
+          "target": "macOS 터미널",
+          "text": "python3 \"12_시연/07_결과보고/06_보고서제작.py\" --without-docx"
+        },
+        {
+          "label": "Markdown·HTML 재생성",
+          "target": "Windows PowerShell",
+          "text": "python \"12_시연/07_결과보고/06_보고서제작.py\" --without-docx"
+        },
+        {
+          "label": "Word 재생성",
+          "target": "macOS 터미널",
+          "text": "python3 \"12_시연/07_결과보고/06_보고서제작.py\""
+        },
+        {
+          "label": "Word 재생성",
+          "target": "Windows PowerShell",
+          "text": "python \"12_시연/07_결과보고/06_보고서제작.py\""
+        }
+      ],
       "inputs": [
         {
           "label": "교육요구분석 보고서",

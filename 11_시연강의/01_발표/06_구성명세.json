@@ -225,6 +225,10 @@
       "characters": 2173,
       "source": "../../12_시연/02_교육요구분석/03_AI요청문.md"
     },
+    "needs-followup": {
+      "characters": 192,
+      "source": "../../12_시연/02_교육요구분석/03_AI요청문.md"
+    },
     "intervention": {
       "characters": 2173,
       "source": "../../12_시연/02_교육요구분석/03_AI요청문.md"
@@ -242,7 +246,7 @@
       "source": "../../12_시연/05_교육운영/03_AI요청문.md"
     },
     "ops": {
-      "characters": 135,
+      "characters": 258,
       "source": "../../12_시연/05_교육운영/03_AI요청문.md"
     },
     "ops-summary": {
@@ -268,6 +272,28 @@
     "report": {
       "characters": 1623,
       "source": "../../12_시연/07_결과보고/03_AI요청문.md"
+    }
+  },
+  "commands": {
+    "invoke-skill": {
+      "target": "Codex 입력창",
+      "source": "../../12_시연/01_교육동향조사/05_직접실행하기.md"
+    },
+    "start-cli": {
+      "target": "VS Code 터미널",
+      "source": "../../12_시연/01_교육동향조사/05_직접실행하기.md"
+    },
+    "list-skills": {
+      "target": "Codex 입력창",
+      "source": "../../12_시연/01_교육동향조사/05_직접실행하기.md"
+    },
+    "reaction-mac": {
+      "target": "macOS 터미널",
+      "source": "../../12_시연/06_교육결과분석/05_직접실행하기.md"
+    },
+    "reaction-win": {
+      "target": "Windows PowerShell",
+      "source": "../../12_시연/06_교육결과분석/05_직접실행하기.md"
     }
   },
   "graphs": [
@@ -297,7 +323,7 @@
       "id_prefix": "extension-stm"
     }
   ],
-  "html_bytes": 659336,
+  "html_bytes": 696233,
   "static_assets_embedded": false,
   "runtime_assets_local": true,
   "validation_scope": "정적 소스 생성. 브라우저 관찰은 별도 검증 기록을 따릅니다.",

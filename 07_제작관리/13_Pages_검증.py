@@ -365,6 +365,15 @@ def verify_ax_demo(root, site, allowed):
                 parts = prompt.get("sections", [])
                 require([part.get("text", "").strip() for part in parts] == blocks, "AX 후속 요청문 누락/순서 오류: " + stage["id"])
 
+        for path, samples in [(prompt["path"], prompt.get("sections", [])), (stage["reproduce"], stage.get("snippets", []))]:
+            reader = "reading/" + path + ".html"
+            rendered = Document((site / reader).read_text(), reader)
+            source = source_file(root, path).read_text()
+            copyable = set(rendered.code_elements.values())
+            for sample in samples:
+                value = sample["text"]
+                require(value in source and value in copyable, "시연 복사 내용과 원문 불일치: " + path + " / " + sample["label"])
+
     html_path = "12_시연/04_교육자료제작/04_완성자료/02_AX과제선정_학습활동.html"
     document = Document(source_file(root, html_path).read_text(), html_path)
     require({"AX%02d" % i for i in range(1, 10)} <= document.ids, "AX 활동 9장 누락")

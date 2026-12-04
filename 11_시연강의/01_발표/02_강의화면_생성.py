@@ -60,8 +60,21 @@ def link(label, href, cls=''):
 def action(label, href):
     return link(label, href, 'action')
 
+def copy_controls(label, key, target, detail, secondary=True):
+    primary_class = 'action secondary' if secondary else 'action'
+    description = escape(f'{label} · {target}', quote=True)
+    return (f'<span class="copy-controls">'
+            f'<button type="button" class="{primary_class}" data-copy-key="{key}" '
+            f'title="{description}에 붙여넣기">{escape(label)} 복사</button>'
+            f'<button type="button" class="action secondary copy-details" data-prompt="{key}" '
+            f'aria-haspopup="dialog" aria-label="{description} · {detail}">{detail}</button></span>')
+
 def prompt_button(label, key, secondary=True):
-    return f'<button type="button" class="action{" secondary" if secondary else ""}" data-prompt="{key}">{escape(label)}</button>'
+    target = 'Codex' if key == 'codex' else 'AI 대화'
+    return copy_controls(label, key, target, '자료·전문', secondary)
+
+def command_button(label, key, target):
+    return copy_controls(label, key, target, '명령 보기')
 
 def actions(*items):
     return '<div class="actions">' + ''.join(items) + '</div>'
@@ -103,7 +116,17 @@ quant_viewer = ax('06_교육결과분석/04_완성자료/02_평가질문별결�
 text_viewer = ax('06_교육결과분석/06_확장사례/01_TEXT600_기존실행본/10_텍스트결과보기.html')
 ops_viewer = ax('05_교육운영/04_완성자료/01_교육운영페이지.html')
 slides = []
+# 발표사용법의 장표별 진행표를 발표자 메모와 읽기 보기에 함께 표시한다.
+cue_rows = re.findall(
+    r"^\| \[([0-9]+)장\]\(01_시연슬라이드\.html#([a-z0-9-]+)\) \| (.+?) \| (.+?) \|$",
+    (HERE / "00_발표사용법.md").read_text(encoding="utf-8"), re.M,
+)
+presenter_cues = {key: (speech, action) for _, key, speech, action in cue_rows}
+
 def add(id, section, title, content, note, *, theme='', source='', state='강의 구성', eyebrow=None):
+    speech, demonstration = presenter_cues[id]
+    note = (f'<p><strong>발언 예시</strong>　{escape(speech)}</p>'
+            f'<p><strong>시연·전환</strong>　{escape(demonstration)}</p>' + note)
     slides.append(dict(id=id, section=section, title=title, content=content, note=note, theme=theme, source=source, state=state, eyebrow=eyebrow or section))
 
 EXPECTED_SLIDE_IDS = ['opening', 'instructor', 'today', 'one-case', 'baseline', 'research-question', 'source-cards', 'codex-skill', 'combine-inputs', 'needs-signals', 'evidence-chain', 'intervention-choice', 'alignment', 'scaffolding', 'transfer', 'content-demo', 'break', 'operations-entry', 'tool-roles', 'live-edit', 'live-interaction', 'operations-handoff', 'evaluation-cohorts', 'reaction', 'regression', 'matching', 'did', 'rdd', 'kote', 'stm-topics', 'stm-covariates', 'stm-content', 'joint-reading', 'report', 'take-home']
@@ -147,7 +170,7 @@ add('source-cards','동향·요구분석','공개자료에서 확인한 것과 �
     source=link('실제 공개자료 5건',source_cards),state='원문 발췌·공식 초록 확인')
 
 add('codex-skill','동향·요구분석','공개 스킬을 준비하고 직접 호출하기',
-    '<div class="grid split-even"><div class="stack-loose"><span class="tag">K-Dense · MIT · v1.11</span><h3>원본과 이용 조건 확인</h3><p>고정한 원본 13개 파일<br>프로젝트 스킬 폴더에 준비</p><div class="code-line">$literature-review</div></div><div class="surface stack"><h3>순서대로 확인</h3><p>① 원본·LICENSE<br>② 준비 명령과 파일 확인<br>③ 명시 호출<br>④ 결과와 실행 기록</p><div class="rule"></div><p class="small">ILO·OECD 두 자료의<br>사전 실행 결과 열기</p></div></div>'+actions(prompt_button('Codex 호출 요청문','codex'),action('직접 준비·실행하기',ax('01_교육동향조사/05_직접실행하기.md')),action('기존 실제 결과',ax('01_교육동향조사/04_완성자료/03_기존스킬실행결과/01_두출처검토_실제결과.md'))),
+    '<div class="grid split-even"><div class="stack-loose"><span class="tag">K-Dense · MIT · v1.11</span><h3>원본과 이용 조건 확인</h3><p>고정한 원본 13개 파일<br>프로젝트 스킬 폴더에 준비</p><button type="button" class="code-line inline-copy" data-copy-key="invoke-skill" aria-label="Codex 호출어 $literature-review 복사"><code>$literature-review</code><span>복사</span></button></div><div class="surface stack"><h3>순서대로 확인</h3><p>① 원본·LICENSE<br>② 준비 명령과 파일 확인<br>③ 명시 호출<br>④ 결과와 실행 기록</p><div class="rule"></div><p class="small">ILO·OECD 두 자료의<br>사전 실행 결과 열기</p></div></div>'+actions(prompt_button('Codex 호출 요청문','codex'),action('직접 준비·실행하기',ax('01_교육동향조사/05_직접실행하기.md')),action('기존 실제 결과',ax('01_교육동향조사/04_완성자료/03_기존스킬실행결과/01_두출처검토_실제결과.md'))),
     notes('K-Dense literature-review v1.11의 원본 13개 파일과 MIT LICENSE를 확인한다.','프로젝트 터미널에서 준비 명령을 실행하고, Codex 입력창에서 $literature-review를 호출한다.','사전 실행 예시는 2026년 12월 1일 ILO·OECD 두 자료를 검토한 결과다. 실행 범위와 DOI 점검 내역은 연결한 기록에서 확인한다.','새 실행 결과는 개인 결과 폴더에 저장하고 요청문·생성 파일·실행 상태를 함께 기록한다.', resources=[('원본·설치·호출 안내',ax('01_교육동향조사/05_직접실행하기.md')),('기존 기록의 범위',ax('01_교육동향조사/04_완성자료/03_기존스킬실행결과/00_기록읽기.md'))]),
     source=link('원본과 실제 실행 기록',ax('01_교육동향조사/04_완성자료/03_기존스킬실행결과/04_기존실행검증.json')),state='공개 스킬 설치와 호출')
 
@@ -159,7 +182,7 @@ add('combine-inputs','동향·요구분석','앞의 보고서에 사전 자료�
 add('needs-signals','동향·요구분석','선호가 많은 일과 격차가 큰 일',
     '<table class="data-table large-table"><thead><tr><th>먼저 개선할 후보</th><th>선택 인원</th><th>중요도−현재수준</th></tr></thead><tbody>'+
     ''.join(f'<tr><td>{code} {name}</td><td>{needs[code]["n"]}/120명</td><td>{needs[code]["gap"]:.2f}점</td></tr>' for code,name in [('C1','자료 취합'),('C2','보고 초안'),('C3','검토 지원')])+
-    '</tbody></table><div class="callout">C1의 선택은 가장 많고, 격차 평균은 C2가 더 큼</div><p class="small">후보별 선택자의 자기보고 평균</p>',
+    '</tbody></table><div class="callout">C1의 선택은 가장 많고, 격차 평균은 C2가 더 큼</div><p class="small">후보별 선택자의 자기보고 평균</p>'+actions(prompt_button('선호·격차 후속 질문','needs-followup')),
     notes('C1 선택은 62명, C2는 36명, C3는 22명이다. 각 후보의 격차 평균은 해당 후보를 선택한 응답자 기준이다.','자기보고 격차는 C1 1.05점, C2 1.44점, C3 1.41점이다. 선호 인원과 격차를 함께 살펴본다.','가장 큰 장벽 한 가지를 고른 결과는 검토 기준 28명, 공통 양식 27명, 접근권한 27명, 시간 24명, 기초 역량 14명이다.', resources=[('집계와 해석',needs_source),('니즈 원본 CSV',ax('02_교육요구분석/02_준비자료/03_가상니즈설문.csv'))]),
     source=link('120명 가상 응답의 실제 집계',needs_source),state='우선순위의 여러 조건 확인')
 
@@ -204,7 +227,7 @@ add('operations-entry','교육 운영','교육 안내와 참여 화면 열기',
     state='화면과 연결 상태 확인')
 
 add('tool-roles','교육 운영','어느 화면에서 무엇을 할까',
-    '<table class="data-table large-table"><thead><tr><th>화면</th><th>하는 일</th><th>확인할 결과</th></tr></thead><tbody><tr><td>VS Code</td><td>파일·코드·터미널 열기</td><td>변경할 파일과 문장</td></tr><tr><td>Codex CLI</td><td>읽기·수정·실행 요청</td><td>실제 변경과 실행 결과</td></tr><tr><td>Herdr</td><td>프로젝트의 터미널 작업 관리</td><td>선택한 작업 폴더와 세션</td></tr><tr><td>브라우저</td><td>화면·참여·동기화 확인</td><td>사용자가 실제 보는 동작</td></tr></tbody></table>',
+    '<table class="data-table large-table"><thead><tr><th>화면</th><th>하는 일</th><th>확인할 결과</th></tr></thead><tbody><tr><td>VS Code</td><td>파일·코드·터미널 열기</td><td>변경할 파일과 문장</td></tr><tr><td>Codex CLI</td><td>읽기·수정·실행 요청</td><td>실제 변경과 실행 결과</td></tr><tr><td>Herdr</td><td>프로젝트의 터미널 작업 관리</td><td>선택한 작업 폴더와 세션</td></tr><tr><td>브라우저</td><td>화면·참여·동기화 확인</td><td>사용자가 실제 보는 동작</td></tr></tbody></table>'+actions(command_button('터미널 · Codex 시작','start-cli','VS Code 터미널'),command_button('Codex · 스킬 목록','list-skills','Codex 입력창')),
     notes('자연어 요청은 Codex 입력창에, 설치·실행 명령은 터미널에 입력한다. 화면을 전환할 때 작업 위치를 설명한다.','VS Code에서 파일을 확인하고, Herdr에서는 선택한 프로젝트와 터미널 세션을 확인한다.','ChatGPT Enterprise 복습은 파일 첨부·요청·검토·다운로드·다음 단계 재첨부 순서로 진행한다.', resources=[('전체 단계 따라보기',ax('00_강의안내/02_시연따라보기.html'))]),
     state='파일·요청·실행·화면 확인')
 
@@ -229,7 +252,7 @@ add('evaluation-cohorts','교육 결과','평가에서 답할 네 가지 질문'
     state='새 AX 자료 · 실제 계산')
 
 add('reaction','교육 결과','교육 경험과 적용 준비는 어떠했는가',
-    '<div class="chart-layout">'+chart(QDIR/'20_반응.svg','ax-reaction','새 AX 가상 반응 설문의 문항별 점수 분포')+'<div class="stack-loose">'+metric(str(q['reaction']['responses']),f'/{q["reaction"]["eligible_attendees"]}명','반응 응답 · 80%',True)+'<p>진행 속도 <strong>3.18/5</strong><br>유효 응답 67명</p><p class="small">미응답 18명<br>주관식 68건은 원문 확인 필요</p></div></div>',
+    '<div class="chart-layout">'+chart(QDIR/'20_반응.svg','ax-reaction','새 AX 가상 반응 설문의 문항별 점수 분포')+'<div class="stack-loose">'+metric(str(q['reaction']['responses']),f'/{q["reaction"]["eligible_attendees"]}명','반응 응답 · 80%',True)+'<p>진행 속도 <strong>3.18/5</strong><br>유효 응답 67명</p><p class="small">미응답 18명<br>주관식 68건은 원문 확인 필요</p></div></div>'+actions(command_button('반응 분석 · macOS','reaction-mac','macOS 터미널'),command_button('반응 분석 · Windows','reaction-win','Windows PowerShell')),
     notes('참석 90명 중 72명이 응답했다. 미응답 18명과 문항별 결측을 확인한다.','업무 관련성 3.85, 실습의 도움 3.44, 설명의 명확성 3.60점은 각 72명 기준이다. 진행 속도 3.18점은 67명, 적용 계획 3.47점은 68명 기준이다.','주관식 68건의 원문을 읽고 키워드 분류 초안을 검토한다. 교육 경험과 적용 준비를 바탕으로 개선 항목을 찾는다.', resources=[('문항별 실제 표',ax('06_교육결과분석/04_완성자료/03_반응_문항별집계.csv')),('주관식 원문과 분류 초안',ax('06_교육결과분석/04_완성자료/04_반응_원문검토초안.csv'))]),
     source=link('문항마다 응답 수·결측 확인',quant_viewer),state='질문 1 · 반응')
 
@@ -244,7 +267,7 @@ add('matching','교육 결과','비교할 두 집단은 충분히 비슷한가',
     source=link('PSM은 비교 대상을 찾는 절차',quant_viewer),state='결과 해석 전 · 남은 차이 확인')
 
 add('did','교육 결과','행동과 업무의 변화, 어디까지 말할까',
-    '<div class="chart-layout">'+chart(QDIR/'23_생산성변화.svg','ax-productivity','같은 완전관측 25쌍에서 보고 한 건에 걸린 시간의 사전·사후 변화')+'<div class="stack-loose">'+metric(f'{q["productivity"]["estimate"]:.2f}','분/건','두 집단의 시간 변화 차이',True)+'<p>행동점수 <strong>+'+f'{q["behavior"]["estimate"]:.2f}'+'점</strong> · 27쌍</p><p>오류율 <strong>'+f'{q["quality"]["estimate"]:.2f}'+'%p</strong> · 25쌍</p><p class="small">오류율 구간은 0 포함<br>잔여 집단 차이·다른 변화 점검</p></div></div>',
+    '<div class="chart-layout">'+chart(QDIR/'23_생산성변화.svg','ax-productivity','같은 완전관측 25쌍에서 보고 한 건에 걸린 시간의 사전·사후 변화')+'<div class="stack-loose">'+metric(f'{q["productivity"]["estimate"]:.2f}','분/건','두 집단의 시간 변화 차이',True)+'<p>행동점수 <strong>+'+f'{q["behavior"]["estimate"]:.2f}'+'점</strong> · 27쌍</p><p>오류율 <strong>'+f'{q["quality"]["estimate"]:.2f}'+'%p</strong> · 25쌍</p><p class="small">오류율 구간은 0 포함<br>잔여 집단 차이·다른 변화 점검</p></div></div>'+actions(jump('개선안으로 이동','joint-reading')),
     notes('DID는 참여집단의 전후 변화에서 비교집단의 전후 변화를 빼서 계산한다.','행동 27쌍: 참여자 5.0664점−비교자 1.6300점=3.4364점. 조건부 95% 구간은 1.8639~5.0089점이며 18개 운영단위를 포함한다.','생산성 25쌍: 참여팀 −18.1906분/건−비교팀 −5.9758분/건=−12.2148분/건. 조건부 구간은 −15.7401~−8.6894이며 19개 운영단위를 포함한다.','최종 오류율 차이는 −4.2334%p, 구간은 −8.6729~0.2061%p다. 품질 변화는 불확실하므로 동일 기준으로 후속 측정한다.','해석 조건: 잔여 불균형, 비무작위 참석, 동시기 변화, 사전 경로와 결측을 함께 검토한다. 구간은 고정한 성향점수·매칭·완전관측 표본에 조건부다.', resources=[('질문별 변화 결과와 표본',ax('06_교육결과분석/04_완성자료/08_질문별_변화차이.csv')),('가정 민감도',ax('06_교육결과분석/04_완성자료/15_가정민감도.csv'))]),
     source=link('DID는 같은 표본의 두 변화 비교',quant_viewer),state='질문 2·3 · 조건을 붙여 읽기')
 
@@ -308,6 +331,7 @@ prompt_specs={
     'research':('Enterprise 교육동향 조사 요청문',S1/'03_AI요청문.md',1),
     'codex':('공개 스킬 명시 호출 요청문',S1/'03_AI요청문.md',0),
     'synthesis':('교육요구분석 요청문',S2/'03_AI요청문.md',0),
+    'needs-followup':('선호·격차 후속 질문',S2/'03_AI요청문.md',2),
     'intervention':('교육요구·개입선정 요청문',S2/'03_AI요청문.md',0),
     'design':('교육과정 설계 요청문',S3/'03_AI요청문.md',0),
     'content':('PPTX·HTML 교육자료 제작 요청문',S4/'03_AI요청문.md',0),
@@ -341,6 +365,7 @@ prompt_inputs={
     'redesign':{'groups':[{'label':'검토한 보고서·설계안·활동지 (개인 파일 또는 아래 예시)','items':[resource('최종보고서',ax('07_결과보고/04_완성자료/01_최종결과보고서.md')),resource('교육과정 설계안',ax('03_교육과정설계/04_완성자료/01_교육과정_설계안.md')),resource('기존 활동지',ax('03_교육과정설계/04_완성자료/02_대표학습구간_활동지.md'))]}],'handoff':'08_차기활동지_내개정안.md와 설계안을 다음 기수 PPTX·HTML 제작 요청에 첨부.'},
     'research':{'groups':[{'label':'첨부할 실제 공개자료와 조사 조건','items':research_inputs}],'handoff':'내려받아 01_교육동향조사_내결과.md로 저장. 확인한 결과를 다음 요구분석에 첨부.'},
     'codex':{'groups':[{'label':'먼저 원본·준비 명령·호출 위치 확인','items':[resource('05_직접실행하기.md',ax('01_교육동향조사/05_직접실행하기.md'))]},{'label':'Codex가 읽을 공개자료와 조건','items':research_inputs}],'handoff':'$literature-review 호출 후 생성 파일과 실행 상태를 기록.'},
+    'needs-followup':{'groups':[{'label':'요구분석 결과를 작성한 대화','items':[resource('같은 대화에 후속 질문을 입력하고 후보별 선택 근거를 확인합니다.')]}],'handoff':'선호와 수행 격차를 구분해 대표팀의 첫 시험 과제를 선택합니다.'},
     'synthesis':{'groups':[{'label':'기본 첨부 8개 · 07번은 검토한 내 동향 보고서로 교체 가능','items':analysis_inputs}],'handoff':'숫자와 해석을 검토한 뒤 02_교육요구분석_내결과.md 저장. 개입선정 표도 같은 결과에 포함.'},
     'intervention':{'groups':[{'label':'요구분석과 같은 입력 · 교육 밖의 조치를 함께 검토','items':analysis_inputs}],'handoff':'공통 양식·자료 접근·시험 시간·검토 책임을 포함한 결과를 과정설계로 전달.'},
     'design':{'groups':[{'label':'기본 첨부 5개 · 01·02는 내 요구분석 결과 한 개로 교체 가능','items':design_inputs}],'handoff':'4차시 12시간과 대표 30분 설계를 03_교육과정설계_내결과.md로 저장. 9장 상세안을 제작 단계에 첨부.'},
@@ -355,9 +380,28 @@ prompt_inputs={
 }
 for key,info in prompt_inputs.items():
     prompts[key].update(info)
+    prompts[key]['target'] = 'Codex 입력창' if key == 'codex' else ('ChatGPT Enterprise 대화' if key == 'research' else 'AI 대화 입력창')
+
+# 같은 분석 코드와 입력을 쓰되, 시연을 반복할 때마다 개인 결과 폴더를 새로 만든다.
+demo_dir = '08_실습산출물/05_AX시연'
+reaction_command = f'python "{(S6 / "06_분석실행.py").relative_to(ROOT)}" --mode reaction --no-plots --output-dir "$out"'
+mac_reaction = f'out=$(mktemp -d "{demo_dir}/06_reaction_XXXXXX") && {reaction_command}'
+win_reaction = f'$out = "{demo_dir}/06_reaction_$([guid]::NewGuid())"; {reaction_command}'
+command_specs = {
+    'invoke-skill': ('공개 리서치 스킬 호출어', 'Codex 입력창', '$literature-review', S1, '호출어 다음 줄에 조사할 주제와 자료를 입력합니다.'),
+    'start-cli': ('Codex 시작', 'VS Code 터미널', 'codex', S1, 'HRDLecture 폴더에서 실행해 Codex 입력창을 엽니다.'),
+    'list-skills': ('프로젝트 스킬 목록', 'Codex 입력창', '/skills', S1, 'literature-review의 프로젝트 경로를 확인합니다.'),
+    'reaction-mac': ('반응 분석', 'macOS 터미널', mac_reaction, S6, '준비한 평가용 Python 환경에서 저장소 루트를 엽니다. 실행 후 $out의 01_평가요약.json에서 응답자 수와 진행 속도 점수를 확인합니다.'),
+    'reaction-win': ('반응 분석', 'Windows PowerShell', win_reaction, S6, '준비한 평가용 Python 환경에서 저장소 루트를 엽니다. 실행 후 $out의 01_평가요약.json에서 응답자 수와 진행 속도 점수를 확인합니다.')
+}
+for key, (title, target, command, stage, handoff) in command_specs.items():
+    prompts[key] = {'title': title, 'target': target, 'text': command, 'kind': 'command',
+                    'source': ax(f'{stage.name}/05_직접실행하기.md'), 'handoff': handoff}
+
+assert [(int(n), key) for n, key, _, _ in cue_rows] == list(enumerate(EXPECTED_SLIDE_IDS, 1)), "장표별 발언·시연 순서 확인"
 assert len(slides)==35
 assert [s['id'] for s in slides]==EXPECTED_SLIDE_IDS,'기존 35개 장면 ID·순서를 유지해야 합니다.'
-for button in re.findall(r'data-prompt="([^"]+)"',''.join(s['content'] for s in slides)):
+for button in re.findall(r'data-(?:prompt|copy-key)="([^"]+)"',''.join(s['content'] for s in slides)):
     assert button in prompts,button
 
 
@@ -381,9 +425,9 @@ html='''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="v
 <div id="progress" class="progress" aria-hidden="true"></div><div id="announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div><div id="toast" class="toast" role="status"></div>
 <dialog id="toc-dialog" aria-labelledby="toc-title"><div class="modal-head"><h2 id="toc-title">강의 목차</h2><button type="button" class="close" data-close>닫기</button></div><div class="modal-body"><p class="hint">방향키·Page Up/Down: 장면 이동. F 전체 화면 · N 메모 · T 목차</p><div id="toc-list"></div></div></dialog>
 <dialog id="notes-dialog" aria-labelledby="notes-title"><div class="modal-head"><h2 id="notes-title">발표자 메모</h2><button type="button" class="close" data-close>닫기</button></div><div id="notes-body" class="modal-body"></div></dialog>
-<dialog id="prompt-dialog" aria-labelledby="prompt-title"><div class="modal-head"><h2 id="prompt-title">전체 요청문</h2><button type="button" class="close" data-close>닫기</button></div><div class="modal-body"><div id="prompt-inputs" class="prompt-inputs"></div><p id="prompt-handoff" class="prompt-handoff"></p><p id="prompt-status" class="hint" role="status"></p><label class="sr-only" for="prompt-text">복사할 전체 요청문</label><textarea id="prompt-text" readonly spellcheck="false"></textarea></div><div class="modal-actions"><button id="copy-prompt" type="button">전체 복사</button><button id="select-prompt" type="button">전체 선택</button><a id="prompt-source" href="../../12_시연/00_강의안내/02_시연따라보기.html" target="_blank" rel="noopener">자료 원문 열기</a></div></dialog>
+<dialog id="prompt-dialog" aria-labelledby="prompt-title"><div class="modal-head"><h2 id="prompt-title">전체 요청문</h2><button type="button" class="close" data-close>닫기</button></div><div class="modal-body"><div id="prompt-inputs" class="prompt-inputs"></div><p id="prompt-handoff" class="prompt-handoff"></p><p id="prompt-status" class="hint" role="status"></p><label class="sr-only" for="prompt-text">복사할 내용</label><textarea id="prompt-text" readonly spellcheck="false"></textarea></div><div class="modal-actions"><button id="copy-prompt" type="button">전체 복사</button><button id="select-prompt" type="button">전체 선택</button><a id="prompt-source" href="../../12_시연/00_강의안내/02_시연따라보기.html" target="_blank" rel="noopener">자료 원문 열기</a></div></dialog>
 <script id="prompt-data" type="application/json">'''+prompt_json+'''</script><script src="../08_디자인/06_AstryxUI.js"></script><script>window.HRD_ASTRYX?.upgradeButtons([...document.querySelectorAll('button')]);</script><script>'''+js+'''</script></body></html>'''
-manifest={'slide_count':len(slides),'slides':[{'id':s['id'],'section':s['section'],'title':s['title'].replace('\n',' '),'state':s['state']} for s in slides],'prompts':{k:{'characters':len(v['text']),'source':v['source']} for k,v in prompts.items()},'graphs':svg_sources,'html_bytes':len(html.encode('utf-8')),'static_assets_embedded':False,'runtime_assets_local':True,'validation_scope':'정적 소스 생성. 브라우저 관찰은 별도 검증 기록을 따릅니다.','browser_validation_record':None,'scenario_id':'SYN_AX_TEAM240_2027_V1','course_id':'SYN_AX_PRODUCTIVITY_2027_01','workshop_minutes':sum(int(row[2]) for row in agenda),'optional_extension_ids':['rdd','kote','stm-topics','stm-covariates','stm-content'],'prior_execution_scope':'RDD800·TEXT600은 보존한 별도 실행 결과이며 새 AX240과 결합하지 않음'}
+manifest={'slide_count':len(slides),'slides':[{'id':s['id'],'section':s['section'],'title':s['title'].replace('\n',' '),'state':s['state']} for s in slides],'prompts':{k:{'characters':len(v['text']),'source':v['source']} for k,v in prompts.items() if k in prompt_specs},'commands':{k:{'target':v[1],'source':prompts[k]['source']} for k,v in command_specs.items()},'graphs':svg_sources,'html_bytes':len(html.encode('utf-8')),'static_assets_embedded':False,'runtime_assets_local':True,'validation_scope':'정적 소스 생성. 브라우저 관찰은 별도 검증 기록을 따릅니다.','browser_validation_record':None,'scenario_id':'SYN_AX_TEAM240_2027_V1','course_id':'SYN_AX_PRODUCTIVITY_2027_01','workshop_minutes':sum(int(row[2]) for row in agenda),'optional_extension_ids':['rdd','kote','stm-topics','stm-covariates','stm-content'],'prior_execution_scope':'RDD800·TEXT600은 보존한 별도 실행 결과이며 새 AX240과 결합하지 않음'}
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--check',action='store_true',help='제공 HTML과 구성명세가 입력 소스와 일치하는지만 확인합니다.')
 args=parser.parse_args()
@@ -395,4 +439,4 @@ for name,content in outputs.items():
             raise SystemExit('FAIL 발표 화면이 생성 소스와 다릅니다: '+name)
     else:
         path.write_text(content,encoding='utf-8')
-print(json.dumps({'slides':len(slides),'embedded_graphs':len(svg_sources),'embedded_prompts':len(prompts),'html_bytes':len(html.encode('utf-8'))},ensure_ascii=False))
+print(json.dumps({'slides':len(slides),'embedded_graphs':len(svg_sources),'embedded_prompts':len(prompt_specs),'embedded_commands':len(command_specs),'html_bytes':len(html.encode('utf-8'))},ensure_ascii=False))

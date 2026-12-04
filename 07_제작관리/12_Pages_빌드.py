@@ -233,11 +233,12 @@ def inline(text, origin, destination, allowed):
 
 def code_block(code, language, number):
     target = f"code-{number}"
-    label = {"powershell": "Windows PowerShell", "text": "복사할 내용", "python": "Python",
+    label = {"powershell": "Windows PowerShell", "bash": "Bash", "sh": "셸 터미널", "text": "입력할 내용", "python": "Python",
              "javascript": "JavaScript", "r": "R", "html": "HTML", "json": "JSON"}.get(language.lower(), language or "코드")
+    copy_label = "내용 복사" if language == "text" else "명령 복사" if language in {"bash","sh","powershell","cmd"} else "코드 복사"
     return ('<section class="code-snippet"><div class="code-header"><span>' + html.escape(label)
             + '</span><button type="button" aria-label="' + html.escape(label, quote=True) + ' 코드 ' + str(number)
-            + ' 복사" data-copy-code="' + target + '">코드 복사</button></div><pre tabindex="0"><code id="'
+            + ' 복사" data-copy-code="' + target + '">' + copy_label + '</button></div><pre tabindex="0"><code id="'
             + target + '">' + html.escape(code) + '</code></pre></section>')
 
 
@@ -262,11 +263,13 @@ def render_markdown(text, origin, allowed):
             output.append("<summary>" + fmt(summary.group(1)) + "</summary>")
             i += 1
             continue
-        if line.startswith("```"):
-            language = line[3:].strip()
+        fence = re.fullmatch(r"(\x60{3,}|~{3,})([^\s]*)[ \t]*", line)
+        if fence:
+            marker, language = fence.groups()
+            closing = re.compile(re.escape(marker[0]) + "{"+str(len(marker))+",}" + r"[ \t]*")
             code = []
             i += 1
-            while i < len(lines) and not lines[i].startswith("```"):
+            while i < len(lines) and not closing.fullmatch(lines[i]):
                 code.append(lines[i])
                 i += 1
             blocks += 1
@@ -316,7 +319,7 @@ def render_markdown(text, origin, allowed):
             continue
         paragraph = [line]
         i += 1
-        while i < len(lines) and lines[i].strip() and not re.match(r"^(#{1,6}\s|```|>|</?details>|<summary>|\s*[-*]\s|\s*\d+[.)]\s)", lines[i]):
+        while i < len(lines) and lines[i].strip() and not re.match(r"^(#{1,6}\s|\x60{3,}|~{3,}|>|</?details>|<summary>|\s*[-*]\s|\s*\d+[.)]\s)", lines[i]):
             paragraph.append(lines[i])
             i += 1
         output.append("<p>" + fmt(" ".join(paragraph)) + "</p>")
