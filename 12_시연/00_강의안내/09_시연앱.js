@@ -34,7 +34,7 @@ parts.forEach((part,index)=>{const group=parts.length>1?disclosure((index+1)+'. 
 section.append(request.d);
 }
 const help=disclosure('직접 따라 하기');const guides=[];if(stage.guide)guides.push({label:'진행안내',path:stage.guide});if(stage.reproduce)guides.push({label:'직접 실행 절차',path:stage.reproduce});if(guides.length){help.body.append(fileList(guides));help.body.append(el('p','결과를 검토해 저장하고 다음 단계에 첨부합니다.'));section.append(help.d);}
-if(stage.nextFiles && stage.nextFiles.length){const next=el('div',null,'handoff');next.append(el('h3',stage.id==='report'?'보관할 파일':'다음에 사용할 파일'));next.append(fileList(stage.nextFiles,true));section.append(next);}
+if(stage.nextFiles && stage.nextFiles.length){const next=el('div',null,'handoff');next.append(el('h3',stage.id==='report'?'차기 설계에 사용할 파일':'예시로 이어갈 때 열 파일'));next.append(fileList(stage.nextFiles,true));section.append(next);}
 const breakMinutes=stage.breakAfterMinutes||(flow.break?.afterStage===stage.id?flow.break.minutes:0);if(breakMinutes)section.append(el('p',breakMinutes+'분 휴식 후 교육운영을 이어갑니다.','break-note'));
 return section;
 }

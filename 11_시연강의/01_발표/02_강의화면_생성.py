@@ -219,13 +219,13 @@ add('live-interaction','교육 운영','내 질문이 다른 화면에도 보이
     state='실제 연결 상태에서 확인')
 
 add('operations-handoff','교육 운영','운영 기록에서 다음 안내 만들기',
-    '<div class="grid three"><div class="step"><h3>실제 기록</h3><p>질문·답변<br>투표·퀴즈 내보내기</p></div><div class="step"><h3>읽을 내용</h3><p>남은 질문<br>다시 설명할 부분</p></div><div class="step"><h3>다음 안내</h3><p>보완 설명과<br>참고 자료 정리</p></div></div><div class="callout">운영 기록을 내려받아 후속 안내 작성</div>'+actions(prompt_button('운영 기록 요약 요청문','ops-summary')),
-    notes('운영 화면에서 내려받은 JSON과 요약 양식을 첨부한다.','시연방·기록 시점·질문·답변·투표·퀴즈 집계를 확인한다. 미해결 질문과 다시 설명할 내용을 골라 후속 공지 초안을 작성한다.','운영 기록과 작성한 요약을 개인 결과 폴더에 저장한다.', resources=[('운영 기록 요약양식',ax('05_교육운영/02_준비자료/06_운영기록_요약양식.md'))]),
+    '<div class="grid three"><div class="step"><h3>실제 기록</h3><p>질문·답변<br>투표·퀴즈 내보내기</p></div><div class="step"><h3>읽을 내용</h3><p>남은 질문<br>다시 설명할 부분</p></div><div class="step"><h3>다음 안내</h3><p>보완 설명과<br>참고 자료 정리</p></div></div><div class="callout">남은 질문 하나를 후속 공지와 평가 질문에 반영</div>'+actions(prompt_button('운영 기록 요약 요청문','ops-summary')),
+    notes('운영 화면에서 내려받은 JSON과 요약 양식을 첨부한다.','시연방·기록 시점·질문·답변·투표·퀴즈 집계를 확인한다. 미해결 질문과 다시 설명할 내용을 골라 후속 공지 초안을 작성한다.','남은 질문 하나를 평가 메모로 넘긴다. 예를 들어 자료 접근에 관한 질문이 나오면 가상 설문의 관련 원문을 찾는다. 질문이 없으면 설계안의 평가 질문을 사용한다.', resources=[('운영 기록 요약양식',ax('05_교육운영/02_준비자료/06_운영기록_요약양식.md'))]),
     state='운영 기록 요약')
 
 add('evaluation-cohorts','교육 결과','평가에서 답할 네 가지 질문',
     '<div class="grid two"><div class="surface stack"><h3>1. 교육 경험</h3><p>내용·속도·실습은 어떠했는가?</p></div><div class="surface stack"><h3>2. 리더의 행동</h3><p>과제 선택·실험·검토·측정은 달라졌는가?</p></div><div class="surface stack"><h3>3. 팀의 업무</h3><p>같은 업무량에서 시간과 품질은 달라졌는가?</p></div><div class="surface stack"><h3>4. 다음 조치</h3><p>무엇을 보완하고 어떻게 보고할 것인가?</p></div></div>'+actions(prompt_button('반응 분석 요청문','reaction'),prompt_button('행동·생산성 분석 요청문','quant')),
-    notes('AX240은 전체 240명·240팀, 참석 90명, 수료 76명, 반응 응답 72명의 가상 사례다.','반응은 교육 경험, 다면평가는 리더 행동, 팀 업무기록은 시간과 품질을 다룬다. 결과마다 실제 분석 표본을 확인한다.','선택 확장은 별도 가상 자료인 RDD800과 TEXT600으로 진행한다.', resources=[('평가 질문별 결과',quant_viewer),('별도 확장 사례의 범위',ax('06_교육결과분석/06_확장사례/00_확장사례_안내.md'))]),
+    notes('AX240은 전체 240명·240팀, 참석 90명, 수료 76명, 반응 응답 72명의 가상 사례다.','운영 요약에 자료 접근 문제가 있으면 AX_S012를 함께 읽는다. 두 기록은 각각의 출처로 제시하고 가상 설문만 집계한다. 반응은 교육 경험, 다면평가는 리더 행동, 팀 업무기록은 시간과 품질을 다룬다. 결과마다 실제 분석 표본을 확인한다.','선택 확장은 별도 가상 자료인 RDD800과 TEXT600으로 진행한다.', resources=[('평가 질문별 결과',quant_viewer),('별도 확장 사례의 범위',ax('06_교육결과분석/06_확장사례/00_확장사례_안내.md'))]),
     state='새 AX 자료 · 실제 계산')
 
 add('reaction','교육 결과','교육 경험과 적용 준비는 어떠했는가',
@@ -293,8 +293,8 @@ add('report','보고·현업 적용','결과와 다음 조치를 보고서로 �
     state='가상 교육 결과보고')
 
 add('take-home','보고·현업 적용','우리 업무에서 다음 실행 준비하기',
-    '<div class="stack-loose"><p class="lead">반복 업무 한 가지를 고르고<br>실제 사용할 자료와 확인 방법을 준비</p><div class="grid three"><div class="step"><h3>입력</h3><p>사용 가능한 자료<br>업무 범위와 조건</p></div><div class="step"><h3>작성할 결과</h3><p>보고서·교육자료<br>운영 화면과 개선안</p></div><div class="step"><h3>사람의 확인</h3><p>수치·원문·동작<br>남은 조건과 다음 결정</p></div></div></div>'+actions(action('새 시연 자료와 단계 보기',ax('00_강의안내/02_시연따라보기.html')),action('전체 파일 안내',ax('00_강의안내/01_시연흐름.json'))),
-    notes('레포지토리를 내려받아 준비자료·요청문·완성 예시를 같은 순서로 연다.','ChatGPT Enterprise에 파일을 첨부하고 결과를 검토해 내려받는다. 다음 단계에는 저장한 결과를 첨부한다.','실제 업무 한 가지를 선택하고 사용할 자료·담당·확인 방법을 정한다.','단축키 T는 목차, N은 메모, F는 전체 화면이다. 읽기 보기에서 전체 내용을 복습할 수 있다.'),
+    '<div class="stack-loose"><p class="lead">진행 속도 3.18/5점과 AX_S004 의견을<br>다음 기수의 실습 지시문에 반영</p><div class="grid three"><div class="step"><h3>입력</h3><p>최종보고서 개선안<br>기존 AX05 활동지</p></div><div class="step"><h3>작성할 결과</h3><p>세 칸을 순서대로 작성<br>마지막 1분은 원문 대조</p></div><div class="step"><h3>사람의 확인</h3><p>작성시간·미완성 칸 기록<br>PPTX·HTML 동시 갱신</p></div></div></div>'+actions(action('새 시연 자료와 단계 보기',ax('00_강의안내/02_시연따라보기.html')),prompt_button('차기 활동지 개정 요청문','redesign'),action('개정 활동지 예시',ax('07_결과보고/04_완성자료/05_차기활동지_개정예시.md'))),
+    notes('보고서의 진행 속도 결과(유효 67명)와 AX_S004를 읽고 활동지의 C2 일부 완성 구간을 연다. 기존 4분을 개별 작성 3분과 원문 대조 1분으로 나눠 확인 예시를 열 시점을 정한다.','ChatGPT Enterprise에 파일을 첨부하고 결과를 검토해 내려받는다. 다음 단계에는 저장한 결과를 첨부한다.','실제 업무 한 가지를 선택하고 사용할 자료·담당·확인 방법을 정한다.','단축키 T는 목차, N은 메모, F는 전체 화면이다. 읽기 보기에서 전체 내용을 복습할 수 있다.'),
     theme='navy',state='내 자료로 이어서 실행')
 
 
@@ -317,6 +317,7 @@ prompt_specs={
     'reaction':('반응과 원문 분석 요청문',S6/'03_AI요청문.md',0),
     'quant':('행동·생산성 분석 요청문',S6/'03_AI요청문.md',1),
     'improve':('평가 결과에서 개선안 작성',S6/'03_AI요청문.md',2),
+    'redesign':('최종보고서로 차기 활동지 개정',S7/'03_AI요청문.md',1),
     'report':('최종 결과보고 요청문',S7/'03_AI요청문.md',0),
 }
 prompts={}
@@ -337,19 +338,20 @@ design_inputs=items('03_교육과정설계',['01_교육요구분석_보고서.md
 reaction_inputs=items('06_교육결과분석',['01_가상교육참여.csv','02_가상반응설문.csv','07_변수와분석기준.md'])+[resource('06_분석실행.py',ax('06_교육결과분석/06_분석실행.py'))]
 quant_inputs=items('06_교육결과분석',['01_가상교육참여.csv','03_가상다면평가.csv','04_가상행동패널.csv','05_가상팀생산성패널.csv','06_사전명부_분석용.csv','07_변수와분석기준.md'])+[resource('06_분석실행.py',ax('06_교육결과분석/06_분석실행.py'))]
 prompt_inputs={
+    'redesign':{'groups':[{'label':'검토한 보고서·설계안·활동지 (개인 파일 또는 아래 예시)','items':[resource('최종보고서',ax('07_결과보고/04_완성자료/01_최종결과보고서.md')),resource('교육과정 설계안',ax('03_교육과정설계/04_완성자료/01_교육과정_설계안.md')),resource('기존 활동지',ax('03_교육과정설계/04_완성자료/02_대표학습구간_활동지.md'))]}],'handoff':'08_차기활동지_내개정안.md와 설계안을 다음 기수 PPTX·HTML 제작 요청에 첨부.'},
     'research':{'groups':[{'label':'첨부할 실제 공개자료와 조사 조건','items':research_inputs}],'handoff':'내려받아 01_교육동향조사_내결과.md로 저장. 확인한 결과를 다음 요구분석에 첨부.'},
     'codex':{'groups':[{'label':'먼저 원본·준비 명령·호출 위치 확인','items':[resource('05_직접실행하기.md',ax('01_교육동향조사/05_직접실행하기.md'))]},{'label':'Codex가 읽을 공개자료와 조건','items':research_inputs}],'handoff':'$literature-review 호출 후 생성 파일과 실행 상태를 기록.'},
     'synthesis':{'groups':[{'label':'기본 첨부 8개 · 07번은 검토한 내 동향 보고서로 교체 가능','items':analysis_inputs}],'handoff':'숫자와 해석을 검토한 뒤 02_교육요구분석_내결과.md 저장. 개입선정 표도 같은 결과에 포함.'},
     'intervention':{'groups':[{'label':'요구분석과 같은 입력 · 교육 밖의 조치를 함께 검토','items':analysis_inputs}],'handoff':'공통 양식·자료 접근·시험 시간·검토 책임을 포함한 결과를 과정설계로 전달.'},
     'design':{'groups':[{'label':'기본 첨부 5개 · 01·02는 내 요구분석 결과 한 개로 교체 가능','items':design_inputs}],'handoff':'4차시 12시간과 대표 30분 설계를 03_교육과정설계_내결과.md로 저장. 9장 상세안을 제작 단계에 첨부.'},
     'content':{'groups':[{'label':'내 설계 결과와 공통 제작 조건','items':[resource('03_교육과정설계_내결과.md'),*items('04_교육자료제작',['01_교육자료_구성.json','02_교육과정_설계안.md','03_대표팀_기초자료.csv','04_AX과제선정_빈활동지.md'])]}],'handoff':'PPTX와 HTML의 9장 구성을 대조하고, 작성한 계획을 개인 파일로 저장.'},
-    'ops-build':{'groups':[{'label':'운영 화면을 만들 때 읽을 자료','items':items('05_교육운영',['01_운영안내_초안.md','02_운영검토목록.md','03_기존운영화면.html.txt','04_기존운영.js.txt','05_기존화면.css.txt'])}],'handoff':'공지·질의응답·투표·퀴즈 구성. 독립된 두 세션에서 질문과 응답 확인.'},
+    'ops-build':{'groups':[{'label':'운영 화면을 만들 때 읽을 자료','items':[resource('직접 제작한 PPTX·HTML 또는 아래 완성 예시'),resource('대표 30분 강의자료',ax('04_교육자료제작/04_완성자료/01_AX과제선정_강의자료.pptx')),resource('개인 활동 화면',ax('04_교육자료제작/04_완성자료/02_AX과제선정_학습활동.html')),*items('05_교육운영',['01_운영안내_초안.md','02_운영검토목록.md','03_기존운영화면.html.txt','04_기존운영.js.txt','05_기존화면.css.txt'])]}],'handoff':'공지·질의응답·투표·퀴즈 구성. 독립된 두 세션에서 질문과 응답 확인.'},
     'ops':{'groups':[{'label':'수정할 실제 운영 화면','items':[resource('01_교육운영페이지.html',ops_viewer)]}],'handoff':'문장 변경 후 화면과 기존 버튼·자료 링크 확인. 게시 여부는 실제 반영 상태로 보고.'},
     'ops-summary':{'groups':[{'label':'실제로 내보낸 기록과 요약 형식','items':[resource('현재 운영 화면에서 내려받은 JSON'),*items('05_교육운영',['06_운영기록_요약양식.md'])]}],'handoff':'운영 화면에서 JSON을 내려받아 첨부. 시연방의 질문과 응답을 요약해 후속 공지 작성.'},
-    'reaction':{'groups':[{'label':'반응 분석에 첨부할 파일 4개','items':reaction_inputs}],'handoff':'reaction 모드의 실제 실행 결과를 저장. 키워드 분류는 원문을 읽고 수정할 초안.'},
+    'reaction':{'groups':[{'label':'분석 자료 4개와 평가할 질문','items':reaction_inputs+[resource('직접 작성한 05_교육운영_내기록요약.md 또는 설계안의 평가 질문',ax('03_교육과정설계/04_완성자료/01_교육과정_설계안.md'))]}],'handoff':'reaction 모드의 실제 실행 결과를 저장. 키워드 분류는 원문을 읽고 수정할 초안.'},
     'quant':{'groups':[{'label':'행동·생산성 분석에 첨부할 파일 7개','items':quant_inputs}],'handoff':'quant 모드의 실제 결과 저장. 사전 균형·결측·표본과 함께 행동·시간·품질을 읽기.'},
     'improve':{'groups':[{'label':'계산한 결과와 내 해석 메모','items':[resource('내 평가 메모'),resource('01_평가요약.json',ax('06_교육결과분석/04_완성자료/01_평가요약.json')),resource('08_질문별_변화차이.csv',ax('06_교육결과분석/04_완성자료/08_질문별_변화차이.csv')),resource('검토한 교육설계와 실제 운영 기록')]}],'handoff':'질문별 결과와 해석 조건을 읽고, 개선할 내용·담당 역할·확인 시점을 보고에 포함.'},
-    'report':{'groups':[{'label':'내 결과로 교체할 수 있는 보고 입력 6개','items':items('07_결과보고',['01_교육요구분석_보고서.md','02_교육과정_설계안.md','03_가상교육운영_요약.json','04_평가요약.json','05_개선안_작성기준.md','06_반응_원문검토초안.csv'])}],'handoff':'07_최종결과보고서_내결과.md 저장. 가능하면 같은 내용의 DOCX도 만들고 실제 파일을 열어 확인.'},
+    'report':{'groups':[{'label':'기본 자료 6개와 검토한 평가 메모','items':items('07_결과보고',['01_교육요구분석_보고서.md','02_교육과정_설계안.md','03_가상교육운영_요약.json','04_평가요약.json','05_개선안_작성기준.md','06_반응_원문검토초안.csv'])+[resource('내 평가 메모 또는 예시 결과해설',ax('06_교육결과분석/04_완성자료/02_질문별_결과해설.md'))]}],'handoff':'07_최종결과보고서_내결과.md 저장. 가능하면 같은 내용의 DOCX도 만들고 실제 파일을 열어 확인.'},
 }
 for key,info in prompt_inputs.items():
     prompts[key].update(info)

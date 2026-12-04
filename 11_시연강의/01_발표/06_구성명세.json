@@ -214,31 +214,31 @@
   ],
   "prompts": {
     "research": {
-      "characters": 562,
+      "characters": 608,
       "source": "../../12_시연/01_교육동향조사/03_AI요청문.md"
     },
     "codex": {
-      "characters": 1368,
+      "characters": 1466,
       "source": "../../12_시연/01_교육동향조사/03_AI요청문.md"
     },
     "synthesis": {
-      "characters": 2085,
+      "characters": 2173,
       "source": "../../12_시연/02_교육요구분석/03_AI요청문.md"
     },
     "intervention": {
-      "characters": 2085,
+      "characters": 2173,
       "source": "../../12_시연/02_교육요구분석/03_AI요청문.md"
     },
     "design": {
-      "characters": 2022,
+      "characters": 2128,
       "source": "../../12_시연/03_교육과정설계/03_AI요청문.md"
     },
     "content": {
-      "characters": 1235,
+      "characters": 1403,
       "source": "../../12_시연/04_교육자료제작/03_AI요청문.md"
     },
     "ops-build": {
-      "characters": 990,
+      "characters": 1102,
       "source": "../../12_시연/05_교육운영/03_AI요청문.md"
     },
     "ops": {
@@ -246,11 +246,11 @@
       "source": "../../12_시연/05_교육운영/03_AI요청문.md"
     },
     "ops-summary": {
-      "characters": 575,
+      "characters": 631,
       "source": "../../12_시연/05_교육운영/03_AI요청문.md"
     },
     "reaction": {
-      "characters": 834,
+      "characters": 1020,
       "source": "../../12_시연/06_교육결과분석/03_AI요청문.md"
     },
     "quant": {
@@ -258,11 +258,15 @@
       "source": "../../12_시연/06_교육결과분석/03_AI요청문.md"
     },
     "improve": {
-      "characters": 501,
+      "characters": 565,
       "source": "../../12_시연/06_교육결과분석/03_AI요청문.md"
     },
+    "redesign": {
+      "characters": 333,
+      "source": "../../12_시연/07_결과보고/03_AI요청문.md"
+    },
     "report": {
-      "characters": 1485,
+      "characters": 1623,
       "source": "../../12_시연/07_결과보고/03_AI요청문.md"
     }
   },
@@ -293,7 +297,7 @@
       "id_prefix": "extension-stm"
     }
   ],
-  "html_bytes": 653321,
+  "html_bytes": 659336,
   "static_assets_embedded": false,
   "runtime_assets_local": true,
   "validation_scope": "정적 소스 생성. 브라우저 관찰은 별도 검증 기록을 따릅니다.",
