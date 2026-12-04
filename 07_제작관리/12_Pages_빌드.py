@@ -56,6 +56,9 @@ ASSETS = {
     "12_설명용이미지/04_VSCode_터미널목록.png": f"{GUIDE}/12_설명용이미지/04_VSCode_터미널목록.png",
     "15_화면출처.json": f"{GUIDE}/15_화면출처.json",
 }
+PYODIDE = json.loads(Path(__file__).with_name("31_Pyodide_배포자산.json").read_text(encoding="utf-8"))
+RUNTIME_DIGESTS = {f"{PYODIDE['directory']}/{name}": digest for name, digest in PYODIDE["sha256"].items()}
+ASSETS.update({"materials/" + source: source for source in RUNTIME_DIGESTS})
 SITE_CONFIG = {"mode": "web", "resourceBase": "materials/", "documentBase": "reading/"}
 MARKER = "<!-- HRD_SITE_CONFIG -->"
 LINK = re.compile(r"(?<!!)\[([^\]\n]+)\]\(([^)\n]+)\)")
@@ -406,6 +409,8 @@ def build(output, source_revision):
 
         for destination, source in ASSETS.items():
             value = safe_path(source).read_bytes()
+            if source in RUNTIME_DIGESTS and digest(value) != RUNTIME_DIGESTS[source]:
+                raise ValueError(f"Pyodide 배포 원본 해시 불일치: {source}")
             transforms = []
             if destination == "index.html":
                 value = ax_entry(value.decode("utf-8"), source, allowed)

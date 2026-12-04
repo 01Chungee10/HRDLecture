@@ -255,8 +255,8 @@ add('evaluation-cohorts','교육 결과','평가에서 답할 네 가지 질문'
     state='새 AX 자료 · 실제 계산')
 
 add('reaction','교육 결과','교육 경험과 적용 준비는 어떠했는가',
-    '<div class="chart-layout">'+chart(QDIR/'20_반응.svg','ax-reaction','새 AX 가상 반응 설문의 문항별 점수 분포')+'<div class="stack-loose">'+metric(str(q['reaction']['responses']),f'/{q["reaction"]["eligible_attendees"]}명','반응 응답 · 80%',True)+'<p>진행 속도 <strong>3.18/5</strong> · 67명</p><p class="small">가상 후기 68건 · 고유 문장 15개<br>절차·양식 15건 / 적용 기대·제약 53건</p><p class="small">AX_S004 · 연습은 유용하나 복습 시간 부족<br>KOTE 안타까움/실망 점수 0.958</p></div></div>'+actions(action('AX 후기 프로파일 열기',profile_viewer),command_button('반응 분석 · macOS','reaction-mac','macOS 터미널'),command_button('반응 분석 · Windows','reaction-win','Windows PowerShell')),
-    notes('참석 90명 중 72명이 응답했다. 반응 설문 파일에서 빈 의견 4개와 동일 문장을 확인한 후 분석된 후기 프로파일을 연다.','업무 관련성 3.85, 실습의 도움 3.44, 설명의 명확성 3.60점은 각 72명 기준이다. 진행 속도 3.18점은 67명, 적용 계획 3.47점은 68명 기준이다.','AX_S004는 연습에 긍정적이면서 화면 전환 속도에 불편을 기록했다. KOTE의 안타까움/실망 0.958, 불평/불만 0.891 추정과 원문의 두 절을 대조한다. 15개 고유 문장을 임베딩으로 묶으면 업무 절차·양식 확인 15건(3문장), 실습·현업 적용에 대한 기대와 제약 53건(12문장)이다. 실루엣 0.086으로 경계가 약하고 동일 문장이 반복된다. 군집별 대표 원문을 골라 운영 장면을 확인한다.', resources=[('문항별 실제 표',ax('06_교육결과분석/04_완성자료/03_반응_문항별집계.csv')),('주관식 원문과 분류 초안',ax('06_교육결과분석/04_완성자료/04_반응_원문검토초안.csv'))]),
+    '<div class="chart-layout">'+chart(QDIR/'20_반응.svg','ax-reaction','새 AX 가상 반응 설문의 문항별 점수 분포')+'<div class="stack-loose">'+metric(str(q['reaction']['responses']),f'/{q["reaction"]["eligible_attendees"]}명','반응 응답 · 80%',True)+'<p>진행 속도 <strong>3.18/5</strong> · 67명</p><p class="small">가상 후기 68건 · 고유 문장 15개<br>절차·양식 15건 / 적용 기대·제약 53건</p><p class="small">AX_S004 · 연습은 유용하나 복습 시간 부족<br>KOTE 안타까움/실망 점수 0.958</p></div></div>'+actions(copy_controls('군집 Python 코드','ax-cluster-python','VS Code의 .py 파일','코드·자료',False),action('군집 실행·결과',profile_viewer+'#run-clusters'),command_button('반응 · macOS','reaction-mac','macOS 터미널'),command_button('반응 · Windows','reaction-win','Windows PowerShell')),
+    notes('참석 90명 중 72명이 응답했다. 반응 설문 파일에서 빈 의견 4개와 동일 문장을 확인한 후 분석된 후기 프로파일을 연다.','업무 관련성 3.85, 실습의 도움 3.44, 설명의 명확성 3.60점은 각 72명 기준이다. 진행 속도 3.18점은 67명, 적용 계획 3.47점은 68명 기준이다.','AX_S004는 연습에 긍정적이면서 화면 전환 속도에 불편을 기록했다. KOTE의 안타까움/실망 0.958, 불평/불만 0.891 추정과 원문의 두 절을 대조한다. 15개 고유 문장을 임베딩으로 묶으면 업무 절차·양식 확인 15건(3문장), 실습·현업 적용에 대한 기대와 제약 53건(12문장)이다. 실루엣 0.086으로 경계가 약하고 동일 문장이 반복된다. 군집별 대표 원문을 골라 운영 장면을 확인한다.','저장소 루트에서 Python 파일을 실행한다. 09번은 반응설문과 05번 저장 벡터를 읽고 군집별 원문을 출력한다. 10번을 먼저 실행했다면 직접 만든 내_문장임베딩.json을 읽는다. 문장별_군집.csv의 대표 문장·응답 ID를 33장 개선안에 쓴다.', resources=[('군집 Python 실행 안내',profile_viewer+'#run-clusters'),('새 문장의 E5 임베딩 생성',profile_viewer+'#embed-text'),('문항별 실제 표',ax('06_교육결과분석/04_완성자료/03_반응_문항별집계.csv')),('주관식 원문과 분류 초안',ax('06_교육결과분석/04_완성자료/04_반응_원문검토초안.csv'))]),
     source=link('문항마다 응답 수·결측 확인',quant_viewer),state='질문 1 · 반응')
 
 add('regression','교육 결과','리더의 행동은 무엇으로 확인하는가',
@@ -369,7 +369,7 @@ quant_inputs=items('06_교육결과분석',['01_가상교육참여.csv','03_가�
 prompt_inputs={
     'redesign':{'groups':[{'label':'검토한 보고서·설계안·활동지 (개인 파일 또는 아래 예시)','items':[resource('최종보고서',ax('07_결과보고/04_완성자료/01_최종결과보고서.md')),resource('교육과정 설계안',ax('03_교육과정설계/04_완성자료/01_교육과정_설계안.md')),resource('기존 활동지',ax('03_교육과정설계/04_완성자료/02_대표학습구간_활동지.md'))]}],'handoff':'08_차기활동지_내개정안.md와 설계안을 다음 기수 PPTX·HTML 제작 요청에 첨부.'},
     'hrbp':{'groups':[{'label':'교원그룹의 공개 발언과 사업계획','items':[resource('KY01·KY02 출처 카드',source_cards),resource('KY01 공식 발표',kyowon_announcement)]}],'handoff':'발언과 계획을 구분하고, 확인할 업무 가설을 다음 요구분석에 첨부.'},
-    'ax-profile':{'groups':[{'label':'후기 분석 결과와 현업 적용 자료','items':[resource('프로파일 요약 JSON',ax(profile_folder+'02_분석요약.json')),resource('후기별 모델 결과 CSV',ax(profile_folder+'03_후기별결과.csv')),resource('내 운영일지'),resource('과정 설계안',ax('03_교육과정설계/04_완성자료/01_교육과정_설계안.md'))]}],'handoff':'근거 응답 ID를 읽고 HRD·현업 책임과 30일 확인 지표를 정해 개선안에 반영.'},
+    'ax-profile':{'groups':[{'label':'후기 분석 결과와 현업 적용 자료','items':[resource('프로파일 요약 JSON',ax(profile_folder+'02_분석요약.json')),resource('후기별 모델 결과 CSV',ax(profile_folder+'03_후기별결과.csv')),resource('24장에서 실행한 경우 · 내 문장별_군집.csv'),resource('내 운영일지'),resource('과정 설계안',ax('03_교육과정설계/04_완성자료/01_교육과정_설계안.md'))]}],'handoff':'근거 응답 ID를 읽고 HRD·현업 책임과 30일 확인 지표를 정해 개선안에 반영.'},
     'research':{'groups':[{'label':'첨부할 실제 공개자료와 조사 조건','items':research_inputs}],'handoff':'내려받아 01_교육동향조사_내결과.md로 저장. 확인한 결과를 다음 요구분석에 첨부.'},
     'codex':{'groups':[{'label':'먼저 원본·준비 명령·호출 위치 확인','items':[resource('05_직접실행하기.md',ax('01_교육동향조사/05_직접실행하기.md'))]},{'label':'Codex가 읽을 공개자료와 조건','items':research_inputs}],'handoff':'$literature-review 호출 후 생성 파일과 실행 상태를 기록.'},
     'needs-followup':{'groups':[{'label':'요구분석 결과를 작성한 대화','items':[resource('같은 대화에 후속 질문을 입력하고 후보별 선택 근거를 확인합니다.')]}],'handoff':'선호와 수행 격차를 구분해 대표팀의 첫 시험 과제를 선택합니다.'},
@@ -400,6 +400,17 @@ command_specs = {
     'list-skills': ('프로젝트 스킬 목록', 'Codex 입력창', '/skills', S1, 'literature-review의 프로젝트 경로를 확인합니다.'),
     'reaction-mac': ('반응 분석', 'macOS 터미널', mac_reaction, S6, '준비한 평가용 Python 환경에서 저장소 루트를 엽니다. 실행 후 $out의 01_평가요약.json에서 응답자 수와 진행 속도 점수를 확인합니다.'),
     'reaction-win': ('반응 분석', 'Windows PowerShell', win_reaction, S6, '준비한 평가용 Python 환경에서 저장소 루트를 엽니다. 실행 후 $out의 01_평가요약.json에서 응답자 수와 진행 속도 점수를 확인합니다.')
+}
+cluster_source = AX / profile_folder / '09_임베딩군집_스니펫.py'
+prompts['ax-cluster-python'] = {
+    'kind':'python', 'title':'저장한 E5 벡터로 후기 군집 재현', 'target':'VS Code의 .py 파일',
+    'text':cluster_source.read_text(encoding='utf-8'), 'source':'../../'+cluster_source.relative_to(ROOT).as_posix(),
+    'groups':[{'label':'Python 실습 입력·실행 안내', 'items':[
+        resource('저장된 E5 문장 벡터',ax(profile_folder+'05_문장별모델값.json')),
+        resource('가상 반응설문 CSV',ax('06_교육결과분석/02_준비자료/02_가상반응설문.csv')),
+        resource('군집 코드 실행 순서',profile_viewer+'#run-clusters'),
+        resource('새 문장의 E5 임베딩 생성',profile_viewer+'#embed-text')]}],
+    'handoff':'저장소를 작업 폴더로 열고 Python 파일을 실행합니다. 다운로드 실습은 설문 CSV·벡터 JSON과 코드를 같은 작업 폴더에 둡니다. 후기군집실습/문장별_군집.csv에서 대표 원문·응답 ID를 골라 33장 개선안에 넘깁니다.',
 }
 for key, (title, target, command, stage, handoff) in command_specs.items():
     prompts[key] = {'title': title, 'target': target, 'text': command, 'kind': 'command',
@@ -434,7 +445,7 @@ html='''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="v
 <dialog id="notes-dialog" aria-labelledby="notes-title"><div class="modal-head"><h2 id="notes-title">발표자 메모</h2><button type="button" class="close" data-close>닫기</button></div><div id="notes-body" class="modal-body"></div></dialog>
 <dialog id="prompt-dialog" aria-labelledby="prompt-title"><div class="modal-head"><h2 id="prompt-title">전체 요청문</h2><button type="button" class="close" data-close>닫기</button></div><div class="modal-body"><div id="prompt-inputs" class="prompt-inputs"></div><p id="prompt-handoff" class="prompt-handoff"></p><p id="prompt-status" class="hint" role="status"></p><label class="sr-only" for="prompt-text">복사할 내용</label><textarea id="prompt-text" readonly spellcheck="false"></textarea></div><div class="modal-actions"><button id="copy-prompt" type="button">전체 복사</button><button id="select-prompt" type="button">전체 선택</button><a id="prompt-source" href="../../12_시연/00_강의안내/02_시연따라보기.html" target="_blank" rel="noopener">자료 원문 열기</a></div></dialog>
 <script id="prompt-data" type="application/json">'''+prompt_json+'''</script><script src="../08_디자인/06_AstryxUI.js"></script><script>window.HRD_ASTRYX?.upgradeButtons([...document.querySelectorAll('button')]);</script><script>'''+js+'''</script></body></html>'''
-manifest={'slide_count':len(slides),'slides':[{'id':s['id'],'section':s['section'],'title':s['title'].replace('\n',' '),'state':s['state']} for s in slides],'prompts':{k:{'characters':len(v['text']),'source':v['source']} for k,v in prompts.items() if k in prompt_specs},'commands':{k:{'target':v[1],'source':prompts[k]['source']} for k,v in command_specs.items()},'graphs':svg_sources,'html_bytes':len(html.encode('utf-8')),'static_assets_embedded':False,'runtime_assets_local':True,'validation_scope':'정적 소스 생성. 브라우저 관찰은 별도 검증 기록을 따릅니다.','browser_validation_record':None,'scenario_id':'SYN_AX_TEAM240_2027_V1','course_id':'SYN_AX_PRODUCTIVITY_2027_01','workshop_minutes':sum(int(row[2]) for row in agenda),'optional_extension_ids':['rdd','kote','stm-topics','stm-covariates','stm-content'],'prior_execution_scope':'RDD800·TEXT600은 보존한 별도 실행 결과이며 새 AX240과 결합하지 않음'}
+manifest={'slide_count':len(slides),'slides':[{'id':s['id'],'section':s['section'],'title':s['title'].replace('\n',' '),'state':s['state']} for s in slides],'prompts':{k:{'characters':len(v['text']),'source':v['source']} for k,v in prompts.items() if k in prompt_specs},'commands':{k:{'target':v[1],'source':prompts[k]['source']} for k,v in command_specs.items()},'code_snippets':{'ax-cluster-python':{'source':prompts['ax-cluster-python']['source'],'sha256':hashlib.sha256(cluster_source.read_bytes()).hexdigest()}},'graphs':svg_sources,'html_bytes':len(html.encode('utf-8')),'static_assets_embedded':False,'runtime_assets_local':True,'validation_scope':'정적 소스 생성. 브라우저 관찰은 별도 검증 기록을 따릅니다.','browser_validation_record':None,'scenario_id':'SYN_AX_TEAM240_2027_V1','course_id':'SYN_AX_PRODUCTIVITY_2027_01','workshop_minutes':sum(int(row[2]) for row in agenda),'optional_extension_ids':['rdd','kote','stm-topics','stm-covariates','stm-content'],'prior_execution_scope':'RDD800·TEXT600은 보존한 별도 실행 결과이며 새 AX240과 결합하지 않음'}
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--check',action='store_true',help='제공 HTML과 구성명세가 입력 소스와 일치하는지만 확인합니다.')
 args=parser.parse_args()
@@ -446,4 +457,4 @@ for name,content in outputs.items():
             raise SystemExit('FAIL 발표 화면이 생성 소스와 다릅니다: '+name)
     else:
         path.write_text(content,encoding='utf-8')
-print(json.dumps({'slides':len(slides),'embedded_graphs':len(svg_sources),'embedded_prompts':len(prompt_specs),'embedded_commands':len(command_specs),'html_bytes':len(html.encode('utf-8'))},ensure_ascii=False))
+print(json.dumps({'slides':len(slides),'embedded_graphs':len(svg_sources),'embedded_prompts':len(prompt_specs),'embedded_commands':len(command_specs),'embedded_python':1,'html_bytes':len(html.encode('utf-8'))},ensure_ascii=False))

@@ -54,6 +54,8 @@ jobs:
         run: npm run check
       - name: Verify lecture deck matches prompts and executed results
         run: python3 11_시연강의/01_발표/02_강의화면_생성.py --check
+      - name: Run the Python snippet copied from the AX feedback page
+        run: python 07_제작관리/32_후기군집_스니펫검증.py
       - name: Verify Enterprise screen content matches prompt files
         run: python3 07_제작관리/20_Enterprise가이드_생성.py --check
       - name: Reproduce statistics from attachment files
@@ -112,6 +114,9 @@ jobs:
           $hrdScripts = @(Get-ChildItem -Path './09_*/09_Windows*.ps1' -File)
           if ($hrdScripts.Count -ne 1) { throw 'Expected one Windows validation script.' }
           & $hrdScripts[0].FullName
+      - name: Run the copied AX clustering snippet on Windows
+        shell: pwsh
+        run: python '07_제작관리/32_후기군집_스니펫검증.py'
       - name: Exercise helper on Windows with the course Python
         shell: powershell
         run: |

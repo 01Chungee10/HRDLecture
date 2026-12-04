@@ -222,7 +222,7 @@
       "source": "../../12_시연/01_교육동향조사/03_AI요청문.md"
     },
     "ax-profile": {
-      "characters": 394,
+      "characters": 481,
       "source": "../../12_시연/06_교육결과분석/15_후기프로파일/00_읽기안내.md"
     },
     "codex": {
@@ -304,6 +304,12 @@
       "source": "../../12_시연/06_교육결과분석/05_직접실행하기.md"
     }
   },
+  "code_snippets": {
+    "ax-cluster-python": {
+      "source": "../../12_시연/06_교육결과분석/15_후기프로파일/09_임베딩군집_스니펫.py",
+      "sha256": "f21357d360b0f7f60d12b7cc2dd8fa9dbf3eb1cbc319a5719855f43a4e88beec"
+    }
+  },
   "graphs": [
     {
       "path": "12_시연/06_교육결과분석/04_완성자료/20_반응.svg",
@@ -331,7 +337,7 @@
       "id_prefix": "extension-stm"
     }
   ],
-  "html_bytes": 708141,
+  "html_bytes": 717365,
   "static_assets_embedded": false,
   "runtime_assets_local": true,
   "validation_scope": "정적 소스 생성. 브라우저 관찰은 별도 검증 기록을 따릅니다.",

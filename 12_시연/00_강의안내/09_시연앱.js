@@ -23,16 +23,18 @@ function copyPanel(stage) {
       stage.id==='start' || part.label.includes('Enterprise') ? 'ChatGPT Enterprise' : 'ChatGPT Enterprise · Codex 입력창';
     return {...part, target, source: stage.prompt.path, kind: '요청문'};
   });
-  const commands = (stage.snippets || []).map(part => ({...part, source: stage.reproduce, kind: '실행 명령'}));
-  const choices = [...prompts, ...commands];
+  const snippets = stage.snippets || [];
+  const commands = snippets.filter(part => part.kind !== 'python').map(part => ({...part, source: stage.reproduce}));
+  const python = snippets.filter(part => part.kind === 'python');
+  const choices = [...prompts, ...commands, ...python];
   const panel = el('div',null,'copy-panel');
-  const title = el('h3','시연에 사용할 요청문과 명령');
+  const title = el('h3',python.length ? '시연에 사용할 요청문·Python 코드·명령' : '시연에 사용할 요청문과 명령');
   const label = el('label','복사할 항목');
   const select = el('select');
   select.id='demo-source-'+stage.id;
   select.dataset.demoSource=stage.id;
   label.htmlFor=select.id;
-  for (const [kind, entries] of [['AI 요청문',prompts],['실행 명령',commands]]) {
+  for (const [kind, entries] of [['AI 요청문',prompts],['Python 코드',python],['실행 명령',commands]]) {
     if (!entries.length) continue;
     const group = el('optgroup');
     group.label=kind;
@@ -54,7 +56,7 @@ function copyPanel(stage) {
   function update() {
     const choice=choices[Number(select.value)];
     code.textContent=choice.text;
-    hint.textContent='붙여넣을 곳 · '+choice.target;
+    hint.textContent='붙여넣을 곳 · '+choice.target+(choice.instructions ? ' — '+choice.instructions : '');
     source.href=viewURL(choice.source);
   }
   select.addEventListener('change',update);
@@ -76,7 +78,7 @@ const heading=el(stage.id==='start'?'h1':'h2',stage.title);heading.id=stage.id+'
 if(stage.goal)section.append(el('p',stage.goal,'stage-goal'));
 if(stage.id==='start'){const w=flow.workshop||{};if(flow.title)section.append(el('p','가상 교육 사례 · '+flow.title,'course-context'));section.append(el('p','워크숍 · '+[w.date,w.start&&w.end?w.start+'–'+w.end:'',Number.isFinite(w.minutes)?w.minutes+'분':''].filter(Boolean).join(' · ')));section.append(el('p','강의 후에는 ChatGPT Enterprise에서 실제 파일을 첨부해 같은 흐름을 따라갈 수 있습니다.'));}
 const tasks=Array.isArray(stage.task)?stage.task:stage.task?[stage.task]:[];if(tasks.length){const list=el('ol',null,'task-list');tasks.forEach(t=>list.append(el('li',t)));section.append(list);}
-if(stage.inputs && stage.inputs.length){const material=disclosure('사용할 자료 · '+stage.inputs.length+'개');material.body.append(fileList(stage.inputs));material.body.append(el('p','ChatGPT의 첨부 메뉴에서 필요한 파일을 선택합니다.'));section.append(material.d);}
+if(stage.inputs && stage.inputs.length){const material=disclosure('사용할 자료 · '+stage.inputs.length+'개');material.body.append(fileList(stage.inputs));material.body.append(el('p',stage.id==='evaluation' ? 'AI 요청에는 자료를 첨부하고, Python 실습은 코드에 표시된 위치에 입력 파일을 둡니다.' : 'ChatGPT의 첨부 메뉴에서 필요한 파일을 선택합니다.'));section.append(material.d);}
 if(requestParts(stage.prompt).length || stage.snippets?.length)section.append(copyPanel(stage));
 const results=stage.results||[];
 if(results.length){const zone=el('div',null,'result-zone');zone.append(el('h3','미리 준비한 결과'));const first=resultLink(results[0],stage,0);if(first)zone.append(first);if(results.length>1){const more=disclosure('함께 볼 결과 '+(results.length-1)+'개');results.slice(1).forEach((r,i)=>{const item=resultLink(r,stage,i+1);if(item)more.body.append(item);});zone.append(more.d);}section.append(zone);}

@@ -63,6 +63,9 @@ ASSETS = {
     "12_설명용이미지/04_VSCode_터미널목록.png": f"{GUIDE_DIR}/12_설명용이미지/04_VSCode_터미널목록.png",
     "15_화면출처.json": f"{GUIDE_DIR}/15_화면출처.json",
 }
+PYODIDE = json.loads(Path(__file__).with_name("31_Pyodide_배포자산.json").read_text(encoding="utf-8"))
+RUNTIME_DIGESTS = {f"{PYODIDE['directory']}/{name}": digest for name, digest in PYODIDE["sha256"].items()}
+ASSETS.update({"materials/" + source: source for source in RUNTIME_DIGESTS})
 KINDS = {"markdown", "csv", "html", "javascript", "code", "json", "text", "pdf", "image", "font", "presentation", "document"}
 AX_ROUTES = {"start", "research", "needs", "design", "content", "operations", "evaluation", "report"}
 STEP_ROUTES = {"setup", "analysis", "design", "development", "operations", "evaluation", "finish", "report"}
@@ -365,14 +368,18 @@ def verify_ax_demo(root, site, allowed):
                 parts = prompt.get("sections", [])
                 require([part.get("text", "").strip() for part in parts] == blocks, "AX 후속 요청문 누락/순서 오류: " + stage["id"])
 
-        for path, samples in [(prompt["path"], prompt.get("sections", [])), (stage["reproduce"], stage.get("snippets", []))]:
-            reader = "reading/" + path + ".html"
-            rendered = Document((site / reader).read_text(), reader)
-            source = source_file(root, path).read_text()
-            copyable = set(rendered.code_elements.values())
+        for default_path, samples in [(prompt["path"], prompt.get("sections", [])), (stage["reproduce"], stage.get("snippets", []))]:
             for sample in samples:
+                path = sample.get("source", default_path)
+                require(path in allowed, f"공개되지 않은 스니펫 원본: {path}")
+                reader = "reading/" + path + ".html"
+                rendered = Document((site / reader).read_text(), reader)
+                source = source_file(root, path).read_text()
                 value = sample["text"]
-                require(value in source and value in copyable, "시연 복사 내용과 원문 불일치: " + path + " / " + sample["label"])
+                if sample.get("kind") == "python":
+                    require(path.endswith(".py") and value == source, f"Python 코드 전문과 원본 불일치: {path}")
+                require(value in source and value in rendered.code_elements.values(),
+                        "시연 복사 내용과 원문 불일치: " + path + " / " + sample["label"])
 
     html_path = "12_시연/04_교육자료제작/04_완성자료/02_AX과제선정_학습활동.html"
     document = Document(source_file(root, html_path).read_text(), html_path)
@@ -413,6 +420,8 @@ def verify_site(root, site):
             continue
         if relative in ASSETS:
             source = ASSETS[relative]
+            if source in RUNTIME_DIGESTS:
+                require(inventory[relative] == RUNTIME_DIGESTS[source], f"Pyodide 버전 고정 해시 불일치: {relative}")
             transforms = ["ax_entry_navigation"] if relative == "index.html" else ["site_config", "brand_navigation"] if relative == "enterprise.html" else ["site_config", "legacy_navigation"] if relative == "19_이전실습페이지.html" else []
             if relative == "index.html":
                 expected_index = expected_ax_entry(source_file(root, source).read_text(encoding="utf-8"), source, allowed)

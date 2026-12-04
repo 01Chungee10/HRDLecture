@@ -4,6 +4,8 @@ import csv
 import hashlib
 import json
 import math
+import shutil
+import filecmp
 import re
 import sys
 from collections import Counter, defaultdict
@@ -151,7 +153,25 @@ def main():
     prompt = re.search(r"```text\n(.+?)\n```", language, flags=re.S).group(1)
     command = re.search(r"```sh\n(.+?)\n```", language, flags=re.S).group(1)
     powershell = re.search(r"```powershell\n(.+?)\n```", language, flags=re.S).group(1)
-    report = import_module("08_화면생성").render(summary, feat, by_text, prompt, command, powershell)
+    renderer = import_module("08_화면생성")
+    survey_href = "../02_준비자료/02_가상반응설문.csv"
+    if output.resolve() != ROOT:
+        # 개인 결과 HTML의 코드·입력 파일 연결도 결과 폴더 안에서 유지합니다.
+        survey_href = "02_가상반응설문.csv"
+        for source, target in ((args.input, output / survey_href),
+                               (ROOT / renderer.CLUSTER_FILE, output / renderer.CLUSTER_FILE),
+                               (ROOT / renderer.EMBED_FILE, output / renderer.EMBED_FILE)):
+            if source.resolve() != target.resolve():
+                shutil.copyfile(source, target)
+        if not args.recompute:
+            shutil.copyfile(ROOT / FEATURES, output / FEATURES)
+        runtime_copy = output / "12_Pyodide"
+        runtime_copy.mkdir(exist_ok=True)
+        for source in (ROOT / "12_Pyodide").iterdir():
+            target = runtime_copy / source.name
+            if not target.exists() or not filecmp.cmp(source, target, shallow=False):
+                shutil.copy2(source, target)
+    report = renderer.render(summary, feat, by_text, prompt, command, powershell, survey_href)
     dump_json(output / "02_분석요약.json", summary)
     if args.recompute:
         dump_json(output / FEATURES, feat, compact=True)

@@ -1,50 +1,13 @@
 """소규모 고유 후기의 코사인 평균연결 군집, 실루엣, 한 문장 제외 ARI."""
 from collections import Counter
-from itertools import combinations
-from math import comb, sqrt
+from importlib import import_module
+from math import comb
 from statistics import mean
 
-
-def cosine_distances(vectors):
-    rows = []
-    for row in vectors:
-        norm = sqrt(sum(x * x for x in row))
-        if norm == 0:
-            raise ValueError("0 벡터는 코사인 거리 계산 불가")
-        rows.append([x / norm for x in row])
-    return [[max(0.0, 1.0 - sum(a * b for a, b in zip(left, right)))
-             for right in rows] for left in rows]
-
-
-def average_linkage(ids, distances, min_k):
-    """동거리 병합 시 고유 문장의 첫 등장 순서 사용."""
-    groups = [(i,) for i in ids]
-    partitions = {len(groups): list(groups)}
-    while len(groups) > min_k:
-        def between(pair):
-            left, right = pair
-            return (mean(distances[i][j] for i in left for j in right), left, right)
-        left, right = min(combinations(groups, 2), key=between)
-        groups = [group for group in groups if group != left and group != right]
-        groups.append(tuple(sorted(left + right)))
-        groups.sort()
-        partitions[len(groups)] = list(groups)
-    return partitions
-
-
-def silhouette(groups, distances):
-    scores = []
-    for group in groups:
-        for i in group:
-            if len(group) == 1:
-                scores.append(0.0)
-                continue
-            within = mean(distances[i][j] for j in group if j != i)
-            nearest = min(mean(distances[i][j] for j in other)
-                          for other in groups if other != group)
-            largest = max(within, nearest)
-            scores.append((nearest - within) / largest if largest else 0.0)
-    return mean(scores)
+cluster = import_module("09_임베딩군집_스니펫")
+cosine_distances = cluster.cosine_distances
+average_linkage = cluster.average_linkage
+silhouette = cluster.silhouette
 
 
 def adjusted_rand(original, replicate, ids):
@@ -68,14 +31,7 @@ def compare(vectors):
     if len(ids) < 5:
         raise ValueError("후보 비교와 한 문장 제외 재적합에 고유 문장 5개 이상 필요")
     fits = average_linkage(ids, d, 2)
-    candidates = []
-    for k in range(2, min(5, len(ids) - 2) + 1):
-        groups = fits[k]
-        candidates.append(dict(k=k, min_unique=min(map(len, groups)),
-                               silhouette=silhouette(groups, d)))
-    # 최소 2개 문장을 공유하는 군집이 있는 분할 위주로 비교한다.
-    eligible = [row for row in candidates if row["min_unique"] >= 2] or candidates
-    choice = max(eligible, key=lambda row: (row["silhouette"], -row["k"]))
+    candidates, choice = cluster.rank_partitions(fits, d)
     k = choice["k"]
     groups = fits[k]
     aris = []

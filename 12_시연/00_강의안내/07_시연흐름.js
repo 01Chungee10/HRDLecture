@@ -546,7 +546,7 @@ window.AX_DEMO_FLOW = {
       "title": "교육 결과분석",
       "minutes": 25,
       "goal": "평가 질문별 결과 해석",
-      "task": "운영 질문을 가상 반응설문과 대조한다. 후기 프로파일에서 원문·감정 점수·유사 문장을 읽고, 행동·시간·품질 결과와 함께 다음 운영 조치를 정한다.",
+      "task": "운영 질문을 가상 반응설문과 대조한다. 저장한 E5 문장 벡터로 군집을 재현하고 원문·감정 점수를 대조한다. 행동·시간·품질 결과도 함께 읽어 다음 운영 조치를 정한다.",
       "guide": "12_시연/06_교육결과분석/01_진행안내.md",
       "reproduce": "12_시연/06_교육결과분석/05_직접실행하기.md",
       "snippets": [
@@ -579,6 +579,22 @@ window.AX_DEMO_FLOW = {
           "label": "검증",
           "target": "PowerShell · macOS 터미널",
           "text": "python \"12_시연/06_교육결과분석/11_독립검증.py\""
+        },
+        {
+          "kind": "python",
+          "label": "저장한 E5 벡터로 후기 군집 재현",
+          "target": "VS Code의 .py 파일",
+          "source": "12_시연/06_교육결과분석/15_후기프로파일/09_임베딩군집_스니펫.py",
+          "text": "\"\"\"가상 후기 CSV와 문장 임베딩 JSON에서 군집을 직접 계산합니다.\"\"\"\nimport csv\nimport json\nfrom collections import defaultdict\nfrom itertools import combinations\nfrom math import sqrt\nfrom pathlib import Path\nfrom statistics import mean\n\n\ndef cosine_distances(vectors):\n    rows = []\n    for row in vectors:\n        norm = sqrt(sum(x * x for x in row))\n        if norm == 0:\n            raise ValueError(\"0 벡터는 코사인 거리 계산 불가\")\n        rows.append([x / norm for x in row])\n    return [[max(0.0, 1.0 - sum(a * b for a, b in zip(left, right)))\n             for right in rows] for left in rows]\n\n\ndef average_linkage(ids, distances, min_k):\n    \"\"\"동거리 병합 시 고유 문장의 첫 등장 순서 사용.\"\"\"\n    groups = [(i,) for i in ids]\n    partitions = {len(groups): list(groups)}\n    while len(groups) > min_k:\n        def between(pair):\n            left, right = pair\n            return (mean(distances[i][j] for i in left for j in right), left, right)\n        left, right = min(combinations(groups, 2), key=between)\n        groups = [group for group in groups if group != left and group != right]\n        groups.append(tuple(sorted(left + right)))\n        groups.sort()\n        partitions[len(groups)] = list(groups)\n    return partitions\n\n\ndef silhouette(groups, distances):\n    scores = []\n    for group in groups:\n        for i in group:\n            if len(group) == 1:\n                scores.append(0.0)\n                continue\n            within = mean(distances[i][j] for j in group if j != i)\n            nearest = min(mean(distances[i][j] for j in other)\n                          for other in groups if other != group)\n            largest = max(within, nearest)\n            scores.append((nearest - within) / largest if largest else 0.0)\n    return mean(scores)\n\n\ndef rank_partitions(fits, distances):\n    candidates = []\n    n = len(distances)\n    for k in range(2, min(5, n - 2) + 1):\n        groups = fits[k]\n        candidates.append(dict(k=k, min_unique=min(map(len, groups)),\n                               silhouette=silhouette(groups, distances)))\n    eligible = [row for row in candidates if row[\"min_unique\"] >= 2] or candidates\n    best = max(eligible, key=lambda row: (row[\"silhouette\"], -row[\"k\"]))\n    return candidates, best\n\n\ndef main():\n    # 저장소에서 실행하거나 CSV와 JSON을 현재 작업 폴더에 둡니다.\n    here = Path.cwd()\n    evaluation = Path(\"12_시연/06_교육결과분석\")\n    survey_name = \"02_가상반응설문.csv\"\n    prepared = evaluation / \"02_준비자료\" / survey_name\n    root = next((p for p in (here, *here.parents) if (p / prepared).is_file()), None)\n    survey = root / prepared if root else here / survey_name\n    vectors_folder = root / evaluation / \"15_후기프로파일\" if root else here\n    output = (root / \"08_실습산출물/05_AX시연\" if root else here) / \"후기군집실습\"\n    vectors_file = output / \"내_문장임베딩.json\"\n    if not vectors_file.exists():\n        vectors_file = vectors_folder / \"05_문장별모델값.json\"\n    model = json.loads(vectors_file.read_text(encoding=\"utf-8\"))\n\n    # 고유 문장마다 한 번만 군집을 계산하고, 응답 ID로 반복 건수를 복원합니다.\n    responses = defaultdict(list)\n    with survey.open(encoding=\"utf-8-sig\", newline=\"\") as file:\n        for row in csv.DictReader(file):\n            text = row[\"comment\"].strip()\n            if text:\n                responses[text].append(row[\"response_id\"])\n    texts = list(responses)\n    vectors = model[\"embeddings\"]\n    if texts != model[\"texts\"] or len(vectors) != len(texts):\n        raise ValueError(\"입력 CSV의 고유 문장과 JSON의 벡터 순서를 확인하세요.\")\n    if len(texts) < 5 or any(len(vector) != 384 for vector in vectors):\n        raise ValueError(\"이 실습에는 고유 문장 5개 이상과 384차원 E5 벡터가 필요합니다.\")\n\n    distances = cosine_distances(vectors)\n    partitions = average_linkage(range(len(texts)), distances, min_k=2)\n    candidates, best = rank_partitions(partitions, distances)\n    print(f\"입력 {vectors_file.name} · 유효 후기 {sum(map(len, responses.values()))}건 · 고유 {len(texts)}문장\")\n    for row in candidates:\n        print(f\"  k={row['k']}  실루엣 {row['silhouette']:.3f}  최소 {row['min_unique']}문장\")\n    print(f\"선정 k={best['k']} · 실루엣 {best['silhouette']:.3f}\")\n\n    output.mkdir(parents=True, exist_ok=True)\n    destination = output / \"문장별_군집.csv\"\n    with destination.open(\"w\", encoding=\"utf-8-sig\", newline=\"\") as file:\n        writer = csv.writer(file)\n        writer.writerow([\"군집\", \"원문\", \"응답수\", \"응답ID\", \"대표문장\"])\n        for number, group in enumerate(partitions[best[\"k\"]], start=1):\n            center = min(group, key=lambda i: sum(distances[i][j] for j in group if i != j))\n            count = sum(len(responses[texts[i]]) for i in group)\n            print(f\"G{number} · {len(group)}문장 · {count}건 · {responses[texts[center]][0]} {texts[center]}\")\n            for i in group:\n                ids = responses[texts[i]]\n                writer.writerow([f\"G{number}\", texts[i], len(ids), \"|\".join(ids), int(i == center)])\n    print(f\"저장 {destination}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "instructions": "저장소를 작업 폴더로 열고 실행합니다. 설문 CSV와 저장된 벡터 JSON으로 문장별_군집.csv를 만들고 대표 응답 ID를 개선안에 넘깁니다."
+        },
+        {
+          "kind": "python",
+          "label": "새 문장을 E5 벡터로 변환",
+          "target": "VS Code의 .py 파일",
+          "source": "12_시연/06_교육결과분석/15_후기프로파일/10_문장임베딩_스니펫.py",
+          "text": "\"\"\"가상 반응설문 CSV에서 한국어 후기의 E5 문장 임베딩을 계산합니다.\"\"\"\nimport csv\nimport hashlib\nimport json\nimport sys\nfrom pathlib import Path\nfrom tempfile import NamedTemporaryFile\n\nimport torch\nfrom torch.nn import functional as F\nfrom transformers import AutoModel, AutoTokenizer\n\nmodel_id = \"intfloat/multilingual-e5-small\"\nrevision = \"614241f622f53c4eeff9890bdc4f31cfecc418b3\"\n# 처음 모델을 받을 때 터미널은 --download-model 추가, 노트북은 아래 값을 True로 변경.\nallow_download = \"--download-model\" in sys.argv[1:]\n\n# 저장소에서 실행하거나, 설문 CSV를 노트북·터미널의 작업 폴더에 둡니다.\nhere = Path.cwd()\nsurvey_name = \"02_가상반응설문.csv\"\nrelative_survey = Path(\"12_시연/06_교육결과분석/02_준비자료\") / survey_name\nroot = next((p for p in (here, *here.parents) if (p / relative_survey).is_file()), None)\nsurvey = root / relative_survey if root else here / survey_name\noutput = (root / \"08_실습산출물/05_AX시연\" if root else here) / \"후기군집실습\"\nwith survey.open(encoding=\"utf-8-sig\", newline=\"\") as f:\n    comments = [row[\"comment\"].strip() for row in csv.DictReader(f)]\ntexts = list(dict.fromkeys(comment for comment in comments if comment))\nif not texts:\n    raise ValueError(\"임베딩할 후기 문장이 없습니다.\")\n\n# 모델은 로컬 CPU에서 실행합니다. 각 문장에 query: 접두사를 붙입니다.\noptions = dict(revision=revision, local_files_only=not allow_download)\ntokenizer = AutoTokenizer.from_pretrained(model_id, **options)\nmodel = AutoModel.from_pretrained(model_id, **options).to(\"cpu\").float().eval()\ntorch.set_num_threads(2)\nembeddings = []\nwith torch.inference_mode():\n    for start in range(0, len(texts), 16):\n        batch = [\"query: \" + text for text in texts[start:start + 16]]\n        tokens = tokenizer(batch, padding=True, truncation=True, max_length=512, return_tensors=\"pt\")\n        hidden = model(**tokens).last_hidden_state\n        mask = tokens[\"attention_mask\"]\n        summed = hidden.masked_fill(~mask[..., None].bool(), 0.0).sum(dim=1)\n        averaged = summed / mask.sum(dim=1, keepdim=True)\n        embeddings.extend(F.normalize(averaged, p=2, dim=1).tolist())\n\n# 군집 스니펫이 읽을 JSON을 저장합니다.\nresult = {\n    \"texts\": texts, \"embeddings\": embeddings, \"embedding_model\": model_id,\n    \"provenance\": {\"embedding_revision\": revision,\n                   \"source_sha256\": hashlib.sha256(survey.read_bytes()).hexdigest()},\n}\noutput.mkdir(parents=True, exist_ok=True)\ndestination = output / \"내_문장임베딩.json\"\nwith NamedTemporaryFile(mode=\"w\", encoding=\"utf-8\", dir=output, delete=False) as temp:\n    json.dump(result, temp, ensure_ascii=False, allow_nan=False)\nPath(temp.name).replace(destination)\nprint(f\"고유 {len(texts)}문장 × {len(embeddings[0])}차원 → {destination}\")\n",
+          "instructions": "모델을 준비한 Python 환경에서 설문 CSV의 comment 열을 읽습니다. 생성된 내_문장임베딩.json은 군집 코드의 입력입니다."
         }
       ],
       "inputs": [
@@ -628,6 +644,11 @@ window.AX_DEMO_FLOW = {
           "kind": "py"
         },
         {
+          "label": "가상 후기의 저장된 E5 문장 벡터",
+          "path": "12_시연/06_교육결과분석/15_후기프로파일/05_문장별모델값.json",
+          "kind": "json"
+        },
+        {
           "label": "후기 프로파일 분석 요약",
           "path": "12_시연/06_교육결과분석/15_후기프로파일/02_분석요약.json",
           "kind": "json"
@@ -656,7 +677,7 @@ window.AX_DEMO_FLOW = {
           },
           {
             "label": "D. 같은 AX 설문의 감정 후보와 지원 요구 분석",
-            "text": "첨부한 AX 과정의 후기 분석요약, 후기별 결과, 운영일지, 과정 설계안을 함께 읽어 주세요. 원문에서 학습 지원 또는 현업 적용 조건을 확인할 수 있는 개선 후보를 두 개 이내로 선정해 주세요. 후보별로 ‘근거 응답 ID·원문 | 운영·설계 근거 | 개선 조치 | 담당 역할 | 30일 후 확인 지표 | 보류·추가 확인 사항’을 한 줄로 작성해 주세요. 인용은 원문을 유지하고, 반복 문장 수와 응답 건수를 구분해 주세요. 복합 의견은 두 절의 뜻을 모두 살려 주세요. 실제로 확인한 근거와 제안 지표를 구분하고, 운영 기록이 뒷받침하지 않는 사항은 확인 과제로 남겨 주세요. 응답 문장의 정서·주제에서 개인 성향이나 교육 효과를 추정하지 마세요. 보고서 본문은 간결한 명사형 개조식으로 작성해 주세요."
+            "text": "첨부한 AX 과정의 후기 분석요약, 후기별 결과, 운영일지, 과정 설계안을 함께 읽어 주세요. 문장별_군집.csv가 첨부되어 있으면 대표문장 표시와 응답 ID로 군집의 대표 후기를 찾아, 원문에서 확인한 업무 조건과 그에 맞는 조치를 연결해 주세요. 원문에서 학습 지원 또는 현업 적용 조건을 확인할 수 있는 개선 후보를 두 개 이내로 선정해 주세요. 후보별로 ‘근거 응답 ID·원문 | 운영·설계 근거 | 개선 조치 | 담당 역할 | 30일 후 확인 지표 | 보류·추가 확인 사항’을 한 줄로 작성해 주세요. 인용은 원문을 유지하고, 반복 문장 수와 응답 건수를 구분해 주세요. 복합 의견은 두 절의 뜻을 모두 살려 주세요. 실제로 확인한 근거와 제안 지표를 구분하고, 운영 기록이 뒷받침하지 않는 사항은 확인 과제로 남겨 주세요. 응답 문장의 정서·주제에서 개인 성향이나 교육 효과를 추정하지 마세요. 보고서 본문은 간결한 명사형 개조식으로 작성해 주세요."
           }
         ]
       },

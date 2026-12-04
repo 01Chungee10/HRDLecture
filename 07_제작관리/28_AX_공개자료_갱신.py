@@ -30,6 +30,11 @@ def main():
  args=parser.parse_args()
  data=json.loads(ALLOW.read_text())
  assert data.get("version")==1 and isinstance(data.get("files"),list)
+ # Pyodide is distributed under the builder's fixed, hash-checked asset manifest.
+ runtime=json.loads(Path(__file__).with_name("31_Pyodide_배포자산.json").read_text(encoding="utf-8"))
+ runtime_dir=ROOT/runtime["directory"]
+ if {entry.name for entry in runtime_dir.iterdir()} != set(runtime["sha256"]):
+  raise ValueError("Pyodide 배포 파일 구성 불일치")
  original=data["files"]
  legacy=[item for item in original if not item["path"].startswith("12_시연/")]
  reviewed=[]
@@ -38,6 +43,7 @@ def main():
   if any(part.startswith(".") or part in SKIP for part in parts):continue
   if path.is_symlink():raise ValueError("Symlink excluded from publication: "+str(path.relative_to(ROOT)))
   if not path.is_file():continue
+  if path.parent == runtime_dir:continue
   suffix=path.suffix.lower()
   if suffix not in KINDS:raise ValueError("Unreviewed public file kind: "+str(path.relative_to(ROOT)))
   source=""
