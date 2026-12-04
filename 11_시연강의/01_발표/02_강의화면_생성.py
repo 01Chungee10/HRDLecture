@@ -101,6 +101,9 @@ def svg(path, prefix, label):
         text = text.replace(f'url(#{old})', f'url(#{new})')
         text = text.replace(f'href="#{old}"', f'href="#{new}"')
     text = text.replace('*{stroke-linejoin:', f'#{prefix}-root *{{stroke-linejoin:')
+    # The standalone plot can already include its own accessible name. Set the slide name once.
+    root_end = text.index('>')
+    text = re.sub(r'\s(?:role|aria-label)="[^"]*"', '', text[:root_end]) + text[root_end:]
     text = text.replace('<svg ', f'<svg id="{prefix}-root" role="img" aria-label="{escape(label, quote=True)}" ', 1)
     assert '<script' not in text.lower()
     svg_sources.append({'path': str(path.relative_to(ROOT)), 'sha256': hashlib.sha256(path.read_bytes()).hexdigest(), 'id_prefix': prefix})
@@ -254,10 +257,10 @@ add('evaluation-cohorts','교육 결과','평가에서 답할 네 가지 질문'
     notes('AX240은 전체 240명·240팀, 참석 90명, 수료 76명, 반응 응답 72명의 가상 사례다.','운영 요약에 자료 접근 문제가 있으면 AX_S012를 함께 읽는다. 두 기록은 각각의 출처로 제시하고 가상 설문만 집계한다. 반응은 교육 경험, 다면평가는 리더 행동, 팀 업무기록은 시간과 품질을 다룬다. 결과마다 실제 분석 표본을 확인한다.','선택 확장은 별도 가상 자료인 RDD800과 TEXT600으로 진행한다.', resources=[('평가 질문별 결과',quant_viewer),('별도 확장 사례의 범위',ax('06_교육결과분석/06_확장사례/00_확장사례_안내.md'))]),
     state='새 AX 자료 · 실제 계산')
 
-add('reaction','교육 결과','교육 경험과 적용 준비는 어떠했는가',
-    '<div class="chart-layout">'+chart(QDIR/'20_반응.svg','ax-reaction','새 AX 가상 반응 설문의 문항별 점수 분포')+'<div class="stack-loose">'+metric(str(q['reaction']['responses']),f'/{q["reaction"]["eligible_attendees"]}명','반응 응답 · 80%',True)+'<p>진행 속도 <strong>3.18/5</strong> · 67명</p><p class="small">가상 후기 68건 · 고유 문장 15개<br>절차·양식 15건 / 적용 기대·제약 53건</p><p class="small">AX_S004 · 연습은 유용하나 복습 시간 부족<br>KOTE 안타까움/실망 점수 0.958</p></div></div>'+actions(copy_controls('군집 Python 코드','ax-cluster-python','VS Code의 .py 파일','코드·자료',False),action('군집 실행·결과',profile_viewer+'#run-clusters'),command_button('반응 · macOS','reaction-mac','macOS 터미널'),command_button('반응 · Windows','reaction-win','Windows PowerShell')),
-    notes('참석 90명 중 72명이 응답했다. 반응 설문 파일에서 빈 의견 4개와 동일 문장을 확인한 후 분석된 후기 프로파일을 연다.','업무 관련성 3.85, 실습의 도움 3.44, 설명의 명확성 3.60점은 각 72명 기준이다. 진행 속도 3.18점은 67명, 적용 계획 3.47점은 68명 기준이다.','AX_S004는 연습에 긍정적이면서 화면 전환 속도에 불편을 기록했다. KOTE의 안타까움/실망 0.958, 불평/불만 0.891 추정과 원문의 두 절을 대조한다. 15개 고유 문장을 임베딩으로 묶으면 업무 절차·양식 확인 15건(3문장), 실습·현업 적용에 대한 기대와 제약 53건(12문장)이다. 실루엣 0.086으로 경계가 약하고 동일 문장이 반복된다. 군집별 대표 원문을 골라 운영 장면을 확인한다.','저장소 루트에서 Python 파일을 실행한다. 09번은 반응설문과 05번 저장 벡터를 읽고 군집별 원문을 출력한다. 10번을 먼저 실행했다면 직접 만든 내_문장임베딩.json을 읽는다. 문장별_군집.csv의 대표 문장·응답 ID를 33장 개선안에 쓴다.', resources=[('군집 Python 실행 안내',profile_viewer+'#run-clusters'),('새 문장의 E5 임베딩 생성',profile_viewer+'#embed-text'),('문항별 실제 표',ax('06_교육결과분석/04_완성자료/03_반응_문항별집계.csv')),('주관식 원문과 분류 초안',ax('06_교육결과분석/04_완성자료/04_반응_원문검토초안.csv'))]),
-    source=link('문항마다 응답 수·결측 확인',quant_viewer),state='질문 1 · 반응')
+add('reaction','교육 결과','후기에서 다음 실습의 개선점을 찾으려면',
+    '<div class="chart-layout">'+chart(AX / profile_folder / '16_후기군집_미리보기.svg','ax-clusters','가상 후기 68건의 고유 문장 15개를 두 주성분으로 투영한 군집도. 대표 원문 AX_S001·AX_S006.')+'<div class="stack"><h3>가상 후기 68건 · 고유 문장 15개</h3><p><strong>G1</strong> 업무 절차·양식 확인<br><strong>G2</strong> 실습·현업 적용의 기대와 제약</p><p><strong>대표점 AX_S006</strong><br>초안 작성은 빨라졌으나 오류 검토 연습 필요</p><p class="small">실루엣 0.086 · 군집 경계가 약해 원문 대조 필요</p><p class="small">'+link('문항별 반응 그래프',ax('06_교육결과분석/04_완성자료/20_반응.svg'))+' · 응답 72/90명<br>진행 속도 3.18/5점 · 유효 67명</p></div></div>'+actions(action('군집 그림·실행',profile_viewer+'#run-clusters'),copy_controls('군집 Python 코드','ax-cluster-python','VS Code의 .py 파일','코드·자료'),command_button('반응 · macOS','reaction-mac','macOS 터미널'),command_button('반응 · Windows','reaction-win','Windows PowerShell')),
+    notes('군집 그림·실행을 열어 Python을 실행한다. 점 하나는 고유 문장 하나이며, 동일 문장의 반복 횟수는 응답 건수에 합산한다. 대표점 AX_S001의 업무 순서와 AX_S006의 초안·오류 검토 원문을 차례로 읽는다. 두 축에 표시된 분산은 약 24%다. 평면에서 가까워 보이는 점은 원문과 원래 임베딩에서의 배정을 함께 확인한다.','업무 관련성 3.85, 실습의 도움 3.44, 설명의 명확성 3.60점은 각 72명 기준이다. 진행 속도 3.18점은 67명, 적용 계획 3.47점은 68명 기준이다.','AX_S004는 연습에 긍정적이면서 화면 전환 속도에 불편을 기록했다. KOTE의 안타까움/실망 0.958, 불평/불만 0.891 추정과 원문의 두 절을 대조한다. 15개 고유 문장을 임베딩으로 묶으면 업무 절차·양식 확인 15건(3문장), 실습·현업 적용에 대한 기대와 제약 53건(12문장)이다. 실루엣 0.086으로 경계가 약하고 동일 문장이 반복된다. 군집별 대표 원문을 골라 운영 장면을 확인한다.','저장소 루트에서 Python 파일을 실행한다. 09번은 반응설문과 05번 저장 벡터를 읽고 군집별 원문을 출력한다. 10번을 먼저 실행했다면 직접 만든 내_문장임베딩.json을 읽는다. 문장별_군집.csv의 대표 문장·응답 ID를 33장 개선안에 쓴다.', resources=[('군집 Python 실행 안내',profile_viewer+'#run-clusters'),('새 문장의 E5 임베딩 생성',profile_viewer+'#embed-text'),('문항별 실제 표',ax('06_교육결과분석/04_완성자료/03_반응_문항별집계.csv')),('주관식 원문과 분류 초안',ax('06_교육결과분석/04_완성자료/04_반응_원문검토초안.csv'))]),
+    source=link('반응 문항별 평균·결측',quant_viewer),state='질문 1 · 교육 경험')
 
 add('regression','교육 결과','리더의 행동은 무엇으로 확인하는가',
     '<div class="grid four"><div class="surface stack"><h3>O1</h3><p>업무에서<br>AX 과제 찾기</p></div><div class="surface stack"><h3>O2</h3><p>작은 시험<br>설계하기</p></div><div class="surface stack"><h3>O3</h3><p>결과 확인하고<br>고치기</p></div><div class="surface stack"><h3>O4</h3><p>적용·측정<br>이어가기</p></div></div><div class="callout">상사·동료·부하의 사전·사후 평정 · 자기평가는 별도</div><p class="small">참여자와 비교집단의 사전 조건부터 확인</p>',
@@ -309,8 +312,8 @@ add('stm-content','교육 결과','선택 확장: 같은 주제의 다른 표현
     state='선택 확장 · AX 사례와 분리')
 
 add('joint-reading','교육 결과','읽은 결과를 다음 교육의 개선으로',
-    '<table class="data-table"><thead><tr><th>새 AX 자료에서 읽은 내용</th><th>제안할 개선</th><th>다시 확인할 것</th></tr></thead><tbody><tr><td>속도 3.18/5, n=67<br>유용한 연습·빠른 화면 AX_S004</td><td>한 행동씩 멈추기<br>작성 뒤 확인 답 공개</td><td>다음 기수 실습별 작성시간</td></tr><tr><td>권한·양식 문제 의견 AX_S012</td><td>허용자료·공통 양식 준비<br>현업 담당의 지원 확인</td><td>30일 뒤 허용자료 준비율</td></tr><tr><td>시간 변화 차이 감소<br>품질 차이는 불확실</td><td>같은 업무량·오류 기준 유지<br>작은 시험과 기록 계속</td><td>잔여 집단 차이·다른 변화</td></tr></tbody></table>'+actions(prompt_button('개선안 작성 요청문','improve'),prompt_button('후기별 후속 조치','ax-profile'),action('후기와 군집 대조',profile_viewer)),
-    notes('AX 과정의 반응·행동·생산성 결과를 개선할 활동과 연결한다.','강사는 AX_S004의 원문과 작성시간을 확인한 후 멈출 장면을 정한다. 현업 담당은 AX_S012의 원문과 팀별 허용자료 목록을 대조하고 30일 뒤 준비율을 확인한다. 두 군집의 실루엣은 0.086이다. 근거 ID와 운영 기록이 일치한 조치를 선택한다.','근거가 엇갈린 의견은 다음 면담·관찰 항목으로 남긴다.','조건부 변화 결과와 추가 확인할 조건을 근거로 다음 교육의 실행 범위를 정한다.', resources=[('가상 원문과 분류 초안',ax('06_교육결과분석/04_완성자료/04_반응_원문검토초안.csv')),('AX 후기 프로파일 분석값과 원문',profile_viewer)]),
+    '<table class="data-table"><thead><tr><th>새 AX 자료에서 읽은 내용</th><th>제안할 개선</th><th>다시 확인할 것</th></tr></thead><tbody><tr><td>속도 3.18/5, n=67<br>유용한 연습·빠른 화면 AX_S004</td><td>한 행동씩 멈추기<br>작성 뒤 확인 답 공개</td><td>다음 기수 실습별 작성시간</td></tr><tr><td>권한·양식 문제 의견 AX_S012</td><td>허용자료·공통 양식 준비<br>현업 담당의 지원 확인</td><td>30일 뒤 허용자료 준비율</td></tr><tr><td>오류 검토 연습 요청 AX_S006<br>품질 차이는 불확실</td><td>초안과 원문 대조 연습<br>오류 기준·업무량 유지</td><td>다음 기수 오류 발견·수정 기록</td></tr></tbody></table>'+actions(prompt_button('개선안 작성 요청문','improve'),prompt_button('후기별 후속 조치','ax-profile'),action('후기와 군집 대조',profile_viewer)),
+    notes('AX 과정의 반응·행동·생산성 결과를 개선할 활동과 연결한다.','강사는 AX_S006 대표 원문에서 초안 작성과 오류 검토의 차이를 읽고 다음 실습의 원문 대조 과제를 정한다. AX_S004의 의견과 작성시간을 확인해 멈출 장면을 정한다. 현업 담당은 AX_S012의 원문과 팀별 허용자료 목록을 대조하고 30일 뒤 준비율을 확인한다. 두 군집의 실루엣은 0.086이다. 근거 ID와 운영 기록이 일치한 조치를 선택한다.','근거가 엇갈린 의견은 다음 면담·관찰 항목으로 남긴다.','조건부 변화 결과와 추가 확인할 조건을 근거로 다음 교육의 실행 범위를 정한다.', resources=[('가상 원문과 분류 초안',ax('06_교육결과분석/04_완성자료/04_반응_원문검토초안.csv')),('AX 후기 프로파일 분석값과 원문',profile_viewer)]),
     state='질문 4 · 개선안 제안')
 
 add('report','보고·현업 적용','결과와 다음 조치를 보고서로 남기기',
@@ -410,7 +413,7 @@ prompts['ax-cluster-python'] = {
         resource('가상 반응설문 CSV',ax('06_교육결과분석/02_준비자료/02_가상반응설문.csv')),
         resource('군집 코드 실행 순서',profile_viewer+'#run-clusters'),
         resource('새 문장의 E5 임베딩 생성',profile_viewer+'#embed-text')]}],
-    'handoff':'저장소를 작업 폴더로 열고 Python 파일을 실행합니다. 다운로드 실습은 설문 CSV·벡터 JSON과 코드를 같은 작업 폴더에 둡니다. 후기군집실습/문장별_군집.csv에서 대표 원문·응답 ID를 골라 33장 개선안에 넘깁니다.',
+    'handoff':'저장소를 작업 폴더로 열고 Python 파일을 실행합니다. 다운로드 실습은 설문 CSV·벡터 JSON과 코드를 같은 작업 폴더에 둡니다. 출력한 군집도.svg를 열고 문장별_군집.csv에서 대표 원문·응답 ID를 골라 33장 개선안에 넘깁니다.',
 }
 for key, (title, target, command, stage, handoff) in command_specs.items():
     prompts[key] = {'title': title, 'target': target, 'text': command, 'kind': 'command',

@@ -171,7 +171,10 @@ def main():
             target = runtime_copy / source.name
             if not target.exists() or not filecmp.cmp(source, target, shallow=False):
                 shutil.copy2(source, target)
-    report = renderer.render(summary, feat, by_text, prompt, command, powershell, survey_href)
+    snippet = import_module("09_임베딩군집_스니펫")
+    visualization = snippet.build_visualization(feat["embeddings"], by_text, groups, distances, cluster["silhouette"])
+    (output / "16_후기군집_미리보기.svg").write_text(snippet.cluster_plot_svg(visualization), encoding="utf-8")
+    report = renderer.render(summary, feat, by_text, prompt, command, powershell, survey_href, visualization)
     dump_json(output / "02_분석요약.json", summary)
     if args.recompute:
         dump_json(output / FEATURES, feat, compact=True)

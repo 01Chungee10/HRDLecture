@@ -12,7 +12,7 @@ SPEC=[
 ("design","03","교육과정설계",20,"목표와 학습 활동 구성","개입선정표의 자료 취합 과제를 완성 사례로, 보고 초안을 일부 완성 연습으로 설계한다. 30분 장면별 행동과 검토 기준을 제작에 넘긴다.",[("교육과정 설계안","01_교육과정_설계안.md","author_example"),("대표 학습 활동지","02_대표학습구간_활동지.md","author_example")]),
 ("content","04","교육자료제작",10,"PPT와 HTML 학습자료 제작","설계안의 같은 장면을 PPTX와 HTML에서 연다. 활동지에 4주 계획을 작성·저장해 본 뒤 두 자료를 운영 공지에 연결한다.",[("PPT 강의자료","01_AX과제선정_강의자료.pptx","author_example"),("HTML 학습활동","02_AX과제선정_학습활동.html","author_example")]),
 ("operations","05","교육운영",35,"안내하고 질문·투표·퀴즈 진행","운영 공지에서 제작한 자료를 열고 질문을 받는다. 내보낸 기록에서 후속 공지와 평가에서 확인할 질문을 한 가지씩 작성한다.",[("교육 운영 페이지","01_교육운영페이지.html","author_example")]),
-("evaluation","06","교육결과분석",25,"평가 질문별 결과 해석","운영 질문을 가상 반응설문과 대조한다. 저장한 E5 문장 벡터로 군집을 재현하고 원문·감정 점수를 대조한다. 행동·시간·품질 결과도 함께 읽어 다음 운영 조치를 정한다.",[("평가 질문별 결과","02_평가질문별결과.html","executed"),("분석 수치와 표본","01_평가요약.json","executed")]),
+("evaluation","06","교육결과분석",25,"평가 질문별 결과 해석","운영 질문을 가상 반응설문과 대조한다. 저장한 E5 문장 벡터로 군집도를 재현한다. 대표점을 선택해 후기 원문을 읽고 감정 점수·운영 기록을 대조한다. 행동·시간·품질 결과도 함께 읽어 다음 운영 조치를 정한다.",[("평가 질문별 결과","02_평가질문별결과.html","executed"),("분석 수치와 표본","01_평가요약.json","executed")]),
 ("report","07","결과보고",5,"개선안과 최종 보고서 확인","평가 메모의 개선안과 근거를 보고서에 반영한다. 보고서와 기존 활동지를 함께 열어 다음 기수에 바꿀 장면을 작성한다.",[("최종 보고서","02_최종결과보고서.html","author_example"),("Word 보고서","03_최종결과보고서.docx","author_example"),("차기 활동지 개정 예시","05_차기활동지_개정예시.md","author_example")])
 ]
 def rel(p): return p.relative_to(ROOT).as_posix()
@@ -75,14 +75,14 @@ for sid,no,topic,minutes,goal,task,outputs in SPEC:
     if sid=="evaluation":
         profile=base/"15_후기프로파일"
         for name, label, instructions in [
-            ("09_임베딩군집_스니펫.py", "저장한 E5 벡터로 후기 군집 재현", "저장소를 작업 폴더로 열고 실행합니다. 설문 CSV와 저장된 벡터 JSON으로 문장별_군집.csv를 만들고 대표 응답 ID를 개선안에 넘깁니다."),
+            ("09_임베딩군집_스니펫.py", "저장한 E5 벡터로 후기 군집 재현", "저장소를 작업 폴더로 열고 실행합니다. 설문과 저장 벡터로 생성한 군집도.svg를 열고 문장별_군집.csv의 대표 응답 ID를 개선안에 넘깁니다."),
             ("10_문장임베딩_스니펫.py", "새 문장을 E5 벡터로 변환", "모델을 준비한 Python 환경에서 설문 CSV의 comment 열을 읽습니다. 생성된 내_문장임베딩.json은 군집 코드의 입력입니다."),
         ]:
             path=profile/name
             snippets.append({"kind":"python","label":label,"target":"VS Code의 .py 파일","source":rel(path),
                              "text":path.read_text(encoding="utf-8"),"instructions":instructions})
         inputs.append(item("가상 후기의 저장된 E5 문장 벡터",rel(profile/"05_문장별모델값.json"),"json"))
-        results.insert(0,dict(item("AX 후기 프로파일 · 68건의 감정·의미 군집과 원문",rel(profile/"01_후기프로파일.html")),status="executed"))
+        results.insert(0,dict(item("AX 후기 프로파일 · 군집도와 대표 원문",rel(profile/"01_후기프로파일.html")),status="executed"))
         inputs.extend([item("후기 프로파일 분석 요약",rel(profile/"02_분석요약.json"),"json"),item("후기별 원문·모델값",rel(profile/"03_후기별결과.csv"),"csv")])
     actual=base/"04_완성자료"/"05_Codex실행결과"/"01_AI작성결과.md"
     if actual.exists():

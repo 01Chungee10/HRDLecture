@@ -3,10 +3,41 @@
   const button = document.getElementById("run-python-cluster");
   const status = document.getElementById("cluster-run-status");
   const output = document.getElementById("cluster-run-output");
-  const download = document.getElementById("cluster-run-download");
+  const log = document.getElementById("cluster-run-log");
+  const csvDownload = document.getElementById("cluster-run-download");
+  const svgDownload = document.getElementById("cluster-svg-download");
+  const visual = document.getElementById("cluster-visual");
+  const visualStatus = document.getElementById("cluster-visual-status");
   const runtimeBase = new URL(button.dataset.runtimeUrl || "12_Pyodide/", document.baseURI).href;
   let runtime;
-  let resultURL;
+
+  function displayVisual(data, mode) {
+    window.renderClusterVisual(visual, data);
+    visual.dataset.source = mode;
+    visual.hidden = false;
+    visualStatus.textContent = mode === "live" ? "방금 실행한 결과" : "사전 계산 결과";
+    visualStatus.hidden = false;
+  }
+
+  function clearVisual() {
+    visual.replaceChildren();
+    visual.hidden = true;
+    delete visual.dataset.source;
+    visualStatus.hidden = true;
+    visualStatus.textContent = "";
+    for (const link of [csvDownload, svgDownload]) {
+      if (link.hasAttribute("href")) URL.revokeObjectURL(link.href);
+      link.removeAttribute("href");
+      link.hidden = true;
+    }
+  }
+
+  function makeDownload(link, bytes, type) {
+    link.href = URL.createObjectURL(new Blob([bytes], { type }));
+    link.hidden = false;
+  }
+
+  displayVisual(JSON.parse(document.getElementById("cluster-preview-data").textContent), "preview");
 
   async function initializePython() {
     if (typeof window.loadPyodide !== "function") {
@@ -38,11 +69,10 @@
       return;
     }
     button.disabled = true;
-    output.hidden = true;
+    clearVisual();
+    log.hidden = true;
+    log.open = false;
     output.textContent = "";
-    download.hidden = true;
-    download.removeAttribute("href");
-    if (resultURL) URL.revokeObjectURL(resultURL);
     try {
       if (!runtime) {
         status.textContent = "브라우저용 Python 환경을 내려받는 중…";
@@ -55,6 +85,12 @@
       const lines = [];
       runtime.setStdout({ batched: line => lines.push(line) });
       runtime.setStderr({ batched: line => lines.push(line) });
+      const resultDirectory = "후기군집실습/";
+      const results = {csv: resultDirectory + "문장별_군집.csv", svg: resultDirectory + "군집도.svg",
+                       data: resultDirectory + "군집시각화.json"};
+      for (const path of Object.values(results)) {
+        if (runtime.FS.analyzePath(path).exists) runtime.FS.unlink(path);
+      }
       const scope = runtime.runPython("dict(__name__='__main__')");
       try {
         await runtime.runPythonAsync(document.getElementById("cluster-python").textContent, { globals: scope });
@@ -62,15 +98,19 @@
         scope.destroy();
         output.textContent = lines.join("\n");
       }
-      const csv = runtime.FS.readFile("후기군집실습/문장별_군집.csv");
-      resultURL = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
-      download.href = resultURL;
-      download.hidden = false;
-      output.hidden = false;
-      status.textContent = "계산 완료. 아래에서 군집별 건수와 대표 문장을 확인하세요.";
+      const csv = runtime.FS.readFile(results.csv);
+      const svg = runtime.FS.readFile(results.svg);
+      const data = JSON.parse(runtime.FS.readFile(results.data, { encoding: "utf8" }));
+      displayVisual(data, "live");
+      makeDownload(csvDownload, csv, "text/csv;charset=utf-8");
+      makeDownload(svgDownload, svg, "image/svg+xml;charset=utf-8");
+      log.hidden = false;
+      status.textContent = "계산 완료. 점을 선택해 원문과 군집을 확인하세요.";
     } catch (error) {
       output.textContent += (output.textContent ? "\n" : "") + String(error);
-      output.hidden = false;
+      clearVisual();
+      log.hidden = false;
+      log.open = true;
       status.textContent = "실행을 마치지 못했습니다. 다시 누르거나 아래의 코드와 입력 파일로 로컬 Python에서 실행하세요.";
     } finally {
       button.disabled = false;

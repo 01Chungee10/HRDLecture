@@ -73,7 +73,7 @@ ul{padding-left:22px}li{margin:8px 0}footer{padding:28px 0 50px;color:#666;font-
 <p>유효 후기 {profile["n_valid"]}건 중 서로 다른 문장 {profile["n_unique"]}개에 KOTE 감정분석과 임베딩 기반 군집분석 적용. 동일 문장의 결과를 원래 응답 ID에 연결</p>
 <p>감정 후보와 원문을 대조한 뒤, 비슷한 내용을 담은 문장을 묶어 학습 활동·현업 지원의 개선 지점 확인</p>
 {clusters}<p class="limit">서로 다른 문장 {profile["n_unique"]}개의 탐색적 분류. 군집명·지원 조치는 작성자의 검토 제안이며 참여자 개개인의 특성 추정에는 사용 불가</p>
-<div class="actions"><a class="button primary" href="../15_후기프로파일/01_후기프로파일.html#run-clusters">Python으로 후기 군집 계산하기</a><a class="button" href="../15_후기프로파일/01_후기프로파일.html">대표 원문과 후속 조치 확인</a></div></section>
+<div class="actions"><a class="button primary" href="../15_후기프로파일/01_후기프로파일.html#run-clusters">후기 군집 계산 · 시각화 열기</a><a class="button" href="../15_후기프로파일/01_후기프로파일.html">대표 원문과 후속 조치 확인</a></div></section>
 <section id="comparison"><div class="question"><span class="number">비교 조건</span><h2>비교집단 구성 및 균형 진단</h2></div>
 <p>교육 전 특성 기반 성향점수 추정(참여 90명·미참여 150명), 동일 운영단위 내 근접 매칭 <strong>{ps["n_pairs"]}쌍</strong></p>
 <p class="statement">매칭 후 잔여 불균형<span class="sub">가장 큰 |SMD| {ps["balance_matched"]["max_abs_smd"]:.3f} · 사전 보고 1건당 소요시간</span></p>

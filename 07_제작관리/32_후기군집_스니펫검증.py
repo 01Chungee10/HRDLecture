@@ -1,6 +1,8 @@
 """공개 페이지의 Python 코드와 두 입력 파일만으로 군집 결과를 재현한다."""
 import csv
 import json
+from math import isclose
+from xml.etree import ElementTree
 import shutil
 import subprocess
 import sys
@@ -17,18 +19,26 @@ class PythonBlock(HTMLParser):
         super().__init__()
         self.active = False
         self.source = ""
+        self.preview = ""
+        self.reading_preview = False
 
     def handle_starttag(self, tag, attrs):
+        if tag == "script":
+            self.reading_preview = dict(attrs).get("id") == "cluster-preview-data"
         if tag == "pre":
             self.active = dict(attrs).get("id") == "cluster-python"
 
     def handle_endtag(self, tag):
+        if tag == "script":
+            self.reading_preview = False
         if tag == "pre":
             self.active = False
 
     def handle_data(self, data):
         if self.active:
             self.source += data
+        if self.reading_preview:
+            self.preview += data
 
 
 def main():
@@ -49,6 +59,25 @@ def main():
                                 capture_output=True, encoding="utf-8", check=True)
         chosen = summary["clustering"]
         assert f"선정 k={chosen['k']} · 실루엣 {chosen['silhouette']:.3f}" in result.stdout
+        visual = json.loads((work / "후기군집실습/군집시각화.json").read_text(encoding="utf-8"))
+        saved = ElementTree.parse(work / "후기군집실습/군집도.svg")
+        leaves = saved.findall(".//*[@data-leaf]")
+        assert {int(leaf.attrib["data-leaf"]) for leaf in leaves} == set(range(summary["n_unique"]))
+        assert len(leaves) == len(visual["points"]) == summary["n_unique"]
+        assert len(visual["merges"]) == summary["n_unique"] - 1
+        assert sum(p["n_responses"] for p in visual["points"]) == summary["n_valid"]
+        preview = json.loads(block.preview)
+        assert len(visual["points"]) == len(preview["points"])
+        for point, archived in zip(visual["points"], preview["points"]):
+            for key in ("index", "cluster", "is_medoid", "response_ids", "text"):
+                assert point[key] == archived[key], key
+            for key in ("x", "y"):
+                assert isclose(point[key], archived[key], abs_tol=1e-9), key
+        for join, archived in zip(visual["merges"], preview["merges"]):
+            assert (join["left"], join["right"]) == (archived["left"], archived["right"])
+            assert isclose(join["height"], archived["height"], abs_tol=1e-9)
+        ratios = visual["projection"]["explained_variance_ratio"]
+        assert len(ratios) == 2 and 0 <= ratios[1] <= ratios[0] and sum(ratios) <= 1 + 1e-10
         with (work / "후기군집실습/문장별_군집.csv").open(encoding="utf-8-sig", newline="") as data:
             rows = list(csv.DictReader(data))
     actual = {r["원문"]: (r["군집"], int(r["응답수"]), int(r["대표문장"])) for r in rows}

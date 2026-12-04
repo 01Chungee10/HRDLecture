@@ -1,5 +1,6 @@
 """AX 후기 분석값으로 강사 시연 화면 생성."""
 from html import escape
+import json
 from pathlib import Path
 
 SOURCE = Path(__file__).resolve().parent
@@ -25,6 +26,9 @@ a{color:#873300;text-underline-offset:4px}pre{white-space:pre-wrap;overflow-wrap
 .code-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin:14px 0 4px}.code-actions .status{margin-left:0}
 .source-code{max-height:27em;overflow:auto;tab-size:4}.run-zone{margin:18px 0 8px}.run-zone button{background:#8b3d08;color:#fff}
 #cluster-run-status:empty{display:none}section[id]{scroll-margin-top:16px}
+#cluster-visual-status{color:#75421e;font-size:.94rem;font-weight:650;margin:20px 0 2px}
+.cluster-downloads a{display:inline-block;margin-right:18px}.cluster-downloads a[hidden]{display:none}
+#cluster-visual[hidden]{display:none}.cluster-static-preview img{display:block;max-width:100%;height:auto}
 @media(max-width:520px){body{font-size:16px}header{padding-top:22px}th,td{padding:7px 4px}table{font-size:14px}}
 """
 
@@ -73,7 +77,12 @@ def terminal_commands(key, filename, option=""):
             + copy_panel(key + "-win", "Windows PowerShell 명령 복사", "python " + script))
 
 
-def render(s, features, by_text, prompt, command, powershell, survey_href):
+def render(s, features, by_text, prompt, command, powershell, survey_href, visualization):
+    # Keep source text literal in the JSON script without allowing an HTML closing tag.
+    preview = json.dumps(visualization, ensure_ascii=False, allow_nan=False, separators=(",", ":")).replace("<", "\\u003c")
+    chart_css = (SOURCE / "14_군집시각화.css").read_text(encoding="utf-8")
+    scripts = ["15_병합과정.js", "13_군집시각화.js", "11_브라우저군집_실행.js"]
+    chart_js = "\n".join((SOURCE / filename).read_text(encoding="utf-8") for filename in scripts)
     kote, cluster = s["kote"], s["clustering"]
     cards = []
     for p in s["profiles"]:
@@ -107,7 +116,7 @@ def render(s, features, by_text, prompt, command, powershell, survey_href):
     p = s['provenance']
     return f"""<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AX 후기의 정서와 현업 적용 조건</title><style>{CSS}</style></head><body><main>
+<title>AX 후기의 정서와 현업 적용 조건</title><style>{CSS}\n{chart_css}</style></head><body><main>
 <header><p class="kicker">교원그룹 AX 특강 · 가상 자료 시연</p><h1>후기에서 현업 적용 조건 읽기</h1>
 <p>설문 {s['n_total']}건 중 유효 후기 {s['n_valid']}건, 무응답 {s['n_missing']}건. 반복 원문을 묶은 분석 단위 {s['n_unique']}문장.</p></header>
 <section><h2>한 문장에 담긴 두 가지 평가</h2>{mixed}
@@ -119,15 +128,20 @@ def render(s, features, by_text, prompt, command, powershell, survey_href):
 <section id="run-clusters"><h2>문장 임베딩으로 후기 군집 직접 계산</h2>
 <p>제공된 E5 벡터와 설문 원문을 읽어 코사인 거리를 계산하고, 평균연결법으로 가장 가까운 문장 묶음부터 합칩니다. 고유 문장으로 군집을 선정한 뒤 원래 응답 수와 대표 문장을 확인합니다.</p>
 <div class="run-zone"><button id="run-python-cluster" type="button" data-runtime-url="12_Pyodide/">이 페이지에서 Python 실행</button>
-<p id="cluster-run-status" role="status"></p><pre id="cluster-run-output" hidden></pre>
-<a id="cluster-run-download" hidden download="문장별_군집.csv">결과 CSV 저장</a></div>
+<p id="cluster-run-status" role="status"></p>
+<div class="cluster-downloads"><a id="cluster-run-download" hidden download="문장별_군집.csv">결과 CSV 저장</a>
+<a id="cluster-svg-download" hidden download="군집도.svg">군집도 SVG 저장</a></div></div>
+<p id="cluster-visual-status" hidden></p><section id="cluster-visual" hidden aria-label="군집 계산 시각화"></section>
+<noscript><figure class="cluster-static-preview"><figcaption>사전 계산 결과 · 후기 문장 분포</figcaption>
+<img src="16_후기군집_미리보기.svg" alt="두 주성분에 투영한 후기 군집도. 군집별 대표 문장은 아래 원문 표에서 확인할 수 있습니다."></figure></noscript>
+<details id="cluster-run-log" hidden><summary>Python 실행 기록</summary><pre id="cluster-run-output"></pre></details>
 {code_panel("cluster-python", CLUSTER_FILE, "군집분석")}
 <details><summary>VS Code·노트북에서 같은 코드 실행</summary>
 <ol><li>복제한 저장소의 루트 폴더를 VS Code에서 엽니다. 개별 다운로드 시에는 <a data-survey-input href="{escape(survey_href, quote=True)}" download>가상 반응설문 CSV</a>와
 <a data-embedding-input href="05_문장별모델값.json" download>문장 임베딩 JSON</a>을 같은 작업 폴더에 둡니다.</li>
 <li>Python 노트북 셀에 복사한 코드를 붙여넣고 <kbd>Shift</kbd> + <kbd>Enter</kbd>로 실행합니다.
 VS Code에서는 <code>.py</code> 파일에 붙여넣어 저장하고 <strong>Run Python File</strong>을 누릅니다. Python 3.10 이상, 표준 라이브러리 사용.</li>
-<li>출력에서 군집 수·실루엣·대표 응답 ID 확인. <code>후기군집실습/문장별_군집.csv</code>에서 군집별 원문을 읽고 다음 요청문에 첨부합니다.
+<li>출력에서 군집 수·실루엣·대표 응답 ID를 확인합니다. <code>후기군집실습/</code>의 <code>군집도.svg</code>를 열어 문장 분포를 보고, <code>문장별_군집.csv</code>에서 원문을 골라 다음 요청문에 첨부합니다. Python 노트북에서는 셀 출력에도 군집도가 표시됩니다.
 저장소에서 실행하면 <code>08_실습산출물/05_AX시연/</code> 아래에 저장합니다.</li></ol>
 <p>파일로 실행하려면 내려받은 Python·CSV·JSON 파일이 있는 폴더에서 터미널을 열고, 운영체제에 맞는 명령을 복사합니다.</p>
 {terminal_commands("cluster-file", CLUSTER_FILE)}</details>
@@ -160,4 +174,5 @@ VS Code에서는 <code>.py</code> 파일에 붙여넣어 저장하고 <strong>Ru
 {copy_panel('run-powershell','Windows PowerShell 명령 복사',powershell)}</details></section>
 <footer><p>모델 출처　<a href="https://huggingface.co/{s['kote_model']}/tree/{p['kote_revision']}">KOTE 분류기</a> ·
 <a href="https://huggingface.co/{s['embedding_model']}/tree/{p['embedding_revision']}">multilingual-e5-small</a> · <a href="12_Pyodide/LICENSE-Pyodide">Pyodide 0.27.7 라이선스</a></p></footer>
-</main><script>{COPY_SCRIPT}</script><script>{(SOURCE / "11_브라우저군집_실행.js").read_text(encoding="utf-8")}</script></body></html>"""
+</main><script id="cluster-preview-data" type="application/json">{preview}</script>
+<script>{COPY_SCRIPT}</script><script>{chart_js}</script></body></html>"""

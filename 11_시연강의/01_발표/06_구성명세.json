@@ -142,8 +142,8 @@
     {
       "id": "reaction",
       "section": "교육 결과",
-      "title": "교육 경험과 적용 준비는 어떠했는가",
-      "state": "질문 1 · 반응"
+      "title": "후기에서 다음 실습의 개선점을 찾으려면",
+      "state": "질문 1 · 교육 경험"
     },
     {
       "id": "regression",
@@ -307,14 +307,14 @@
   "code_snippets": {
     "ax-cluster-python": {
       "source": "../../12_시연/06_교육결과분석/15_후기프로파일/09_임베딩군집_스니펫.py",
-      "sha256": "f21357d360b0f7f60d12b7cc2dd8fa9dbf3eb1cbc319a5719855f43a4e88beec"
+      "sha256": "f808525619eb0302282cac7b7bef09fa1748cfb9bcacc2361faf5214ed146dc0"
     }
   },
   "graphs": [
     {
-      "path": "12_시연/06_교육결과분석/04_완성자료/20_반응.svg",
-      "sha256": "947438b15d5ce8537b4eac8df4fb530f954e05e29e896ed4e4af64401ad2eb67",
-      "id_prefix": "ax-reaction"
+      "path": "12_시연/06_교육결과분석/15_후기프로파일/16_후기군집_미리보기.svg",
+      "sha256": "5ff063d4a4215e4e48f21a512bd6498c3d7c685ab863839f6a1e6f1f3bd275e3",
+      "id_prefix": "ax-clusters"
     },
     {
       "path": "12_시연/06_교육결과분석/04_완성자료/21_균형.svg",
@@ -337,7 +337,7 @@
       "id_prefix": "extension-stm"
     }
   ],
-  "html_bytes": 717365,
+  "html_bytes": 673498,
   "static_assets_embedded": false,
   "runtime_assets_local": true,
   "validation_scope": "정적 소스 생성. 브라우저 관찰은 별도 검증 기록을 따릅니다.",
