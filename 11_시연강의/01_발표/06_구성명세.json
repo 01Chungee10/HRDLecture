@@ -332,7 +332,7 @@
       "id_prefix": "extension-stm"
     }
   ],
-  "html_bytes": 625827,
+  "html_bytes": 625853,
   "static_assets_embedded": false,
   "runtime_assets_local": true,
   "validation_scope": "정적 소스 생성. 브라우저 관찰은 별도 검증 기록을 따릅니다.",

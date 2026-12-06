@@ -485,9 +485,14 @@ add('report','보고·현업 적용','보고서 첫머리에 어떤 결정을 �
     notes('요구분석·설계·가상 운영 요약, 평가 결과, 후기 프로파일 요약과 후기별 결과를 첨부한다. 보고서에는 교육 책임자가 결정할 내용부터 싣는다.', '행동은 27쌍, 생산성은 25쌍에서 비교했다. 남은 사전 차이와 오류율 변화의 불확실성을 설명하고, 누가 언제 점검할지 제안한다.', '자신이 검토한 내용을 반영해 Markdown과 Word로 저장하고 두 파일의 결론과 표를 열어본다.', resources=[('Markdown 보고서',ax('07_결과보고/04_완성자료/01_최종결과보고서.md'))]),
     state='가상 교육 결과보고')
 
+worksheet_scenes = read_json(S3 / '04_완성자료/03_교육자료_구성.json')['slides']
+original_cue = next(scene['activity'] for scene in worksheet_scenes if scene['id'] == 'AX05')
+revision_text = (S7 / '04_완성자료/05_차기활동지_개정예시.md').read_text(encoding='utf-8')
+revised_cue, = (line for line in revision_text.splitlines() if line.startswith('먼저 3분 동안'))
+
 add('take-home','보고·현업 적용','보고서의 제안을 활동지 한 줄에 반영합니다',
-    '<div class="grid two"><div class="stack"><h3>기존 활동지</h3><p class="quote compact">“세 칸을 채운 뒤 예시를 열어 내 답과 비교하세요.”</p></div>'
-    + '<div class="surface stack"><h3>다음 기수 · 같은 4분</h3><p class="quote compact">“먼저 3분 동안 위의 세 칸을 작성하세요. 마지막 1분에는 예시와 원문을 열어 내 답에서 근거가 빠진 곳을 한 군데 고칩니다.”</p></div></div>'
+    f'<div class="grid two"><div class="stack"><h3>기존 활동지</h3><p class="quote compact">“{escape(original_cue)}”</p></div>'
+    + f'<div class="surface stack"><h3>다음 기수 · 같은 4분</h3><p class="quote compact">“{escape(revised_cue)}”</p></div></div>'
     + '<p><strong>내 업무에 적용하기</strong>　다음 교육에서 AI에 맡길 초안 한 가지와 직접 대조할 자료 한 가지를 적어보세요. 예를 들면 반복 문의의 답변 초안과 실제 운영 공지입니다.</p>'
     + actions(action('개정 활동지 열기',ax('04_교육자료제작/04_완성자료/02_AX과제선정_학습활동.html')+'?edition=next#AX05'),prompt_button('활동지 수정 요청문','redesign'),action('전체 실습 자료',ax('00_강의안내/02_시연따라보기.html'))),
     notes('진행 속도 3.18/5점(유효 67명)과 AX_S004를 읽은 뒤 C2 일부 완성 활동지 AX05를 연다. 4분 중 3분은 각자 쓰고 마지막 1분에 예시와 원문을 열어 근거가 빠진 곳을 고친다.', '복습할 때는 ChatGPT Enterprise에 검토한 파일을 첨부하고 다음에 쓸 결과를 내려받는다. 각자 맡은 교육에서 바꿀 지시문 하나와 필요한 자료, 담당자, 확인 방법을 정한다.', '발표 화면에서 T는 목차, N은 메모, F는 전체 화면이다. 읽기 보기에서는 장면을 이어서 읽을 수 있다.', resources=[('개정 지시문과 근거 · 기록 예시',ax('07_결과보고/04_완성자료/05_차기활동지_개정예시.md'))]),
