@@ -4,211 +4,211 @@
     {
       "id": "opening",
       "section": "도입",
-      "title": "AI를 활용한 HRD 업무 설계와 실행",
-      "state": "2026.12.09"
+      "title": "AI로 팀장 교육을 준비하는 법",
+      "state": ""
     },
     {
       "id": "instructor",
       "section": "도입",
-      "title": "한충석",
+      "title": "강사 한충석",
       "state": "연구 · 강의 · 실무"
     },
     {
       "id": "today",
       "section": "도입",
-      "title": "오늘 다룰 일과 시간",
-      "state": "진행 순서"
+      "title": "오늘 함께 내릴 세 가지 결정",
+      "state": "워크숍 진행 순서"
     },
     {
       "id": "one-case",
       "section": "도입",
-      "title": "팀장에게 맡길 첫 AX 과제",
-      "state": "새 AX 가상 사례"
+      "title": "월간 보고에 AI를 쓴다면 어디부터 손댈까요?",
+      "state": "가상 운영지원팀"
     },
     {
       "id": "baseline",
       "section": "동향·요구분석",
-      "title": "7월 27일, 교육 담당자에게 있는 자료",
-      "state": "가상 자료 · 사전 분석"
+      "title": "첫 과제를 고르기 전에 무엇을 알아야 할까요?",
+      "state": "가상 사전자료 기준일 2027.07.27"
     },
     {
       "id": "research-question",
       "section": "동향·요구분석",
-      "title": "경영진의 발표에서 찾을 HRD 과제",
-      "state": "첨부 → 요청 → 검토 → 저장"
+      "title": "교원그룹의 발표에서 두 가지를 읽습니다",
+      "state": "교원그룹 공개 자료"
     },
     {
       "id": "source-cards",
       "section": "동향·요구분석",
-      "title": "상담 한 건을 따라가 보면",
-      "state": "공개 발언 → HRBP 가설 → 현업 확인"
+      "title": "경영진의 방향을 현업에 물을 질문으로 바꿉니다",
+      "state": "강사의 면담 질문 예시"
     },
     {
       "id": "codex-skill",
       "section": "동향·요구분석",
-      "title": "조사에 쓴 자료, 다시 찾아보려면",
-      "state": "공개 스킬 설치와 호출"
+      "title": "AI가 인용한 연구를 한 건만 대조해 봅시다",
+      "state": "강사의 사전 실행 사례"
     },
     {
       "id": "combine-inputs",
       "section": "동향·요구분석",
-      "title": "자료 취합이 오래 걸리는 이유",
-      "state": "이전 결과를 다음 단계에 첨부"
+      "title": "취합이 왜 늦는지 인터뷰에서 찾아봅니다",
+      "state": "가상 팀장 인터뷰"
     },
     {
       "id": "needs-signals",
       "section": "동향·요구분석",
-      "title": "설문에서 먼저 고른 일은 자료 취합",
-      "state": "우선순위의 여러 조건 확인"
+      "title": "설문에서는 취합과 초안이 후보입니다",
+      "state": "가상 요구조사"
     },
     {
       "id": "evidence-chain",
       "section": "동향·요구분석",
-      "title": "대표팀은 자료 취합에 월 24시간",
-      "state": "과제 선택 예시"
+      "title": "이 팀은 자료 취합부터 시도합니다",
+      "state": "대표팀 과제 선정"
     },
     {
       "id": "intervention-choice",
       "section": "개입·과정설계",
-      "title": "팀장이 연습할 일, 현업이 맡을 일",
-      "state": "교육·업무 지원을 함께 선택"
+      "title": "팀장이 연습할 일과 현업이 맡을 일",
+      "state": "과정 설계에 넘길 역할 분담"
     },
     {
       "id": "alignment",
       "section": "개입·과정설계",
-      "title": "목표를 달성했다면 활동지에 무엇이 남을까",
+      "title": "팀장이 무엇을 쓰면 과제를 고를 줄 안다고 볼까요?",
       "state": "교육과정 설계 예시"
     },
     {
       "id": "scaffolding",
       "section": "개입·과정설계",
-      "title": "취합 사례를 읽고 보고 초안을 직접 계획하기",
+      "title": "보고 초안을 AI가 쓰면, 사람은 무엇을 확인할까요?",
       "state": "초보자의 시작과 독립 작성 지원"
     },
     {
       "id": "transfer",
       "section": "개입·과정설계",
-      "title": "수업 뒤 4주 동안 팀에서 해볼 일",
+      "title": "4주 뒤, 자료 취합을 계속 맡겨도 될까요?",
       "state": "담당·자료·기간·확인 방법"
     },
     {
       "id": "content-demo",
       "section": "교육자료",
-      "title": "30분 수업용 강의 화면과 활동지",
+      "title": "같은 4분 동안 강사는 묻고, 팀장은 답을 씁니다",
       "state": "PPTX·HTML 제작 결과"
     },
     {
       "id": "break",
       "section": "휴식",
-      "title": "휴식 · 16:25 재개",
+      "title": "10분 쉬고 16시 25분에 다시 만납니다",
       "state": "16:15–16:25"
     },
     {
       "id": "operations-entry",
       "section": "교육 운영",
-      "title": "수강생이 가장 먼저 보는 교육 공지",
+      "title": "교육 공지를 받았습니다. 어디에 답을 쓰면 될까요?",
       "state": "화면과 연결 상태 확인"
     },
     {
       "id": "tool-roles",
       "section": "교육 운영",
-      "title": "공지를 고칠 때 오가는 화면",
+      "title": "공지를 고치는 곳과 참여자의 질문이 모이는 곳",
       "state": "파일·요청·실행·화면 확인"
     },
     {
       "id": "live-edit",
       "section": "교육 운영",
-      "title": "“활동지는 어디 있나요?”에 답하는 공지",
+      "title": "‘빈 활동지를 열어 주세요’가 공지에 들어가는 과정",
       "state": "수정·확인·게시"
     },
     {
       "id": "live-interaction",
       "section": "교육 운영",
-      "title": "참여자가 올린 질문에 답하기",
+      "title": "팀장이 보낸 질문에 강사가 답해 봅니다",
       "state": "실제 연결 상태에서 확인"
     },
     {
       "id": "operations-handoff",
       "section": "교육 운영",
-      "title": "다음 공지에 미리 답해 둘 질문",
+      "title": "실적표 이용 문의를 다음 공지에 어떻게 반영할까요?",
       "state": "운영 기록 요약"
     },
     {
       "id": "evaluation-cohorts",
       "section": "교육 결과",
-      "title": "평가에서 답할 네 가지 질문",
+      "title": "다음 기수도 이 수업을 열까요?",
       "state": "가상 팀장 교육 · 240명"
     },
     {
       "id": "reaction",
       "section": "교육 결과",
-      "title": "초안은 빨라졌는데, 검토는 어땠을까",
+      "title": "후기 한 줄에서 다시 연습할 일을 찾습니다",
       "state": "질문 1 · 교육 경험"
     },
     {
       "id": "regression",
       "section": "교육 결과",
-      "title": "팀장이 달라졌는지 누가 평가했나",
+      "title": "수업에서 연습한 행동이 회의에서도 보였을까요?",
       "state": "질문 2 · 행동의 측정"
     },
     {
       "id": "matching",
       "section": "교육 결과",
-      "title": "비슷한 팀끼리 짝을 지은 뒤에도 남은 차이",
-      "state": "결과 해석 전 · 남은 차이 확인"
+      "title": "교육을 듣지 않은 팀의 시간도 재봅니다",
+      "state": "보고 한 건에 쓴 시간"
     },
     {
       "id": "did",
       "section": "교육 결과",
-      "title": "행동은 점수로, 업무는 시간과 오류로",
+      "title": "참여팀은 보고 한 건을 12.21분 더 줄였습니다",
       "state": "질문 2·3 · 조건을 붙여 읽기"
     },
     {
       "id": "rdd",
       "section": "교육 결과",
-      "title": "교육 배정 기준이 60점이라면",
+      "title": "선발선 바로 위와 아래를 비교하면 어떨까요?",
       "state": "선택 확장 · 별도 가상 자료"
     },
     {
       "id": "kote",
       "section": "교육 결과",
-      "title": "한 문장에 함께 담긴 감정",
+      "title": "도움이 됐다는 후기에도 걱정이 담깁니다",
       "state": "선택 확장 · 기존 실제 모형 결과"
     },
     {
       "id": "stm-topics",
       "section": "교육 결과",
-      "title": "후기 600건에 어떤 이야기가 담겼나",
+      "title": "후기 600건에서 반복되는 불편을 찾습니다",
       "state": "선택 확장 · 별도 600문서"
     },
     {
       "id": "stm-covariates",
       "section": "교육 결과",
-      "title": "AI 사용 경험에 따라 달라진 후기 주제",
+      "title": "처음 쓰는 사람에게 어떤 안내를 더 줄까요?",
       "state": "선택 확장 · 공변량과 관련성"
     },
     {
       "id": "stm-content",
       "section": "교육 결과",
-      "title": "같은 주제를 두고 현장과 사무에서 쓴 말",
+      "title": "사무와 현장은 어떤 예시를 원했을까요?",
       "state": "선택 확장 · AX 사례와 분리"
     },
     {
       "id": "joint-reading",
       "section": "교육 결과",
-      "title": "다음 기수에서 바꿀 세 가지",
+      "title": "후기마다 고칠 곳이 다릅니다",
       "state": "질문 4 · 개선안 제안"
     },
     {
       "id": "report",
       "section": "보고·현업 적용",
-      "title": "지금 바꿀 일과 확대 전에 확인할 일",
+      "title": "보고서 첫머리에 어떤 결정을 올릴까요?",
       "state": "가상 교육 결과보고"
     },
     {
       "id": "take-home",
       "section": "보고·현업 적용",
-      "title": "다음 기수 활동지에서 바꾼 한 줄",
+      "title": "보고서의 제안을 활동지 한 줄에 반영합니다",
       "state": "내 자료로 이어서 실행"
     }
   ],
@@ -317,11 +317,6 @@
       "id_prefix": "ax-clusters"
     },
     {
-      "path": "12_시연/06_교육결과분석/04_완성자료/21_균형.svg",
-      "sha256": "4ea1333b0ea7347cc8c85e2c17048b93f570ce47bfb1c74b423c9881cf4896d3",
-      "id_prefix": "ax-balance"
-    },
-    {
       "path": "12_시연/06_교육결과분석/04_완성자료/23_생산성변화.svg",
       "sha256": "0bb69e08ef0f7364b763bae7d090e24a167abf858e9ab639b46fa211ef2318bc",
       "id_prefix": "ax-productivity"
@@ -337,7 +332,7 @@
       "id_prefix": "extension-stm"
     }
   ],
-  "html_bytes": 671008,
+  "html_bytes": 625827,
   "static_assets_embedded": false,
   "runtime_assets_local": true,
   "validation_scope": "정적 소스 생성. 브라우저 관찰은 별도 검증 기록을 따릅니다.",

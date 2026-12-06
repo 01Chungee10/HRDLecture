@@ -7,6 +7,8 @@ MODULE=ROOT/"12_시연/04_교육자료제작"
 SOURCE=ROOT/"12_시연/03_교육과정설계/04_완성자료/03_교육자료_구성.json"
 DESIGN=ROOT/"11_시연강의/08_디자인"
 DEST=MODULE/"04_완성자료/02_AX과제선정_학습활동.html"
+revision=ROOT/"12_시연/07_결과보고/04_완성자료/05_차기활동지_개정예시.md"
+next_practice_cue, = (line for line in revision.read_text(encoding="utf-8").splitlines() if line.startswith("먼저 3분 동안"))
 raw=SOURCE.read_bytes()
 data=json.loads(raw)
 slides,b=data["slides"],data["baseline"]
@@ -44,7 +46,11 @@ for s in slides:
             cards.append('<article class="candidate"><h3>%s · %s</h3><p>%s</p><p><strong>시험으로 알아볼 점</strong><br>%s</p><p><strong>먼저 확인할 조건</strong><br>%s</p></article>'%(esc(c["id"]),esc(c["name"]),esc(c["example"]),esc(c["hypothesis"]),esc(c["unknown"])))
         part.append('<div class="candidate-grid">'+"".join(cards)+'</div>')
     elif sid=="AX05":
-        part.append('<div class="form-stack">'+field("practice_data","1. 초안 작성 전에 확정할 자료")+field("practice_review","2. 사람이 확인할 내용")+field("practice_decision","3. 계속·수정·중단을 정할 기준")+'</div><details><summary>작성한 뒤 확인 예시 열기</summary><div class="detail-body"><ol>'+"".join("<li>%s</li>"%esc(t) for t in s["sample_answer"])+'</ol><p>내 답에서 빠진 점이 있으면 위 칸에 덧붙이세요.</p></div></details>')
+        candidate=next(c for c in data["candidates"] if c["id"]=="C2")
+        source_excerpt=(f'가상 운영지원팀의 월간 보고 {b["monthly_reports"]}건에서 초안 작성은 {candidate["current_task_hours"]}시간, '
+                        f'{candidate["flag_type"]}는 {candidate["flagged_documents"]}건입니다. '
+                        f'자료 준비도는 {candidate["data_readiness"]}/5점, 실행 가능성은 {candidate["feasibility"]}/5점입니다.')
+        part.append('<div class="form-stack">'+field("practice_data","1. 초안 작성 전에 확정할 자료")+field("practice_review","2. 사람이 확인할 내용")+field("practice_decision","3. 계속·수정·중단을 정할 기준")+'</div><details><summary>작성한 뒤 확인 예시 열기</summary><div class="detail-body"><ol>'+"".join("<li>%s</li>"%esc(t) for t in s["sample_answer"])+'</ol><p id="practice-original-record" hidden><strong>대조할 원문 · 대표팀의 시험 전 기록</strong><br>'+esc(source_excerpt)+'</p><p id="practice-check">내 답에서 빠진 점이 있으면 위 칸에 덧붙이세요.</p></div></details>')
     elif sid=="AX06":
         choices="".join('<label class="choice"><input type="radio" name="candidate" data-field="candidate" value="%s"><span>%s · %s</span></label>'%(c["id"],c["id"],esc(c["name"])) for c in data["candidates"])
         part.append('<fieldset><legend>먼저 시험할 업무</legend><div class="choice-grid">'+choices+'</div></fieldset><div class="form-stack">'+field("reason_one","선택 이유 1","한 달에 얼마나 자주 하는 일인가요?")+field("reason_two","선택 이유 2","쓸 수 있는 자료나 함께할 담당자가 있나요?")+field("unconfirmed","담당자에게 먼저 물어볼 것")+'</div>')
@@ -63,7 +69,7 @@ writer.writerow(["team_id","as_of","candidate_id","task_name","task_hours_monthl
 for c in data["candidates"]:
     writer.writerow([b["team_id"],b["as_of"],c["id"],c["name"],c["current_task_hours"],b["monthly_reports"],c["flagged_documents"],c["flag_type"],c["data_readiness"],c["feasibility"]])
 case_csv=stream.getvalue()
-payload={"course":data,"caseCSV":case_csv,"sourceHash":source_hash}
+payload={"course":data,"caseCSV":case_csv,"sourceHash":source_hash,"nextPracticeCue":next_practice_cue}
 theme=(DESIGN/"01_교원테마.css").read_text()
 font=base64.b64encode((DESIGN/"02_NotoSansKR.woff2").read_bytes()).decode()
 theme=theme.replace("url('02_NotoSansKR.woff2')","url('data:font/woff2;base64,"+font+"')")
@@ -100,7 +106,16 @@ script=r"""
 'use strict';
 const payload=JSON.parse(document.getElementById('activity-data').textContent);
 const course=payload.course,inputs=Array.from(document.querySelectorAll('[data-field]'));
-const key='ax-lab:'+course.course_id+':'+course.segment.id+':v1';
+const nextEdition=new URLSearchParams(location.search).get('edition')==='next';
+const key='ax-lab:'+course.course_id+':'+course.segment.id+':v1'+(nextEdition?':next':'');
+if(nextEdition){
+ const practice=document.getElementById('AX05');
+ practice.querySelector('.stage-kicker span:last-child').textContent='4분 · 작성 3분 / 대조 1분';
+ practice.querySelector('.activity-cue').lastChild.textContent=' '+payload.nextPracticeCue;
+ practice.querySelector('summary').textContent='작성한 뒤 예시와 원문 열기';
+ document.getElementById('practice-original-record').hidden=false;
+ document.getElementById('practice-check').textContent='고친 답과 원문에서 찾은 근거를 위의 해당 칸에 함께 적어 주세요.';
+}
 const allowed=new Set(inputs.map(n=>n.dataset.field));
 let values={},canStore=true,timer;
 try{const saved=JSON.parse(localStorage.getItem(key)||'{}');if(saved&&typeof saved==='object'&&!Array.isArray(saved))Object.keys(saved).forEach(k=>{if(allowed.has(k)){if(k==='candidate'){if(['C1','C2','C3'].includes(saved[k]))values[k]=saved[k];}else if(k.startsWith('self_'))values[k]=saved[k]===true;else if(typeof saved[k]==='string')values[k]=saved[k].slice(0,4000);}});}catch(_){canStore=false;}
@@ -112,14 +127,14 @@ updateSelection();if(!canStore)byId('save-state').textContent='임시 저장이 
 function notify(t){byId('toast').textContent=t;byId('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>byId('toast').hidden=true,5000);}
 function download(name,type,text){const blob=new Blob([text],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);notify('다운로드를 시작했습니다. 파일을 열어 작성한 내용을 확인해 보세요.');}
 function markdown(blank){const v=blank?{}:values,get=k=>v[k]||'(미작성)',c=course.candidates.find(c=>c.id===v.candidate);
-const lines=['# 우리 팀 AX 과제 선정과 실행계획 작성','','교육용 가상 사례 · 개인 활동지','작성 상태: '+(blank?'빈 양식':'개인 작성 결과'),'과정: '+course.course_id,'대표팀: AX_T001 · 2027-07-27 사전자료','월 보고 20건, 24+12+8=44시간, 재작업 6시간은 44시간에 포함','최종 오류 문서 4/20건=20%.','','## 일부 완성 과제: C2 보고 초안','확정할 자료: '+get('practice_data'),'사람의 검토: '+get('practice_review'),'후속 판단: '+get('practice_decision'),'','## 선택','과제: '+(c?c.id+' '+c.name:'(미선택)'),'이유 1: '+get('reason_one'),'이유 2: '+get('reason_two'),'확인할 조건: '+get('unconfirmed'),'','## 4주 실행계획','과제·범위: '+get('plan_scope'),'담당·지원: '+get('plan_roles'),'확인: '+get('plan_measure'),'후속 결정: '+get('plan_decision'),'','## 자기 확인'];
+const lines=['# 우리 팀 AX 과제 선정과 실행계획 작성','',(nextEdition?'교육용 가상 사례 · 다음 기수 활동지':'교육용 가상 사례 · 개인 활동지'),'작성 상태: '+(blank?'빈 양식':'개인 작성 결과'),'과정: '+course.course_id,'대표팀: AX_T001 · 2027-07-27 사전자료','월 보고 20건, 24+12+8=44시간, 재작업 6시간은 44시간에 포함','최종 오류 문서 4/20건=20%.','','## 일부 완성 과제: C2 보고 초안',...(nextEdition?[payload.nextPracticeCue]:[]),'확정할 자료: '+get('practice_data'),'사람의 검토: '+get('practice_review'),'후속 판단: '+get('practice_decision'),'','## 선택','과제: '+(c?c.id+' '+c.name:'(미선택)'),'이유 1: '+get('reason_one'),'이유 2: '+get('reason_two'),'확인할 조건: '+get('unconfirmed'),'','## 4주 실행계획','과제·범위: '+get('plan_scope'),'담당·지원: '+get('plan_roles'),'확인: '+get('plan_measure'),'후속 결정: '+get('plan_decision'),'','## 자기 확인'];
 course.assessment_criteria.forEach((t,i)=>lines.push('- ['+(v['self_'+i]?'x':' ')+'] '+t));
 lines.push('','검토 후 바꾼 곳: '+get('revision'),'','## 다음 점검','지표: '+get('next_indicator'),'시점·담당: '+get('next_review'),'다른 업무 적용·수신팀·재사용 범위: '+get('reuse_scope'),'','공통 설계: 03_교육과정설계/04_완성자료/03_교육자료_구성.json','원본 SHA-256: '+payload.sourceHash,'','');return lines.join('\n');}
 if(window.HRD_ASTRYX)window.HRD_ASTRYX.upgradeButtons(document.querySelectorAll('button'));
 byId('download-case').addEventListener('click',()=>download('03_대표팀_기초자료.csv','text/csv;charset=utf-8','\ufeff'+payload.caseCSV));
 byId('download-blank').addEventListener('click',()=>download('04_AX과제선정_빈활동지.md','text/markdown;charset=utf-8',markdown(true)));
 byId('download-plan').addEventListener('click',()=>download('03_AX과제선정_내실행계획.md','text/markdown;charset=utf-8',markdown(false)));
-byId('download-json').addEventListener('click',()=>download('04_AX과제선정_작성내용.json','application/json;charset=utf-8',JSON.stringify({course_id:course.course_id,segment_id:course.segment.id,status:'개인 작성 결과',saved_at:new Date().toISOString(),source_sha256:payload.sourceHash,values},null,2)));
+byId('download-json').addEventListener('click',()=>download('04_AX과제선정_작성내용.json','application/json;charset=utf-8',JSON.stringify({course_id:course.course_id,segment_id:course.segment.id,...(nextEdition?{edition:'next'}:{}),status:'개인 작성 결과',saved_at:new Date().toISOString(),source_sha256:payload.sourceHash,values},null,2)));
 const sections=Array.from(document.querySelectorAll('.stage-section')),nav=document.querySelector('.toc'),toc=document.querySelector('.toc-shell');let offset=24,queued=false,activeToc=null;
 function current(){queued=false;const t=sections.filter(s=>s.getBoundingClientRect().top<=offset+40).slice(-1)[0]||sections[0];nav.querySelectorAll('a').forEach(a=>{if(a.hash==='#'+t.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});if(activeToc!==t.id){activeToc=t.id;const link=nav.querySelector('[aria-current]'),box=matchMedia('(max-width:56rem)').matches?nav.querySelector('ol'):toc;if(link&&box){const a=link.getBoundingClientRect(),b=box.getBoundingClientRect();if(box.scrollWidth>box.clientWidth&&(a.left<b.left||a.right>b.right))box.scrollTo({left:box.scrollLeft+a.left-b.left-(box.clientWidth-a.width)/2,behavior:'auto'});else if(box.scrollHeight>box.clientHeight&&(a.top<b.top||a.bottom>b.bottom))box.scrollTo({top:box.scrollTop+a.top-b.top-(box.clientHeight-a.height)/2,behavior:'auto'});}}}
 function schedule(){if(!queued){queued=true;requestAnimationFrame(current);}}

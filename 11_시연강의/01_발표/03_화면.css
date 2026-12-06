@@ -45,3 +45,55 @@ body.reading{background:#ffffff}body.reading .toolbar{position:sticky;top:0;z-in
 .copy-controls>.action:focus-visible{position:relative;z-index:1}
 @media(max-width:760px){.slide .copy-controls>.copy-details{font-size:3.3cqw;padding-inline:2cqw}}
 .inline-copy{display:flex;align-items:center;gap:1em;justify-content:space-between;color:var(--ink);border:1px solid var(--line);text-align:left}.inline-copy span{font-family:var(--font);font-weight:650;color:var(--teal)}
+
+#toc-list .route-title{grid-column:1/-1;margin:1rem 0 0;font-size:1rem;font-weight:700}
+#toc-list .route-title:first-child{margin-top:0}
+#route-tools[hidden]{display:none!important}
+@media screen {
+  body.reading[data-route="core"] .slide[data-route="extension"],
+  body.reading[data-route="extension"] .slide[data-route="core"]{display:none}
+}
+
+/* The opening brief is read aloud; the agenda gives the audience a decision at each stop. */
+.case-opening{max-width:76cqw;display:grid;gap:1.5cqw}
+.slide .opening-brief{border-inline-start:.38cqw solid var(--accent);padding-inline-start:1.45cqw;font-size:2.85cqw;line-height:1.38;font-weight:650;letter-spacing:-.035em}
+.slide .opening-role,.slide .opening-end{max-width:68cqw;font-size:1.85cqw;line-height:1.6}
+#opening .content{justify-content:center}
+.workshop-plan{padding:0;margin:0;list-style:none}
+.workshop-plan li{display:grid;grid-template-columns:14cqw 1fr;gap:2cqw;align-items:baseline;padding:1.5cqw 0;border-bottom:1px solid var(--line)}
+.workshop-plan li:last-child{border:0}
+.workshop-plan time{font-size:1.65cqw;font-variant-numeric:tabular-nums;color:var(--teal);font-weight:650}
+.workshop-plan h3{font-size:2.05cqw}
+.slide .workshop-plan p{font-size:1.6cqw;line-height:1.55;margin-top:.4cqw}
+@media(max-width:760px){
+ .case-opening{max-width:none;gap:4cqw}
+ .slide .opening-brief{font-size:5.65cqw;border-inline-start-width:1cqw;padding-inline-start:3.4cqw}
+ .opening-brief br{display:none}
+ .slide .opening-role,.slide .opening-end{max-width:none;font-size:4.4cqw}
+ .workshop-plan li{grid-template-columns:1fr;gap:1cqw;padding:3.7cqw 0}
+ .workshop-plan time{font-size:3.6cqw}.slide .workshop-plan h3{font-size:4.8cqw}
+ .slide .workshop-plan p{font-size:4.15cqw;margin-top:.8cqw}
+}
+
+/* 선택된 점과 인용문은 같은 가상 응답을 가리킨다. */
+.response-explorer [data-response]{cursor:pointer;touch-action:manipulation}
+.response-explorer .response-hit{fill:transparent;stroke:transparent;stroke-width:7;pointer-events:all}
+.response-explorer [aria-pressed="true"] .response-mark{stroke:#252525;stroke-width:2.6}
+.response-explorer [data-response]:focus-visible{outline:2px solid #254f77;outline-offset:2px}
+.response-explorer .response-picker{display:flex;align-items:center;gap:.8cqw;font-size:1.3cqw;font-weight:650}
+.response-picker select{font:inherit;color:var(--ink);background:white;border:1px solid #999;border-radius:.35em;padding:.28em .4em}
+.response-explorer .response-card{display:grid;gap:.65cqw;border-inline-start:.26cqw solid var(--accent);padding-inline-start:1.05cqw}
+.response-explorer .response-card[hidden]{display:none}
+@media(max-width:760px){
+ #reaction .response-explorer{grid-template-columns:minmax(0,1fr)}
+ .response-explorer .response-picker{font-size:3.9cqw;gap:2.5cqw}
+ .response-picker select{min-height:44px}
+ .response-explorer .response-card{gap:2cqw;border-width:.8cqw;padding-inline-start:3cqw}
+}
+@media print{
+ #reaction .response-picker,#reaction .response-instruction,#reaction .response-card{display:none!important}
+ #reaction .response-card[data-default]{display:grid!important}
+ #reaction [data-response]{outline:none}
+ #reaction [data-response] .response-mark{stroke:none}
+ #reaction [data-response][data-default] .response-mark{stroke:#252525;stroke-width:2.6}
+}
