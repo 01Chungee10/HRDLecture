@@ -2,7 +2,7 @@
   "schema_version": 1,
   "record_kind": "sanitized_actual_codex_execution",
   "stage": "02_교육요구분석",
-  "course_id": "SYN_AX_PRODUCTIVITY_2027_01",
+  "course_id": "과정01",
   "status": "completed_exit_0",
   "record_reviewed_at_utc": "2026-12-02T04:50:10.445130+00:00",
   "started_at_utc": "2026-12-02T04:23:38.099148+00:00",
@@ -20,15 +20,18 @@
     "recorded_sha256": "bcf01fb08f5002cb95485ac0706dd03f2d82fdac3b4e3658d017bf8f9309637a",
     "verified_sha256": "bcf01fb08f5002cb95485ac0706dd03f2d82fdac3b4e3658d017bf8f9309637a",
     "hash_matches": true,
-    "complete_text_observed_in_completed_tool_output": true
+    "complete_text_observed_in_completed_tool_output": true,
+    "published_sha256": "4f8b59abd1addd57fcc7c07d50802963deb5c81b796d7287e6b8d34d4a72589d"
   },
   "actual_output": {
     "original_project_path": "08_실습산출물/05_AX시연/02_교육요구분석_내결과.md",
     "public_copy": "12_시연/02_교육요구분석/04_완성자료/05_Codex실행결과/01_AI작성결과.md",
     "sha256": "bdd8b7acc9e1498372b792971976b328b37b6808a9843f80249dc5c76dd2e0b6",
     "bytes": 18440,
-    "copy_is_byte_identical": true,
-    "edited_after_execution": false
+    "copy_is_byte_identical": false,
+    "edited_after_execution": true,
+    "published_sha256": "70674d55a9dbb8ade6e11931d91e8fef8407f408bf50feb787437bd529475d52",
+    "published_bytes": 18397
   },
   "confirmed_from_completed_tool_events": {
     "completed_shell_commands": 6,
@@ -59,5 +62,6 @@
   },
   "related_readme": "00_읽기안내.md",
   "comparison_with_teaching_example": "작성자가 검토한 교안과 실제 AI 출력은 별도 버전. 대표 30분 제안의 조정·익명 반응 제안과 연결 ID 자료의 차이·현재 PPTX/HTML 제작 기준은 읽기안내 참조.",
-  "upstream_sha256": "bcf01fb08f5002cb95485ac0706dd03f2d82fdac3b4e3658d017bf8f9309637a"
+  "upstream_sha256": "bcf01fb08f5002cb95485ac0706dd03f2d82fdac3b4e3658d017bf8f9309637a",
+  "publication_note": "공개본의 용어와 실습자료 파일명을 정리했습니다. 실제 실행 시점의 기록 해시와 현재 공개본 해시를 함께 보존합니다."
 }

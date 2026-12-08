@@ -2,7 +2,7 @@
   "schema_version": 1,
   "record_kind": "sanitized_actual_codex_execution",
   "stage": "01_교육동향조사",
-  "course_id": "SYN_AX_PRODUCTIVITY_2027_01",
+  "course_id": "과정01",
   "status": "completed_exit_0",
   "record_reviewed_at_utc": "2026-12-02T04:50:10.437960+00:00",
   "started_at_utc": "2026-12-02T04:18:07.442153+00:00",
@@ -17,8 +17,10 @@
     "public_copy": "12_시연/01_교육동향조사/04_완성자료/05_Codex실행결과/01_AI작성결과.md",
     "sha256": "bcf01fb08f5002cb95485ac0706dd03f2d82fdac3b4e3658d017bf8f9309637a",
     "bytes": 12176,
-    "copy_is_byte_identical": true,
-    "edited_after_execution": false
+    "copy_is_byte_identical": false,
+    "edited_after_execution": true,
+    "published_sha256": "4f8b59abd1addd57fcc7c07d50802963deb5c81b796d7287e6b8d34d4a72589d",
+    "published_bytes": 12153
   },
   "confirmed_from_completed_tool_events": {
     "completed_shell_commands": 7,
@@ -74,5 +76,6 @@
     "12_시연/01_교육동향조사/02_준비자료/05_출처카드.md",
     "12_시연/01_교육동향조사/02_준비자료/06_조사질문.md"
   ],
-  "upstream_sha256": null
+  "upstream_sha256": null,
+  "publication_note": "공개본의 용어와 실습자료 파일명을 정리했습니다. 실제 실행 시점의 기록 해시와 현재 공개본 해시를 함께 보존합니다."
 }

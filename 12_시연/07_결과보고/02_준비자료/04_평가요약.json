@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "course_id": "SYN_AX_PRODUCTIVITY_2027_01",
-  "scenario_id": "SYN_AX_TEAM240_2027_V1",
+  "course_id": "과정01",
+  "scenario_id": "자료01",
   "is_synthetic": true,
   "execution_status": "executed_on_new_AX_data",
   "execution_mode": "all",
@@ -957,7 +957,7 @@
     "execution": "14_실제실행기록.json"
   },
   "review_conditions": [
-    "가상 자료임을 제목과 보고서에 표시",
+    "실습용 데이터임을 제목과 보고서에 표시",
     "반응·행동·생산성의 지표와 표본을 구분",
     "사전 공변량만 사용",
     "공통 지지영역·칼리퍼·균형·탈락 표본 공개",

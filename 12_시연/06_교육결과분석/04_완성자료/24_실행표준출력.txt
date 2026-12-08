@@ -1,5 +1,5 @@
 {
-  "course_id": "SYN_AX_PRODUCTIVITY_2027_01",
+  "course_id": "과정01",
   "execution_status": "executed_on_new_AX_data",
   "population": {
     "leaders": 240,

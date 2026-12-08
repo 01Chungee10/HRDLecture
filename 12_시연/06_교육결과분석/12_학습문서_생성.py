@@ -47,7 +47,7 @@ ChatGPT Enterprise에는 요청문에 적힌 파일을 첨부하세요. Python �
 
 ## 1. 참여자들은 어떤 실습에서 어려움을 겪었나?
 
-첨부할 파일: 01_가상교육참여.csv, 02_가상반응설문.csv, 07_변수와분석기준.md, 06_분석실행.py.
+첨부할 파일: 01_교육참여.csv, 02_교육후_설문.csv, 07_변수와분석기준.md, 06_분석실행.py.
 
 ~~~text
 다음 기수의 실습 속도와 연습 방식을 정하려 합니다. 첨부한 반응 설문에서 어떤 활동이 업무에 도움이 됐고 어디에서 따라가기 어려웠는지 찾아 주세요.
@@ -65,7 +65,7 @@ ChatGPT Enterprise에는 요청문에 적힌 파일을 첨부하세요. Python �
 
 ## 2. 리더 행동과 팀의 보고 업무는 어떻게 달라졌나?
 
-첨부할 파일: 01_가상교육참여.csv, 03_가상다면평가.csv, 04_가상행동패널.csv, 05_가상팀생산성패널.csv, 06_사전명부_분석용.csv, 07_변수와분석기준.md, 06_분석실행.py.
+첨부할 파일: 01_교육참여.csv, 03_다면평가.csv, 04_행동점수_패널.csv, 05_팀업무지표_패널.csv, 06_사전명부_분석용.csv, 07_변수와분석기준.md, 06_분석실행.py.
 
 ~~~text
 팀장 240명과 이들이 이끄는 240팀(24개 운영단위)의 자료입니다. 교육 전후 리더의 행동점수, 보고서 한 건에 든 시간, 최종 오류율이 어떻게 달라졌는지 참여팀과 비교팀을 나란히 놓고 설명해 주세요.
@@ -85,7 +85,7 @@ python 06_분석실행.py --mode quant --input-dir 첨부파일폴더 --output-d
 
 ## 3. 같은 설문에서 어떤 지원 요구를 찾을 수 있을까?
 
-첨부할 파일: 15_후기프로파일/02_분석요약.json, 15_후기프로파일/03_후기별결과.csv, 운영일지, 설계안. 02_가상반응설문.csv의 response_id로 원문을 찾을 수 있습니다.
+첨부할 파일: 15_후기프로파일/02_분석요약.json, 15_후기프로파일/03_후기별결과.csv, 운영일지, 설계안. 02_교육후_설문.csv의 response_id로 원문을 찾을 수 있습니다.
 
 KOTE의 임계값과 복수 감정 후보, ‘없음’ 라벨을 먼저 살펴보세요. 군집별 응답 건수와 서로 다른 문장 수도 대조합니다. 대표 후기와 다른 의견을 담은 문장을 골라 아래 요청에 넣고, 결과표를 개선안 작성 요청(4번)에 첨부하세요.
 
@@ -207,11 +207,11 @@ AX 후기 모델 환경은 15_후기프로파일/00_읽기안내.md, TEXT600의 
 
 | 파일 | 행 수 | 한 행 | 결합 키 |
 |---|---:|---|---|
-| 01_가상교육참여.csv | 240 | 리더 1명=팀 1개 | leader_id, team_id |
-| 02_가상반응설문.csv | 72 | 참석자 1명의 반응 | leader_id |
-| 03_가상다면평가.csv | 6720 | 리더·시점·평정자 1명의 예정 응답 | leader_id + wave_id + rater_id |
-| 04_가상행동패널.csv | 960 | 리더·시점 1개 | leader_id + wave_id |
-| 05_가상팀생산성패널.csv | 960 | 팀·시점 1개 | team_id + wave_id |
+| 01_교육참여.csv | 240 | 리더 1명=팀 1개 | leader_id, team_id |
+| 02_교육후_설문.csv | 72 | 참석자 1명의 반응 | leader_id |
+| 03_다면평가.csv | 6720 | 리더·시점·평정자 1명의 예정 응답 | leader_id + wave_id + rater_id |
+| 04_행동점수_패널.csv | 960 | 리더·시점 1개 | leader_id + wave_id |
+| 05_팀업무지표_패널.csv | 960 | 팀·시점 1개 | team_id + wave_id |
 | 06_사전명부_분석용.csv | 240 | 교육 전 리더·팀 특성 | leader_id, team_id |
 
 AX_L001~240과 AX_T001~240은 1:1로 연결된다. AX_U01~24는 업무 환경을 공유하는 운영단위이며, 단위당 10팀이다. 분석 대상은 리더 240명·240팀이고 다면평가·패널의 여러 행은 반복 관측이다. 사전명부는 요구분석 단계와 같은 파일을 사용한다.
@@ -405,13 +405,13 @@ AX_L001~240과 AX_T001~240은 1:1로 연결된다. AX_U01~24는 업무 환경을
     # Main-case plot labels and explanations; all statistics remain in generated tables.
     extensions=HERE/"06_확장사례"
     if (extensions/"00_복사검증.json").exists():
-        kt=json.loads((extensions/"01_TEXT600_기존실행본/07_실행결과/01_KOTE/03_KOTE_실행요약.json").read_text())
-        st=json.loads((extensions/"01_TEXT600_기존실행본/07_실행결과/02_STM/09_STM_실행요약.json").read_text())
-        rd=json.loads((extensions/"02_RDD800_기존실행본/00_RDD만_읽을요약.json").read_text())
+        kt=json.loads((extensions/"01_후기600건_실행본/07_실행결과/01_KOTE/03_KOTE_실행요약.json").read_text())
+        st=json.loads((extensions/"01_후기600건_실행본/07_실행결과/02_STM/09_STM_실행요약.json").read_text())
+        rd=json.loads((extensions/"02_지원자800명_기준점분석/00_RDD만_읽을요약.json").read_text())
         put(OUT/"26_확장사례요약.json",json.dumps({"execution_status":"copied_prior_results_not_rerun","AX240_join_allowed":False,
-            "KOTE":{"case_id":"SYN_TEXT_REVIEW_2027_V1","n":600,"source":"../06_확장사례/01_TEXT600_기존실행본/07_실행결과/01_KOTE/03_KOTE_실행요약.json","result":kt},
-            "STM":{"case_id":"SYN_TEXT_REVIEW_2027_V1","n":600,"source":"../06_확장사례/01_TEXT600_기존실행본/07_실행결과/02_STM/09_STM_실행요약.json","result":st},
-            "RDD":{"case_id":"SYN_RDD_LEADER_2027_DEMO_01","n":800,"source":"../06_확장사례/02_RDD800_기존실행본/00_RDD만_읽을요약.json","result":rd["original_result"]}},
+            "KOTE":{"case_id":"SYN_TEXT_REVIEW_2027_V1","n":600,"source":"../06_확장사례/01_후기600건_실행본/07_실행결과/01_KOTE/03_KOTE_실행요약.json","result":kt},
+            "STM":{"case_id":"SYN_TEXT_REVIEW_2027_V1","n":600,"source":"../06_확장사례/01_후기600건_실행본/07_실행결과/02_STM/09_STM_실행요약.json","result":st},
+            "RDD":{"case_id":"SYN_RDD_LEADER_2027_DEMO_01","n":800,"source":"../06_확장사례/02_지원자800명_기준점분석/00_RDD만_읽을요약.json","result":rd["original_result"]}},
             ensure_ascii=False,indent=2))
     print("Guides and interpretation written from actual summary.")
 if __name__=="__main__":main()

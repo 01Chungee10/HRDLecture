@@ -13,7 +13,7 @@ profiles=json.loads((HERE/"02_준비자료/07_후기프로파일_분석요약.js
 profile_rows=profiles["profiles"]
 assert profiles["n_valid"]==E["reaction"]["nonempty_comments"]
 top_labels=" · ".join(f'{row["label"]} {row["n_responses"]}건' for row in profiles["kote"]["top_labels"][:3])
-assert E["course_id"]=="SYN_AX_PRODUCTIVITY_2027_01" and E["is_synthetic"]
+assert E["course_id"]=="과정01" and E["is_synthetic"]
 with (HERE/"02_준비자료/06_반응_원문검토초안.csv").open(encoding="utf-8-sig",newline="") as source_csv:
  feedback={row["response_id"]:row for row in csv.DictReader(source_csv)}
 def response_label(raw_id):return f"응답 {int(raw_id.removeprefix('AX_S'))}번"
@@ -93,7 +93,7 @@ section("9. 후속 의사결정",[
 SOURCES=[
 ("자료 1  교육요구분석 보고서","12_시연/02_교육요구분석/04_완성자료/01_교육요구분석_보고서.md","01_교육요구분석_보고서.md"),
 ("자료 2  교육과정 설계안","12_시연/03_교육과정설계/04_완성자료/01_교육과정_설계안.md","02_교육과정_설계안.md"),
-("자료 3  교육운영 요약","12_시연/07_결과보고/02_준비자료/03_가상교육운영_요약.json","03_가상교육운영_요약.json"),
+("자료 3  교육운영 요약","12_시연/07_결과보고/02_준비자료/03_교육운영_요약.json","03_교육운영_요약.json"),
 ("자료 4  실제 계산한 평가 요약","12_시연/06_교육결과분석/04_완성자료/01_평가요약.json","04_평가요약.json"),
 ("자료 5  실행 코드와 검증","12_시연/06_교육결과분석/06_분석실행.py",None),
 ("자료 6  반응 원문과 검토 초안","12_시연/07_결과보고/02_준비자료/06_반응_원문검토초안.csv","06_반응_원문검토초안.csv"),

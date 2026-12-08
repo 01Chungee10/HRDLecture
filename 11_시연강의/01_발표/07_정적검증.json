@@ -98,7 +98,7 @@
     "actual_graph_source_hashes_match": true,
     "source_graph_count": 5,
     "workshop_minutes": 150,
-    "scenario_id": "SYN_AX_TEAM240_2027_V1",
+    "scenario_id": "자료01",
     "notes": "표지·강사 정보와 35개 장면 ID·순서를 유지한 AX 개편. 새 AX 자료와 12_시연 연결, 13개 요청문·첨부 링크·ID·JavaScript 구문 확인. RDD800·TEXT600은 별도 기존 실행의 선택 확장. 05_학습구간은 기존 파일로 유지하며 새 주 경로는 12_시연의 PPTX·HTML임."
   }
 }

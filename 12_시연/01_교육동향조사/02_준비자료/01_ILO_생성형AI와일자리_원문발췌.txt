@@ -10,7 +10,7 @@ DOI: https://doi.org/10.54394/HETP0387
 허락 근거: 원본 PDF의 2번째 페이지에 CC BY 4.0 명시.
 발췌 범위: PDF의 4번째 페이지, 인쇄 쪽수 01, Abstract 전체.
 변경 사항: Abstract만 발췌. PDF 텍스트 추출의 줄바꿈과 단어 중간 제어문자를 정리했습니다. 원문의 어휘·수치·표현은 유지했습니다. 번역본이나 생성한 조사 결과가 아닙니다. 원본 PDF 파일 자체는 이 저장소에 포함하지 않았습니다.
-사용 구분: 보고서의 실제 국제 노동시장 분석을 읽기 위한 자료입니다. 가상 조직의 진단 결과나 미래 교육성과를 측정한 자료가 아닙니다.
+사용 구분: 보고서의 실제 국제 노동시장 분석을 읽기 위한 자료입니다. 사례 속 조직의 진단 결과나 미래 교육성과를 측정한 자료가 아닙니다.
 
 [EXT01-A | Abstract | PDF 4/76 · 인쇄 01]
 This study updates the ILO’s 2023 Global Index of Occupational Exposure to Generative AI (GenAI),

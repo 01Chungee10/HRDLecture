@@ -12,7 +12,7 @@ next_practice_cue, = (line for line in revision.read_text(encoding="utf-8").spli
 raw=SOURCE.read_bytes()
 data=json.loads(raw)
 slides,b=data["slides"],data["baseline"]
-assert data["course_id"]=="SYN_AX_PRODUCTIVITY_2027_01"
+assert data["course_id"]=="과정01"
 assert [s["id"] for s in slides]==["AX%02d"%i for i in range(1,10)]
 assert sum(s["minutes"] for s in slides)==data["segment"]["minutes"]==30
 assert sum(b[k] for k in ["collection_hours","drafting_hours","review_hours"])==b["total_hours"]==44
@@ -121,7 +121,9 @@ script=r"""
 const payload=JSON.parse(document.getElementById('activity-data').textContent);
 const course=payload.course,inputs=Array.from(document.querySelectorAll('[data-field]'));
 const nextEdition=new URLSearchParams(location.search).get('edition')==='next';
-const key='ax-lab:'+course.course_id+':'+course.segment.id+':v1'+(nextEdition?':next':'');
+const stateSuffix=':'+course.segment.id+':v1'+(nextEdition?':next':'');
+const key='ax-lab:'+course.course_id+stateSuffix;
+const legacyKey='ax-lab:SYN_AX_PRODUCTIVITY_2027_01'+stateSuffix;
 if(nextEdition){
  const practice=document.getElementById('AX05');
  practice.querySelector('.stage-kicker span:last-child').textContent='4분 · 작성 3분 / 대조 1분';
@@ -132,7 +134,7 @@ if(nextEdition){
 }
 const allowed=new Set(inputs.map(n=>n.dataset.field));
 let values={},canStore=true,timer;
-try{const saved=JSON.parse(localStorage.getItem(key)||'{}');if(saved&&typeof saved==='object'&&!Array.isArray(saved))Object.keys(saved).forEach(k=>{if(allowed.has(k)){if(k==='candidate'){if(['C1','C2','C3'].includes(saved[k]))values[k]=saved[k];}else if(k.startsWith('self_'))values[k]=saved[k]===true;else if(typeof saved[k]==='string')values[k]=saved[k].slice(0,4000);}});}catch(_){canStore=false;}
+try{const saved=JSON.parse(localStorage.getItem(key)??localStorage.getItem(legacyKey)??'{}');if(saved&&typeof saved==='object'&&!Array.isArray(saved))Object.keys(saved).forEach(k=>{if(allowed.has(k)){if(k==='candidate'){if(['C1','C2','C3'].includes(saved[k]))values[k]=saved[k];}else if(k.startsWith('self_'))values[k]=saved[k]===true;else if(typeof saved[k]==='string')values[k]=saved[k].slice(0,4000);}});}catch(_){canStore=false;}
 const byId=id=>document.getElementById(id);
 function updateSelection(){const name=payload.candidateNames[values.candidate];byId('chosen-project').textContent=name?'선택한 과제: '+name:'위에서 먼저 시험할 과제를 골라 주세요.';}
 function save(){try{localStorage.setItem(key,JSON.stringify(values));canStore=true;}catch(_){canStore=false;}byId('save-state').textContent=canStore?'이 브라우저에 임시 저장했습니다. 다른 기기에서 보려면 파일을 내려받으세요.':'임시 저장이 꺼져 있습니다. 창을 닫기 전에 파일을 내려받으세요.';}
@@ -165,12 +167,12 @@ document='''<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>02_팀장과제선정_활동지</title><style>'''+styles+'''</style></head>
 <body class="ax-page activity-page"><a class="skip-link" href="#AX01">본문으로 이동</a><header class="site-header"><a class="wordmark" href="#AX01">HRD <strong>× AI</strong></a><p>우리 팀 AX 과제 선정 · 학습활동</p></header><div class="page-shell"><aside class="toc-shell"><nav class="toc" aria-label="학습 순서"><p class="eyebrow">30분 학습활동</p><ol>'''+"".join(nav)+'''</ol></nav></aside><main>'''+"".join(sections)+'''</main></div>
-<footer class="page-footer"><details><summary>자료 출처와 사용 안내</summary><p>공통 설계: 03_교육과정설계/04_완성자료/03_교육자료_구성.json</p><p>기초 수치: 02_교육요구분석/02_준비자료/05_가상팀업무_사전기록.csv에 수록한 운영지원팀의 교육 전(7월 27일) 기록. 공통 설계에서 추린 실습용 데이터입니다.</p><p>Noto Sans KR 글꼴과 Astryx 0.7.17 구성요소를 포함한 단일 HTML입니다.</p><p>설계 SHA-256: '''+source_hash+'''</p></details><details><summary>글꼴 이용조건</summary><pre>'''+esc(license_text)+'''</pre></details></footer><p id="toast" class="toast" role="status" aria-live="polite" hidden></p><script id="activity-data" type="application/json">'''+json.dumps(payload,ensure_ascii=False).replace("</","<\\/")+'''</script><script>'''+bundle+'''</script><script>'''+script.replace("</script","<\\/script")+'''</script></body></html>'''
+<footer class="page-footer"><details><summary>자료 출처와 사용 안내</summary><p>공통 설계: 03_교육과정설계/04_완성자료/03_교육자료_구성.json</p><p>기초 수치: 02_교육요구분석/02_준비자료/05_팀업무_사전기록.csv에 수록한 운영지원팀의 교육 전(7월 27일) 기록. 공통 설계에서 추린 실습용 데이터입니다.</p><p>Noto Sans KR 글꼴과 Astryx 0.7.17 구성요소를 포함한 단일 HTML입니다.</p><p>설계 SHA-256: '''+source_hash+'''</p></details><details><summary>글꼴 이용조건</summary><pre>'''+esc(license_text)+'''</pre></details></footer><p id="toast" class="toast" role="status" aria-live="polite" hidden></p><script id="activity-data" type="application/json">'''+json.dumps(payload,ensure_ascii=False).replace("</","<\\/")+'''</script><script>'''+bundle+'''</script><script>'''+script.replace("</script","<\\/script")+'''</script></body></html>'''
 DEST.parent.mkdir(parents=True,exist_ok=True)
-DEST.write_text(document,encoding="utf-8")
+DEST.write_bytes(document.encode("utf-8"))
 prep=MODULE/"02_준비자료"; prep.mkdir(parents=True,exist_ok=True)
 (prep/"01_교육자료_구성.json").write_bytes(raw)
 design_doc=SOURCE.with_name("01_교육과정_설계안.md")
 if design_doc.exists(): (prep/"02_교육과정_설계안.md").write_bytes(design_doc.read_bytes())
-(prep/"03_대표팀_기초자료.csv").write_text(case_csv,encoding="utf-8-sig")
+(prep/"03_대표팀_기초자료.csv").write_bytes(case_csv.encode("utf-8-sig"))
 print(json.dumps({"file":str(DEST.relative_to(ROOT)),"bytes":DEST.stat().st_size,"scenes":len(slides),"minutes":sum(s["minutes"] for s in slides),"source_sha256":source_hash,"single_html":True,"browser_observation":"not performed"},ensure_ascii=False))

@@ -20,13 +20,13 @@ def main():
     for rel,expected in gen["files_sha256"].items():
         assert sha(root/rel)==expected,rel
     good("generation_input_hashes",len(gen["files_sha256"]))
-    roster=pd.read_csv(pre/"01_가상리더팀_사전명부.csv");task=pd.read_csv(pre/"05_가상팀업무_사전기록.csv")
-    need=pd.read_csv(pre/"03_가상니즈설문.csv")
+    roster=pd.read_csv(pre/"01_팀장과팀_사전명부.csv");task=pd.read_csv(pre/"05_팀업무_사전기록.csv")
+    need=pd.read_csv(pre/"03_교육요구조사.csv")
     assert roster.leader_id.nunique()==roster.team_id.nunique()==240 and roster.unit_id.nunique()==24
     assert roster.groupby("unit_id").size().eq(10).all()
     assert need.leader_id.nunique()==120 and set(need.leader_id)<=set(roster.leader_id)
     assert need.groupby("unit_id").size().eq(5).all()
-    assert sha(pre/"01_가상리더팀_사전명부.csv")==sha(inp/"06_사전명부_분석용.csv")
+    assert sha(pre/"01_팀장과팀_사전명부.csv")==sha(inp/"06_사전명부_분석용.csv")
     good("population_and_pre_roster_copy","240 unique leaders/teams; 24 units; 120 unique pre respondents; byte-identical analysis copy")
     forbidden={"attended","invited","completed","submitted_date","score_external_100","minutes_per_report","FOLLOWUP","POST1"}
     for path in pre.glob("*.csv"):
@@ -41,12 +41,12 @@ def main():
     assert v.final_error_reports.eq(4).all() and v.rework_hours_included.sum()==6
     assert v.set_index("candidate_id").task_hours_monthly.to_dict()=={"C1":24.0,"C2":12.0,"C3":8.0}
     good("predeclared_representative_vignette","44h/20 reports/4 final errors; 6 rework hours already included")
-    att=pd.read_csv(inp/"01_가상교육참여.csv");reaction=pd.read_csv(inp/"02_가상반응설문.csv")
+    att=pd.read_csv(inp/"01_교육참여.csv");reaction=pd.read_csv(inp/"02_교육후_설문.csv")
     assert att.invited.sum()==96 and att.attended.sum()==90 and att.completed.sum()==76
     assert (att.attended<=att.invited).all() and (att.completed<=att.attended).all()
     assert reaction.leader_id.is_unique and len(reaction)==72 and set(reaction.leader_id)<=set(att.loc[att.attended==1,"leader_id"])
     good("participation_response_denominators","96 invited; 90 attended; 76 completed; 72 reactions; 18 whole-survey nonresponses")
-    prod=pd.read_csv(inp/"05_가상팀생산성패널.csv")
+    prod=pd.read_csv(inp/"05_팀업무지표_패널.csv")
     assert not prod.duplicated(["team_id","wave_id"]).any()
     observed=prod[prod.observed==1]
     assert observed.report_count.gt(0).all() and observed.final_error_reports.between(0,observed.report_count).all()
@@ -90,12 +90,12 @@ def main():
     good("archived_originals_unchanged",f'{len(manifest["files"])} byte-identical source/copy files; no old model rerun')
     # Syntax check without importing or running archived heavy models.
     for path in [here/"06_분석실행.py",here/"08_데이터생성.py",here/"10_확장사례_복사.py",
-                 here/"12_학습문서_생성.py",here/"06_확장사례/02_RDD800_기존실행본/09_RDD만_선택재현.py"]:
+                 here/"12_학습문서_생성.py",here/"06_확장사례/02_지원자800명_기준점분석/09_RDD만_선택재현.py"]:
         ast.parse(path.read_text())
     good("public_script_syntax","new scripts plus optional RDD wrapper parse")
     if a.attachments:
-        for mode,names in [("reaction",["01_가상교육참여.csv","02_가상반응설문.csv"]),
-             ("quant",["01_가상교육참여.csv","03_가상다면평가.csv","04_가상행동패널.csv","05_가상팀생산성패널.csv","06_사전명부_분석용.csv"])]:
+        for mode,names in [("reaction",["01_교육참여.csv","02_교육후_설문.csv"]),
+             ("quant",["01_교육참여.csv","03_다면평가.csv","04_행동점수_패널.csv","05_팀업무지표_패널.csv","06_사전명부_분석용.csv"])]:
             with tempfile.TemporaryDirectory(prefix="_검증첨부_",dir=here) as tmp:
                 folder=Path(tmp);flat=folder/"flat";flat.mkdir()
                 for name in names:shutil.copy2(inp/name,flat/name)

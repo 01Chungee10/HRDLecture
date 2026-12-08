@@ -14,9 +14,9 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parent
-DEFAULT_SURVEY = ROOT.parent / "02_준비자료/02_가상반응설문.csv"
+DEFAULT_SURVEY = ROOT.parent / "02_준비자료/02_교육후_설문.csv"
 FEATURES = "05_문장별모델값.json"
-COURSE = "SYN_AX_PRODUCTIVITY_2027_01"
+COURSE = "과정01"
 THRESHOLD = 0.4
 
 # 해석은 해당 고유 문장 집합을 사람이 검토한 예시. 구성 변경 시 재검토.
@@ -154,10 +154,10 @@ def main():
     command = re.search(r"```sh\n(.+?)\n```", language, flags=re.S).group(1)
     powershell = re.search(r"```powershell\n(.+?)\n```", language, flags=re.S).group(1)
     renderer = import_module("08_화면생성")
-    survey_href = "../02_준비자료/02_가상반응설문.csv"
+    survey_href = "../02_준비자료/02_교육후_설문.csv"
     if output.resolve() != ROOT:
         # 개인 결과 HTML의 코드·입력 파일 연결도 결과 폴더 안에서 유지합니다.
-        survey_href = "02_가상반응설문.csv"
+        survey_href = "02_교육후_설문.csv"
         for source, target in ((args.input, output / survey_href),
                                (ROOT / renderer.CLUSTER_FILE, output / renderer.CLUSTER_FILE),
                                (ROOT / renderer.EMBED_FILE, output / renderer.EMBED_FILE)):

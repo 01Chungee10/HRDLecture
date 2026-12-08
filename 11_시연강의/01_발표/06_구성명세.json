@@ -1,10 +1,10 @@
 {
-  "slide_count": 35,
+  "slide_count": 38,
   "slides": [
     {
       "id": "opening",
       "section": "도입",
-      "title": "인재개발 업무에서 AI 쓰기",
+      "title": "HRD 업무 수행과정에서 생성형 인공지능 활용하기",
       "state": ""
     },
     {
@@ -16,50 +16,56 @@
     {
       "id": "today",
       "section": "도입",
-      "title": "인재개발 업무의 어느 단계까지 맡길 수 있을까요?",
-      "state": "워크숍 진행 순서"
+      "title": "ADDIE 단계마다 다음 일에 쓸 결과를 남깁니다",
+      "state": "강의 구성"
     },
     {
       "id": "one-case",
       "section": "도입",
-      "title": "팀장 AI 교육 의뢰가 들어왔습니다",
-      "state": "운영지원팀"
+      "title": "프롬프트를 주면 읽고 쓸 결과를 만들어 줍니다",
+      "state": "강의 구성"
     },
     {
       "id": "baseline",
-      "section": "동향·요구분석",
-      "title": "팀장은 무엇을 결정하고, HRD는 무엇을 설계할까요?",
-      "state": "사전 자료 기준일 2027.07.27"
+      "section": "분석",
+      "title": "월간 보고에 쓰는 44시간 중 어디부터 살펴볼까요?",
+      "state": "강의 구성"
     },
     {
       "id": "research-question",
-      "section": "동향·요구분석",
-      "title": "교원그룹은 AI를 어디에 쓰려 하나",
-      "state": "교원그룹 공개 자료"
+      "section": "분석",
+      "title": "워드·한글·엑셀·PPT·PDF·이미지에서 근거 찾기",
+      "state": "강의 구성"
     },
     {
       "id": "source-cards",
-      "section": "동향·요구분석",
-      "title": "경영진 발표를 읽고 현업에 물을 것",
-      "state": "강사의 면담 질문 예시"
+      "section": "분석",
+      "title": "시스템 지시문에 결과의 형식과 확인 규칙을 적습니다",
+      "state": "강의 구성"
     },
     {
       "id": "codex-skill",
-      "section": "동향·요구분석",
-      "title": "AI가 인용한 연구를 원문과 대조합니다",
-      "state": "강사의 사전 실행 사례"
+      "section": "분석",
+      "title": "읽을 수 있는 내용과 사람이 확인할 내용을 표시합니다",
+      "state": "강의 구성"
     },
     {
       "id": "combine-inputs",
-      "section": "동향·요구분석",
-      "title": "자료가 달라도 근거표의 열은 같습니다",
-      "state": "HRD 담당자 시연"
+      "section": "분석",
+      "title": "검토한 JSON을 교육 요구의 이력으로 저장합니다",
+      "state": "강의 구성"
     },
     {
       "id": "needs-signals",
-      "section": "동향·요구분석",
-      "title": "설문과 업무기록이 같은 질문에 답할까요?",
-      "state": "HRD 담당자 시연"
+      "section": "분석",
+      "title": "설계에 넘길 교육 요구를 한 가지 고릅니다",
+      "state": "강의 구성"
+    },
+    {
+      "id": "skills-model",
+      "section": "분석",
+      "title": "직무기술서와 성과목표에서 역량 후보를 찾습니다",
+      "state": "강의 구성"
     },
     {
       "id": "evidence-chain",
@@ -69,51 +75,63 @@
     },
     {
       "id": "intervention-choice",
-      "section": "개입·과정설계",
-      "title": "교육이 해결할 수 있는 일인가요?",
-      "state": "HRD 담당자 시연"
+      "section": "설계",
+      "title": "분석 JSON을 첨부하고 교육으로 다룰 행동을 요청합니다",
+      "state": "강의 구성"
     },
     {
       "id": "alignment",
-      "section": "개입·과정설계",
-      "title": "AI가 제안한 전원 교육을 승인할까요?",
-      "state": "HRD 담당자 시연"
+      "section": "설계",
+      "title": "목표에 조건과 통과 기준을 넣습니다",
+      "state": "강의 구성"
     },
     {
       "id": "scaffolding",
-      "section": "개입·과정설계",
-      "title": "새 자료에서 무엇을 해야 통과할까요?",
-      "state": "HRD 담당자 시연"
+      "section": "설계",
+      "title": "완성 예시부터 혼자 판단하기까지 30분",
+      "state": "강의 구성"
     },
     {
       "id": "transfer",
-      "section": "개입·과정설계",
-      "title": "4주 뒤 누가 무엇을 확인할까요?",
-      "state": "HRD 담당자 시연"
+      "section": "설계",
+      "title": "수업에서 통과한 행동을 업무에서도 볼 수 있을까요?",
+      "state": "강의 구성"
     },
     {
       "id": "content-demo",
-      "section": "교육자료",
-      "title": "채점기준에서 필요한 콘텐츠만 고릅니다",
-      "state": "HRD 담당자 시연"
+      "section": "개발",
+      "title": "한 설계에서 시연용 콘텐츠를 만듭니다",
+      "state": "강의 구성"
+    },
+    {
+      "id": "media-production",
+      "section": "개발",
+      "title": "이미지 지시문에서 영상의 장면까지",
+      "state": "강의 구성"
+    },
+    {
+      "id": "notebook-audio",
+      "section": "개발",
+      "title": "같은 원본을 읽고 듣는 자료로 바꿉니다",
+      "state": "강의 구성"
     },
     {
       "id": "break",
       "section": "휴식",
-      "title": "10분 쉬고 16시 25분에 다시 만납니다",
-      "state": "16:15–16:25"
+      "title": "10분 쉬고 16시 45분에 다시 만납니다",
+      "state": "16:35–16:45"
     },
     {
       "id": "operations-entry",
-      "section": "교육 운영",
-      "title": "교육 공지를 보고 활동지를 찾아봅니다",
-      "state": "화면과 연결 상태 확인"
+      "section": "운영",
+      "title": "워크숍 안내를 참가자 입장에서 엽니다",
+      "state": "강의 구성"
     },
     {
       "id": "tool-roles",
-      "section": "교육 운영",
-      "title": "공지 수정과 실시간 질문에 쓰는 도구",
-      "state": "파일·요청·실행·화면 확인"
+      "section": "운영",
+      "title": "브라우저와 Copilot에 어떤 일을 맡길까요?",
+      "state": "강의 구성"
     },
     {
       "id": "live-edit",
@@ -129,15 +147,15 @@
     },
     {
       "id": "operations-handoff",
-      "section": "교육 운영",
-      "title": "반복 질문을 다음 차시 안내로 바꿉니다",
-      "state": "운영 기록 요약"
+      "section": "운영",
+      "title": "엑셀 명단과 질문 기록으로 메일을 개인화합니다",
+      "state": "강의 구성"
     },
     {
       "id": "evaluation-cohorts",
-      "section": "교육 결과",
-      "title": "수업, 팀장 행동, 업무 결과를 확인합니다",
-      "state": "팀장 교육 사례 · 240명"
+      "section": "평가",
+      "title": "반응과 행동, 성과를 각각 어떤 자료로 볼까요?",
+      "state": "강의 구성"
     },
     {
       "id": "reaction",
@@ -147,9 +165,9 @@
     },
     {
       "id": "regression",
-      "section": "교육 결과",
-      "title": "업무에서도 팀장이 수치를 원본과 대조했을까",
-      "state": "질문 2 · 행동의 측정"
+      "section": "평가",
+      "title": "구조방정식으로 어떤 관계를 살펴볼까요?",
+      "state": "강의 구성"
     },
     {
       "id": "matching",
@@ -230,7 +248,7 @@
       "source": "../../12_시연/01_교육동향조사/03_AI요청문.md"
     },
     "synthesis": {
-      "characters": 2553,
+      "characters": 2548,
       "source": "../../12_시연/02_교육요구분석/03_AI요청문.md"
     },
     "needs-followup": {
@@ -238,7 +256,7 @@
       "source": "../../12_시연/02_교육요구분석/03_AI요청문.md"
     },
     "intervention": {
-      "characters": 2553,
+      "characters": 2548,
       "source": "../../12_시연/02_교육요구분석/03_AI요청문.md"
     },
     "design": {
@@ -278,7 +296,7 @@
       "source": "../../12_시연/07_결과보고/03_AI요청문.md"
     },
     "report": {
-      "characters": 1889,
+      "characters": 1887,
       "source": "../../12_시연/07_결과보고/03_AI요청문.md"
     }
   },
@@ -307,7 +325,7 @@
   "code_snippets": {
     "ax-cluster-python": {
       "source": "../../12_시연/06_교육결과분석/15_후기프로파일/09_임베딩군집_스니펫.py",
-      "sha256": "97b70f8ff9e2477019f8265a8d5593c02cff9122d5089a9810d6268a19c47eed"
+      "sha256": "dbe30e61fd1d57130c01a1c2fa6e77591773ec61c834be6b72da7b7af607aa48"
     }
   },
   "graphs": [
@@ -322,23 +340,23 @@
       "id_prefix": "ax-productivity"
     },
     {
-      "path": "12_시연/06_교육결과분석/06_확장사례/02_RDD800_기존실행본/08_결과/13_RDD기준점.svg",
+      "path": "12_시연/06_교육결과분석/06_확장사례/02_지원자800명_기준점분석/08_결과/13_RDD기준점.svg",
       "sha256": "3baa3744b6de7f5841504f8fbc8d15a9686985a8682ea5dafcc7659f3aef1d48",
       "id_prefix": "extension-rdd"
     },
     {
-      "path": "12_시연/06_교육결과분석/06_확장사례/01_TEXT600_기존실행본/07_실행결과/04_차트/02_STM_사전경험차이.svg",
+      "path": "12_시연/06_교육결과분석/06_확장사례/01_후기600건_실행본/07_실행결과/04_차트/02_STM_사전경험차이.svg",
       "sha256": "06ee91f4126aa72d7cc8a2a4f71fea3adf9780363ee248c687630c7c1c6691ad",
       "id_prefix": "extension-stm"
     }
   ],
-  "html_bytes": 548155,
+  "html_bytes": 538392,
   "static_assets_embedded": false,
   "runtime_assets_local": true,
   "validation_scope": "정적 소스 생성. 브라우저 관찰은 별도 검증 기록을 따릅니다.",
   "browser_validation_record": null,
-  "scenario_id": "SYN_AX_TEAM240_2027_V1",
-  "course_id": "SYN_AX_PRODUCTIVITY_2027_01",
+  "scenario_id": "자료01",
+  "course_id": "과정01",
   "workshop_minutes": 150,
   "optional_extension_ids": [
     "rdd",
@@ -347,5 +365,5 @@
     "stm-covariates",
     "stm-content"
   ],
-  "prior_execution_scope": "RDD800·TEXT600은 보존한 별도 실행 결과이며 새 AX240과 결합하지 않음"
+  "prior_execution_scope": "지원자 800명 자료와 후기 600건은 팀장 240팀 자료와 각각 별도로 분석했습니다."
 }

@@ -8,8 +8,8 @@ import numpy as np
 import pandas as pd
 
 SEED = 2026120201
-COURSE = "SYN_AX_PRODUCTIVITY_2027_01"
-SCENARIO = "SYN_AX_TEAM240_2027_V1"
+COURSE = "과정01"
+SCENARIO = "자료01"
 WAVES = [("PRE1", "2027-06-29"), ("PRE2", "2027-07-27"),
          ("POST1", "2027-09-07"), ("FOLLOWUP", "2027-11-02")]
 CANDIDATES = {"C1":"자료취합", "C2":"보고초안", "C3":"검토지원"}
@@ -123,8 +123,8 @@ def main():
     for row in base:row["pre_ax_score"]=float(pre_scores[row["leader_id"]])
     roster=pd.DataFrame([{k:v for k,v in r.items() if not k.startswith("_")} for r in base])
     tasks=pd.DataFrame(taskrows)
-    save(roster,pre/"01_가상리더팀_사전명부.csv")
-    save(tasks,pre/"05_가상팀업무_사전기록.csv")
+    save(roster,pre/"01_팀장과팀_사전명부.csv")
+    save(tasks,pre/"05_팀업무_사전기록.csv")
     # Five pre-course respondents in every operating unit; no post-course outcome is read.
     needs_ids=[]
     for unit in range(24):
@@ -144,7 +144,7 @@ def main():
            "main_barrier":barrier,"nontraining_support":support_map[barrier],
            "prior_ai_experience":int(r["prior_ai_hours"]>=8),
            "preferred_learning_support":str(rr.choice(["한 화면씩 따라 하는 예시","우리 팀 업무자료 실습","잘못된 결과를 고치는 연습","동료와 기준 비교"]))})
-    needs=pd.DataFrame(needs);save(needs,pre/"03_가상니즈설문.csv")
+    needs=pd.DataFrame(needs);save(needs,pre/"03_교육요구조사.csv")
     request_defs=[
       ("R01","운영지원","C1","담당자마다 양식이 달라 취합 후 같은 항목을 다시 확인합니다.","취합 단계와 담당 항목을 구분하고 작은 실험을 설계한다.","공통 양식과 원본 항목 책임자를 합의한다."),
       ("R02","영업지원","C2","실적 설명 초안을 쓰는 시간이 길지만 수치 검증은 생략할 수 없습니다.","자료에 근거한 초안과 검토 기준을 만든다.","승인된 보고서 예시와 수치 원본을 제공한다."),
@@ -160,7 +160,7 @@ def main():
            "business_context":ctx,"candidate_id":cid,"observed_problem":problem,
            "training_request":training,"nontraining_requirement":other,"priority":"업무 생산성 향상",
            "source_type":"synthetic_internal_request"})
-    save(pd.DataFrame(requests),pre/"02_가상교육요구_요청.csv")
+    save(pd.DataFrame(requests),pre/"02_부서별_교육요청.csv")
     interview_text=[
       ("C1","자료 취합을 시작하기 전에 어떤 파일이 최신인지부터 확인합니다. 표준 양식이 있으면 반복 확인을 줄일 수 있을 것 같습니다.","양식·버전 관리"),
       ("C2","초안을 빨리 만들어도 수치가 원본과 맞는지 직접 확인해야 합니다. 근거를 연결하는 연습이 필요합니다.","근거 대조"),
@@ -176,7 +176,7 @@ def main():
         interviews.append({**metadata(),"interview_id":f"AX_I{j+1:02d}","leader_id":base[i]["leader_id"],
            "team_id":base[i]["team_id"],"observed_date":"2027-07-22","candidate_id":cid,
            "speaker_role":"가상 팀 리더","quote":quote,"topic_hint":theme,"source_type":"synthetic_interview_not_real_quote"})
-    save(pd.DataFrame(interviews),pre/"04_가상인터뷰.csv")
+    save(pd.DataFrame(interviews),pre/"04_팀장_인터뷰.csv")
     definitions=[
       ("task_hours_monthly","시간/월","팀의 월간 보고 업무 단계별 투입 시간","C1+C2+C3 합계. 재작업 시간 포함."),
       ("report_count","보고 건/월","세 단계가 처리한 동일 보고 건수","후보별 반복값을 합산하지 않는다."),
@@ -190,7 +190,7 @@ def main():
       ("pre_ax_score","0~100점","PRE2 다면평가 외부 평정의 가중 점수","상사25%·동료25%·부하50%. 자기평가 별도."),
       ("candidate_id","C1/C2/C3","자료취합/보고초안/검토지원","각각을 교육 후보로 비교. 120명 설문은 1인1최우선후보."),
       ("wave_id","PRE1/PRE2","2027-06-29/2027-07-27","02_교육요구분석 자료에는 사후 결과·참여 여부가 없다.")]
-    save(pd.DataFrame([dict(variable=x,unit=y,definition=z,aggregation_rule=w) for x,y,z,w in definitions]),pre/"06_가상업무지표_정의.csv")
+    save(pd.DataFrame([dict(variable=x,unit=y,definition=z,aggregation_rule=w) for x,y,z,w in definitions]),pre/"06_업무지표_정의.csv")
     # Nonrandom invitations: 4 within each unit, weighted by PRE2 traits.
     invited=set()
     for unit in range(24):
@@ -211,7 +211,7 @@ def main():
           "sessions_attended":sessions,"hours_attended":sessions*3,"completed":int(sessions==4),
           "status":"completed" if sessions==4 else "partial" if att else "invited_absent" if i in invited else "not_invited",
           "course_start":"2027-08-03","course_end":"2027-08-07"})
-    attendance=pd.DataFrame(attendance);save(attendance,inp/"01_가상교육참여.csv")
+    attendance=pd.DataFrame(attendance);save(attendance,inp/"01_교육참여.csv")
     raw_post=[]
     prod=[]
     for i,r in enumerate(base):
@@ -250,7 +250,7 @@ def main():
     raw=raw.sort_values(["leader_id","observed_date","rater_role","rater_id"]).reset_index(drop=True)
     panel=aggregate_raw(raw).sort_values(["leader_id","observed_date"]).reset_index(drop=True)
     prod=pd.DataFrame(prod)
-    save(raw,inp/"03_가상다면평가.csv");save(panel,inp/"04_가상행동패널.csv");save(prod,inp/"05_가상팀생산성패널.csv")
+    save(raw,inp/"03_다면평가.csv");save(panel,inp/"04_행동점수_패널.csv");save(prod,inp/"05_팀업무지표_패널.csv")
     save(roster,inp/"06_사전명부_분석용.csv")
     # Exactly 72/90 responding attendees; selection still varies with pre-course access.
     attids=sorted(attendees)
@@ -284,7 +284,7 @@ def main():
             row[key]=np.nan if (key=="pace_1to5" and j%17==0) or (key=="transfer_plan_1to5" and j%19==0) else val
         row["comment"]=comments[j%len(comments)]
         reaction.append(row)
-    reaction=pd.DataFrame(reaction);save(reaction,inp/"02_가상반응설문.csv")
+    reaction=pd.DataFrame(reaction);save(reaction,inp/"02_교육후_설문.csv")
     # Record generation, not a retrospective goodness-of-result decision.
     allfiles=[*sorted(pre.glob("*.csv")),*sorted(inp.glob("*.csv"))]
     hashes={str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in allfiles}

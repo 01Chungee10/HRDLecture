@@ -1,22 +1,53 @@
 #!/usr/bin/env python3
-"""Copy prior TEXT600/RDD800 public inputs/code/results byte-for-byte.
-This is archival copying and hash verification, NOT a new model execution.
+"""Publish prior TEXT600/RDD800 inputs, code and results with readable paths.
+This step verifies source and publication hashes. It does not rerun models.
 """
 from pathlib import Path
 import argparse, hashlib, json, shutil, datetime
+PUBLIC_NAMES = {
+    "01_가상코퍼스_생성.py": "01_후기자료_생성.py",
+    "02_가상교육후기.csv": "02_교육후기.csv",
+    "02_RDD_가상자료_생성.py": "02_RDD_실습자료_생성.py",
+    "03_RDD_가상자료.csv": "03_RDD_실습자료.csv",
+}
+PUBLIC_TEXT = {".md", ".py", ".r", ".json", ".html", ".txt"}
+READING_LABELS = {
+    "가상 참여자 600명의 교육 후기": "교육 후기 600건 · 실습 자료",
+    "가상 참여자 600명의 자기 후기": "실습용 교육 후기 600건",
+    "가상 참여자 600명이 교육을 마치고 남긴 후기입니다.": "교육 후기를 바탕으로 구성한 실습용 문장 600건입니다.",
+    "가상 후기 {kote['documents']}개": "실습용 후기 {kote['documents']}건",
+    "가상 후기 600개": "실습용 후기 600건",
+    "8개 가상 예문": "실습 예문 8개",
+    "가상 자료의 생성 규칙": "실습 자료의 생성 규칙",
+    "가상 데이터이므로 실제 조직의 관측 결과나 교육 효과를 뜻하지 않는다.": "실습용 데이터를 분석해 얻은 결과다.",
+    "가상 사례는 지원 필요 점수가": "이 사례의 배정 기준은 지원 필요 점수가",
+    "가상 자료의 파일명": "실습 자료의 파일명",
+    "가상 800명의 기준점 배정 자료": "지원자 800명의 기준점 배정 예시",
+    "가상 운영·평가 자료의 조건": "실습용 운영·평가 자료의 조건",
+}
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def main():
     ap=argparse.ArgumentParser();ap.add_argument("--repo-root",type=Path,default=Path(__file__).resolve().parents[2]);a=ap.parse_args()
     root=a.repo_root.resolve();dest=root/"12_시연/06_교육결과분석/06_확장사례";records=[]
     def copy(src,target):
-        target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(src,target)
-        assert digest(src)==digest(target)
-        records.append(dict(source=str(src.relative_to(root)),copy=str(target.relative_to(root)),sha256=digest(src),byte_identical=True))
-    textsrc=root/"11_시연강의/05_텍스트분석";textdst=dest/"01_TEXT600_기존실행본"
+        target=target.with_name(PUBLIC_NAMES.get(target.name,target.name))
+        target.parent.mkdir(parents=True,exist_ok=True)
+        if src.suffix.lower() in PUBLIC_TEXT:
+            data=src.read_bytes()
+            replacements={**PUBLIC_NAMES,**READING_LABELS} if src.suffix.lower() in {".md", ".html", ".py"} else PUBLIC_NAMES
+            for old,new in replacements.items():
+                data=data.replace(old.encode("utf-8"),new.encode("utf-8"))
+            target.write_bytes(data)
+        else:
+            shutil.copy2(src,target)
+        source_hash,copy_hash=digest(src),digest(target)
+        records.append(dict(source=src.relative_to(root).as_posix(),copy=target.relative_to(root).as_posix(),
+                            sha256=source_hash,copy_sha256=copy_hash,byte_identical=source_hash==copy_hash))
+    textsrc=root/"11_시연강의/05_텍스트분석";textdst=dest/"01_후기600건_실행본"
     for src in sorted(textsrc.rglob("*")):
         if src.is_file() and "__pycache__" not in src.parts and not src.name.startswith("."):
             copy(src,textdst/src.relative_to(textsrc))
-    rdsrc=root/"11_시연강의/04_계량평가";rddst=dest/"02_RDD800_기존실행본"
+    rdsrc=root/"11_시연강의/04_계량평가";rddst=dest/"02_지원자800명_기준점분석"
     for name in ["01_계량평가_실행.py","02_RDD_가상자료_생성.py","03_RDD_가상자료.csv","04_RDD_변수사전.csv",
                  "05_방법과출처.md","06_분석프롬프트.md","07_실행환경.txt","10_RDD_생성기록.json"]:
         copy(rdsrc/name,rddst/name)
@@ -30,11 +61,11 @@ def main():
     (rddst/"00_RDD만_읽을요약.json").write_text(json.dumps(rdd,ensure_ascii=False,indent=2)+"\n")
     (textdst/"00_AX에서_읽는법.md").write_text("""# 후기 600건의 감정과 주제
 
-후기가 600건이라면 어떤 감정 표현이 자주 나오고, 이전 학습 경험에 따라 어떤 이야기를 더 많이 할까요? 이 가상 표본은 AX 과정과 별도로 수집한 예시입니다(사례 ID `SYN_TEXT_REVIEW_2027_V1`, seed `20261201`).
+후기가 600건이라면 어떤 감정 표현이 자주 나오고, 이전 학습 경험에 따라 어떤 이야기를 더 많이 할까요? 이 표본은 AX 과정과 별도로 구성한 실습용 데이터입니다(사례 ID `SYN_TEXT_REVIEW_2027_V1`, seed `20261201`).
 
 ## 읽는 순서
 
-1. `02_가상교육후기.csv`에서 후기와 사전 특성을 확인한다.
+1. `02_교육후기.csv`에서 후기와 사전 특성을 확인한다.
 2. [KOTE 감정 빈도](07_실행결과/04_차트/01_KOTE_상위정서.png)를 열고 문서별 점수를 원문과 비교한다.
 3. [STM 경험별 차이](07_실행결과/04_차트/02_STM_사전경험차이.png)를 읽는다.
 4. `07_실행결과/02_STM/04_토픽별대표원문.csv`에서 주제 이름과 대표 문장을 검토한다.
@@ -54,11 +85,11 @@ def main():
 """,encoding="utf-8")
     (rddst/"00_AX에서_읽는법.md").write_text("""# 배정 기준점 주변의 RDD 분석
 
-이 가상 사례에서는 지원 필요 점수가 60점 이상인 사람을 교육에 배정하고 실제로 참여하게 했습니다. 800명 중 기준점 바로 양옆에 있는 사람들을 비교하는 sharp RDD 사례입니다(사례 ID `SYN_RDD_LEADER_2027_DEMO_01`, seed `20261209`).
+이 사례에서는 지원 필요 점수가 60점 이상이면 교육에 배정하고 참여하는 조건을 적용했습니다. 800명 중 기준점 바로 양옆에 있는 사람들을 비교하는 sharp RDD 사례입니다(사례 ID `SYN_RDD_LEADER_2027_DEMO_01`, seed `20261209`).
 
 ## 읽는 순서
 
-1. `03_RDD_가상자료.csv`에서 점수·배정·결과를 확인한다.
+1. `03_RDD_실습자료.csv`에서 점수·배정·결과를 확인한다.
 2. `00_RDD만_읽을요약.json`과 [기준점 그림](08_결과/13_RDD기준점.png)을 연다.
 3. [대역폭 비교](08_결과/14_RDD대역폭.png)와 `08_결과/04_RDD_사전변수점검.csv`를 읽는다.
 
@@ -74,20 +105,20 @@ def main():
 
 AX240의 회귀·PSM·DID 결과는 `../../04_완성자료/01_평가요약.json`을 사용한다.
 """,encoding="utf-8")
-    manifest={"status":"copied_and_sha256_verified","copied_at_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),
-       "not_new_model_execution":True,"AX_course_id":"SYN_AX_PRODUCTIVITY_2027_01",
+    manifest={"status":"source_and_public_copy_hashes_verified","copied_at_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),
+       "not_new_model_execution":True,"AX_course_id":"과정01",
        "cases":[{"case_id":"SYN_TEXT_REVIEW_2027_V1","n":600},{"case_id":"SYN_RDD_LEADER_2027_DEMO_01","n":800}],"files":records}
     (dest/"00_복사검증.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n")
     (dest/"00_확장사례_안내.md").write_text("""# 확장사례
 
 | 자료 | 분석 질문 | 표본 | 시작 파일 |
 |---|---|---:|---|
-| TEXT600 | 사전 학습 경험에 따라 어떤 주제가 자주 등장할까? | 가상 후기 600건 | [대표 후기와 주제 읽기](01_TEXT600_기존실행본/00_AX에서_읽는법.md) |
-| RDD800 | 교육 배정선인 60점 바로 양옆에서 사후 점수가 얼마나 다를까? | 가상 800명 | [기준점 주변 비교](02_RDD800_기존실행본/00_AX에서_읽는법.md) |
+| 후기의 주제 | 사전 학습 경험에 따라 어떤 주제가 자주 등장할까? | 후기 600건 | [대표 후기와 주제 읽기](01_후기600건_실행본/00_AX에서_읽는법.md) |
+| 교육 배정 기준점 | 교육 배정선인 60점 바로 양옆에서 사후 점수가 얼마나 다를까? | 지원자 800명 | [기준점 주변 비교](02_지원자800명_기준점분석/00_AX에서_읽는법.md) |
 
 표에서 살펴볼 질문을 고르세요. 각 안내의 첫 그림을 열어 어느 표본에서 나온 결과인지 확인한 뒤 근거가 된 원문이나 점수표를 읽습니다. 재실행 명령은 각 폴더에 있습니다.
 
 두 예시는 AX 과정 240명과 별도 표본입니다. 원본 경로와 복사본의 SHA256은 `00_복사검증.json`에서 확인할 수 있습니다.
 """,encoding="utf-8")
-    print(json.dumps({"copied_files":len(records),"all_byte_identical":True,"new_model_runs":0},ensure_ascii=False))
+    print(json.dumps({"copied_files":len(records),"all_byte_identical":all(item["byte_identical"] for item in records),"new_model_runs":0},ensure_ascii=False))
 if __name__=="__main__":main()

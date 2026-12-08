@@ -29,7 +29,8 @@ def published_filename(origin):
     basename = PurePosixPath(origin).name
     return FILE_NAMES.get(basename, basename) if origin.startswith(("11_시연강의/", "12_시연/")) else basename
 GUIDE = "09_실습가이드"
-COURSE_ID = "SYN_AX_PRODUCTIVITY_2027_01"
+COURSE_ID = "과정01"
+PREVIOUS_AX_COURSE_ID = "SYN_AX_PRODUCTIVITY_2027_01"
 ENTERPRISE_COURSE_ID = "SYN_COURSE_AI_LEADER_2027_01"
 LEGACY_COURSE_ID = "SYN_COURSE_AI_LEADER_2026_01"
 MANIFEST = "00_build-manifest.json"
@@ -42,7 +43,7 @@ PUBLIC_SUPPORT = {
     "00_강의안내/09_이전Codex_작업지침.md", "00_강의안내/10_Enterprise_강의운영.md",
 }
 SOURCE_SUFFIXES = {".py", ".ps1", ".js", ".mjs", ".r", ".json", ".html", ".txt", ".sql", ".css"}
-KINDS = {"markdown", "csv", "html", "javascript", "code", "json", "text", "pdf", "image", "font", "presentation", "document"}
+KINDS = {"markdown", "csv", "html", "javascript", "code", "json", "text", "pdf", "image", "font", "presentation", "document", "spreadsheet", "audio"}
 ASSETS = {
     "index.html": "12_시연/00_강의안내/02_시연따라보기.html",
     "enterprise.html": f"{GUIDE}/01_실습페이지.html",
@@ -396,7 +397,7 @@ def verify_replaceable(directory):
     if not manifest_path.is_file():
         raise ValueError("기존 출력에 빌드 manifest가 없어 덮어쓰지 않았습니다. 빈 출력 폴더를 지정하세요.")
     data = json.loads(manifest_path.read_text(encoding="utf-8"))
-    if data.get("course_id") not in {COURSE_ID, ENTERPRISE_COURSE_ID, LEGACY_COURSE_ID} or data.get("version") != 1:
+    if data.get("course_id") not in {COURSE_ID, PREVIOUS_AX_COURSE_ID, ENTERPRISE_COURSE_ID, LEGACY_COURSE_ID} or data.get("version") != 1:
         raise ValueError("다른 프로젝트의 출력 폴더를 덮어쓸 수 없습니다.")
     actual = {file.relative_to(directory).as_posix(): digest(file.read_bytes()) for file in directory.rglob("*") if file.is_file()}
     expected = {item["path"]: item["sha256"] for item in data["files"]}

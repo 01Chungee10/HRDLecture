@@ -14,10 +14,10 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib import font_manager
 
-COURSE="SYN_AX_PRODUCTIVITY_2027_01"
-SCENARIO="SYN_AX_TEAM240_2027_V1"
-FILES=["01_가상교육참여.csv","02_가상반응설문.csv","03_가상다면평가.csv",
-       "04_가상행동패널.csv","05_가상팀생산성패널.csv","06_사전명부_분석용.csv"]
+COURSE="과정01"
+SCENARIO="자료01"
+FILES=["01_교육참여.csv","02_교육후_설문.csv","03_다면평가.csv",
+       "04_행동점수_패널.csv","05_팀업무지표_패널.csv","06_사전명부_분석용.csv"]
 COVARS=["pre_ax_score","leader_tenure_years","team_size","data_access_1to5",
         "process_standard_1to5","manager_support_1to5","prior_ai_hours","pre_minutes_per_report"]
 ITEMS=[f"q{i:02d}" for i in range(1,9)]
@@ -368,7 +368,7 @@ def plots(summary,out):
         ax.barh([r["label"] for r in rows],means,color=orange,height=.55)
         for j,(m,r) in enumerate(zip(means,rows)):ax.text(m+.06,j,f'{m:.2f} / 5  (유효 n={r["n_valid"]})',va="center")
         ax.set_xlim(0,5.3);ax.invert_yaxis();ax.set_xlabel("5점 척도 평균 · 문항별 결측 제외")
-        ax.set_title("가상 응답자 72명의 반응 · 행동 변화와 구분합니다",loc="left",pad=16)
+        ax.set_title("실습용 설문 응답 72명",loc="left",pad=16)
         export(fig,"20_반응")
     if "behavior" in summary:
         bal=pd.read_csv(out/"07_공변량균형.csv");vars_=list(bal.variable.unique());fig,ax=plt.subplots(figsize=(9,5.8))
@@ -380,7 +380,7 @@ def plots(summary,out):
         ax.set_yticks(range(len(vars_)),[labels.get(v,v) for v in vars_]);ax.invert_yaxis();ax.legend(loc="lower right")
         ax.set_xlabel("|표준화 평균차이| · 원래 표본의 표준편차로 계산")
         ax.set_title("매칭 결과에 남은 사전 차이를 확인합니다",loc="left",pad=16)
-        fig.text(.14,.015,"가상 자료 · 매칭 30쌍 · 행동 완전관측 27쌍 · 점선은 점검 기준 0.10",fontsize=10)
+        fig.text(.14,.015,"실습용 데이터 · 매칭 30쌍 · 행동 완전관측 27쌍 · 점선은 점검 기준 0.10",fontsize=10)
         export(fig,"21_균형")
         for key,stem,title,ylabel in [("behavior","22_행동변화","같은 짝의 행동 점수 변화","외부 다면평가 점수 (0~100)"),
                                       ("productivity","23_생산성변화","같은 짝의 보고 1건당 소요시간 변화","분 / 보고 1건 · 낮을수록 빠름")]:
@@ -394,7 +394,7 @@ def plots(summary,out):
                 ax.annotate(f"{yy:.2f}",(xx,yy),xytext=(0,10),textcoords="offset points",ha="center",color=orange)
             for xx,yy in [(0,r["control_mean_pre"]),(1,r["control_mean_post"])]:
                 ax.annotate(f"{yy:.2f}",(xx,yy),xytext=(0,-18),textcoords="offset points",ha="center",color=gray)
-            fig.text(.14,.015,f'가상 자료 · 완전관측 {r["n_complete_pairs"]}쌍 · {r["n_unit_clusters"]}개 단위 | 변화 차이 {r["estimate"]:.2f}, 95% CI [{r["ci95_low"]:.2f}, {r["ci95_high"]:.2f}]',fontsize=10)
+            fig.text(.14,.015,f'실습용 데이터 · 완전관측 {r["n_complete_pairs"]}쌍 · {r["n_unit_clusters"]}개 단위 | 변화 차이 {r["estimate"]:.2f}, 95% CI [{r["ci95_low"]:.2f}, {r["ci95_high"]:.2f}]',fontsize=10)
             export(fig,stem)
 
 def main():
@@ -434,7 +434,7 @@ def main():
       "did":"08_질문별_변화차이.csv","regression":"09_회귀계수.csv","attrition":"10_표본과결측.csv",
       "verification":"13_독립검증.json","execution":"14_실제실행기록.json"}
     summary["result_paths"]={k:v for k,v in summary["result_paths"].items() if k=="execution" or (a.output_dir/v).exists()}
-    summary["review_conditions"]=["가상 자료임을 제목과 보고서에 표시","반응·행동·생산성의 지표와 표본을 구분",
+    summary["review_conditions"]=["실습용 데이터임을 제목과 보고서에 표시","반응·행동·생산성의 지표와 표본을 구분",
        "사전 공변량만 사용","공통 지지영역·칼리퍼·균형·탈락 표본 공개",
        "95% CI와 운영단위 수 표시","2개 사전시점만으로 평행추세를 입증하지 않음",
        "시간 감소를 실제 비용 절감으로 환산하지 않음","기존 RDD800·TEXT600은 별도 사례"]

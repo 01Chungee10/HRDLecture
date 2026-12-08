@@ -1,5 +1,5 @@
 {
-  "course_id": "SYN_AX_PRODUCTIVITY_2027_01",
+  "course_id": "과정01",
   "title": "전사 성과 창출을 위한 우리 팀의 AX 과제 도출 및 수행",
   "priority": "업무 생산성 향상",
   "content_formats": [
@@ -43,7 +43,7 @@
   ],
   "population": 240,
   "needs_respondents": 120,
-  "representative_team": "가상 운영지원팀",
+  "representative_team": "운영지원팀",
   "representative_task": "월간 실적자료 취합과 보고 업무 개선",
   "synthetic_seeds_fixed_once": true,
   "old_inputs_immutable": true

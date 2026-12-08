@@ -1,12 +1,12 @@
 {
-  "course_id": "SYN_AX_PRODUCTIVITY_2027_01",
+  "course_id": "과정01",
   "synthetic": true,
   "n_total": 72,
   "n_valid": 68,
   "n_unique": 15,
   "n_missing": 4,
-  "input_file": "02_가상반응설문.csv",
-  "input_sha256": "497998521b5534747c212b892f159ec2ca2b95a4fb5b9bc93ee8dacee453de1f",
+  "input_file": "02_교육후_설문.csv",
+  "input_sha256": "cf99072f2e8efd22c942a0b9345eab5ffdf04944e1b7256eade41797661dc053",
   "kote_model": "searle-j/kote_for_easygoing_people",
   "embedding_model": "intfloat/multilingual-e5-small",
   "provenance": {
@@ -42,7 +42,7 @@
       "transformers": "4.57.6",
       "numpy": "2.5.5"
     },
-    "source_sha256": "497998521b5534747c212b892f159ec2ca2b95a4fb5b9bc93ee8dacee453de1f"
+    "source_sha256": "cf99072f2e8efd22c942a0b9345eab5ffdf04944e1b7256eade41797661dc053"
   },
   "kote": {
     "threshold": 0.4,

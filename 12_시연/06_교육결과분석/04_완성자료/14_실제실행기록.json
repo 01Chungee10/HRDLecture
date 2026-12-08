@@ -1,7 +1,7 @@
 {
   "status": "executed",
-  "case_id": "SYN_AX_TEAM240_2027_V1",
-  "course_id": "SYN_AX_PRODUCTIVITY_2027_01",
+  "case_id": "자료01",
+  "course_id": "과정01",
   "mode": "all",
   "executed_at_utc": "2026-12-02T04:27:49.207946+00:00",
   "elapsed_seconds": 1.483,
@@ -12,11 +12,11 @@
   "matplotlib": "3.10.8",
   "command": "python 06_분석실행.py --mode all --input-dir INPUT --output-dir OUTPUT",
   "input_sha256": {
-    "01_가상교육참여.csv": "28252291a676a6ca68c6c52846334ff7eda2eacadfce2fa0e7bcf62012b825cf",
-    "02_가상반응설문.csv": "497998521b5534747c212b892f159ec2ca2b95a4fb5b9bc93ee8dacee453de1f",
-    "03_가상다면평가.csv": "1d89ee054fb9c2d405006c116a9e9c6ca4f4beda661822c8a4e7116d2c0f89a9",
-    "04_가상행동패널.csv": "12f497ac15d4771ff9720695650691a5df68e8be6eb2011bd28ae6b75e6c7888",
-    "05_가상팀생산성패널.csv": "eddd9885a222d9e7b2a10d9935e1969e32951cbee71e24069a9ee17cbc5e6db7",
+    "01_교육참여.csv": "28252291a676a6ca68c6c52846334ff7eda2eacadfce2fa0e7bcf62012b825cf",
+    "02_교육후_설문.csv": "497998521b5534747c212b892f159ec2ca2b95a4fb5b9bc93ee8dacee453de1f",
+    "03_다면평가.csv": "1d89ee054fb9c2d405006c116a9e9c6ca4f4beda661822c8a4e7116d2c0f89a9",
+    "04_행동점수_패널.csv": "12f497ac15d4771ff9720695650691a5df68e8be6eb2011bd28ae6b75e6c7888",
+    "05_팀업무지표_패널.csv": "eddd9885a222d9e7b2a10d9935e1969e32951cbee71e24069a9ee17cbc5e6db7",
     "06_사전명부_분석용.csv": "b68ffeb1d7dfe1619c5c8052414b7192f8edcaf72635af8b96cfabf4766f6432"
   },
   "analysis_script_sha256": "7990efad869b0953672907814a905eff78c28acf8c6f9b1582975837918dfc16",

@@ -4,13 +4,13 @@
   "KOTE": {
     "case_id": "SYN_TEXT_REVIEW_2027_V1",
     "n": 600,
-    "source": "../06_확장사례/01_TEXT600_기존실행본/07_실행결과/01_KOTE/03_KOTE_실행요약.json",
+    "source": "../06_확장사례/01_후기600건_실행본/07_실행결과/01_KOTE/03_KOTE_실행요약.json",
     "result": {
       "status": "executed",
       "model": "searle-j/kote_for_easygoing_people",
       "revision": "0d493bc0cbd30923751a1ae7aa34ccfbee08b88d",
       "documents": 600,
-      "input_file": "02_가상교육후기.csv",
+      "input_file": "02_교육후기.csv",
       "input_sha256": "80c7c6499bb51f94228799136c0f3ab8cab263c7df8888ba435dd154c212cf6e",
       "threshold": 0.4,
       "activation": "sigmoid (multi-label)",
@@ -112,7 +112,7 @@
   "STM": {
     "case_id": "SYN_TEXT_REVIEW_2027_V1",
     "n": 600,
-    "source": "../06_확장사례/01_TEXT600_기존실행본/07_실행결과/02_STM/09_STM_실행요약.json",
+    "source": "../06_확장사례/01_후기600건_실행본/07_실행결과/02_STM/09_STM_실행요약.json",
     "result": {
       "status": "executed",
       "method": "R stm structural topic model",
@@ -222,7 +222,7 @@
   "RDD": {
     "case_id": "SYN_RDD_LEADER_2027_DEMO_01",
     "n": 800,
-    "source": "../06_확장사례/02_RDD800_기존실행본/00_RDD만_읽을요약.json",
+    "source": "../06_확장사례/02_지원자800명_기준점분석/00_RDD만_읽을요약.json",
     "result": {
       "scenario_id": "SYN_RDD_LEADER_2027_DEMO_01",
       "cohort_n": 800,

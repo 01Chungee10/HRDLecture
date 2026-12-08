@@ -49,7 +49,7 @@ def main():
     expected = {member["text"]: (group["id"], member["n_responses"],
                                  int(member["text"] == group["representative_text"]))
                 for group in summary["profiles"] for member in group["members"]}
-    survey = BASE / "02_준비자료/02_가상반응설문.csv"
+    survey = BASE / "02_준비자료/02_교육후_설문.csv"
     with tempfile.TemporaryDirectory() as directory:
         work = Path(directory)
         shutil.copyfile(survey, work / survey.name)

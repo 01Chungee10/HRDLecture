@@ -118,7 +118,7 @@ ul{padding-left:22px}li{margin:8px 0}footer{padding:28px 0 50px;color:#666;font-
 <details><summary>선택 자료: 후기 600건 분석과 지원자 800명 선발 분석</summary>
 <p>KOTE·STM과 RDD는 별도 실습용 데이터로 분석한 확장사례입니다. 강의에서는 결과와 해석조건을 읽고, 재실행은 각 폴더의 안내를 따릅니다.</p>
 <ul><li><strong>후기 분석</strong> 후기 600건의 감정별 점수, 주제, 공변량과의 관계를 읽습니다.</li><li><strong>선발 기준점 분석</strong> 지원자 800명 중 지원 필요 점수 60점의 배정 기준 주변 314명을 비교합니다.</li></ul>
-<div class="links"><a href="../06_확장사례/00_확장사례_안내.md">별도 사례의 읽는 순서</a><a href="../../../11_시연강의/05_텍스트분석/10_텍스트결과보기.html">감정과 주제 분석 결과</a><a href="../06_확장사례/02_RDD800_기존실행본/08_결과/13_RDD기준점.png">선발 기준점 분석 그림</a><a href="26_확장사례요약.json" download>기존 실행본 요약</a></div></details>
+<div class="links"><a href="../06_확장사례/00_확장사례_안내.md">별도 사례의 읽는 순서</a><a href="../../../11_시연강의/05_텍스트분석/10_텍스트결과보기.html">감정과 주제 분석 결과</a><a href="../06_확장사례/02_지원자800명_기준점분석/08_결과/13_RDD기준점.png">선발 기준점 분석 그림</a><a href="26_확장사례요약.json" download>기존 실행본 요약</a></div></details>
 <div class="actions"><a class="button primary" href="../../07_결과보고/04_완성자료/02_최종결과보고서.html">최종 보고서 열기</a><a class="button" href="../05_직접실행하기.md">내 컴퓨터에서 다시 계산하기</a></div></section>
 <footer><p>2027년 팀장 교육 사례</p>
 <div class="links"><a href="14_실제실행기록.json">새 분석 실행기록</a><a href="25_통합검증기록.json">재현·조인 검증</a><a href="../06_확장사례/00_복사검증.json">기존 확장사례 복사 검증</a><a href="../06_분석실행.py" download>실행 코드 저장</a></div>

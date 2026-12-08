@@ -39,7 +39,7 @@ sessions=[
 ("4차시","8. 7.","현업에서 적용하고 성과 살피기","담당자와 점검일을 정하고 시험을 계속할 조건을 적습니다.","측정·점검 계획·유지·수정·중단 조건")]
 schedule="".join('<article class="schedule-item"><div class="schedule-date"><span>%s</span><strong>%s</strong></div><div><h3>%s</h3><p>%s</p></div><div class="deliverable"><span>개인 작성 결과</span><strong>%s</strong></div></article>'%s for s in sessions)
 page,n=re.subn(r'(<div class="schedule-list">).*?(</div><p class="small">사례의 교육 일정)',lambda m:m[1]+schedule+m[2],page,count=1,flags=re.S);assert n==1
-materials='''<section class="course-section" id="materials" aria-labelledby="materials-title"><div class="section-heading"><p class="eyebrow">LEARNING RESOURCES</p><h2 id="materials-title">학습자료</h2><a href="12_워크숍안내.html">워크숍 참가 안내 · 조와 공간 찾기</a> · <a href="../../02_교육요구분석/06_HRD요구분석시연/08_원본대조_참가자활동지.html">직후 평가 · 원본 대조 활동지와 즉시 피드백 퀴즈</a><p>2차시에는 운영지원팀의 사례를 보고 내 과제와 4주 계획을 작성합니다.</p></div><div class="resource-grid">
+materials='''<section class="course-section" id="materials" aria-labelledby="materials-title"><div class="section-heading"><p class="eyebrow">LEARNING RESOURCES</p><h2 id="materials-title">학습자료</h2><a href="12_워크숍안내.html">워크숍 참가 안내 · 조와 공간 찾기</a> · <a href="../../02_교육요구분석/06_요구분석실습/08_원본대조_참가자활동지.html">직후 평가 · 원본 대조 활동지와 즉시 피드백 퀴즈</a><p>2차시에는 운영지원팀의 사례를 보고 내 과제와 4주 계획을 작성합니다.</p></div><div class="resource-grid">
 <a class="resource" href="../../04_교육자료제작/04_완성자료/01_AX과제선정_강의자료.pptx" download="01_팀장과제선정_강의자료.pptx"><span>PPTX 강의자료</span><h3>01_팀장과제선정_강의자료</h3><p>자료 취합을 먼저 고른 이유와 시험 계획 예시</p></a>
 <a class="resource" href="../../04_교육자료제작/04_완성자료/02_AX과제선정_학습활동.html" target="_blank" rel="noopener"><span>HTML 활동지</span><h3>02_팀장과제선정_활동지</h3><p>브라우저에서 과제를 고르고 계획을 저장하세요.</p></a>
 <a class="resource" href="../../04_교육자료제작/02_준비자료/04_AX과제선정_빈활동지.md" target="_blank" rel="noopener"><span>빈 활동지</span><h3>04_팀장과제선정_빈활동지</h3><p>파일에 직접 작성할 때 쓰세요.</p></a>
@@ -80,7 +80,7 @@ replacements={
 "2027 AI 활용 리더십 과정":"우리 팀 AX 과제 도출 및 수행",
 "AI가 추천한 교육이 실제 문제를 해결할지 어떻게 확인하나요?":"자료 취합을 먼저 시험하려면 어떤 조건을 확인해야 하나요?",
 "어디에서 일이 막혔나요? 연습하면 나아질 일과 권한이나 도구를 바꿔야 풀릴 일을 각각 찾아보세요.":"원본 실적표를 열 수 있나요? 팀마다 같은 단위를 쓰는지, 예외 문서는 누가 최종 검토할지도 확인해 보세요.",
-"synthetic_course_id:null,note:":"synthetic_course_id:null,course_context_id:'SYN_AX_PRODUCTIVITY_2027_01',note:",
+"synthetic_course_id:null,note:":"synthetic_course_id:null,course_context_id:'과정01',note:",
 "지금 운영 화면의 집계·질문 기록. 240명 가상 리더 평가와 별도.":"현재 시연방의 질문·답변과 응답 집계"
 }
 for old,new in replacements.items():

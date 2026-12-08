@@ -13,7 +13,7 @@ AREA=ROOT/"12_시연"
 KINDS={".md":"markdown",".csv":"csv",".html":"html",".js":"javascript",".mjs":"javascript",
        ".py":"code",".r":"code",".ps1":"code",".sql":"code",".css":"code",".sh":"code",
        ".json":"json",".txt":"text",".pdf":"pdf",".png":"image",".jpg":"image",".jpeg":"image",
-       ".svg":"image",".webp":"image",".woff2":"font",".pptx":"presentation",".docx":"document"}
+       ".svg":"image",".webp":"image",".woff2":"font",".pptx":"presentation",".docx":"document",".hwpx":"document",".xlsx":"spreadsheet",".mp3":"audio"}
 TEXT={".md",".csv",".html",".js",".mjs",".py",".r",".ps1",".sql",".css",".sh",".json",".txt",".svg"}
 SKIP={"__pycache__","node_modules","private","_site","_learner",".git"}
 CHECKS={
@@ -28,7 +28,7 @@ def main():
  parser=argparse.ArgumentParser(description=__doc__)
  parser.add_argument("--check",action="store_true")
  args=parser.parse_args()
- data=json.loads(ALLOW.read_text())
+ data=json.loads(ALLOW.read_text(encoding="utf-8"))
  assert data.get("version")==1 and isinstance(data.get("files"),list)
  # Pyodide is distributed under the builder's fixed, hash-checked asset manifest.
  runtime=json.loads(Path(__file__).with_name("31_Pyodide_배포자산.json").read_text(encoding="utf-8"))
@@ -48,7 +48,7 @@ def main():
   if suffix not in KINDS:raise ValueError("Unreviewed public file kind: "+str(path.relative_to(ROOT)))
   source=""
   if suffix in TEXT:source=path.read_text(encoding="utf-8-sig")
-  elif suffix in {".pptx",".docx"}:
+  elif suffix in {".pptx",".docx",".hwpx",".xlsx"}:
    with zipfile.ZipFile(path) as package:
     source="\n".join(package.read(name).decode("utf-8") for name in package.namelist() if name.endswith((".xml",".rels")))
   for label,pattern in CHECKS.items():

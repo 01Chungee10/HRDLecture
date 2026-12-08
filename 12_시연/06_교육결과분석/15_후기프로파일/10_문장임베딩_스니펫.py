@@ -17,7 +17,7 @@ allow_download = "--download-model" in sys.argv[1:]
 
 # 저장소에서 실행하거나, 설문 CSV를 노트북·터미널의 작업 폴더에 둡니다.
 here = Path.cwd()
-survey_name = "02_가상반응설문.csv"
+survey_name = "02_교육후_설문.csv"
 relative_survey = Path("12_시연/06_교육결과분석/02_준비자료") / survey_name
 root = next((p for p in (here, *here.parents) if (p / relative_survey).is_file()), None)
 survey = root / relative_survey if root else here / survey_name

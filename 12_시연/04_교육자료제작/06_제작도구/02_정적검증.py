@@ -38,7 +38,7 @@ for attrs,code in audit.scripts:
     process=subprocess.run(["node","--check"],input=code,text=True,capture_output=True)
     assert process.returncode==0,process.stderr
 subprocess.run(["node","--check",str(ROOT/"12_시연/00_강의안내/09_시연앱.js")],check=True)
-raw=ROOT/"12_시연/02_교육요구분석/02_준비자료/05_가상팀업무_사전기록.csv"
+raw=ROOT/"12_시연/02_교육요구분석/02_준비자료/05_팀업무_사전기록.csv"
 with raw.open(encoding="utf-8-sig",newline="") as f: rows=[r for r in csv.DictReader(f) if r["team_id"]=="AX_T001" and r["wave_id"]=="PRE2"]
 assert len(rows)==3 and sum(float(r["task_hours_monthly"]) for r in rows)==44
 assert {float(r["report_count"]) for r in rows}=={20}

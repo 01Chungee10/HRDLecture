@@ -26,7 +26,7 @@ import zipfile
 from urllib.parse import quote, unquote, urlsplit
 
 
-COURSE_ID = "SYN_AX_PRODUCTIVITY_2027_01"
+COURSE_ID = "과정01"
 ENTERPRISE_COURSE_ID = "SYN_COURSE_AI_LEADER_2027_01"
 LEGACY_COURSE_ID = "SYN_COURSE_AI_LEADER_2026_01"
 GUIDE_DIR = "09_실습가이드"
@@ -66,7 +66,7 @@ ASSETS = {
 PYODIDE = json.loads(Path(__file__).with_name("31_Pyodide_배포자산.json").read_text(encoding="utf-8"))
 RUNTIME_DIGESTS = {f"{PYODIDE['directory']}/{name}": digest for name, digest in PYODIDE["sha256"].items()}
 ASSETS.update({"materials/" + source: source for source in RUNTIME_DIGESTS})
-KINDS = {"markdown", "csv", "html", "javascript", "code", "json", "text", "pdf", "image", "font", "presentation", "document"}
+KINDS = {"markdown", "csv", "html", "javascript", "code", "json", "text", "pdf", "image", "font", "presentation", "document", "spreadsheet", "audio"}
 AX_ROUTES = {"start", "research", "needs", "design", "content", "operations", "evaluation", "report"}
 STEP_ROUTES = {"setup", "analysis", "design", "development", "operations", "evaluation", "finish", "report"}
 SKIP_SOURCE_DIRS = {".git", ".dual-brain", "__pycache__", "node_modules", "_site", "_learner", "private"}
@@ -266,9 +266,9 @@ def verify_public_text(site, inventory):
     }
     scanned = 0
     for relative in inventory:
-        if Path(relative).suffix.lower() not in {".html", ".md", ".js", ".mjs", ".json", ".csv", ".r", ".py", ".txt", ".sql", ".css", ".svg", ".pptx", ".docx"}:
+        if Path(relative).suffix.lower() not in {".html", ".md", ".js", ".mjs", ".json", ".csv", ".r", ".py", ".txt", ".sql", ".css", ".svg", ".pptx", ".docx", ".hwpx", ".xlsx"}:
             continue
-        if Path(relative).suffix.lower() in {".pptx", ".docx"}:
+        if Path(relative).suffix.lower() in {".pptx", ".docx", ".hwpx", ".xlsx"}:
             with zipfile.ZipFile(site / relative) as package:
                 content = "\n".join(package.read(name).decode("utf-8") for name in package.namelist() if name.endswith((".xml", ".rels")))
         else:

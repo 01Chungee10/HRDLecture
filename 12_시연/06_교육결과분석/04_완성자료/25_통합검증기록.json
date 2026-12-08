@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "case_id": "SYN_AX_TEAM240_2027_V1",
+  "case_id": "자료01",
   "checks": [
     {
       "check": "generation_input_hashes",

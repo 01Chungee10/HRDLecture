@@ -1,8 +1,8 @@
 {
   "date": "2026-12-04",
-  "course_id": "SYN_AX_PRODUCTIVITY_2027_01",
+  "course_id": "과정01",
   "calculation_source": "12_시연/06_교육결과분석/04_완성자료/01_평가요약.json",
-  "report_type": "가상 AX 과정 결과보고 예시",
+  "report_type": "팀장 교육 결과보고 예시",
   "review": {
     "numeric_cross_check": "PASS",
     "interpretation_conditions_review": "PASS",
@@ -44,7 +44,7 @@
     "완전관측 표본의 조건부 비교",
     "매칭 후 잔여 불균형·결측·평행추세 검토",
     "주관식 키워드 분류 초안의 원문 대조",
-    "가상 후기 68건·고유 문장 15개의 탐색적 모델 분석, 원문 재검토 및 사업지표 미측정 범위 명시"
+    "실습용 후기 68건·고유 문장 15개의 탐색적 모델 분석, 원문 재검토 및 사업지표 미측정 범위 명시"
   ],
   "source_artifacts": [
     {
