@@ -77,7 +77,7 @@ def terminal_commands(key, filename, option=""):
             + copy_panel(key + "-win", "Windows PowerShell 명령 복사", "python " + script))
 
 
-def render(s, features, by_text, prompt, command, powershell, survey_href, visualization):
+def render(s, features, by_text, prompt, command, powershell, survey_href, visualization, response_label):
     # Keep source text literal in the JSON script without allowing an HTML closing tag.
     preview = json.dumps(visualization, ensure_ascii=False, allow_nan=False, separators=(",", ":")).replace("<", "\\u003c")
     chart_css = (SOURCE / "14_군집시각화.css").read_text(encoding="utf-8")
@@ -86,11 +86,11 @@ def render(s, features, by_text, prompt, command, powershell, survey_href, visua
     kote, cluster = s["kote"], s["clustering"]
     cards = []
     for p in s["profiles"]:
-        members = table(["대표 응답 ID", "고유 원문", "응답 건수"],
-                        [(m["example_id"], m["text"], m["n_responses"]) for m in p["members"]])
+        members = table(["응답 예시", "고유 원문", "응답 건수"],
+                        [(response_label(m["example_id"]), m["text"], m["n_responses"]) for m in p["members"]])
         cards.append(f"""<article><p class="kicker">{p['id']} · 고유 {p['n_unique']}문장 · {p['n_responses']}건</p>
 <h3>{escape(p['name'])}</h3><blockquote>{escape(p['representative_text'])}</blockquote>
-<p class="meta">군집 안의 다른 후기들과 평균 거리가 가장 짧은 문장 · {escape(p['representative_id'])}</p><p>{escape(p['interpretation'])}</p>
+<p class="meta">군집 안의 다른 후기들과 평균 거리가 가장 짧은 문장 · {escape(response_label(p['representative_id']))}</p><p>{escape(p['interpretation'])}</p>
 <dl><dt>개선 후보</dt><dd>{escape(p['action'])}</dd><dt>담당 역할</dt><dd>{escape(p['owner'])}</dd>
 <dt>30일 뒤에 확인할 지표</dt><dd>{escape(p['indicator'])}</dd></dl><details><summary>이 군집의 모든 고유 문장</summary>{members}</details></article>""")
     sens = []
@@ -104,7 +104,8 @@ def render(s, features, by_text, prompt, command, powershell, survey_href, visua
     label_table = table(["시연 임계값 이상 라벨", "응답 건수", "고유 문장 수"],
                         [(q["label"], q["n_responses"], q["n_unique"]) for q in kote["top_labels"][:5]])
     mixed = ""
-    example = next((i for i, t in enumerate(features["texts"]) if "AX_S004" in by_text[t]), None)
+    example_id = "AX_S004"
+    example = next((i for i, t in enumerate(features["texts"]) if example_id in by_text[t]), None)
     if example is not None:
         selected = sorted(zip(features["labels"], features["emotions"][example]), key=lambda x: -x[1])
         votes = " · ".join(f"{lab} {score:.3f}" for lab, score in selected if score >= kote["threshold"])
@@ -112,12 +113,12 @@ def render(s, features, by_text, prompt, command, powershell, survey_href, visua
         reading = ""
         if sentence == "연습은 유용했지만 화면 전환이 빨라 다시 확인할 시간이 부족했습니다.":
             reading = "<p>이 응답자는 연습이 유용했다고 했습니다. 부족했던 건 다음 화면으로 넘어가기 전에 결과를 다시 볼 시간입니다. 다음 기수에서는 같은 연습을 두고 화면을 넘기는 시점을 바꿔 볼 수 있습니다.</p>"
-        mixed = f'<blockquote>{escape(sentence)}</blockquote><p class="meta">AX_S004 · 임계값 이상 {escape(votes)}</p>{reading}'
+        mixed = f'<blockquote>{escape(sentence)}</blockquote><p class="meta">{response_label(example_id)} · 임계값 이상 {escape(votes)}</p>{reading}'
     p = s['provenance']
     return f"""<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>01_후기프로파일</title><style>{CSS}\n{chart_css}</style></head><body><main>
-<header><p class="kicker">교원그룹 AX 특강 · 가상 자료 시연</p><h1>후기에서 현업 적용 조건 읽기</h1>
+<title>후기에서 현업 적용 조건 읽기</title><style>{CSS}\n{chart_css}</style></head><body><main>
+<header><p class="kicker">2027년 가상 팀장 교육</p><h1>후기에서 현업 적용 조건 읽기</h1>
 <p>설문 {s['n_total']}건 중 주관식 답변은 {s['n_valid']}건이고 {s['n_missing']}건은 빈칸입니다. 이 가상 자료에서 반복된 문장을 한 번씩만 세면 {s['n_unique']}개입니다.</p></header>
 <section><h2>한 문장에 담긴 두 가지 평가</h2>{mixed}
 <details><summary>KOTE 집계와 임계값별 변화</summary>
@@ -140,7 +141,7 @@ def render(s, features, by_text, prompt, command, powershell, survey_href, visua
 <a data-embedding-input href="05_문장별모델값.json" download>문장 임베딩 JSON</a>을 같은 작업 폴더에 둡니다.</li>
 <li>Python 노트북 셀에 복사한 코드를 붙여넣고 <kbd>Shift</kbd> + <kbd>Enter</kbd>로 실행합니다.
 VS Code에서는 <code>.py</code> 파일에 붙여넣어 저장하고 <strong>Run Python File</strong>을 누릅니다. Python 3.10 이상, 표준 라이브러리 사용.</li>
-<li>출력에서 군집 수·실루엣·대표 응답 ID를 확인합니다. <code>후기군집실습/</code>의 <code>군집도.svg</code>를 열어 문장 분포를 보고, <code>문장별_군집.csv</code>에서 원문을 골라 다음 요청문에 첨부합니다. Python 노트북에서는 셀 출력에도 군집도가 표시됩니다.
+<li>출력에서 군집 수·실루엣·대표 문장을 확인합니다. <code>후기군집실습/</code>의 <code>군집도.svg</code>를 열어 문장 분포를 보고, <code>문장별_군집.csv</code>에서 원문을 골라 다음 요청문에 첨부합니다. Python 노트북에서는 셀 출력에도 군집도가 표시됩니다.
 저장소에서 실행하면 <code>08_실습산출물/05_AX시연/</code> 아래에 저장합니다.</li></ol>
 <p>파일로 실행하려면 내려받은 Python·CSV·JSON 파일이 있는 폴더에서 터미널을 열고, 운영체제에 맞는 명령을 복사합니다.</p>
 {terminal_commands("cluster-file", CLUSTER_FILE)}</details>

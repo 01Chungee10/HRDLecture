@@ -4,6 +4,7 @@ from pathlib import Path
 import csv, html, json
 HERE=Path(__file__).resolve().parent;OUT=HERE/"04_완성자료"
 def e(x):return html.escape(str(x),quote=True)
+def response_label(raw_id):return f"응답 {int(raw_id.removeprefix('AX_S'))}번"
 def ci(r,unit=""):return f'{r["estimate"]:+.2f}{unit} <span class="sub">95% 구간 {r["ci95_low"]:+.2f}~{r["ci95_high"]:+.2f}{unit}</span>'
 def table(headers,rows):
     return '<div class="table-wrap"><table><thead><tr>'+''.join(f'<th scope="col">{e(x)}</th>' for x in headers)+'</tr></thead><tbody>'+''.join('<tr>'+''.join(f'<td>{e(x)}</td>' for x in row)+'</tr>' for row in rows)+'</tbody></table></div>'
@@ -11,8 +12,8 @@ def main():
     s=json.loads((OUT/"01_평가요약.json").read_text());r=s["reaction"];b=s["behavior"];p=s["productivity"];q=s["quality"];ps=s["psm"];reg=s["regression"]
     reaction=table(["질문","평균 /5","유효 응답","결측","4~5점"],[[x["label"],f'{x["mean_1to5"]:.2f}',x["n_valid"],x["n_item_missing"],f'{x["positive_percent_valid"]:.1f}%'] for x in r["items"]])
     profile=json.loads((HERE/"15_후기프로파일/02_분석요약.json").read_text())
-    clusters=table(["후기 프로파일","서로 다른 문장","응답 건수","대표 ID"],[
-        [item["name"],item["n_unique"],item["n_responses"],item["representative_id"]] for item in profile["profiles"]
+    clusters=table(["후기 프로파일","서로 다른 문장","응답 건수","대표 응답"],[
+        [item["name"],item["n_unique"],item["n_responses"],response_label(item["representative_id"])] for item in profile["profiles"]
     ])
     rows=list(csv.DictReader((OUT/"07_공변량균형.csv").open(encoding="utf-8-sig")))
     names={"pre_minutes_per_report":"사전 분/보고건","process_standard_1to5":"업무 표준화","prior_ai_hours":"사전 AI 학습시간","pre_ax_score":"사전 행동점수","leader_tenure_years":"리더 경력","data_access_1to5":"자료 접근","manager_support_1to5":"관리자 지원","team_size":"팀 규모"}
@@ -20,8 +21,8 @@ def main():
     balance=table(["사전 특성","참여 평균","대조 평균","표준화 차이"],[[names[x["variable"]],f'{float(x["treated_mean"]):.2f}',f'{float(x["control_mean"]):.2f}',f'{float(x["smd"]):+.3f}'] for x in selected])
     methods=table(["방법과 질문","표본","추정치","95% 구간"],[
         ["회귀 · 교육 전 특성을 조정한 뒤 두 집단의 추적 점수 비교",f'{reg["n"]}명 · {reg["n_unit_clusters"]}단위',f'{reg["estimate"]:+.2f}점',f'{reg["ci95_low"]:+.2f}~{reg["ci95_high"]:+.2f}'],
-        ["PSM 사후 비교: 같은 짝의 추적 점수 차이",f'{b["n_complete_pairs"]}쌍 · {b["n_unit_clusters"]}단위',f'{s["matched_post"]["estimate"]:+.2f}점',f'{s["matched_post"]["ci95_low"]:+.2f}~{s["matched_post"]["ci95_high"]:+.2f}'],
-        ["PSM 이후 DID: 같은 짝의 변화 차이",f'{b["n_complete_pairs"]}쌍 · {b["n_unit_clusters"]}단위',f'{b["estimate"]:+.2f}점',f'{b["ci95_low"]:+.2f}~{b["ci95_high"]:+.2f}']])
+        ["짝을 지은 뒤 마지막 점수 비교",f'{b["n_complete_pairs"]}쌍 · {b["n_unit_clusters"]}단위',f'{s["matched_post"]["estimate"]:+.2f}점',f'{s["matched_post"]["ci95_low"]:+.2f}~{s["matched_post"]["ci95_high"]:+.2f}'],
+        ["짝을 지은 뒤 교육 전후 변화 비교",f'{b["n_complete_pairs"]}쌍 · {b["n_unit_clusters"]}단위',f'{b["estimate"]:+.2f}점',f'{b["ci95_low"]:+.2f}~{b["ci95_high"]:+.2f}']])
     productivity=table(["지표","참여 변화","대조 변화","변화 차이","95% 구간"],[
         ["분/보고건",f'{p["mean_change_treated"]:+.2f}',f'{p["mean_change_control"]:+.2f}',f'{p["estimate"]:+.2f}',f'{p["ci95_low"]:+.2f}~{p["ci95_high"]:+.2f}'],
         ["최종 오류율(%p)",f'{q["mean_change_treated"]:+.2f}',f'{q["mean_change_control"]:+.2f}',f'{q["estimate"]:+.2f}',f'{q["ci95_low"]:+.2f}~{q["ci95_high"]:+.2f}']])
@@ -55,7 +56,7 @@ ul{padding-left:22px}li{margin:8px 0}footer{padding:28px 0 50px;color:#666;font-
 <header><a class="small" href="../../00_강의안내/02_시연따라보기.html#evaluation">← 시연 순서</a>
 <p class="kicker">06 · 교육 결과분석</p><h1>AX 교육 평가 결과 및 개선안</h1>
 <p class="intro">보고서 한 건을 만드는 시간은 줄었을까요? 리더가 일하는 방식과 최종 오류율까지 살펴본 뒤, 다음 교육에서 바꿀 내용을 정합니다.</p>
-<div class="meta"><span>가상 AX 과정</span><span>240명 = 240팀 · 24개 운영단위</span><span>Python 분석 결과</span></div>
+<div class="meta"><span>2027년 가상 팀장 교육</span><span>240명 = 240팀 · 24개 운영단위</span><span>Python 분석 결과</span></div>
 <p class="notice">참여팀은 교육 전부터 보고서 작성에 더 많은 시간을 썼습니다. 행동과 생산성은 교육 전후 기록이 모두 남은 팀끼리 비교했습니다.</p></header>
 <nav aria-label="평가 질문 목차"><a href="#reaction">교육 경험</a><a href="#profiles">후기 프로파일</a><a href="#comparison">비교 조건</a><a href="#behavior">리더 행동</a><a href="#productivity">시간과 품질</a><a href="#improve">개선과 보고</a></nav>
 '''
@@ -70,7 +71,7 @@ ul{padding-left:22px}li{margin:8px 0}footer{padding:28px 0 50px;color:#666;font-
 <p>교육 전 행동점수는 응답자 평균 44.16점, 미응답자 평균 39.46점이었습니다. 설문만으로 참석자 전체의 경험을 판단하기 어려운 이유입니다.</p>
 <div class="links"><a href="03_반응_문항별집계.csv" download>문항별 표 저장</a><a href="04_반응_원문검토초안.csv" download>원문과 검토 초안 저장</a></div></details></section>
 <section id="profiles"><h2>후기에 나타난 경험과 필요한 지원</h2>
-<p>가상 후기 {profile["n_valid"]}건에서 같은 문장을 한 번씩만 세면 {profile["n_unique"]}개입니다. 각 문장에 KOTE 감정분석을 적용하고, 뜻이 가까운 문장을 임베딩으로 묶었습니다. 표의 대표 ID를 따라가면 설문 원문을 읽을 수 있습니다.</p>
+<p>가상 후기 {profile["n_valid"]}건에서 같은 문장을 한 번씩만 세면 {profile["n_unique"]}개입니다. 각 문장에 KOTE 감정분석을 적용하고, 뜻이 가까운 문장을 임베딩으로 묶었습니다. 표의 응답 번호로 후기 분석 화면에서 설문 원문을 찾을 수 있습니다.</p>
 <p>대표 후기 한 건을 골라 보세요. 시간을 더 달라는 요청이라면 실습 중 확인할 시간이 부족했는지, 팀에서 시험해 볼 시간을 얻기 어려웠는지 원문에서 찾아봅니다.</p>
 {clusters}<p class="limit">군집에 붙인 이름은 서로 다른 문장 {profile["n_unique"]}개를 읽고 정한 임시 이름입니다. 같은 군집에서 다른 의견도 찾아본 뒤 지원 방식을 정하세요.</p>
 <div class="actions"><a class="button primary" href="../15_후기프로파일/01_후기프로파일.html#run-clusters">후기 군집 계산 · 시각화 열기</a><a class="button" href="../15_후기프로파일/01_후기프로파일.html">대표 원문과 후속 조치 확인</a></div></section>
@@ -88,10 +89,10 @@ ul{padding-left:22px}li{margin:8px 0}footer{padding:28px 0 50px;color:#666;font-
 <p class="statement">외부 행동점수의 변화 차이 {ci(b,"점")}</p>
 <p>교육 전과 추적 시점의 외부평가가 모두 있는 27쌍(54명, 18개 운영단위)을 비교했습니다. 참여자는 {b["treated_mean_pre"]:.2f}점에서 {b["treated_mean_post"]:.2f}점으로, 비교 대상자는 {b["control_mean_pre"]:.2f}점에서 {b["control_mean_post"]:.2f}점으로 올랐습니다. 자기평가는 따로 집계했습니다.</p>
 <p class="limit"><strong>이 수치를 어디까지 읽을까요?</strong> 처음 짝지은 30쌍 중 3쌍은 점수가 빠졌습니다. 교육 전 특성, 평정자 교체, 참여 동기와 지원, 같은 운영단위 안에서의 학습 공유도 점수에 영향을 줄 수 있습니다.</p>
-<div class="next"><strong>개선안</strong>과제 도출(O1), 실험 설계(O2), 근거 검토(O3), 정착 및 측정(O4)을 현업에서 언제 볼 수 있는지 정합니다. 다음 조사에는 누가 평가했는지, 응답이 빠졌다면 왜 그랬는지도 기록합니다.</div>
+<div class="next"><strong>개선안</strong>과제 찾기, 시험 계획 짜기, 근거 검토, 적용과 측정을 현업에서 언제 볼 수 있는지 정합니다. 다음 조사에는 누가 평가했는지, 응답이 빠졌다면 왜 그랬는지도 기록합니다.</div>
 <details><summary>행동점수 그래프와 세 가지 비교 방법</summary>
 <figure><img src="22_행동변화.svg" alt="27개 완전관측 쌍에서 참여 집단의 외부 행동점수가 43.44에서 48.51, 대조 집단은 42.32에서 43.95로 변함."><figcaption>행동점수 0~100점, 동일 표본의 변화 차이 비교</figcaption></figure>
-{methods}<p>회귀분석은 교육 전 특성을 고려해 추적 점수를 비교합니다. PSM 사후 비교는 같은 27쌍의 마지막 점수를, DID는 이들이 교육 전보다 얼마나 달라졌는지를 비교합니다.</p>
+{methods}<p>회귀분석은 교육 전 특성을 고려해 추적 점수를 비교합니다. 같은 27쌍에서 마지막 점수만 비교하는 방법과, 교육 전보다 얼마나 달라졌는지 비교하는 방법(이중차분)을 함께 살펴봅니다.</p>
 <p>교육 전 두 조사에 모두 응답한 25쌍의 변화 차이는 {s["prepath"]["behavior"]["estimate"]:+.2f}점(95% 구간 {s["prepath"]["behavior"]["ci95_low"]:+.2f}~{s["prepath"]["behavior"]["ci95_high"]:+.2f}점)입니다. 두 집단이 교육 없이도 같은 추세를 보였을지 판단하려면 더 긴 기록이 필요합니다.</p>
 <p class="small">95% 구간은 모형, 매칭 쌍, 두 시점 기록이 모두 있는 표본을 고정하고 운영단위 군집 CR1과 t(G−1)로 구한 근삿값입니다. 성향점수 추정과 매칭 쌍 선택에서 생기는 불확실성은 별도 검토가 필요합니다.</p>
 <div class="links"><a href="08_질문별_변화차이.csv" download>변화 차이 표 저장</a><a href="09_회귀계수.csv" download>회귀 결과 저장</a><a href="18_다면과목표별_기술통계.csv" download>역할·목표별 결과 저장</a></div></details></section>
@@ -112,12 +113,12 @@ ul{padding-left:22px}li{margin:8px 0}footer{padding:28px 0 50px;color:#666;font-
 <div class="next"><strong>업무 환경</strong>자료 담당자는 실습용 파일과 공통 양식을 준비하고, 팀장은 실제로 시험할 시간을 잡습니다.</div>
 <div class="next"><strong>평가 설계</strong>교육 전에 비교할 팀과 기록 기준을 정합니다. 같은 보고 주기의 투입시간·처리량·오류를 모으고, 기록이 빠진 팀의 사유를 남깁니다.</div>
 <details><summary>최종 보고서에 넘길 파일과 검토 조건</summary>
-<ul><li>01_평가요약.json과 질문별 해설에서 실제 수치·표본을 가져옵니다.</li><li>후기 프로파일에서 선택한 출처 ID와 검토한 지원 조치를 평가 메모에 남깁니다.</li><li>업무지표와 연결할 때는 반응, 행동, 팀 생산성의 표본·측정 범위를 확인합니다.</li><li>교육 전부터 남아 있던 차이와, 추적 기록이 빠져 비교에서 제외된 쌍의 수를 본문에 적습니다.</li><li>이번 결과로 결정할 일과 추가 자료를 모은 뒤 결정할 일을 구분합니다.</li><li>새 목표와 비용 판단에 필요한 자료를 추가 확인 항목으로 적습니다.</li></ul>
+<ul><li>01_평가요약.json과 질문별 해설에서 실제 수치·표본을 가져옵니다.</li><li>후기 프로파일에서 선택한 응답 번호와 검토한 지원 조치를 평가 메모에 남깁니다.</li><li>업무지표와 연결할 때는 반응, 행동, 팀 생산성의 표본·측정 범위를 확인합니다.</li><li>교육 전부터 남아 있던 차이와, 추적 기록이 빠져 비교에서 제외된 쌍의 수를 본문에 적습니다.</li><li>이번 결과로 결정할 일과 추가 자료를 모은 뒤 결정할 일을 구분합니다.</li><li>새 목표와 비용 판단에 필요한 자료를 추가 확인 항목으로 적습니다.</li></ul>
 <div class="links"><a href="01_평가요약.json" download>분석 요약 JSON 저장</a><a href="02_질문별_결과해설.md" download>질문별 해설 저장</a><a href="../03_AI요청문.md">분석·개선 요청문</a><a href="../02_준비자료/07_변수와분석기준.md">변수와 방법 기준</a></div></details>
-<details><summary>선택 확장: 기존 KOTE·STM 600건과 RDD 800명</summary>
+<details><summary>선택 자료: 후기 600건 분석과 지원자 800명 선발 분석</summary>
 <p>KOTE·STM과 RDD는 별도 가상 자료로 분석한 확장사례입니다. 강의에서는 결과와 해석조건을 읽고, 재실행은 각 폴더의 안내를 따릅니다.</p>
-<ul><li><strong>TEXT600:</strong> 가상 후기 600건의 감정별 점수, 주제, 공변량과의 관계를 읽습니다.</li><li><strong>RDD800:</strong> 가상 800명 중 지원 필요 점수 60점의 배정 기준 주변 314명을 비교합니다.</li></ul>
-<div class="links"><a href="../06_확장사례/00_확장사례_안내.md">별도 사례의 읽는 순서</a><a href="../../../11_시연강의/05_텍스트분석/10_텍스트결과보기.html">기존 KOTE·STM 결과 화면</a><a href="../06_확장사례/02_RDD800_기존실행본/08_결과/13_RDD기준점.png">기존 RDD 그림</a><a href="26_확장사례요약.json" download>기존 실행본 요약</a></div></details>
+<ul><li><strong>후기 분석</strong> 가상 후기 600건의 감정별 점수, 주제, 공변량과의 관계를 읽습니다.</li><li><strong>선발 기준점 분석</strong> 가상 800명 중 지원 필요 점수 60점의 배정 기준 주변 314명을 비교합니다.</li></ul>
+<div class="links"><a href="../06_확장사례/00_확장사례_안내.md">별도 사례의 읽는 순서</a><a href="../../../11_시연강의/05_텍스트분석/10_텍스트결과보기.html">감정과 주제 분석 결과</a><a href="../06_확장사례/02_RDD800_기존실행본/08_결과/13_RDD기준점.png">선발 기준점 분석 그림</a><a href="26_확장사례요약.json" download>기존 실행본 요약</a></div></details>
 <div class="actions"><a class="button primary" href="../../07_결과보고/04_완성자료/02_최종결과보고서.html">최종 보고서 열기</a><a class="button" href="../05_직접실행하기.md">내 컴퓨터에서 다시 계산하기</a></div></section>
 <footer><p>2027년 가상 팀장 교육 사례</p>
 <div class="links"><a href="14_실제실행기록.json">새 분석 실행기록</a><a href="25_통합검증기록.json">재현·조인 검증</a><a href="../06_확장사례/00_복사검증.json">기존 확장사례 복사 검증</a><a href="../06_분석실행.py" download>실행 코드 저장</a></div>

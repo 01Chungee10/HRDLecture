@@ -16,7 +16,8 @@ top_labels=" · ".join(f'{row["label"]} {row["n_responses"]}건' for row in prof
 assert E["course_id"]=="SYN_AX_PRODUCTIVITY_2027_01" and E["is_synthetic"]
 with (HERE/"02_준비자료/06_반응_원문검토초안.csv").open(encoding="utf-8-sig",newline="") as source_csv:
  feedback={row["response_id"]:row for row in csv.DictReader(source_csv)}
-comment_rows=[[rid,feedback[rid]["comment"],reading] for rid,reading in [
+def response_label(raw_id):return f"응답 {int(raw_id.removeprefix('AX_S'))}번"
+comment_rows=[[response_label(rid),feedback[rid]["comment"],reading] for rid,reading in [
  ("AX_S004","연습은 도움이 됐으나 다시 볼 시간 부족"),
  ("AX_S012","권한 설정과 양식 정비가 먼저 필요한 사례"),
  ("AX_S007","참석과 양식 확인만 언급. 만족 여부 판단 유보")
@@ -51,10 +52,10 @@ f'서술형 응답은 설문 72건 중 {E["reaction"]["nonempty_comments"]}건. 
 f'감정분석(KOTE)은 서로 다른 문장 {profiles["n_unique"]}개를 채점한 뒤 반복 응답을 포함한 {profiles["n_valid"]}건으로 집계. 임계값 {profiles["kote"]["threshold"]} 이상인 상위 라벨은 {top_labels}. 한 문장에 여러 라벨이 붙으며 ‘없음’도 다른 감정과 함께 집계 가능 [자료 7·8]',
 f'문장 임베딩으로 나눈 {profiles["clustering"]["k"]}개 군집의 실루엣 점수는 {profiles["clustering"]["silhouette"]:.2f}로 두 집단의 경계가 약함. 아래 원문과 예외를 읽고 붙인 잠정 주제명 [자료 7·8]',
 "응답 분포는 "+" / ".join(f'{item["name"]} {item["n_responses"]}건(서로 다른 {item["n_unique"]}문장)' for item in profile_rows)
-],(["응답 ID","원문","해석 요지"],comment_rows))
+],(["응답 번호","원문","해석 요지"],comment_rows))
 section("5. 리더 행동 변화",[
 "외부 행동 점수는 상사 25%, 동료 25%, 부하 50%를 반영한 가중평균. 자기평가는 별도 집계하고 평가 항목 수 또는 응답자 수가 기준에 못 미친 시점은 결측 처리 [자료 4]",
-f'교육 전 특성으로 짝지은 30쌍 중 사전·추적 점수가 모두 있는 27쌍(54명, 18개 운영단위) 비교. 참여집단 {signed(b["mean_change_treated"])}점, 비교집단 {signed(b["mean_change_control"])}점으로 변화 차이 {signed(b["estimate"])}점(PSM-DID, 조건부 95% 구간 {interval(b)}점)',
+f'교육 전 특성으로 짝지은 30쌍 중 사전·추적 점수가 모두 있는 27쌍(54명, 18개 운영단위) 비교. 참여집단 {signed(b["mean_change_treated"])}점, 비교집단 {signed(b["mean_change_control"])}점으로 변화 차이 {signed(b["estimate"])}점(비슷한 사람끼리 짝지어 전후 변화 비교, 조건부 95% 구간 {interval(b)}점)',
 f'별도 회귀분석에서는 완전관측 219명의 사전 특성을 조정한 뒤 참여집단의 추적 점수가 {num(r["estimate"])}점 높게 나타남(95% 구간 {interval(r)}점)'
 ])
 section("6. 팀 생산성 및 품질 변화",[
@@ -76,7 +77,7 @@ f'교육 전 한 구간의 변화 차이는 행동 {signed(E["prepath"]["behavio
 section("8. 차기 운영 개선안",[
 "아래 조치는 차기 운영을 위한 제안. 담당자와 점검일은 교육팀과 현업의 협의로 확정"
 ],(["개선 대상","제안 조치","확인 지표·자료"],[
-*[[row["name"]+" ("+row["representative_id"]+")",row["owner"]+" · "+row["action"],row["indicator"]] for row in profile_rows],
+*[[row["name"]+" ("+response_label(row["representative_id"])+")",row["owner"]+" · "+row["action"],row["indicator"]] for row in profile_rows],
 ["연습 시간","완성 사례를 보여준 뒤 각자 쓴 답을 검토할 시간 배정","단계별 소요시간, 미작성 항목, 확인 질문"],
 ["자료 접근","공통 항목과 단위, 사용할 자료, 접근 승인 여부와 최종 검토자 확인","자료 준비 여부, 접근 지연, 예외·수정 기록"],
 ["리더 행동","과제 선정·실험·검토·측정 행동을 같은 기준으로 다시 관찰","자기평가와 외부평가, 평가자 구성, 결측"],
@@ -105,9 +106,9 @@ def source_url(path,local):
   return path
  return "../02_준비자료/"+local if local else "../../06_교육결과분석/06_분석실행.py"
 
-title="AX 교육 결과 및 개선안"
+title="팀장 교육 결과 및 개선안"
 subtitle="전사 성과 창출을 위한 우리 팀의 AX 과제 도출 및 수행"
-intro="가상 AX 과정 결과보고 예시"
+intro="2027년 가상 팀장 교육 결과보고 예시"
 meta="가상 추적평가 기준일 2027-11-02 / 자료 개정일 2026-12-04"
 md=["# "+title,"",subtitle,"","> "+intro+"\n> "+meta,""]
 htmlparts=[]
@@ -176,7 +177,7 @@ if not args.without_docx:
    heads,rows=s["table"];tb=doc.add_table(rows=1,cols=len(heads));tb.alignment=WD_TABLE_ALIGNMENT.CENTER;tb.autofit=False
    widths=[3.8,2.5,2.2,2.6,3.9] if len(heads)==5 else [4.0,5.0,8.0]
    if len(heads)==5:widths=[4.5,2.5,2.0,2.5,5.5]
-   if heads==["응답 ID","원문","해석 요지"]:widths=[2.5,7.8,6.7]
+   if heads==["응답 번호","원문","해석 요지"]:widths=[2.5,7.8,6.7]
    for i,w in enumerate(widths):tb.columns[i].width=Cm(w)
    for i,h in enumerate(heads):tb.rows[0].cells[i].text=h
    trpr=tb.rows[0]._tr.get_or_add_trPr();repeat=OxmlElement("w:tblHeader");repeat.set(qn("w:val"),"true");trpr.append(repeat)
@@ -207,7 +208,7 @@ if not args.without_docx:
  for i,(label,path,local) in enumerate(SOURCES):
   if i:pp.add_run("   ")
   hyperlink(pp,label,path if path.startswith("https://") else "https://01chungee10.github.io/HRDLecture/materials/"+quote(path,safe="/"))
- footer=sec.footer.paragraphs[0];footer.text="AX 교육 결과보고 예시"
+ footer=sec.footer.paragraphs[0];footer.text="가상 팀장 교육 결과보고 예시"
  tab=OxmlElement("w:ptab")
  for key,val in [("alignment","right"),("relativeTo","margin"),("leader","none")]:tab.set(qn("w:"+key),val)
  footer.add_run()._r.append(tab);field=OxmlElement("w:fldSimple");field.set(qn("w:instr"),"PAGE");footer._p.append(field)

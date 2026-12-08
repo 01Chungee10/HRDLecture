@@ -1,11 +1,17 @@
 """가상 후기 CSV와 문장 임베딩 JSON에서 군집을 직접 계산합니다."""
 import csv
 import json
+import re
 from collections import defaultdict
 from itertools import combinations
 from math import atan2, cos, isfinite, sin, sqrt
 from pathlib import Path
 from statistics import mean
+
+
+def response_label(response_id):
+    match = re.fullmatch(r"AX_S([0-9]{3})", response_id)
+    return f"응답 {int(match[1])}번" if match else response_id
 
 
 def cosine_distances(vectors):
@@ -200,8 +206,12 @@ def cluster_plot_svg(payload):
     for p in points:
         x = left + side * (0.5 + (p["x"] - middle_x) / span)
         y = top + side * (0.5 - (p["y"] - middle_y) / span)
-        svg.append(f'<g data-leaf="{p["index"]}"><title>{escape(p["cluster"])} · '
-                   f'{escape(p["response_ids"][0])} · {p["n_responses"]}건 · {escape(p["text"])}</title>')
+        group = escape(p["cluster"])
+        response_id = p["response_ids"][0]
+        svg.append(f'<g data-leaf="{p["index"]}" data-cluster="{group}" '
+                   f'data-response-id="{escape(response_id)}" data-n-responses="{p["n_responses"]}">'
+                   f'<title>{group} · {escape(response_label(response_id))} · '
+                   f'{p["n_responses"]}건 · {escape(p["text"])}</title>')
         marker(x, y, groups.index(p["cluster"]), p["is_medoid"])
         svg.append('</g>')
     label(310, 54, "군집별 문장과 응답", 17)
@@ -211,7 +221,7 @@ def cluster_plot_svg(payload):
         y = 88 + i * 64
         marker(317, y - 5, i, False)
         label(330, y, f'{group} · {len(members)}문장 / {sum(p["n_responses"] for p in members)}건', 15)
-        label(330, y + 21, f'대표 {representative["response_ids"][0]}', 13)
+        label(330, y + 21, f'대표 문장 · {response_label(representative["response_ids"][0])}', 13)
     label(310, 103 + 64 * len(groups), "흰 고리 = 대표 문장", 12)
     label(20, height - 8, f'점 하나 = 고유 문장 하나 · 두 축의 설명 분산 {sum(ratios):.1%}', 13)
     return "".join(svg) + "</svg>"
@@ -277,7 +287,8 @@ def main():
         for number, group in enumerate(groups, start=1):
             center = medoid_index(group, distances)
             count = sum(len(responses[texts[i]]) for i in group)
-            print(f"G{number} · {len(group)}문장 · {count}건 · {responses[texts[center]][0]} {texts[center]}")
+            representative = response_label(responses[texts[center]][0])
+            print(f"G{number} · {len(group)}문장 · {count}건 · {representative} {texts[center]}")
             for i in group:
                 ids = responses[texts[i]]
                 writer.writerow([f"G{number}", texts[i], len(ids), "|".join(ids), int(i == center)])

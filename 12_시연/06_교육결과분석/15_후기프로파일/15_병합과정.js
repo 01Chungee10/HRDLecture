@@ -43,7 +43,7 @@
     return element;
   }
 
-  window.makeClusterTree = function (data) {
+  window.makeClusterTree = function (data, responseLabel) {
     const {points, merges, selected_k: k} = data;
     const details = html("details", undefined, "cv-tree");
     details.append(html("style", css), html("summary", "어떤 문장부터 합쳐졌나요?"));
@@ -71,7 +71,7 @@
       const group = html("strong", p.cluster);
       group.style.color = paint(p.cluster);
       label.title = p.text;
-      label.append(group, document.createTextNode(p.response_ids[0]));
+      label.append(group, document.createTextNode(responseLabel(p.response_ids[0])));
       labels.append(label);
     });
 
@@ -120,14 +120,14 @@
     const reading = html("output");
     reading.setAttribute("data-tree-reading", "");
     reading.setAttribute("aria-live", "polite");
-    const ids = node => node.leaves.map(p => p.response_ids[0]).join(", ");
+    const labelsFor = node => node.leaves.map(p => responseLabel(p.response_ids[0])).join(", ");
     function select(step) {
       slider.value = step;
       const node = nodes.get(merges[step - 1].id);
       groups.forEach((g, i) => g.toggleAttribute("data-active", i === step - 1));
       slider.setAttribute("aria-valuetext", step + "단계, 평균 거리 " + fixed(node.height));
       reading.textContent = step + " / " + merges.length + "단계 · 거리 " + fixed(node.height) +
-        " · " + node.size + "문장으로 병합 · [" + ids(node.left) + "] + [" + ids(node.right) + "]";
+        " · " + node.size + "문장으로 병합 · [" + labelsFor(node.left) + "] + [" + labelsFor(node.right) + "]";
     }
     slider.addEventListener("input", () => select(Number(slider.value)));
     groups.forEach((g, i) => g.addEventListener("click", () => select(i + 1)));

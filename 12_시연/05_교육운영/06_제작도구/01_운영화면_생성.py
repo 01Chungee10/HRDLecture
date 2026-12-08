@@ -24,7 +24,7 @@ replace("../01_발표/01_시연슬라이드.html","../../00_강의안내/02_시�
 replace('href="00_시연안내.md"','href="../01_진행안내.md"')
 replace('href="03_화면.css">','href="03_화면.css"><link rel="stylesheet" href="../../../11_시연강의/08_디자인/05_Astryx보완.css"><link rel="stylesheet" href="08_AX운영보완.css">')
 replace("2027 AI 활용 리더십 과정","우리 팀 AX 과제 도출 및 수행")
-replace("2027년 가상 AI 활용 리더십 과정","2027년 가상 AX 과제 도출 및 수행 과정")
+replace("2027년 가상 AI 활용 리더십 과정","2027년 가상 팀장 교육")
 replace("<title>우리 팀 AX 과제 도출 및 수행 · 가상 교육안내</title>", "<title>01_교육운영페이지</title>")
 replace("2027 LEADERSHIP DEVELOPMENT","2027 AX LEARNING PROGRAM")
 replace("AI 활용<br>리더십 과정","우리 팀의 AX 과제<br>도출 및 수행")
@@ -47,7 +47,7 @@ materials='''<section class="course-section" id="materials" aria-labelledby="mat
 page,n=re.subn(r'<section class="course-section" id="materials".*?(?=<section class="course-section" id="activities")',lambda _:materials+"\n",page,count=1,flags=re.S);assert n==1
 replace("기준 검토, 사례 판단, 피드백과 수정에 필요한 자료","기준 검토, 후보 비교와 실행계획 작성에 필요한 자료") if "기준 검토, 사례 판단, 피드백과 수정에 필요한 자료" in page else None
 replace("완성 예시 검토 후 새로운 사례에 적용하고 판단 수정","자료 취합 사례를 읽고 다른 후보의 계획을 직접 써 봅니다.")
-replace("근거의 위치, 누락 정보, 적용 조건 검토","자료 취합(C1)을 고른 이유를 표에서 찾습니다.")
+replace("근거의 위치, 누락 정보, 적용 조건 검토","자료 취합을 고른 이유를 표에서 찾습니다.")
 replace("대안 비교와 검토 의견을 활동지에 기록","세 후보를 비교해 내 선택과 아직 궁금한 점을 적습니다.")
 replace("피드백·수정","기준 검토·수정")
 replace("동료 의견 반영 후 업무 적용 계획 보완","다섯 기준에 비춰 계획에서 한 곳을 고칩니다.")
@@ -61,7 +61,8 @@ replace("총 12시간 중 9.6시간 이상 참석 시 수료 처리","4차시 �
 replace("출석 기준","참여 기록")
 replace("근거의 적절성, 판단 이유, 피드백 반영 여부 확인","내 파일에서 선택 이유와 사용할 자료, 담당자, 일정, 측정 방법을 확인하세요.")
 replace("적용 과제, 담당, 기한, 완료 기준을 실행표에 기록","4주 뒤에는 보고 한 건에 걸린 시간과 최종 오류율을 시험 전(건당 132분, 20건 중 4건)과 비교합니다. 다른 팀에 양식을 건넬 때는 그대로 쓸 항목과 예외를 함께 표시하세요. 가상 추적평가일은 2027. 11. 2.입니다.")
-replace("2027년 가상 교육과정의 학습자료와 참여 안내","우리 팀 AX 과제 도출 및 수행 · 2027년 가상 교육과정")
+replace("2027년 가상 교육과정의 학습자료와 참여 안내","우리 팀 AX 과제 도출 및 수행 · 2027년 가상 팀장 교육")
+replace("2027년 가상 교육과정","2027년 가상 팀장 교육")
 replace("제작·시연 안내","제작·운영 안내")
 replace("강의 화면","시연 따라보기")
 # Make every anchor destination programmatically focusable without altering runtime IDs.
@@ -74,7 +75,7 @@ replacements={
 "맞습니다. 현업에서 행동이 바뀌었는지는 별도 행동 기록을 살펴봐야 합니다.":"맞습니다. 최종 오류가 늘었는지, 예외 문서를 담당자가 검토할 수 있는지 확인하고 다음 시험 범위를 정하세요.",
 "만족도는 수업을 어떻게 느꼈는지 알려 줍니다. 실제 행동이 달라졌는지는 따로 측정하세요.":"보고서는 빨리 만들었어도 오류가 늘었을 수 있습니다. 최종 문서와 담당자의 검토 기록을 열어 보세요.",
 "2027 AI 활용 리더십 과정":"우리 팀 AX 과제 도출 및 수행",
-"AI가 추천한 교육이 실제 문제를 해결할지 어떻게 확인하나요?":"C1 자료 취합을 먼저 시험하려면 어떤 조건을 확인해야 하나요?",
+"AI가 추천한 교육이 실제 문제를 해결할지 어떻게 확인하나요?":"자료 취합을 먼저 시험하려면 어떤 조건을 확인해야 하나요?",
 "어디에서 일이 막혔나요? 연습하면 나아질 일과 권한이나 도구를 바꿔야 풀릴 일을 각각 찾아보세요.":"원본 실적표를 열 수 있나요? 팀마다 같은 단위를 쓰는지, 예외 문서는 누가 최종 검토할지도 확인해 보세요.",
 "synthetic_course_id:null,note:":"synthetic_course_id:null,course_context_id:'SYN_AX_PRODUCTIVITY_2027_01',note:",
 "지금 운영 화면의 집계·질문 기록. 240명 가상 리더 평가와 별도.":"현재 시연방의 질문·답변과 응답 집계"

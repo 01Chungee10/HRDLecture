@@ -191,7 +191,7 @@
       "id": "stm-content",
       "section": "교육 결과",
       "title": "사무와 현장은 어떤 예시를 원했을까요?",
-      "state": "선택 확장 · AX 사례와 분리"
+      "state": "선택 확장 · 별도 가상 후기"
     },
     {
       "id": "joint-reading",
@@ -214,7 +214,7 @@
   ],
   "prompts": {
     "research": {
-      "characters": 644,
+      "characters": 605,
       "source": "../../12_시연/01_교육동향조사/03_AI요청문.md"
     },
     "hrbp": {
@@ -226,11 +226,11 @@
       "source": "../../12_시연/06_교육결과분석/15_후기프로파일/00_읽기안내.md"
     },
     "codex": {
-      "characters": 1653,
+      "characters": 1622,
       "source": "../../12_시연/01_교육동향조사/03_AI요청문.md"
     },
     "synthesis": {
-      "characters": 2069,
+      "characters": 2162,
       "source": "../../12_시연/02_교육요구분석/03_AI요청문.md"
     },
     "needs-followup": {
@@ -238,19 +238,19 @@
       "source": "../../12_시연/02_교육요구분석/03_AI요청문.md"
     },
     "intervention": {
-      "characters": 2069,
+      "characters": 2162,
       "source": "../../12_시연/02_교육요구분석/03_AI요청문.md"
     },
     "design": {
-      "characters": 1985,
+      "characters": 1996,
       "source": "../../12_시연/03_교육과정설계/03_AI요청문.md"
     },
     "content": {
-      "characters": 1274,
+      "characters": 1266,
       "source": "../../12_시연/04_교육자료제작/03_AI요청문.md"
     },
     "ops-build": {
-      "characters": 998,
+      "characters": 975,
       "source": "../../12_시연/05_교육운영/03_AI요청문.md"
     },
     "ops": {
@@ -258,7 +258,7 @@
       "source": "../../12_시연/05_교육운영/03_AI요청문.md"
     },
     "ops-summary": {
-      "characters": 441,
+      "characters": 470,
       "source": "../../12_시연/05_교육운영/03_AI요청문.md"
     },
     "reaction": {
@@ -270,7 +270,7 @@
       "source": "../../12_시연/06_교육결과분석/03_AI요청문.md"
     },
     "improve": {
-      "characters": 647,
+      "characters": 665,
       "source": "../../12_시연/06_교육결과분석/03_AI요청문.md"
     },
     "redesign": {
@@ -307,13 +307,13 @@
   "code_snippets": {
     "ax-cluster-python": {
       "source": "../../12_시연/06_교육결과분석/15_후기프로파일/09_임베딩군집_스니펫.py",
-      "sha256": "f808525619eb0302282cac7b7bef09fa1748cfb9bcacc2361faf5214ed146dc0"
+      "sha256": "04b09ea0c3bb725e01eca6d401b2f9f7e7c883b86e147d34b6ec69da89a40b49"
     }
   },
   "graphs": [
     {
       "path": "12_시연/06_교육결과분석/15_후기프로파일/16_후기군집_미리보기.svg",
-      "sha256": "5ff063d4a4215e4e48f21a512bd6498c3d7c685ab863839f6a1e6f1f3bd275e3",
+      "sha256": "12e88b5a242659ec801c8c574305552fc847c3f0a0519678024c041102844cab",
       "id_prefix": "ax-clusters"
     },
     {
@@ -332,7 +332,7 @@
       "id_prefix": "extension-stm"
     }
   ],
-  "html_bytes": 621898,
+  "html_bytes": 625980,
   "static_assets_embedded": false,
   "runtime_assets_local": true,
   "validation_scope": "정적 소스 생성. 브라우저 관찰은 별도 검증 기록을 따릅니다.",

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>01_후기프로파일</title><style>
+<title>후기에서 현업 적용 조건 읽기</title><style>
 *{box-sizing:border-box}body{margin:0;color:#252525;background:white;font:17px/1.75 'Noto Sans KR','Apple SD Gothic Neo',sans-serif;overflow-wrap:anywhere}
 main{width:min(960px,calc(100% - 36px));margin:auto;padding-bottom:60px}
 header{padding:40px 0 22px}h1,h2,h3{line-height:1.36;letter-spacing:-.035em;color:#202020}
@@ -162,9 +162,9 @@ a{color:#873300;text-underline-offset:4px}pre{white-space:pre-wrap;overflow-wrap
   #cluster-visual .cv-body { break-inside: avoid; }
 }
 </style></head><body><main>
-<header><p class="kicker">교원그룹 AX 특강 · 가상 자료 시연</p><h1>후기에서 현업 적용 조건 읽기</h1>
+<header><p class="kicker">2027년 가상 팀장 교육</p><h1>후기에서 현업 적용 조건 읽기</h1>
 <p>설문 72건 중 주관식 답변은 68건이고 4건은 빈칸입니다. 이 가상 자료에서 반복된 문장을 한 번씩만 세면 15개입니다.</p></header>
-<section><h2>한 문장에 담긴 두 가지 평가</h2><blockquote>연습은 유용했지만 화면 전환이 빨라 다시 확인할 시간이 부족했습니다.</blockquote><p class="meta">AX_S004 · 임계값 이상 안타까움/실망 0.958 · 불평/불만 0.891 · 당황/난처 0.672</p><p>이 응답자는 연습이 유용했다고 했습니다. 부족했던 건 다음 화면으로 넘어가기 전에 결과를 다시 볼 시간입니다. 다음 기수에서는 같은 연습을 두고 화면을 넘기는 시점을 바꿔 볼 수 있습니다.</p>
+<section><h2>한 문장에 담긴 두 가지 평가</h2><blockquote>연습은 유용했지만 화면 전환이 빨라 다시 확인할 시간이 부족했습니다.</blockquote><p class="meta">응답 4번 · 임계값 이상 안타까움/실망 0.958 · 불평/불만 0.891 · 당황/난처 0.672</p><p>이 응답자는 연습이 유용했다고 했습니다. 부족했던 건 다음 화면으로 넘어가기 전에 결과를 다시 볼 시간입니다. 다음 기수에서는 같은 연습을 두고 화면을 넘기는 시점을 바꿔 볼 수 있습니다.</p>
 <details><summary>KOTE 집계와 임계값별 변화</summary>
 <p>KOTE는 감정 44개에 각각 점수(sigmoid)를 매깁니다. 0.4점 이상을 후보로 잡으면 한 후기에 두 개 이상이 표시되는 경우가 68건입니다. ‘없음’도 독립된 후보이므로 다른 감정과 함께 나올 수 있습니다. 응답 건수에는 같은 문장이 나온 횟수도 포함합니다.</p>
 <div class="wrap"><table><thead><tr><th scope="col">시연 임계값 이상 라벨</th><th scope="col">응답 건수</th><th scope="col">고유 문장 수</th></tr></thead><tbody><tr><td>안타까움/실망</td><td>45</td><td>10</td></tr><tr><td>기대감</td><td>41</td><td>9</td></tr><tr><td>없음</td><td>34</td><td>7</td></tr><tr><td>당황/난처</td><td>32</td><td>7</td></tr><tr><td>불평/불만</td><td>26</td><td>6</td></tr></tbody></table></div><figure><figcaption>임계값 민감도 · 유효 후기 68건 기준</figcaption><div class="wrap"><table><thead><tr><th scope="col">임계값</th><th scope="col">기준을 넘은 감정 없음</th><th scope="col">복수 라벨</th><th scope="col">‘없음’과 다른 감정 동시</th><th scope="col">안타까움/실망</th></tr></thead><tbody><tr><td>0.4</td><td>0</td><td>68</td><td>34</td><td>45</td></tr><tr><td>0.5</td><td>0</td><td>68</td><td>29</td><td>40</td></tr><tr><td>0.6</td><td>0</td><td>53</td><td>10</td><td>35</td></tr></tbody></table></div></figure>
@@ -182,11 +182,17 @@ a{color:#873300;text-underline-offset:4px}pre{white-space:pre-wrap;overflow-wrap
 <div class="code-actions"><button type="button" data-copy="cluster-python">군집분석 코드 복사</button><span role="status" class="status"></span><a href="09_임베딩군집_스니펫.py" download>Python 파일 내려받기</a></div><details><summary>Python 소스 펼치기</summary><pre id="cluster-python" class="source-code" tabindex="0" data-cluster-python>&quot;&quot;&quot;가상 후기 CSV와 문장 임베딩 JSON에서 군집을 직접 계산합니다.&quot;&quot;&quot;
 import csv
 import json
+import re
 from collections import defaultdict
 from itertools import combinations
 from math import atan2, cos, isfinite, sin, sqrt
 from pathlib import Path
 from statistics import mean
+
+
+def response_label(response_id):
+    match = re.fullmatch(r&quot;AX_S([0-9]{3})&quot;, response_id)
+    return f&quot;응답 {int(match[1])}번&quot; if match else response_id
 
 
 def cosine_distances(vectors):
@@ -381,8 +387,12 @@ def cluster_plot_svg(payload):
     for p in points:
         x = left + side * (0.5 + (p[&quot;x&quot;] - middle_x) / span)
         y = top + side * (0.5 - (p[&quot;y&quot;] - middle_y) / span)
-        svg.append(f&#x27;&lt;g data-leaf=&quot;{p[&quot;index&quot;]}&quot;&gt;&lt;title&gt;{escape(p[&quot;cluster&quot;])} · &#x27;
-                   f&#x27;{escape(p[&quot;response_ids&quot;][0])} · {p[&quot;n_responses&quot;]}건 · {escape(p[&quot;text&quot;])}&lt;/title&gt;&#x27;)
+        group = escape(p[&quot;cluster&quot;])
+        response_id = p[&quot;response_ids&quot;][0]
+        svg.append(f&#x27;&lt;g data-leaf=&quot;{p[&quot;index&quot;]}&quot; data-cluster=&quot;{group}&quot; &#x27;
+                   f&#x27;data-response-id=&quot;{escape(response_id)}&quot; data-n-responses=&quot;{p[&quot;n_responses&quot;]}&quot;&gt;&#x27;
+                   f&#x27;&lt;title&gt;{group} · {escape(response_label(response_id))} · &#x27;
+                   f&#x27;{p[&quot;n_responses&quot;]}건 · {escape(p[&quot;text&quot;])}&lt;/title&gt;&#x27;)
         marker(x, y, groups.index(p[&quot;cluster&quot;]), p[&quot;is_medoid&quot;])
         svg.append(&#x27;&lt;/g&gt;&#x27;)
     label(310, 54, &quot;군집별 문장과 응답&quot;, 17)
@@ -392,7 +402,7 @@ def cluster_plot_svg(payload):
         y = 88 + i * 64
         marker(317, y - 5, i, False)
         label(330, y, f&#x27;{group} · {len(members)}문장 / {sum(p[&quot;n_responses&quot;] for p in members)}건&#x27;, 15)
-        label(330, y + 21, f&#x27;대표 {representative[&quot;response_ids&quot;][0]}&#x27;, 13)
+        label(330, y + 21, f&#x27;대표 문장 · {response_label(representative[&quot;response_ids&quot;][0])}&#x27;, 13)
     label(310, 103 + 64 * len(groups), &quot;흰 고리 = 대표 문장&quot;, 12)
     label(20, height - 8, f&#x27;점 하나 = 고유 문장 하나 · 두 축의 설명 분산 {sum(ratios):.1%}&#x27;, 13)
     return &quot;&quot;.join(svg) + &quot;&lt;/svg&gt;&quot;
@@ -458,7 +468,8 @@ def main():
         for number, group in enumerate(groups, start=1):
             center = medoid_index(group, distances)
             count = sum(len(responses[texts[i]]) for i in group)
-            print(f&quot;G{number} · {len(group)}문장 · {count}건 · {responses[texts[center]][0]} {texts[center]}&quot;)
+            representative = response_label(responses[texts[center]][0])
+            print(f&quot;G{number} · {len(group)}문장 · {count}건 · {representative} {texts[center]}&quot;)
             for i in group:
                 ids = responses[texts[i]]
                 writer.writerow([f&quot;G{number}&quot;, texts[i], len(ids), &quot;|&quot;.join(ids), int(i == center)])
@@ -477,7 +488,7 @@ if __name__ == &quot;__main__&quot;:
 <a data-embedding-input href="05_문장별모델값.json" download>문장 임베딩 JSON</a>을 같은 작업 폴더에 둡니다.</li>
 <li>Python 노트북 셀에 복사한 코드를 붙여넣고 <kbd>Shift</kbd> + <kbd>Enter</kbd>로 실행합니다.
 VS Code에서는 <code>.py</code> 파일에 붙여넣어 저장하고 <strong>Run Python File</strong>을 누릅니다. Python 3.10 이상, 표준 라이브러리 사용.</li>
-<li>출력에서 군집 수·실루엣·대표 응답 ID를 확인합니다. <code>후기군집실습/</code>의 <code>군집도.svg</code>를 열어 문장 분포를 보고, <code>문장별_군집.csv</code>에서 원문을 골라 다음 요청문에 첨부합니다. Python 노트북에서는 셀 출력에도 군집도가 표시됩니다.
+<li>출력에서 군집 수·실루엣·대표 문장을 확인합니다. <code>후기군집실습/</code>의 <code>군집도.svg</code>를 열어 문장 분포를 보고, <code>문장별_군집.csv</code>에서 원문을 골라 다음 요청문에 첨부합니다. Python 노트북에서는 셀 출력에도 군집도가 표시됩니다.
 저장소에서 실행하면 <code>08_실습산출물/05_AX시연/</code> 아래에 저장합니다.</li></ol>
 <p>파일로 실행하려면 내려받은 Python·CSV·JSON 파일이 있는 폴더에서 터미널을 열고, 운영체제에 맞는 명령을 복사합니다.</p>
 <button type="button" data-copy="cluster-file-mac">macOS 명령 복사</button><span role="status" class="status"></span><pre id="cluster-file-mac">python3 &quot;./09_임베딩군집_스니펫.py&quot;</pre><button type="button" data-copy="cluster-file-win">Windows PowerShell 명령 복사</button><span role="status" class="status"></span><pre id="cluster-file-win">python &quot;./09_임베딩군집_스니펫.py&quot;</pre></details>
@@ -485,13 +496,13 @@ VS Code에서는 <code>.py</code> 파일에 붙여넣어 저장하고 <strong>Ru
 <p>384차원 E5 문장 벡터에 코사인 거리와 평균연결법을 적용해 2개 묶음을 얻었습니다. 군집들이 얼마나 잘 나뉘었는지를 나타내는 실루엣 값은 0.086으로 낮습니다. 아래 대표 후기와 같은 묶음의 다른 후기를 읽고, 제안한 지원이 어느 문장에 들어맞는지 살펴보세요.</p>
 <div class="profiles"><article><p class="kicker">G1 · 고유 3문장 · 15건</p>
 <h3>업무 절차·양식 확인</h3><blockquote>자료를 취합하는 순서를 나누니 시작할 업무가 분명해졌습니다.</blockquote>
-<p class="meta">군집 안의 다른 후기들과 평균 거리가 가장 짧은 문장 · AX_S001</p><p>자료를 모으는 순서와 초안을 원본에 대조하는 법을 짚은 후기입니다. 양식을 확인했다고만 답한 사람도 있어 실제로 써 보았는지는 따로 확인해야 합니다.</p>
+<p class="meta">군집 안의 다른 후기들과 평균 거리가 가장 짧은 문장 · 응답 1번</p><p>자료를 모으는 순서와 초안을 원본에 대조하는 법을 짚은 후기입니다. 양식을 확인했다고만 답한 사람도 있어 실제로 써 보았는지는 따로 확인해야 합니다.</p>
 <dl><dt>개선 후보</dt><dd>후속 과제에 원본과 초안을 대조한 예시, 작업 순서표 제공</dd><dt>담당 역할</dt><dd>과정설계 담당</dd>
-<dt>30일 뒤에 확인할 지표</dt><dd>30일 후 제출 과제 가운데 원본 대조 기록이 있는 과제의 비율</dd></dl><details><summary>이 군집의 모든 고유 문장</summary><div class="wrap"><table><thead><tr><th scope="col">대표 응답 ID</th><th scope="col">고유 원문</th><th scope="col">응답 건수</th></tr></thead><tbody><tr><td>AX_S001</td><td>자료를 취합하는 순서를 나누니 시작할 업무가 분명해졌습니다.</td><td>5</td></tr><tr><td>AX_S002</td><td>원본 수치와 초안을 대조하는 기준이 도움이 되었습니다.</td><td>5</td></tr><tr><td>AX_S007</td><td>교육을 들었고 제공된 양식을 확인했습니다.</td><td>5</td></tr></tbody></table></div></details></article><article><p class="kicker">G2 · 고유 12문장 · 53건</p>
+<dt>30일 뒤에 확인할 지표</dt><dd>30일 후 제출 과제 가운데 원본 대조 기록이 있는 과제의 비율</dd></dl><details><summary>이 군집의 모든 고유 문장</summary><div class="wrap"><table><thead><tr><th scope="col">응답 예시</th><th scope="col">고유 원문</th><th scope="col">응답 건수</th></tr></thead><tbody><tr><td>응답 1번</td><td>자료를 취합하는 순서를 나누니 시작할 업무가 분명해졌습니다.</td><td>5</td></tr><tr><td>응답 2번</td><td>원본 수치와 초안을 대조하는 기준이 도움이 되었습니다.</td><td>5</td></tr><tr><td>응답 7번</td><td>교육을 들었고 제공된 양식을 확인했습니다.</td><td>5</td></tr></tbody></table></div></details></article><article><p class="kicker">G2 · 고유 12문장 · 53건</p>
 <h3>실습·현업 적용에 대한 기대와 제약</h3><blockquote>보고 초안은 빨리 만들 수 있었지만 오류 검토는 더 연습해야겠습니다.</blockquote>
-<p class="meta">군집 안의 다른 후기들과 평균 거리가 가장 짧은 문장 · AX_S006</p><p>초안 작성과 측정 기준에 기대를 보인 후기도 있고, 오류 검토 연습이나 자료 접근, 시험할 시간을 요청한 후기도 있습니다. 같은 묶음 안에서도 필요한 지원은 의견마다 다릅니다.</p>
+<p class="meta">군집 안의 다른 후기들과 평균 거리가 가장 짧은 문장 · 응답 6번</p><p>초안 작성과 측정 기준에 기대를 보인 후기도 있고, 오류 검토 연습이나 자료 접근, 시험할 시간을 요청한 후기도 있습니다. 같은 묶음 안에서도 필요한 지원은 의견마다 다릅니다.</p>
 <dl><dt>개선 후보</dt><dd>실습 중 초안 오류를 확인할 시간 배정, 팀별 시험 일정과 자료 접근 권한 사전 협의</dd><dt>담당 역할</dt><dd>운영 담당·현업 팀장</dd>
-<dt>30일 뒤에 확인할 지표</dt><dd>30일 후 실험 예정 팀 가운데 시험 시간과 자료 접근 권한을 모두 확보한 팀의 비율</dd></dl><details><summary>이 군집의 모든 고유 문장</summary><div class="wrap"><table><thead><tr><th scope="col">대표 응답 ID</th><th scope="col">고유 원문</th><th scope="col">응답 건수</th></tr></thead><tbody><tr><td>AX_S003</td><td>예시는 이해했지만 우리 팀 자료에 적용하려면 접근권한이 필요합니다.</td><td>5</td></tr><tr><td>AX_S004</td><td>연습은 유용했지만 화면 전환이 빨라 다시 확인할 시간이 부족했습니다.</td><td>5</td></tr><tr><td>AX_S005</td><td>팀 업무 후보를 비교했지만 다음 달 실험 시간은 아직 정하지 못했습니다.</td><td>5</td></tr><tr><td>AX_S006</td><td>보고 초안은 빨리 만들 수 있었지만 오류 검토는 더 연습해야겠습니다.</td><td>5</td></tr><tr><td>AX_S008</td><td>현재 방식과 새 방식을 비교할 자료가 아직 부족합니다.</td><td>5</td></tr><tr><td>AX_S009</td><td>기초 설명이 짧아 실습의 첫 단계를 따라가기 어려웠습니다.</td><td>4</td></tr><tr><td>AX_S010</td><td>좋다는 평가는 들었지만 우리 업무에서 효과가 있을지는 모르겠습니다.</td><td>4</td></tr><tr><td>AX_S011</td><td>관리자와 측정 기준을 합의할 수 있을 것 같아 기대됩니다.</td><td>4</td></tr><tr><td>AX_S012</td><td>권한과 표준 양식이 해결되지 않아 현업 적용이 걱정됩니다.</td><td>4</td></tr><tr><td>AX_S013</td><td>시간만 줄이지 않고 오류율도 함께 확인하겠다는 점이 좋았습니다.</td><td>4</td></tr><tr><td>AX_S014</td><td>과제 도출은 쉬워졌지만 월말 일정 때문에 적용은 어렵습니다.</td><td>4</td></tr><tr><td>AX_S015</td><td>만족한다고만 답하기는 어렵습니다. 예시는 좋았지만 검토 기준은 더 필요합니다.</td><td>4</td></tr></tbody></table></div></details></article></div>
+<dt>30일 뒤에 확인할 지표</dt><dd>30일 후 실험 예정 팀 가운데 시험 시간과 자료 접근 권한을 모두 확보한 팀의 비율</dd></dl><details><summary>이 군집의 모든 고유 문장</summary><div class="wrap"><table><thead><tr><th scope="col">응답 예시</th><th scope="col">고유 원문</th><th scope="col">응답 건수</th></tr></thead><tbody><tr><td>응답 3번</td><td>예시는 이해했지만 우리 팀 자료에 적용하려면 접근권한이 필요합니다.</td><td>5</td></tr><tr><td>응답 4번</td><td>연습은 유용했지만 화면 전환이 빨라 다시 확인할 시간이 부족했습니다.</td><td>5</td></tr><tr><td>응답 5번</td><td>팀 업무 후보를 비교했지만 다음 달 실험 시간은 아직 정하지 못했습니다.</td><td>5</td></tr><tr><td>응답 6번</td><td>보고 초안은 빨리 만들 수 있었지만 오류 검토는 더 연습해야겠습니다.</td><td>5</td></tr><tr><td>응답 8번</td><td>현재 방식과 새 방식을 비교할 자료가 아직 부족합니다.</td><td>5</td></tr><tr><td>응답 9번</td><td>기초 설명이 짧아 실습의 첫 단계를 따라가기 어려웠습니다.</td><td>4</td></tr><tr><td>응답 10번</td><td>좋다는 평가는 들었지만 우리 업무에서 효과가 있을지는 모르겠습니다.</td><td>4</td></tr><tr><td>응답 11번</td><td>관리자와 측정 기준을 합의할 수 있을 것 같아 기대됩니다.</td><td>4</td></tr><tr><td>응답 12번</td><td>권한과 표준 양식이 해결되지 않아 현업 적용이 걱정됩니다.</td><td>4</td></tr><tr><td>응답 13번</td><td>시간만 줄이지 않고 오류율도 함께 확인하겠다는 점이 좋았습니다.</td><td>4</td></tr><tr><td>응답 14번</td><td>과제 도출은 쉬워졌지만 월말 일정 때문에 적용은 어렵습니다.</td><td>4</td></tr><tr><td>응답 15번</td><td>만족한다고만 답하기는 어렵습니다. 예시는 좋았지만 검토 기준은 더 필요합니다.</td><td>4</td></tr></tbody></table></div></details></article></div>
 <details><summary>군집 수 선정과 민감도</summary><div class="wrap"><table><thead><tr><th scope="col">군집 수</th><th scope="col">최소 군집 크기(고유 문장)</th><th scope="col">평균 실루엣</th></tr></thead><tbody><tr><td>2</td><td>3</td><td>0.086</td></tr><tr><td>3</td><td>1</td><td>0.052</td></tr><tr><td>4</td><td>1</td><td>0.044</td></tr><tr><td>5</td><td>1</td><td>0.074</td></tr></tbody></table></div>
 <p>각 군집 고유 2문장 이상인 분할 중 실루엣 최대. 전부 단일문장 군집 포함 시 모든 후보 비교. 동률 시 작은 k. 문장을 하나씩 빼고 같은 수의 군집으로 다시 묶었습니다. 남은 문장이 기존과 얼마나 비슷하게 묶였는지 나타내는 조정 랜드지수(ARI)는 평균 0.888, 범위 0.344~1.000입니다.</p>
 <p class="note">ARI가 1이면 남은 문장이 처음과 똑같이 묶였다는 뜻입니다. 어떤 후기를 뺐느냐에 따라 구성이 바뀌므로 군집 이름은 참고용으로 읽으세요.</p></details></section>
@@ -640,7 +651,7 @@ document.addEventListener('click',async(event)=>{
     return element;
   }
 
-  window.makeClusterTree = function (data) {
+  window.makeClusterTree = function (data, responseLabel) {
     const {points, merges, selected_k: k} = data;
     const details = html("details", undefined, "cv-tree");
     details.append(html("style", css), html("summary", "어떤 문장부터 합쳐졌나요?"));
@@ -668,7 +679,7 @@ document.addEventListener('click',async(event)=>{
       const group = html("strong", p.cluster);
       group.style.color = paint(p.cluster);
       label.title = p.text;
-      label.append(group, document.createTextNode(p.response_ids[0]));
+      label.append(group, document.createTextNode(responseLabel(p.response_ids[0])));
       labels.append(label);
     });
 
@@ -717,14 +728,14 @@ document.addEventListener('click',async(event)=>{
     const reading = html("output");
     reading.setAttribute("data-tree-reading", "");
     reading.setAttribute("aria-live", "polite");
-    const ids = node => node.leaves.map(p => p.response_ids[0]).join(", ");
+    const labelsFor = node => node.leaves.map(p => responseLabel(p.response_ids[0])).join(", ");
     function select(step) {
       slider.value = step;
       const node = nodes.get(merges[step - 1].id);
       groups.forEach((g, i) => g.toggleAttribute("data-active", i === step - 1));
       slider.setAttribute("aria-valuetext", step + "단계, 평균 거리 " + fixed(node.height));
       reading.textContent = step + " / " + merges.length + "단계 · 거리 " + fixed(node.height) +
-        " · " + node.size + "문장으로 병합 · [" + ids(node.left) + "] + [" + ids(node.right) + "]";
+        " · " + node.size + "문장으로 병합 · [" + labelsFor(node.left) + "] + [" + labelsFor(node.right) + "]";
     }
     slider.addEventListener("input", () => select(Number(slider.value)));
     groups.forEach((g, i) => g.addEventListener("click", () => select(i + 1)));
@@ -765,6 +776,11 @@ document.addEventListener('click',async(event)=>{
     "M7 2h10l6 10-6 10H7L1 12Z"
   ];
   const percent = value => (100 * value).toFixed(1) + "%";
+
+  function responseLabel(id) {
+    const match = /^AX_S([0-9]{3})$/.exec(id);
+    return match ? "응답 " + Number(match[1]) + "번" : id;
+  }
 
   function element(tag, className, text) {
     const node = document.createElement(tag);
@@ -830,7 +846,7 @@ document.addEventListener('click',async(event)=>{
     const groups = [...new Set(points.map(p => p.cluster))].sort();
     const body = element("div", "cv-body");
     const heading = element("h3", "cv-title", "후기 문장 분포");
-    const note = element("p", "cv-instruction", "점 하나는 고유 문장 하나입니다. 점을 선택하면 원문과 같은 응답을 남긴 기록을 확인할 수 있습니다.");
+    const note = element("p", "cv-instruction", "점 하나는 서로 다른 후기 한 문장입니다. 점을 선택하면 원문과 같은 문장을 남긴 응답 번호가 나옵니다. 응답 번호는 설문 CSV의 식별자 끝에 붙은 숫자입니다.");
     const legend = element("ul", "cv-legend");
     legend.setAttribute("aria-label", "군집별 문장과 응답 수");
     for (const [index, group] of groups.entries()) {
@@ -862,7 +878,7 @@ document.addEventListener('click',async(event)=>{
     const label = element("label", "cv-label", "확인할 후기");
     const select = element("select", "cv-review-select");
     for (const point of points) {
-      const option = element("option", "", point.response_ids[0] + " · " + point.cluster + (point.is_medoid ? " · 대표" : ""));
+      const option = element("option", "", responseLabel(point.response_ids[0]) + " · " + point.cluster + (point.is_medoid ? " · 대표" : ""));
       option.value = String(point.index);
       select.append(option);
     }
@@ -889,7 +905,7 @@ document.addEventListener('click',async(event)=>{
       meta.replaceChildren(marker(groupIndex, point.is_medoid), element("b", "", point.cluster + (point.is_medoid ? " · 대표 문장" : " · 후기 문장")));
       text.textContent = point.text;
       count.textContent = "같은 문장을 남긴 응답 " + point.n_responses + "건";
-      ids.replaceChildren(...point.response_ids.map(id => element("span", "", id)));
+      ids.replaceChildren(...point.response_ids.map(id => element("span", "", responseLabel(id))));
     }
 
     for (const point of points) {
@@ -898,7 +914,7 @@ document.addEventListener('click',async(event)=>{
       button.dataset.index = String(point.index);
       button.dataset.cluster = point.cluster;
       button.dataset.medoid = String(point.is_medoid);
-      const description = point.response_ids[0] + " · " + point.cluster + (point.is_medoid ? " 대표 문장" : "") + " · " + point.n_responses + "건 · " + point.text;
+      const description = responseLabel(point.response_ids[0]) + " · " + point.cluster + (point.is_medoid ? " 대표 문장" : "") + " · " + point.n_responses + "건 · " + point.text;
       button.title = description;
       button.setAttribute("aria-label", description);
       // Keep the centers of nearby points independently clickable at narrow widths.
@@ -915,7 +931,7 @@ document.addEventListener('click',async(event)=>{
     select.addEventListener("change", () => selectPoint(points.find(p => String(p.index) === select.value)));
     selectPoint(points.find(p => p.is_medoid) || points[0]);
     layout.append(figure, detail);
-    body.append(heading, note, legend, layout, window.makeClusterTree(data));
+    body.append(heading, note, legend, layout, window.makeClusterTree(data, responseLabel));
     host.replaceChildren(body);
   };
 })();

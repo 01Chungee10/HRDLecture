@@ -174,7 +174,8 @@ def main():
     snippet = import_module("09_임베딩군집_스니펫")
     visualization = snippet.build_visualization(feat["embeddings"], by_text, groups, distances, cluster["silhouette"])
     (output / "16_후기군집_미리보기.svg").write_text(snippet.cluster_plot_svg(visualization), encoding="utf-8")
-    report = renderer.render(summary, feat, by_text, prompt, command, powershell, survey_href, visualization)
+    report = renderer.render(summary, feat, by_text, prompt, command, powershell, survey_href,
+                             visualization, snippet.response_label)
     dump_json(output / "02_분석요약.json", summary)
     if args.recompute:
         dump_json(output / FEATURES, feat, compact=True)

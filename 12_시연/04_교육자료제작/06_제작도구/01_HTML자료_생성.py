@@ -18,7 +18,18 @@ assert sum(s["minutes"] for s in slides)==data["segment"]["minutes"]==30
 assert sum(b[k] for k in ["collection_hours","drafting_hours","review_hours"])==b["total_hours"]==44
 assert (b["monthly_reports"],b["final_error_documents"],b["rework_hours_included_in_total"])==(20,4,6)
 source_hash=hashlib.sha256(raw).hexdigest()
+candidate_labels={
+    candidate["id"]: f"{number}번 {candidate['name']}"
+    for number, candidate in enumerate(data["candidates"], 1)
+}
 def esc(v): return html.escape(str(v),quote=True)
+def learner_copy(value):
+    text=str(value)
+    for candidate in data["candidates"]:
+        code, name=candidate["id"], candidate["name"]
+        label=candidate_labels[code]
+        text=text.replace(f"{code} {name}",label).replace(f"{name}({code})",label)
+    return esc(text)
 def button(id_,text,variant="secondary"):
     return '<button type="button" id="%s" data-astryx-variant="%s">%s</button>'%(esc(id_),esc(variant),esc(text))
 def field(name,label,hint=""):
@@ -26,24 +37,24 @@ def field(name,label,hint=""):
     aria=' aria-describedby="%s-hint"'%name if hint else ""
     return '<div class="field"><label for="%s">%s</label>%s<textarea id="%s" data-field="%s" rows="3" maxlength="4000"%s></textarea></div>'%(name,esc(label),note,name,name,aria)
 def table(v,title):
-    heads="".join('<th scope="col">%s</th>'%esc(h) for h in v["headers"])
-    rows="".join("<tr>"+"".join(('<th scope="row">%s</th>' if i==0 else "<td>%s</td>")%esc(c) for i,c in enumerate(row))+"</tr>" for row in v["rows"])
+    heads="".join('<th scope="col">%s</th>'%learner_copy(h) for h in v["headers"])
+    rows="".join("<tr>"+"".join(('<th scope="row">%s</th>' if i==0 else "<td>%s</td>")%learner_copy(c) for i,c in enumerate(row))+"</tr>" for row in v["rows"])
     return '<p class="table-hint">좁은 화면에서는 표 안을 좌우로 움직여 읽습니다.</p><div class="table-scroll" role="region" tabindex="0" aria-label="%s 표"><table><caption class="sr-only">%s</caption><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>'%(esc(title),esc(title),heads,rows)
 sections=[]; nav=[]
 for s in slides:
     sid=s["id"]; tag="h1" if sid=="AX01" else "h2"
     nav.append('<li><a href="#%s"><span class="nav-number">%s</span><span>%s</span></a></li>'%(sid,sid[-2:],esc(s["title"].split(":")[-1].strip())))
     part=['<section class="stage-section" id="%s" tabindex="-1" aria-labelledby="%s-title"><p class="stage-kicker"><span>%s / 09</span><span>%s분</span></p><%s id="%s-title">%s</%s>'%(sid,sid,sid[-2:],s["minutes"],tag,sid,esc(s["title"]),tag)]
-    part.append('<ul class="task-list">'+"".join("<li>%s</li>"%esc(t) for t in s["body"])+"</ul>")
+    part.append('<ul class="task-list">'+"".join("<li>%s</li>"%learner_copy(t) for t in s["body"])+"</ul>")
     if "table" in s: part.append(table(s["table"],s["title"]))
     if sid=="AX01":
-        part.append('<p class="status-tag">교육용 가상 사례</p><p>2차시에서 이 활동에 30분을 씁니다.</p><div class="stage-tools">'+button("download-case","가상 기초자료 받기")+button("download-blank","빈 활동지 받기")+'</div>')
+        part.append('<p class="status-tag">2027년 가상 팀장 교육</p><p>2차시에서 이 활동에 30분을 씁니다.</p><div class="stage-tools">'+button("download-case","가상 기초자료 받기")+button("download-blank","빈 활동지 받기")+'</div>')
     elif sid=="AX02":
         part.append('<details><summary>수치를 읽을 때 확인할 점</summary><div class="detail-body"><p>%s</p><p>같은 보고서 20건이 취합, 초안, 검토를 차례로 거칩니다.</p></div></details>'%esc(data["caution"]))
     elif sid=="AX03":
         cards=[]
         for c in data["candidates"]:
-            cards.append('<article class="candidate"><h3>%s · %s</h3><p>%s</p><p><strong>시험으로 알아볼 점</strong><br>%s</p><p><strong>먼저 확인할 조건</strong><br>%s</p></article>'%(esc(c["id"]),esc(c["name"]),esc(c["example"]),esc(c["hypothesis"]),esc(c["unknown"])))
+            cards.append('<article class="candidate"><h3>%s</h3><p>%s</p><p><strong>시험으로 알아볼 점</strong><br>%s</p><p><strong>먼저 확인할 조건</strong><br>%s</p></article>'%(esc(candidate_labels[c["id"]]),esc(c["example"]),esc(c["hypothesis"]),esc(c["unknown"])))
         part.append('<div class="candidate-grid">'+"".join(cards)+'</div>')
     elif sid=="AX05":
         candidate=next(c for c in data["candidates"] if c["id"]=="C2")
@@ -52,7 +63,7 @@ for s in slides:
                         f'자료 준비도는 {candidate["data_readiness"]}/5점, 실행 가능성은 {candidate["feasibility"]}/5점입니다.')
         part.append('<div class="form-stack">'+field("practice_data","1. 초안 작성 전에 확정할 자료")+field("practice_review","2. 사람이 확인할 내용")+field("practice_decision","3. 계속·수정·중단을 정할 기준")+'</div><details><summary>작성한 뒤 확인 예시 열기</summary><div class="detail-body"><ol>'+"".join("<li>%s</li>"%esc(t) for t in s["sample_answer"])+'</ol><p id="practice-original-record" hidden><strong>대조할 원문 · 대표팀의 시험 전 기록</strong><br>'+esc(source_excerpt)+'</p><p id="practice-check">내 답에서 빠진 점이 있으면 위 칸에 덧붙이세요.</p></div></details>')
     elif sid=="AX06":
-        choices="".join('<label class="choice"><input type="radio" name="candidate" data-field="candidate" value="%s"><span>%s · %s</span></label>'%(c["id"],c["id"],esc(c["name"])) for c in data["candidates"])
+        choices="".join('<label class="choice"><input type="radio" name="candidate" data-field="candidate" value="%s"><span>%s</span></label>'%(esc(c["id"]),esc(candidate_labels[c["id"]])) for c in data["candidates"])
         part.append('<fieldset><legend>먼저 시험할 업무</legend><div class="choice-grid">'+choices+'</div></fieldset><div class="form-stack">'+field("reason_one","선택 이유 1","한 달에 얼마나 자주 하는 일인가요?")+field("reason_two","선택 이유 2","쓸 수 있는 자료나 함께할 담당자가 있나요?")+field("unconfirmed","담당자에게 먼저 물어볼 것")+'</div>')
     elif sid=="AX07":
         part.append('<p class="selection-note" id="chosen-project">위에서 먼저 시험할 과제를 골라 주세요.</p><div class="plan-grid">'+field("plan_scope","과제·범위","어느 단계의 어떤 문서로 시험하나요? 제외할 문서도 적어 주세요.")+field("plan_roles","담당·지원","누가 실행하고 누가 최종 검토하나요? 4주 일정과 함께 자료 사용 승인과 공통 양식을 맡을 사람도 적어 주세요.")+field("plan_measure","확인","시험 전에는 한 건에 132분이 걸렸고 20건 중 4건에 최종 오류가 남았습니다. 4주 뒤 누가 같은 기준으로 두 값을 다시 잴까요?")+field("plan_decision","후속 결정","어떤 결과면 계속하고, 어떤 결과면 바꾸거나 멈출까요? 다음 점검일도 적어 주세요.")+'</div>')
@@ -120,14 +131,14 @@ const allowed=new Set(inputs.map(n=>n.dataset.field));
 let values={},canStore=true,timer;
 try{const saved=JSON.parse(localStorage.getItem(key)||'{}');if(saved&&typeof saved==='object'&&!Array.isArray(saved))Object.keys(saved).forEach(k=>{if(allowed.has(k)){if(k==='candidate'){if(['C1','C2','C3'].includes(saved[k]))values[k]=saved[k];}else if(k.startsWith('self_'))values[k]=saved[k]===true;else if(typeof saved[k]==='string')values[k]=saved[k].slice(0,4000);}});}catch(_){canStore=false;}
 const byId=id=>document.getElementById(id);
-function updateSelection(){const c=course.candidates.find(c=>c.id===values.candidate);byId('chosen-project').textContent=c?'선택한 과제: '+c.id+' · '+c.name:'위에서 먼저 시험할 과제를 골라 주세요.';}
+function updateSelection(){const c=course.candidates.find(c=>c.id===values.candidate);byId('chosen-project').textContent=c?'선택한 과제: '+c.name:'위에서 먼저 시험할 과제를 골라 주세요.';}
 function save(){try{localStorage.setItem(key,JSON.stringify(values));canStore=true;}catch(_){canStore=false;}byId('save-state').textContent=canStore?'이 브라우저에 임시 저장했습니다. 다른 기기에서 보려면 파일을 내려받으세요.':'임시 저장이 꺼져 있습니다. 창을 닫기 전에 파일을 내려받으세요.';}
 inputs.forEach(n=>{const k=n.dataset.field;if(n.type==='radio')n.checked=values[k]===n.value;else if(n.type==='checkbox')n.checked=values[k]===true;else n.value=typeof values[k]==='string'?values[k]:'';n.addEventListener(n.type==='checkbox'||n.type==='radio'?'change':'input',()=>{values[k]=n.type==='checkbox'?n.checked:n.value;updateSelection();save();});});
 updateSelection();if(!canStore)byId('save-state').textContent='임시 저장이 꺼져 있습니다. 창을 닫기 전에 파일을 내려받으세요.';
 function notify(t){byId('toast').textContent=t;byId('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>byId('toast').hidden=true,5000);}
 function download(name,type,text){const blob=new Blob([text],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);notify('다운로드를 시작했습니다. 파일을 열어 작성한 내용을 확인해 보세요.');}
 function markdown(blank){const v=blank?{}:values,get=k=>v[k]||'(미작성)',c=course.candidates.find(c=>c.id===v.candidate);
-const lines=['# 우리 팀 AX 과제 선정과 실행계획 작성','',(nextEdition?'교육용 가상 사례 · 다음 기수 활동지':'교육용 가상 사례 · 개인 활동지'),'작성 상태: '+(blank?'빈 양식':'개인 작성 결과'),'과정: '+course.course_id,'대표팀: AX_T001 · 2027-07-27 사전자료','월 보고 20건, 24+12+8=44시간, 재작업 6시간은 44시간에 포함','최종 오류 문서 4/20건=20%.','','## 일부 완성 과제: C2 보고 초안',...(nextEdition?[payload.nextPracticeCue]:[]),'확정할 자료: '+get('practice_data'),'사람의 검토: '+get('practice_review'),'후속 판단: '+get('practice_decision'),'','## 선택','과제: '+(c?c.id+' '+c.name:'(미선택)'),'이유 1: '+get('reason_one'),'이유 2: '+get('reason_two'),'확인할 조건: '+get('unconfirmed'),'','## 4주 실행계획','과제·범위: '+get('plan_scope'),'담당·지원: '+get('plan_roles'),'확인: '+get('plan_measure'),'후속 결정: '+get('plan_decision'),'','## 자기 확인'];
+const lines=['# 우리 팀 AX 과제 선정과 실행계획 작성','',(nextEdition?'2027년 가상 팀장 교육 · 다음 기수 활동지':'2027년 가상 팀장 교육 · 개인 활동지'),'작성 상태: '+(blank?'빈 양식':'개인 작성 결과'),'사례: 가상 운영지원팀 · 교육 전(7월 27일)','월 보고 20건, 취합 24시간·초안 12시간·검토 8시간. 총 44시간에 재작업 6시간 포함.','최종 오류 문서 20건 중 4건(20%).','','## 보고 초안에 필요한 세 가지 조건',...(nextEdition?[payload.nextPracticeCue]:[]),'확정할 자료: '+get('practice_data'),'사람의 검토: '+get('practice_review'),'후속 판단: '+get('practice_decision'),'','## 선택','과제: '+(c?c.name:'(미선택)'),'이유 1: '+get('reason_one'),'이유 2: '+get('reason_two'),'확인할 조건: '+get('unconfirmed'),'','## 4주 실행계획','과제·범위: '+get('plan_scope'),'담당·지원: '+get('plan_roles'),'확인: '+get('plan_measure'),'후속 결정: '+get('plan_decision'),'','## 자기 확인'];
 course.assessment_criteria.forEach((t,i)=>lines.push('- ['+(v['self_'+i]?'x':' ')+'] '+t));
 lines.push('','검토 후 바꾼 곳: '+get('revision'),'','## 다음 점검','지표: '+get('next_indicator'),'시점·담당: '+get('next_review'),'다른 업무 적용·수신팀·재사용 범위: '+get('reuse_scope'),'','공통 설계: 03_교육과정설계/04_완성자료/03_교육자료_구성.json','원본 SHA-256: '+payload.sourceHash,'','');return lines.join('\n');}
 if(window.HRD_ASTRYX)window.HRD_ASTRYX.upgradeButtons(document.querySelectorAll('button'));
@@ -151,7 +162,7 @@ document='''<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>02_팀장과제선정_활동지</title><style>'''+styles+'''</style></head>
 <body class="ax-page activity-page"><a class="skip-link" href="#AX01">본문으로 이동</a><header class="site-header"><a class="wordmark" href="#AX01">HRD <strong>× AI</strong></a><p>우리 팀 AX 과제 선정 · 학습활동</p></header><div class="page-shell"><aside class="toc-shell"><nav class="toc" aria-label="학습 순서"><p class="eyebrow">30분 학습활동</p><ol>'''+"".join(nav)+'''</ol></nav></aside><main>'''+"".join(sections)+'''</main></div>
-<footer class="page-footer"><details><summary>자료 출처와 사용 안내</summary><p>공통 설계: 03_교육과정설계/04_완성자료/03_교육자료_구성.json</p><p>기초 수치: 02_교육요구분석/02_준비자료/05_가상팀업무_사전기록.csv의 AX_T001 / PRE2. 내려받는 기초자료는 공통 설계에서 추린 학습용 표입니다.</p><p>Noto Sans KR 글꼴과 Astryx 0.7.17 구성요소를 포함한 단일 HTML입니다.</p><p>설계 SHA-256: '''+source_hash+'''</p></details><details><summary>글꼴 이용조건</summary><pre>'''+esc(license_text)+'''</pre></details></footer><p id="toast" class="toast" role="status" aria-live="polite" hidden></p><script id="activity-data" type="application/json">'''+json.dumps(payload,ensure_ascii=False).replace("</","<\\/")+'''</script><script>'''+bundle+'''</script><script>'''+script.replace("</script","<\\/script")+'''</script></body></html>'''
+<footer class="page-footer"><details><summary>자료 출처와 사용 안내</summary><p>공통 설계: 03_교육과정설계/04_완성자료/03_교육자료_구성.json</p><p>기초 수치: 02_교육요구분석/02_준비자료/05_가상팀업무_사전기록.csv에 수록한 가상 운영지원팀의 교육 전(7월 27일) 기록. 내려받는 기초자료는 공통 설계에서 추린 학습용 표입니다.</p><p>Noto Sans KR 글꼴과 Astryx 0.7.17 구성요소를 포함한 단일 HTML입니다.</p><p>설계 SHA-256: '''+source_hash+'''</p></details><details><summary>글꼴 이용조건</summary><pre>'''+esc(license_text)+'''</pre></details></footer><p id="toast" class="toast" role="status" aria-live="polite" hidden></p><script id="activity-data" type="application/json">'''+json.dumps(payload,ensure_ascii=False).replace("</","<\\/")+'''</script><script>'''+bundle+'''</script><script>'''+script.replace("</script","<\\/script")+'''</script></body></html>'''
 DEST.parent.mkdir(parents=True,exist_ok=True)
 DEST.write_text(document,encoding="utf-8")
 prep=MODULE/"02_준비자료"; prep.mkdir(parents=True,exist_ok=True)

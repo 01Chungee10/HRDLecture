@@ -11,6 +11,11 @@
   ];
   const percent = value => (100 * value).toFixed(1) + "%";
 
+  function responseLabel(id) {
+    const match = /^AX_S([0-9]{3})$/.exec(id);
+    return match ? "응답 " + Number(match[1]) + "번" : id;
+  }
+
   function element(tag, className, text) {
     const node = document.createElement(tag);
     if (className) node.className = className;
@@ -75,7 +80,7 @@
     const groups = [...new Set(points.map(p => p.cluster))].sort();
     const body = element("div", "cv-body");
     const heading = element("h3", "cv-title", "후기 문장 분포");
-    const note = element("p", "cv-instruction", "점 하나는 고유 문장 하나입니다. 점을 선택하면 원문과 같은 응답을 남긴 기록을 확인할 수 있습니다.");
+    const note = element("p", "cv-instruction", "점 하나는 서로 다른 후기 한 문장입니다. 점을 선택하면 원문과 같은 문장을 남긴 응답 번호가 나옵니다. 응답 번호는 설문 CSV의 식별자 끝에 붙은 숫자입니다.");
     const legend = element("ul", "cv-legend");
     legend.setAttribute("aria-label", "군집별 문장과 응답 수");
     for (const [index, group] of groups.entries()) {
@@ -107,7 +112,7 @@
     const label = element("label", "cv-label", "확인할 후기");
     const select = element("select", "cv-review-select");
     for (const point of points) {
-      const option = element("option", "", point.response_ids[0] + " · " + point.cluster + (point.is_medoid ? " · 대표" : ""));
+      const option = element("option", "", responseLabel(point.response_ids[0]) + " · " + point.cluster + (point.is_medoid ? " · 대표" : ""));
       option.value = String(point.index);
       select.append(option);
     }
@@ -134,7 +139,7 @@
       meta.replaceChildren(marker(groupIndex, point.is_medoid), element("b", "", point.cluster + (point.is_medoid ? " · 대표 문장" : " · 후기 문장")));
       text.textContent = point.text;
       count.textContent = "같은 문장을 남긴 응답 " + point.n_responses + "건";
-      ids.replaceChildren(...point.response_ids.map(id => element("span", "", id)));
+      ids.replaceChildren(...point.response_ids.map(id => element("span", "", responseLabel(id))));
     }
 
     for (const point of points) {
@@ -143,7 +148,7 @@
       button.dataset.index = String(point.index);
       button.dataset.cluster = point.cluster;
       button.dataset.medoid = String(point.is_medoid);
-      const description = point.response_ids[0] + " · " + point.cluster + (point.is_medoid ? " 대표 문장" : "") + " · " + point.n_responses + "건 · " + point.text;
+      const description = responseLabel(point.response_ids[0]) + " · " + point.cluster + (point.is_medoid ? " 대표 문장" : "") + " · " + point.n_responses + "건 · " + point.text;
       button.title = description;
       button.setAttribute("aria-label", description);
       // Keep the centers of nearby points independently clickable at narrow widths.
@@ -160,7 +165,7 @@
     select.addEventListener("change", () => selectPoint(points.find(p => String(p.index) === select.value)));
     selectPoint(points.find(p => p.is_medoid) || points[0]);
     layout.append(figure, detail);
-    body.append(heading, note, legend, layout, window.makeClusterTree(data));
+    body.append(heading, note, legend, layout, window.makeClusterTree(data, responseLabel));
     host.replaceChildren(body);
   };
 })();
