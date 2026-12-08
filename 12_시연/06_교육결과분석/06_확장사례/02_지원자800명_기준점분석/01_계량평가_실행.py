@@ -4,6 +4,27 @@
 No downloads, installations, external calls, seed selection or source-data edits.
 Dependencies: numpy, pandas, scipy, matplotlib. Run from any directory.
 """
+
+# HRD_KOREAN_TABLE_IO_BEGIN
+# 한글 CSV 항목명은 입출력 경계에서 코드 내부 키로 대응합니다.
+from pathlib import Path as _HrdPath
+import importlib.util as _hrd_importlib
+_hrd_helper_path = next((p / "12_시연/08_실습공통/표입출력.py"
+                         for p in _HrdPath(__file__).resolve().parents
+                         if (p / "12_시연/08_실습공통/표입출력.py").is_file()), None)
+if _hrd_helper_path is None:
+    raise FileNotFoundError("저장소의 12_시연/08_실습공통/표입출력.py 파일이 필요합니다.")
+_hrd_spec = _hrd_importlib.spec_from_file_location("_hrd_table_io", _hrd_helper_path)
+_hrd_table_io = _hrd_importlib.module_from_spec(_hrd_spec)
+_hrd_spec.loader.exec_module(_hrd_table_io)
+_hrd_dict_reader = _hrd_table_io._hrd_dict_reader
+_hrd_dict_writer = _hrd_table_io._hrd_dict_writer
+_hrd_writer = _hrd_table_io._hrd_writer
+_hrd_read_csv = _hrd_table_io._hrd_read_csv
+_hrd_to_csv = _hrd_table_io._hrd_to_csv
+
+# HRD_KOREAN_TABLE_IO_END
+
 import argparse
 import hashlib
 import importlib.util
@@ -47,7 +68,7 @@ def csv(frame, path):
     frame = frame.copy()
     if "is_synthetic" not in frame:
         frame["is_synthetic"] = True
-    frame.to_csv(path, index=False, encoding="utf-8-sig", lineterminator="\n", float_format="%.10f")
+    _hrd_to_csv(frame, path, index=False, encoding="utf-8-sig", lineterminator="\n", float_format="%.10f")
 
 
 def linear_fit(y, matrix, weights=None, clusters=None):
@@ -236,8 +257,8 @@ def main():
     base = json.loads((replication / "15_분석요약.json").read_text(encoding="utf-8"))
     source_paths = [BASE_SCRIPT, INPUT / "05_평가/09_생성기록.json", INPUT / "02_가상니즈/01_전체리더_사전명부.csv", INPUT / "04_운영데이터/01_전체리더_참석현황.csv", INPUT / "05_평가/03_리더시점_패널.csv", HERE / "03_RDD_실습자료.csv"]
     source_hashes = {str(p.relative_to(ROOT)): sha(p) for p in source_paths}
-    leaders = pd.read_csv(INPUT / "04_운영데이터/01_전체리더_참석현황.csv", encoding="utf-8-sig")
-    panel = pd.read_csv(INPUT / "05_평가/03_리더시점_패널.csv", encoding="utf-8-sig")
+    leaders = _hrd_read_csv(INPUT / "04_운영데이터/01_전체리더_참석현황.csv", encoding="utf-8-sig")
+    panel = _hrd_read_csv(INPUT / "05_평가/03_리더시점_패널.csv", encoding="utf-8-sig")
     wide = panel.pivot(index="leader_id", columns="wave_id", values="score_external_100").reset_index()
     model_data = leaders[["leader_id", "unit_id", "business_context_code", "attended"] + base_module.COVARIATES].merge(wide[["leader_id", "PRE3", "POST2"]], on="leader_id", validate="one_to_one")
     if len(model_data) != 240:
@@ -256,7 +277,7 @@ def main():
                   "estimand": "adjusted POST2 mean association for complete cases; not automatically a causal effect"}
     csv(pd.DataFrame({"term": names, "estimate": fit["coef"], "se": fit["se"], "ci_low": fit["low"], "ci_high": fit["high"]}), out / "05_회귀_계수.csv")
     csv(model_data, out / "06_회귀_분석표본.csv")
-    pairs = pd.read_csv(replication / "11_주비교_쌍별변화.csv", encoding="utf-8-sig")
+    pairs = _hrd_read_csv(replication / "11_주비교_쌍별변화.csv", encoding="utf-8-sig")
     complete = pairs[pairs.complete_pair.astype(str).str.lower().eq("true")].copy()
     complete["post_difference"] = complete.attendee_to - complete.nonattendee_to
     complete["pre_difference"] = complete.attendee_from - complete.nonattendee_from
@@ -266,9 +287,9 @@ def main():
     if not np.isclose(matched_post["estimate"] - pre_gap["estimate"], did["did_points"], atol=1e-8):
         raise AssertionError("같은 표본의 사후 차이−사전 차이가 DID와 다릅니다.")
     csv(complete, out / "07_동일매칭표본_전후차이.csv")
-    balance = pd.read_csv(replication / "07_공변량균형.csv", encoding="utf-8-sig")
+    balance = _hrd_read_csv(replication / "07_공변량균형.csv", encoding="utf-8-sig")
     rd_path = HERE / "03_RDD_실습자료.csv"
-    rd = pd.read_csv(rd_path, encoding="utf-8-sig")
+    rd = _hrd_read_csv(rd_path, encoding="utf-8-sig")
     if not (len(rd) == 800 and rd.person_id.is_unique and rd.assigned.eq((rd.need_score >= 60).astype(int)).all() and rd.participated.eq(rd.assigned).all() and rd.scenario_id.eq("SYN_RDD_LEADER_2027_DEMO_01").all()):
         raise ValueError("RDD의 별도 시나리오·연속 점수·배정 준수 자료를 확인해 주세요.")
     rd_rows, diagnostics = [], []

@@ -3,6 +3,27 @@
 No model scores, latent topics, or real people are used as observations.
 The token column is extracted from text with an explicit teaching dictionary.
 """
+
+# HRD_KOREAN_TABLE_IO_BEGIN
+# 한글 CSV 항목명은 입출력 경계에서 코드 내부 키로 대응합니다.
+from pathlib import Path as _HrdPath
+import importlib.util as _hrd_importlib
+_hrd_helper_path = next((p / "12_시연/08_실습공통/표입출력.py"
+                         for p in _HrdPath(__file__).resolve().parents
+                         if (p / "12_시연/08_실습공통/표입출력.py").is_file()), None)
+if _hrd_helper_path is None:
+    raise FileNotFoundError("저장소의 12_시연/08_실습공통/표입출력.py 파일이 필요합니다.")
+_hrd_spec = _hrd_importlib.spec_from_file_location("_hrd_table_io", _hrd_helper_path)
+_hrd_table_io = _hrd_importlib.module_from_spec(_hrd_spec)
+_hrd_spec.loader.exec_module(_hrd_table_io)
+_hrd_dict_reader = _hrd_table_io._hrd_dict_reader
+_hrd_dict_writer = _hrd_table_io._hrd_dict_writer
+_hrd_writer = _hrd_table_io._hrd_writer
+_hrd_read_csv = _hrd_table_io._hrd_read_csv
+_hrd_to_csv = _hrd_table_io._hrd_to_csv
+
+# HRD_KOREAN_TABLE_IO_END
+
 from pathlib import Path
 import csv
 import hashlib
@@ -142,11 +163,11 @@ def main():
         })
     out = ROOT / "02_교육후기.csv"
     with out.open("w", encoding="utf-8-sig", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=rows[0])
+        w = _hrd_dict_writer(f, fieldnames=rows[0])
         w.writeheader()
         w.writerows(rows)
     with (ROOT / "03_전처리사전.csv").open("w", encoding="utf-8-sig", newline="") as f:
-        w = csv.writer(f); w.writerow(["token", "regex_observed_in_text"])
+        w = _hrd_writer(f); w.writerow(["token", "regex_observed_in_text"])
         w.writerows(LEXICON.items())
     examples = [
         ("SYN_EMO_01", "도와주셔서 고맙습니다. 혼자서도 다시 해 볼 수 있을 것 같아 기대됩니다.", "고마움·기대 표현"),
@@ -159,7 +180,7 @@ def main():
         ("SYN_EMO_08", "다음 교육에서는 천천히 설명해 주시면 좋겠습니다.", "개선 요청·감정 판단 유보"),
     ]
     with (ROOT / "04_감정검토_예문.csv").open("w", encoding="utf-8-sig", newline="") as f:
-        w=csv.writer(f); w.writerow(["document_id","text","author_intended_reading_not_gold_label"]);w.writerows(examples)
+        w=_hrd_writer(f); w.writerow(["document_id","text","author_intended_reading_not_gold_label"]);w.writerows(examples)
     summary = {
         "status":"synthetic_data_generated", "seed":SEED, "documents":N,
         "course_id":COURSE, "one_document_per_respondent":True,

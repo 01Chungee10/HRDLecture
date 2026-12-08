@@ -1,4 +1,4 @@
-﻿wave_id,attended,variable,n_valid,n_missing,mean,sd
+﻿측정시점,교육참석여부,변수명,유효응답수,결측수,평균,표준편차
 FOLLOWUP,0,score_external_100,139,11,43.8666031458,5.3735042055
 FOLLOWUP,0,score_self_100,136,14,50.9683560924,7.6588114663
 FOLLOWUP,0,score_manager_100,139,11,45.9628725592,8.5477586462

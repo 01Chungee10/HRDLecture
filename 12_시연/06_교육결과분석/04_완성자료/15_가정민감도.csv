@@ -1,4 +1,4 @@
-﻿comparison_id,assumed_untreated_differential_change,adjusted_estimate,shifted_ci95_low,shifted_ci95_high,interpretation
+﻿비교번호,교육없이발생할변화차이가정,보정추정값,가정보정95%구간하한,가정보정95%구간상한,해석
 behavior_primary,-2.0000000000,5.4363977089,3.8638666949,7.0089287229,illustrative fixed-bias scenario; not estimated bias and not a robust causal interval
 behavior_primary,0.0000000000,3.4363977089,1.8638666949,5.0089287229,illustrative fixed-bias scenario; not estimated bias and not a robust causal interval
 behavior_primary,2.0000000000,1.4363977089,-0.1361333051,3.0089287229,illustrative fixed-bias scenario; not estimated bias and not a robust causal interval

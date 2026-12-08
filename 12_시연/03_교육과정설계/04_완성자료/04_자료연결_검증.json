@@ -27,44 +27,51 @@
     {
       "source": "01_교육동향조사/04_완성자료/01_교육동향_조사보고서.md",
       "input_copy": "02_교육요구분석/02_준비자료/07_교육동향_조사보고서.md",
-      "sha256": "0684b5321ae7d77d503472e89092780ace625512d589259adb5e96a01ff4ac07",
-      "identical": true
+      "sha256": "c1993492bb8bb11f952769a5cd2a5e6fc9330afad21feb113ab309df7f5d25e0",
+      "identical": true,
+      "original_sha256": "0684b5321ae7d77d503472e89092780ace625512d589259adb5e96a01ff4ac07"
     },
     {
       "source": "02_교육요구분석/04_완성자료/01_교육요구분석_보고서.md",
       "input_copy": "03_교육과정설계/02_준비자료/01_교육요구분석_보고서.md",
-      "sha256": "a02a9a996e2479c8f0aea18333f1ba11266910e53de40a2c127817ff02eecfc7",
-      "identical": true
+      "sha256": "7610c8294e3c14ba639467357cdec272e359949ad4139c0529fbad68eeaf079a",
+      "identical": true,
+      "original_sha256": "a02a9a996e2479c8f0aea18333f1ba11266910e53de40a2c127817ff02eecfc7"
     },
     {
       "source": "02_교육요구분석/04_완성자료/02_개입선정_검토표.md",
       "input_copy": "03_교육과정설계/02_준비자료/02_개입선정_검토표.md",
-      "sha256": "948efc406489306e1b9982e8a77a081c8a57179f45c8a9a3c3834fd6ebc1552b",
-      "identical": true
+      "sha256": "c12d58aae99df7047bb12bc228a31a8d6382c392ab8ed086b49d5dcfc0e480ed",
+      "identical": true,
+      "original_sha256": "948efc406489306e1b9982e8a77a081c8a57179f45c8a9a3c3834fd6ebc1552b"
     },
     {
       "source": "03_교육과정설계/04_완성자료/01_교육과정_설계안.md",
       "input_copy": "04_교육자료제작/02_준비자료/02_교육과정_설계안.md",
-      "sha256": "26b1394dc594130055aaed412e4cdbfc55a2bdb5ec6fee4c4ece3811ede285aa",
-      "identical": true
+      "sha256": "8cec8697e92cc94973bccc71ee6677ea3ab6d733de9e1e8a8b74343d8b6c5995",
+      "identical": true,
+      "original_sha256": "26b1394dc594130055aaed412e4cdbfc55a2bdb5ec6fee4c4ece3811ede285aa"
     },
     {
       "source": "03_교육과정설계/04_완성자료/03_교육자료_구성.json",
       "input_copy": "04_교육자료제작/02_준비자료/01_교육자료_구성.json",
-      "sha256": "2a9bd484957ad37e8fbf6578a3dea7dba0d3bd09ee5b45e8ebe47aaa3267d3e4",
-      "identical": true
+      "sha256": "874051f4873f70f72c432145e36c394fba832f642480b8a701bfff7bdb451d7e",
+      "identical": true,
+      "original_sha256": "2a9bd484957ad37e8fbf6578a3dea7dba0d3bd09ee5b45e8ebe47aaa3267d3e4"
     },
     {
       "source": "02_교육요구분석/04_완성자료/01_교육요구분석_보고서.md",
       "input_copy": "07_결과보고/02_준비자료/01_교육요구분석_보고서.md",
-      "sha256": "a02a9a996e2479c8f0aea18333f1ba11266910e53de40a2c127817ff02eecfc7",
-      "identical": true
+      "sha256": "7610c8294e3c14ba639467357cdec272e359949ad4139c0529fbad68eeaf079a",
+      "identical": true,
+      "original_sha256": "a02a9a996e2479c8f0aea18333f1ba11266910e53de40a2c127817ff02eecfc7"
     },
     {
       "source": "03_교육과정설계/04_완성자료/01_교육과정_설계안.md",
       "input_copy": "07_결과보고/02_준비자료/02_교육과정_설계안.md",
-      "sha256": "26b1394dc594130055aaed412e4cdbfc55a2bdb5ec6fee4c4ece3811ede285aa",
-      "identical": true
+      "sha256": "8cec8697e92cc94973bccc71ee6677ea3ab6d733de9e1e8a8b74343d8b6c5995",
+      "identical": true,
+      "original_sha256": "26b1394dc594130055aaed412e4cdbfc55a2bdb5ec6fee4c4ece3811ede285aa"
     }
   ],
   "slides": [
@@ -115,5 +122,11 @@
     "handoff_count": 7,
     "result": "PASS",
     "scope": "명사형 개조식 보고서 정본 및 입력 사본 일치"
+  },
+  "table_header_review": {
+    "updated_on": "2026-12-09",
+    "handoff_count": 7,
+    "headers": "Korean",
+    "source_and_copy_identical": true
   }
 }

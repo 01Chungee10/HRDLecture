@@ -1,4 +1,4 @@
-﻿course_id,scenario_id,is_synthetic,respondent_id,leader_id,team_id,unit_id,observed_date,candidate_id,importance_1to5,current_skill_1to5,need_gap,main_barrier,nontraining_support,prior_ai_experience,preferred_learning_support
+﻿과정번호,사례번호,실습용가상자료여부,응답자번호,팀장번호,팀번호,조직단위번호,관측일,후보과제번호,중요도(1~5점),현재역량(1~5점),요구격차,주요장애요인,교육외지원,사전인공지능사용경험,선호하는학습지원
 과정01,자료01,1,AX_N003,AX_L003,AX_T003,AX_U01,2027-07-20,C2,4,2,2,실험 시간 부족,관리자 승인 실험 시간 확보,0,동료와 기준 비교
 과정01,자료01,1,AX_N004,AX_L004,AX_T004,AX_U01,2027-07-20,C1,3,5,-2,공통 양식 부재,팀 공통 양식과 항목 책임자 지정,0,우리 팀 업무자료 실습
 과정01,자료01,1,AX_N005,AX_L005,AX_T005,AX_U01,2027-07-20,C3,4,2,2,공통 양식 부재,팀 공통 양식과 항목 책임자 지정,1,우리 팀 업무자료 실습

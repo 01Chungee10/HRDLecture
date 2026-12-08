@@ -1,4 +1,4 @@
-﻿course_id,scenario_id,is_synthetic,leader_id,team_id,unit_id,team_name,business_context,baseline_date,team_size,leader_tenure_years,data_access_1to5,process_standard_1to5,manager_support_1to5,prior_ai_hours,pre_minutes_per_report,pre_ax_score,attended,propensity,logit,in_common_support,matched,unmatched_reason
+﻿과정번호,사례번호,실습용가상자료여부,팀장번호,팀번호,조직단위번호,팀명,사업맥락,사전기준일,팀인원,팀장경력(년),자료접근성(1~5점),업무절차표준화(1~5점),상사지원(1~5점),사전인공지능학습시간,사전보고서당소요시간(분),사전인공지능활용점수,교육참석여부,성향점수,로그오즈값,공통비교범위포함,매칭여부,매칭되지않은이유
 과정01,자료01,1,AX_L001,AX_T001,AX_U01,가상 운영지원팀,운영지원,2027-07-27,12,10.3300000000,4,3,4,44.9800000000,132.0000000000,42.7083333300,1,0.6685136622,0.7014702381,1,0,no_available_same_unit_control_within_caliper
 과정01,자료01,1,AX_L002,AX_T002,AX_U01,가상 운영지원팀 002,운영지원,2027-07-27,8,1.9900000000,4,5,4,8.6300000000,102.4000000000,44.7916666700,1,0.5977008211,0.3958942916,1,0,no_available_same_unit_control_within_caliper
 과정01,자료01,1,AX_L003,AX_T003,AX_U01,가상 운영지원팀 003,운영지원,2027-07-27,18,4.1400000000,4,3,1,2.0600000000,134.1483871000,44.0104166700,0,0.1612772836,-1.6487550171,1,0,control_not_selected

@@ -5,7 +5,7 @@
   "course_id": "SYN_TEXT_REVIEW_2027_V1",
   "one_document_per_respondent": true,
   "independent_of_240_leader_dataset": true,
-  "input_sha256": "80c7c6499bb51f94228799136c0f3ab8cab263c7df8888ba435dd154c212cf6e",
+  "input_sha256": "cb42b68912c88bc57d04dd5a6a6607359267a8777568f721578149183befdb66",
   "role_counts": {
     "frontline": 301,
     "office": 299
@@ -19,5 +19,12 @@
   "emotion_note": "검토 예문의 의도는 작성자 설계 설명이며 다수 평가자가 검증한 정답 라벨이 아님.",
   "lexicon_size": 61,
   "token_count_min": 15,
-  "token_count_max": 24
+  "token_count_max": 24,
+  "original_input_sha256": "80c7c6499bb51f94228799136c0f3ab8cab263c7df8888ba435dd154c212cf6e",
+  "table_header_migration": {
+    "headers": "Korean",
+    "data_values_preserved": true,
+    "model_rerun": false,
+    "mapping": "12_시연/08_실습공통/01_표항목_대응.csv"
+  }
 }

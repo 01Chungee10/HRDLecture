@@ -2,6 +2,27 @@
 """Independent invariants and attachment-bundle reproduction for the new AX case.
 Does not change canonical data, prior extension cases, or fixed seeds.
 """
+
+# HRD_KOREAN_TABLE_IO_BEGIN
+# 한글 CSV 항목명은 입출력 경계에서 코드 내부 키로 대응합니다.
+from pathlib import Path as _HrdPath
+import importlib.util as _hrd_importlib
+_hrd_helper_path = next((p / "12_시연/08_실습공통/표입출력.py"
+                         for p in _HrdPath(__file__).resolve().parents
+                         if (p / "12_시연/08_실습공통/표입출력.py").is_file()), None)
+if _hrd_helper_path is None:
+    raise FileNotFoundError("저장소의 12_시연/08_실습공통/표입출력.py 파일이 필요합니다.")
+_hrd_spec = _hrd_importlib.spec_from_file_location("_hrd_table_io", _hrd_helper_path)
+_hrd_table_io = _hrd_importlib.module_from_spec(_hrd_spec)
+_hrd_spec.loader.exec_module(_hrd_table_io)
+_hrd_dict_reader = _hrd_table_io._hrd_dict_reader
+_hrd_dict_writer = _hrd_table_io._hrd_dict_writer
+_hrd_writer = _hrd_table_io._hrd_writer
+_hrd_read_csv = _hrd_table_io._hrd_read_csv
+_hrd_to_csv = _hrd_table_io._hrd_to_csv
+
+# HRD_KOREAN_TABLE_IO_END
+
 from pathlib import Path
 import argparse, ast, hashlib, json, shutil, subprocess, sys, tempfile
 import numpy as np
@@ -20,8 +41,8 @@ def main():
     for rel,expected in gen["files_sha256"].items():
         assert sha(root/rel)==expected,rel
     good("generation_input_hashes",len(gen["files_sha256"]))
-    roster=pd.read_csv(pre/"01_팀장과팀_사전명부.csv");task=pd.read_csv(pre/"05_팀업무_사전기록.csv")
-    need=pd.read_csv(pre/"03_교육요구조사.csv")
+    roster=_hrd_read_csv(pre/"01_팀장과팀_사전명부.csv");task=_hrd_read_csv(pre/"05_팀업무_사전기록.csv")
+    need=_hrd_read_csv(pre/"03_교육요구조사.csv")
     assert roster.leader_id.nunique()==roster.team_id.nunique()==240 and roster.unit_id.nunique()==24
     assert roster.groupby("unit_id").size().eq(10).all()
     assert need.leader_id.nunique()==120 and set(need.leader_id)<=set(roster.leader_id)
@@ -30,7 +51,7 @@ def main():
     good("population_and_pre_roster_copy","240 unique leaders/teams; 24 units; 120 unique pre respondents; byte-identical analysis copy")
     forbidden={"attended","invited","completed","submitted_date","score_external_100","minutes_per_report","FOLLOWUP","POST1"}
     for path in pre.glob("*.csv"):
-        d=pd.read_csv(path)
+        d=_hrd_read_csv(path)
         assert not (set(d.columns)&forbidden),(path.name,set(d.columns)&forbidden)
         for col in ["observed_date","baseline_date","request_date"]:
             if col in d:assert pd.to_datetime(d[col]).max()<=pd.Timestamp("2027-07-27")
@@ -41,12 +62,12 @@ def main():
     assert v.final_error_reports.eq(4).all() and v.rework_hours_included.sum()==6
     assert v.set_index("candidate_id").task_hours_monthly.to_dict()=={"C1":24.0,"C2":12.0,"C3":8.0}
     good("predeclared_representative_vignette","44h/20 reports/4 final errors; 6 rework hours already included")
-    att=pd.read_csv(inp/"01_교육참여.csv");reaction=pd.read_csv(inp/"02_교육후_설문.csv")
+    att=_hrd_read_csv(inp/"01_교육참여.csv");reaction=_hrd_read_csv(inp/"02_교육후_설문.csv")
     assert att.invited.sum()==96 and att.attended.sum()==90 and att.completed.sum()==76
     assert (att.attended<=att.invited).all() and (att.completed<=att.attended).all()
     assert reaction.leader_id.is_unique and len(reaction)==72 and set(reaction.leader_id)<=set(att.loc[att.attended==1,"leader_id"])
     good("participation_response_denominators","96 invited; 90 attended; 76 completed; 72 reactions; 18 whole-survey nonresponses")
-    prod=pd.read_csv(inp/"05_팀업무지표_패널.csv")
+    prod=_hrd_read_csv(inp/"05_팀업무지표_패널.csv")
     assert not prod.duplicated(["team_id","wave_id"]).any()
     observed=prod[prod.observed==1]
     assert observed.report_count.gt(0).all() and observed.final_error_reports.between(0,observed.report_count).all()
@@ -59,7 +80,7 @@ def main():
         assert abs(g.task_hours_monthly.sum()-pr.total_hours)<1e-7
         assert g.report_count.nunique()==1 and g.report_count.iloc[0]==pr.report_count
     good("productivity_units_and_missingness","ratios recomputed from numerators; PRE tasks reconcile with team panel; missing not zero")
-    pairs=pd.read_csv(out/"06_고정매칭쌍.csv");scores=pd.read_csv(out/"05_성향점수와선택상태.csv")
+    pairs=_hrd_read_csv(out/"06_고정매칭쌍.csv");scores=_hrd_read_csv(out/"05_성향점수와선택상태.csv")
     assert pairs.treated_id.is_unique and pairs.control_id.is_unique
     assert set(pairs.treated_id).isdisjoint(set(pairs.control_id))
     selected=scores.set_index("leader_id")
@@ -69,7 +90,7 @@ def main():
     assert pairs.logit_distance.le(summary["psm"]["caliper_logit"]+1e-10).all()
     good("matching_constraints","actual attendance, no replacement, common support and fixed caliper")
     for filename,key in [("16_행동_완전관측쌍.csv","behavior"),("17_생산성_완전관측쌍.csv","productivity")]:
-        cp=pd.read_csv(out/filename)
+        cp=_hrd_read_csv(out/filename)
         direct=(cp.treated_post.mean()-cp.control_post.mean())-(cp.treated_pre.mean()-cp.control_pre.mean())
         assert abs(direct-summary[key]["estimate"])<1e-8
         # A saturated two-group/two-period OLS has the same DID coefficient.
@@ -86,8 +107,9 @@ def main():
     good("reaction_table_denominators","all item counts, observed means and distributions independently recomputed")
     manifest=json.loads((here/"06_확장사례/00_복사검증.json").read_text())
     for row in manifest["files"]:
-        assert sha(root/row["source"])==row["sha256"]==sha(root/row["copy"])
-    good("archived_originals_unchanged",f'{len(manifest["files"])} byte-identical source/copy files; no old model rerun')
+        if (root/row["source"]).exists(): assert sha(root/row["source"]) == row["sha256"]
+        assert sha(root/row["copy"]) == row.get("copy_sha256", row["sha256"])
+    good("archived_originals_unchanged",f'{len(manifest["files"])} source and current copy hashes checked separately; no model rerun')
     # Syntax check without importing or running archived heavy models.
     for path in [here/"06_분석실행.py",here/"08_데이터생성.py",here/"10_확장사례_복사.py",
                  here/"12_학습문서_생성.py",here/"06_확장사례/02_지원자800명_기준점분석/09_RDD만_선택재현.py"]:

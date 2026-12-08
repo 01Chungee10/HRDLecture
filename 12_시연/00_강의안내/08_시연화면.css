@@ -223,3 +223,21 @@ html:has(.ax-page){scroll-padding-block-start:var(--ax-anchor,1.5rem)}
  .ax-page a.action,.ax-page .result-link{background:var(--kyowon-paper);color:var(--kyowon-ink);border:var(--ax-hairline) solid var(--kyowon-border);padding:.4rem .6rem}
  .guide-links,.lesson-references{font-size:9pt}.extension-section{break-before:page}
 }
+
+
+/* 마지막 장면의 추가 업무 활용 팁 */
+.work-tips{margin-block-start:2rem;padding-block-start:2rem;border-block-start:2px solid var(--kyowon-orange,#ff7200);scroll-margin-block-start:6rem}
+.work-tips>header{max-inline-size:48rem;margin-block-end:1.8rem}
+.work-tips>header h3{font-size:clamp(1.4rem,2.1vw,1.9rem);line-height:1.45;margin-block:.5rem 1rem}
+.work-tip-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem}
+.work-tip{display:flex;flex-direction:column;align-items:flex-start;min-inline-size:0;padding-block:1.4rem;border-block-start:1px solid var(--kyowon-border)}
+.work-tip:last-child{grid-column:1/-1}
+.work-tip .tip-index{margin:0 0 .6rem;color:var(--kyowon-orange,#ff7200);font-size:.83rem;font-weight:750;letter-spacing:.02em}
+.work-tip h4{font-size:1.15rem;line-height:1.5;margin:0 0 .7rem}
+.work-tip p{margin:0 0 .9rem;line-height:1.75}
+.work-tip .tip-purpose{font-weight:650}
+.work-tip .tip-flow{padding-inline-start:1rem;border-inline-start:2px solid var(--kyowon-orange,#ff7200);color:var(--kyowon-muted)}
+.work-tip .actions{margin-block-start:auto;padding-block-start:.5rem}
+.work-tips-start{margin-block-start:1.3rem;padding:1.4rem;background:var(--kyowon-soft);border-radius:.25rem}
+.work-tips-start h4{margin-block:0 .6rem}
+@media(max-width:42rem){.work-tip-grid{grid-template-columns:minmax(0,1fr);gap:.5rem}.work-tips-start{padding:1rem}}

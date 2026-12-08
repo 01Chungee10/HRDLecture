@@ -6,7 +6,7 @@
   "n_unique": 15,
   "n_missing": 4,
   "input_file": "02_교육후_설문.csv",
-  "input_sha256": "cf99072f2e8efd22c942a0b9345eab5ffdf04944e1b7256eade41797661dc053",
+  "input_sha256": "04726aff8edab5178f5d34ec58aa0e843243c63704ce9df22189544f97737e4a",
   "kote_model": "searle-j/kote_for_easygoing_people",
   "embedding_model": "intfloat/multilingual-e5-small",
   "provenance": {
@@ -42,7 +42,12 @@
       "transformers": "4.57.6",
       "numpy": "2.5.5"
     },
-    "source_sha256": "cf99072f2e8efd22c942a0b9345eab5ffdf04944e1b7256eade41797661dc053"
+    "source_sha256": "04726aff8edab5178f5d34ec58aa0e843243c63704ce9df22189544f97737e4a",
+    "original_source_sha256": "cf99072f2e8efd22c942a0b9345eab5ffdf04944e1b7256eade41797661dc053",
+    "table_header_migration": {
+      "input_header": "한글 항목명",
+      "texts_emotions_embeddings_changed": false
+    }
   },
   "kote": {
     "threshold": 0.4,

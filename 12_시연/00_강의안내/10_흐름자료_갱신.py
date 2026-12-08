@@ -91,7 +91,7 @@ for sid,no,topic,minutes,goal,task,outputs in SPEC:
         profile=base/"15_후기프로파일"
         for name, label, instructions in [
             ("09_임베딩군집_스니펫.py", "저장한 E5 벡터로 후기 군집 재현", "VS Code에서 저장소를 열고 실행하세요. 군집도.svg에서 대표 후기를 고른 뒤 문장별_군집.csv의 응답 ID를 개선안에 적습니다."),
-            ("10_문장임베딩_스니펫.py", "새 문장을 E5 벡터로 변환", "모델을 준비한 Python 환경에서 설문 CSV의 comment 열을 읽습니다. 생성된 내_문장임베딩.json은 군집 코드의 입력입니다."),
+            ("10_문장임베딩_스니펫.py", "새 문장을 E5 벡터로 변환", "모델을 준비한 Python 환경에서 설문 CSV의 ‘주관식의견’ 열을 읽습니다. 생성된 내_문장임베딩.json은 군집 코드의 입력입니다."),
         ]:
             path=profile/name
             snippets.append({"kind":"python","label":label,"target":"VS Code의 .py 파일","source":rel(path),
@@ -99,9 +99,6 @@ for sid,no,topic,minutes,goal,task,outputs in SPEC:
         inputs.append(item("후기의 저장된 E5 문장 벡터",rel(profile/"05_문장별모델값.json"),"json"))
         results.insert(0,dict(item("AX 후기 프로파일 · 군집도와 대표 원문",rel(profile/"01_후기프로파일.html")),status="executed"))
         inputs.extend([item("후기 프로파일 분석 요약",rel(profile/"02_분석요약.json"),"json"),item("후기별 원문·모델값",rel(profile/"03_후기별결과.csv"),"csv")])
-    actual=base/"04_완성자료"/"05_Codex실행결과"/"01_AI작성결과.md"
-    if actual.exists():
-        results.extend([dict(item("기존 Codex 실행본 · 개편 전 요청문",rel(actual)),status="executed"),dict(item("기존 실행 범위와 입력 자료",rel(actual.parent/"00_읽기안내.md")),status="provided")])
     if sid=="start":results=[]  # 강의 본문은 공통 스크롤 페이지에 직접 표시한다.
     if sid in DEMO_PAGES:
         results.insert(0, dict(item("강의 핵심 시연", DEMO_PAGES[sid]), status="author_example"))

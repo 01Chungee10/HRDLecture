@@ -226,7 +226,7 @@
     {
       "id": "take-home",
       "section": "보고·현업 적용",
-      "title": "차기 활동지 개정과 내 업무 적용",
+      "title": "차기 활동지 개정과 업무 활용 팁",
       "state": "내 자료로 이어서 실행"
     }
   ],
@@ -248,7 +248,7 @@
       "source": "../../12_시연/01_교육동향조사/03_AI요청문.md"
     },
     "synthesis": {
-      "characters": 2548,
+      "characters": 2483,
       "source": "../../12_시연/02_교육요구분석/03_AI요청문.md"
     },
     "needs-followup": {
@@ -256,7 +256,7 @@
       "source": "../../12_시연/02_교육요구분석/03_AI요청문.md"
     },
     "intervention": {
-      "characters": 2548,
+      "characters": 2483,
       "source": "../../12_시연/02_교육요구분석/03_AI요청문.md"
     },
     "design": {
@@ -280,7 +280,7 @@
       "source": "../../12_시연/05_교육운영/03_AI요청문.md"
     },
     "reaction": {
-      "characters": 939,
+      "characters": 932,
       "source": "../../12_시연/06_교육결과분석/03_AI요청문.md"
     },
     "quant": {
@@ -296,8 +296,28 @@
       "source": "../../12_시연/07_결과보고/03_AI요청문.md"
     },
     "report": {
-      "characters": 1887,
+      "characters": 1863,
       "source": "../../12_시연/07_결과보고/03_AI요청문.md"
+    },
+    "daily-intel": {
+      "characters": 509,
+      "source": "../../12_시연/00_강의안내/21_실무활용팁.md"
+    },
+    "ai-od": {
+      "characters": 482,
+      "source": "../../12_시연/00_강의안내/21_실무활용팁.md"
+    },
+    "github-trending": {
+      "characters": 496,
+      "source": "../../12_시연/00_강의안내/21_실무활용팁.md"
+    },
+    "x-watch": {
+      "characters": 460,
+      "source": "../../12_시연/00_강의안내/21_실무활용팁.md"
+    },
+    "skill-search": {
+      "characters": 715,
+      "source": "../../12_시연/00_강의안내/21_실무활용팁.md"
     }
   },
   "commands": {
@@ -313,10 +333,6 @@
       "target": "Codex 입력창",
       "source": "../../12_시연/01_교육동향조사/05_직접실행하기.md"
     },
-    "reaction-mac": {
-      "target": "macOS 터미널",
-      "source": "../../12_시연/06_교육결과분석/05_직접실행하기.md"
-    },
     "reaction-win": {
       "target": "Windows PowerShell",
       "source": "../../12_시연/06_교육결과분석/05_직접실행하기.md"
@@ -325,7 +341,7 @@
   "code_snippets": {
     "ax-cluster-python": {
       "source": "../../12_시연/06_교육결과분석/15_후기프로파일/09_임베딩군집_스니펫.py",
-      "sha256": "dbe30e61fd1d57130c01a1c2fa6e77591773ec61c834be6b72da7b7af607aa48"
+      "sha256": "1ad957b858ed48fe59c9682aaffe9c12b75bf3611fa9fe9c3cf312acfd09a7b3"
     }
   },
   "graphs": [

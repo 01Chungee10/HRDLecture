@@ -1,4 +1,4 @@
-variable,type,meaning,analysis_role
+﻿변수명,유형,의미,분석용도
 is_synthetic,boolean,모든 행이 가상 자료임을 표시,자료 구분
 scenario_id,string,기존 240명 사례와 다른 RDD 교육배정 시나리오,자료 구분
 person_id,string,RD로 시작하는 가상 개인 ID,유일키

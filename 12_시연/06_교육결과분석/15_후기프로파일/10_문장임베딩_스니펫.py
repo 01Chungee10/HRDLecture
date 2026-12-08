@@ -1,4 +1,16 @@
 """반응설문 CSV에서 한국어 후기의 E5 문장 임베딩을 계산합니다."""
+
+# HRD_KOREAN_TABLE_IO_BEGIN
+import csv as _hrd_csv
+_HRD_INTERNAL = {'응답번호': 'response_id', '주관식의견': 'comment'}
+
+def _hrd_dict_reader(*args, **kwargs):
+    reader = _hrd_csv.DictReader(*args, **kwargs)
+    reader.fieldnames = [_HRD_INTERNAL.get(k, k) for k in (reader.fieldnames or [])]
+    return reader
+
+# HRD_KOREAN_TABLE_IO_END
+
 import csv
 import hashlib
 import json
@@ -23,7 +35,7 @@ root = next((p for p in (here, *here.parents) if (p / relative_survey).is_file()
 survey = root / relative_survey if root else here / survey_name
 output = (root / "08_실습산출물/05_AX시연" if root else here) / "후기군집실습"
 with survey.open(encoding="utf-8-sig", newline="") as f:
-    comments = [row["comment"].strip() for row in csv.DictReader(f)]
+    comments = [row["comment"].strip() for row in _hrd_dict_reader(f)]
 texts = list(dict.fromkeys(comment for comment in comments if comment))
 if not texts:
     raise ValueError("임베딩할 후기 문장이 없습니다.")

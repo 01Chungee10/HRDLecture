@@ -1,4 +1,16 @@
 """후기 CSV와 문장 임베딩 JSON에서 군집을 직접 계산합니다."""
+
+# HRD_KOREAN_TABLE_IO_BEGIN
+import csv as _hrd_csv
+_HRD_INTERNAL = {'응답번호': 'response_id', '주관식의견': 'comment'}
+
+def _hrd_dict_reader(*args, **kwargs):
+    reader = _hrd_csv.DictReader(*args, **kwargs)
+    reader.fieldnames = [_HRD_INTERNAL.get(k, k) for k in (reader.fieldnames or [])]
+    return reader
+
+# HRD_KOREAN_TABLE_IO_END
+
 import csv
 import json
 import re
@@ -258,7 +270,7 @@ def main():
     # 고유 문장마다 한 번만 군집을 계산하고, 응답 ID로 반복 건수를 복원합니다.
     responses = defaultdict(list)
     with survey.open(encoding="utf-8-sig", newline="") as file:
-        for row in csv.DictReader(file):
+        for row in _hrd_dict_reader(file):
             text = row["comment"].strip()
             if text:
                 responses[text].append(row["response_id"])

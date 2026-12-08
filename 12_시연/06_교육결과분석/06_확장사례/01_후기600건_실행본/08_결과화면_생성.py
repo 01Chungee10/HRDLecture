@@ -1,4 +1,25 @@
 """Build an offline view from saved model outputs and the bundled course theme."""
+
+# HRD_KOREAN_TABLE_IO_BEGIN
+# 한글 CSV 항목명은 입출력 경계에서 코드 내부 키로 대응합니다.
+from pathlib import Path as _HrdPath
+import importlib.util as _hrd_importlib
+_hrd_helper_path = next((p / "12_시연/08_실습공통/표입출력.py"
+                         for p in _HrdPath(__file__).resolve().parents
+                         if (p / "12_시연/08_실습공통/표입출력.py").is_file()), None)
+if _hrd_helper_path is None:
+    raise FileNotFoundError("저장소의 12_시연/08_실습공통/표입출력.py 파일이 필요합니다.")
+_hrd_spec = _hrd_importlib.spec_from_file_location("_hrd_table_io", _hrd_helper_path)
+_hrd_table_io = _hrd_importlib.module_from_spec(_hrd_spec)
+_hrd_spec.loader.exec_module(_hrd_table_io)
+_hrd_dict_reader = _hrd_table_io._hrd_dict_reader
+_hrd_dict_writer = _hrd_table_io._hrd_dict_writer
+_hrd_writer = _hrd_table_io._hrd_writer
+_hrd_read_csv = _hrd_table_io._hrd_read_csv
+_hrd_to_csv = _hrd_table_io._hrd_to_csv
+
+# HRD_KOREAN_TABLE_IO_END
+
 from pathlib import Path
 import argparse
 import csv
@@ -16,7 +37,7 @@ def load_json(path):
 
 def load_csv(path):
     if not path.exists():return []
-    with path.open(encoding="utf-8-sig",newline="") as f:return list(csv.DictReader(f))
+    with path.open(encoding="utf-8-sig",newline="") as f:return list(_hrd_dict_reader(f))
 
 def e(x):return html.escape(str(x))
 

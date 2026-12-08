@@ -1,5 +1,26 @@
 #!/usr/bin/env python3
 """팀장 교육의 실습 분석 결과를 MD·HTML·DOCX 보고서로 정리한다."""
+
+# HRD_KOREAN_TABLE_IO_BEGIN
+# 한글 CSV 항목명은 입출력 경계에서 코드 내부 키로 대응합니다.
+from pathlib import Path as _HrdPath
+import importlib.util as _hrd_importlib
+_hrd_helper_path = next((p / "12_시연/08_실습공통/표입출력.py"
+                         for p in _HrdPath(__file__).resolve().parents
+                         if (p / "12_시연/08_실습공통/표입출력.py").is_file()), None)
+if _hrd_helper_path is None:
+    raise FileNotFoundError("저장소의 12_시연/08_실습공통/표입출력.py 파일이 필요합니다.")
+_hrd_spec = _hrd_importlib.spec_from_file_location("_hrd_table_io", _hrd_helper_path)
+_hrd_table_io = _hrd_importlib.module_from_spec(_hrd_spec)
+_hrd_spec.loader.exec_module(_hrd_table_io)
+_hrd_dict_reader = _hrd_table_io._hrd_dict_reader
+_hrd_dict_writer = _hrd_table_io._hrd_dict_writer
+_hrd_writer = _hrd_table_io._hrd_writer
+_hrd_read_csv = _hrd_table_io._hrd_read_csv
+_hrd_to_csv = _hrd_table_io._hrd_to_csv
+
+# HRD_KOREAN_TABLE_IO_END
+
 from pathlib import Path
 import argparse,json,html,csv
 from urllib.parse import quote
@@ -15,7 +36,7 @@ assert profiles["n_valid"]==E["reaction"]["nonempty_comments"]
 top_labels=" · ".join(f'{row["label"]} {row["n_responses"]}건' for row in profiles["kote"]["top_labels"][:3])
 assert E["course_id"]=="과정01" and E["is_synthetic"]
 with (HERE/"02_준비자료/06_반응_원문검토초안.csv").open(encoding="utf-8-sig",newline="") as source_csv:
- feedback={row["response_id"]:row for row in csv.DictReader(source_csv)}
+ feedback={row["response_id"]:row for row in _hrd_dict_reader(source_csv)}
 def response_label(raw_id):return f"응답 {int(raw_id.removeprefix('AX_S'))}번"
 comment_rows=[[response_label(rid),feedback[rid]["comment"],reading] for rid,reading in [
  ("AX_S004","연습은 도움이 됐으나 다시 볼 시간 부족"),

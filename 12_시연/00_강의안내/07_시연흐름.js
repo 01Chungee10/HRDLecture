@@ -31,8 +31,8 @@ window.AX_DEMO_FLOW = {
       "snippets": [
         {
           "label": "저장소 내려받기",
-          "target": "PowerShell · macOS 터미널",
-          "text": "git clone https://github.com/01chungee10/HRDLecture.git"
+          "target": "Windows PowerShell",
+          "text": "git clone https://github.com/01chungee10/HRDLecture-Kyowon.git\ncd HRDLecture-Kyowon\n.\\00_Start_Windows.cmd --check\n.\\00_Start_Windows.cmd"
         }
       ],
       "inputs": [],
@@ -50,12 +50,15 @@ window.AX_DEMO_FLOW = {
       "nextFiles": [],
       "screenshots": [
         {
-          "filename": "00_VS코드_폴더경로.png",
-          "alt": "macOS VS Code에서 실습 폴더 경로를 입력하는 화면",
-          "caption": "macOS 조작 예시 · VS Code의 폴더 열기에 실습 자료 폴더 경로를 입력한 장면입니다. Windows에서는 복제한 HRDLecture 폴더를 선택합니다.",
-          "width": 1200,
-          "height": 800,
-          "path": "12_시연/00_강의안내/17_조작화면/00_VS코드_폴더경로.png"
+          "filename": "00_Windows_VS코드_실습폴더.png",
+          "alt": "Windows VS Code에 열린 교원 실습 폴더와 함께 포함된 리서치 스킬",
+          "caption": "Windows 실제 화면 · VS Code에서 HRDLecture-Kyowon 폴더를 엽니다. README와 함께 .agents/skills/literature-review의 지침·참조자료·스크립트가 들어 있는지 확인합니다.",
+          "width": 1440,
+          "height": 824,
+          "platform": "Windows 11",
+          "capture_date": "2026-12-09",
+          "sha256": "47c8efaecd20972a23bf9fa791fe6181651d14b4250385422112371c2cbe66bb",
+          "path": "12_시연/00_강의안내/17_조작화면/00_Windows_VS코드_실습폴더.png"
         }
       ],
       "navTitle": "강의안내"
@@ -71,24 +74,14 @@ window.AX_DEMO_FLOW = {
       "reproduce": "12_시연/01_교육동향조사/05_직접실행하기.md",
       "snippets": [
         {
-          "label": "현재 작업 폴더 확인",
-          "target": "PowerShell · macOS 터미널",
-          "text": "pwd"
-        },
-        {
-          "label": "프로젝트 폴더에 설치하기",
-          "target": "macOS 터미널",
-          "text": "python3 \"12_시연/01_교육동향조사/02_준비자료/07_공개리서치스킬/01_프로젝트스킬_준비.py\""
-        },
-        {
-          "label": "프로젝트 폴더에 설치하기",
+          "label": "클론한 자료 확인",
           "target": "Windows PowerShell",
-          "text": "py -3.12 \"12_시연/01_교육동향조사/02_준비자료/07_공개리서치스킬/01_프로젝트스킬_준비.py\""
+          "text": "Get-Location\npy -3.11 \"00_강의안내/14_실습자료_확인.py\" --check"
         },
         {
-          "label": "Codex 시작",
-          "target": "macOS 터미널",
-          "text": "codex"
+          "label": "포함된 리서치 스킬 확인",
+          "target": "Windows PowerShell",
+          "text": "py -3.11 \"12_시연/01_교육동향조사/02_준비자료/07_공개리서치스킬/01_프로젝트스킬_준비.py\""
         },
         {
           "label": "Codex 시작",
@@ -101,9 +94,14 @@ window.AX_DEMO_FLOW = {
           "text": "/skills"
         },
         {
-          "label": "DOI를 확인할 때",
-          "target": "macOS 터미널",
-          "text": ".research-venv/bin/python -B .agents/skills/literature-review/scripts/verify_citations.py \"12_시연/01_교육동향조사/02_준비자료/07_공개리서치스킬/03_DOI확인대상.md\" -o \"08_실습산출물/05_AX시연/01_DOI검증_내결과.json\""
+          "label": "DOI 확인이 필요한 경우",
+          "target": "Windows PowerShell",
+          "text": "py -3.11 -m venv .research-venv\n.\\.research-venv\\Scripts\\python.exe -m pip install -r \"12_시연/01_교육동향조사/02_준비자료/07_공개리서치스킬/04_의존성.txt\""
+        },
+        {
+          "label": "DOI 확인이 필요한 경우",
+          "target": "Windows PowerShell",
+          "text": ".\\.research-venv\\Scripts\\python.exe -B .agents/skills/literature-review/scripts/verify_citations.py \"12_시연/01_교육동향조사/02_준비자료/07_공개리서치스킬/03_DOI확인대상.md\" -o \"08_실습산출물/05_AX시연/01_DOI검증_내결과.json\""
         }
       ],
       "inputs": [
@@ -175,20 +173,6 @@ window.AX_DEMO_FLOW = {
           "filename": "01_교육동향_조사보고서.md",
           "description": "교육동향 조사보고서",
           "status": "author_example"
-        },
-        {
-          "label": "01_인공지능작성결과",
-          "path": "12_시연/01_교육동향조사/04_완성자료/05_Codex실행결과/01_AI작성결과.md",
-          "filename": "01_인공지능작성결과.md",
-          "description": "기존 Codex 실행본 · 개편 전 요청문",
-          "status": "executed"
-        },
-        {
-          "label": "00_읽기안내",
-          "path": "12_시연/01_교육동향조사/04_완성자료/05_Codex실행결과/00_읽기안내.md",
-          "filename": "00_읽기안내.md",
-          "description": "기존 실행 범위와 입력 자료",
-          "status": "provided"
         }
       ],
       "nextFiles": [
@@ -201,12 +185,15 @@ window.AX_DEMO_FLOW = {
       ],
       "screenshots": [
         {
-          "filename": "01_교원그룹_보도자료.png",
-          "alt": "Chrome에 열린 교원그룹 뉴스룸 원문",
-          "caption": "macOS 조작 예시 · Chrome에서 교원그룹 뉴스룸 원문을 열어 발언 주체와 게시일을 확인합니다.",
-          "width": 1250,
-          "height": 900,
-          "path": "12_시연/00_강의안내/17_조작화면/01_교원그룹_보도자료.png"
+          "filename": "01_Windows_교원그룹_보도자료.png",
+          "alt": "Windows Edge에 열린 교원그룹 뉴스룸 원문",
+          "caption": "Windows 실제 화면 · Edge에서 교원그룹 뉴스룸 원문을 열어 발언 주체와 게시일을 확인합니다.",
+          "width": 1440,
+          "height": 824,
+          "platform": "Windows 11",
+          "capture_date": "2026-12-09",
+          "sha256": "52131f3a5ac8d549a4fc7261bac625553a85641ba8dbee8daa4c4c5e9efb6aff",
+          "path": "12_시연/00_강의안내/17_조작화면/01_Windows_교원그룹_보도자료.png"
         }
       ]
     },
@@ -280,11 +267,11 @@ window.AX_DEMO_FLOW = {
       ],
       "prompt": {
         "path": "12_시연/02_교육요구분석/03_AI요청문.md",
-        "text": "첨부한 교원 공개 출처 카드·동향 보고서와 실습용 요청·면담·설문·교육 전 업무기록을 구분하세요. 이 페이지의 네 목소리는 추가 수업 예시로 표시하고 설문 분모에 넣지 마세요. 공개 발언에서 검증 질문을 제안하고, 각 니즈별로 사실(근거 파일·ID·분모), 추론, 추가 검증을 나누세요. 수행 격차와 선행지식, 권한·최신본·절차 담당을 구분하세요. 시범 한 행→함께 단위 변환→스스로 예외와 보고 판단 순으로 설계하세요. 결과는 니즈 | 근거 | 확인 질문 | 팀장 행동 목표 | 활동지 산출물 | 운영 질문 | 평가 기준 | 현업 지표 표로 주세요. 시간은 검토·재작업 포함, 품질은 승인본 오류로 정의하고 비교를 인과로 단정하지 마세요.\n추가 면담 예시는 월간보고 실습실의 니즈표를 함께 첨부했을 때만 활용하세요.\n\n「전사 성과 창출을 위한 우리 팀의 AX 과제 도출 및 수행」의 담당 HRBP입니다. 동향 보고서에서 고른 질문을 사전 자료와 대조해 주세요. 운영지원팀이 월간 보고에서 먼저 시험할 과제 한 개와 현업의 준비 사항을 결정하려고 합니다. 분석 기준일은 2027-07-27입니다.\n\n읽을 파일\n1. 12_시연/02_교육요구분석/02_준비자료/01_팀장과팀_사전명부.csv\n2. 12_시연/02_교육요구분석/02_준비자료/02_부서별_교육요청.csv\n3. 12_시연/02_교육요구분석/02_준비자료/03_교육요구조사.csv\n4. 12_시연/02_교육요구분석/02_준비자료/04_팀장_인터뷰.csv\n5. 12_시연/02_교육요구분석/02_준비자료/05_팀업무_사전기록.csv\n6. 12_시연/02_교육요구분석/02_준비자료/06_업무지표_정의.csv\n7. 12_시연/02_교육요구분석/02_준비자료/07_교육동향_조사보고서.md\n8. 12_시연/02_교육요구분석/02_준비자료/08_분석조건.md\n\n첨부 파일을 우선 사용하세요. 7번을 내 보고서로 바꿨다면 그 이름을 적으세요. 필수 파일이나 열이 없거나 키가 중복되면 해당 위치와 해결 방법을 알려 주고 자료가 갖춰진 뒤 계산하세요.\n\n먼저 동향 보고서에서 교원그룹 공개자료 1·2번의 발언 주체, 날짜, 대상과 주소를 확인하세요. 회장 발언과 그룹 계획에 근거해 현업의 질문을 하나 고르세요. 기대하는 사업 결과, 팀장 행동, 지표(단위·분모), 관련 교육 요청과 팀장 인터뷰 번호, 7월 27일 교육 전 기록을 한 행에 놓고, 어떤 결과면 가설을 다시 검토할지 써 주세요. 월간 보고로 답할 수 있는 범위를 밝히고 실제 상담이나 다른 사업에 필요한 자료는 따로 적으세요.\n\n설문과 업무기록은 계산 도구로 집계해 주세요. 파일별 행 수, 대상 수, ID 중복과 결측부터 점검하세요.\n- 설문은 1인 1후보 선택입니다. 후보별 선택 인원·비율과 중요도·현재수준·격차의 평균을 계산하고 평균마다 분모를 적으세요. 전체 평균, 미응답 인원, 장벽별 응답 수도 제시하세요. 중요도와 현재수준은 자기보고 값입니다.\n- 업무기록의 키는 team_id+wave_id+candidate_id입니다. 7월 27일 교육 전 기록에서 팀별 월 작업시간(task_hours_monthly)을 단계별로 합산하세요. 재작업 시간(rework_hours_included)은 이미 이 합계에 들어 있습니다.\n- report_count와 final_error_reports는 한 팀·한 시점에 한 번만 세고, flagged_documents는 단계별로 보여 주세요. 운영지원팀의 단계별 시간, 보고 건수, 건당 시간, 최종 오류 비율을 제시하세요. 팀과 시점에 해당하는 원자료 값은 첨부한 분석조건에서 확인하세요. 계산에 쓴 방법을 남기고 실행이 어려우면 계산이 필요한 표와 조건을 표시하세요.\n\n1번 자료 취합, 2번 보고 초안, 3번 검토 지원을 비교해 주세요. 응답자가 많이 고른 과제, 스스로 가장 어렵다고 한 과제, 대표팀의 작업량과 준비 조건이 각각 어떤 선택을 뒷받침하나요? 기대하는 수행과 현재 수행의 차이를 짚고, 가능한 원인마다 교육 요청과 팀장 인터뷰 번호를 붙이세요.\n\n보고서 첫머리에 추천할 과제와 이유를 쓰세요. 이어서 자료 범위와 집계 기준, 설문과 대표팀 표, 교육 요구 1~5번, 개입선정표, 남은 질문을 정리하세요. 개입선정표에는 가르칠 행동, 필요한 서식, 권한·시간·검토 책임을 맡을 사람, 점검일을 넣으세요. 양식이나 권한을 정비해 문제가 풀리거나 오류 비율이 높아지면 누가 어떤 조치를 바꿀지도 적어 주세요.\n\n과정 설계자가 목표 1번 과제 찾기, 2번 시험 계획 짜기, 3번 결과 검토, 4번 적용과 측정을 연습으로 옮길 수 있게 써 주세요. 교육 요구 5번에는 초보자가 연습을 시작하는 데 필요한 도움을 적으세요. 전체 과정은 4차시·12시간, 대표 실습은 30분입니다.\n\n보고서의 결론과 조치는 짧은 명사형 항목으로 쓰세요. 판단 옆에는 근거 파일·ID·수치와 계산 조건을 붙이고, 예상 효과와 아직 승인받아야 할 일을 표시하세요. 개입선정표까지 08_실습산출물/05_AX시연/02_교육요구분석_내결과.md 한 파일에 담아 주세요. 기존 결과가 있으면 먼저 읽고 새 이름으로 저장하세요. ChatGPT에서는 다운로드 파일 또는 저장할 전체 Markdown 본문을 주세요.",
+        "text": "첨부한 교원 공개 출처 카드·동향 보고서와 실습용 요청·면담·설문·교육 전 업무기록을 구분하세요. 이 페이지의 네 목소리는 추가 수업 예시로 표시하고 설문 분모에 넣지 마세요. 공개 발언에서 검증 질문을 제안하고, 각 니즈별로 사실(근거 파일·ID·분모), 추론, 추가 검증을 나누세요. 수행 격차와 선행지식, 권한·최신본·절차 담당을 구분하세요. 시범 한 행→함께 단위 변환→스스로 예외와 보고 판단 순으로 설계하세요. 결과는 니즈 | 근거 | 확인 질문 | 팀장 행동 목표 | 활동지 산출물 | 운영 질문 | 평가 기준 | 현업 지표 표로 주세요. 시간은 검토·재작업 포함, 품질은 승인본 오류로 정의하고 비교를 인과로 단정하지 마세요.\n추가 면담 예시는 월간보고 실습실의 니즈표를 함께 첨부했을 때만 활용하세요.\n\n「전사 성과 창출을 위한 우리 팀의 AX 과제 도출 및 수행」의 담당 HRBP입니다. 동향 보고서에서 고른 질문을 사전 자료와 대조해 주세요. 운영지원팀이 월간 보고에서 먼저 시험할 과제 한 개와 현업의 준비 사항을 결정하려고 합니다. 분석 기준일은 2027-07-27입니다.\n\n읽을 파일\n1. 12_시연/02_교육요구분석/02_준비자료/01_팀장과팀_사전명부.csv\n2. 12_시연/02_교육요구분석/02_준비자료/02_부서별_교육요청.csv\n3. 12_시연/02_교육요구분석/02_준비자료/03_교육요구조사.csv\n4. 12_시연/02_교육요구분석/02_준비자료/04_팀장_인터뷰.csv\n5. 12_시연/02_교육요구분석/02_준비자료/05_팀업무_사전기록.csv\n6. 12_시연/02_교육요구분석/02_준비자료/06_업무지표_정의.csv\n7. 12_시연/02_교육요구분석/02_준비자료/07_교육동향_조사보고서.md\n8. 12_시연/02_교육요구분석/02_준비자료/08_분석조건.md\n\n첨부 파일을 우선 사용하세요. 7번을 내 보고서로 바꿨다면 그 이름을 적으세요. 필수 파일이나 열이 없거나 키가 중복되면 해당 위치와 해결 방법을 알려 주고 자료가 갖춰진 뒤 계산하세요.\n\n먼저 동향 보고서에서 교원그룹 공개자료 1·2번의 발언 주체, 날짜, 대상과 주소를 확인하세요. 회장 발언과 그룹 계획에 근거해 현업의 질문을 하나 고르세요. 기대하는 사업 결과, 팀장 행동, 지표(단위·분모), 관련 교육 요청과 팀장 인터뷰 번호, 7월 27일 교육 전 기록을 한 행에 놓고, 어떤 결과면 가설을 다시 검토할지 써 주세요. 월간 보고로 답할 수 있는 범위를 밝히고 실제 상담이나 다른 사업에 필요한 자료는 따로 적으세요.\n\n설문과 업무기록은 계산 도구로 집계해 주세요. 파일별 행 수, 대상 수, ID 중복과 결측부터 점검하세요.\n- 설문은 1인 1후보 선택입니다. 후보별 선택 인원·비율과 중요도·현재수준·격차의 평균을 계산하고 평균마다 분모를 적으세요. 전체 평균, 미응답 인원, 장벽별 응답 수도 제시하세요. 중요도와 현재수준은 자기보고 값입니다.\n- 업무기록의 키는 팀번호+측정시점+후보과제번호입니다. 7월 27일 교육 전 기록에서 팀별 월 작업시간(월간업무시간)을 단계별로 합산하세요. 재작업 시간(포함된재작업시간)은 이미 이 합계에 들어 있습니다.\n- 보고서건수와 최종오류보고서건수는 한 팀·한 시점에 한 번만 세고, 점검대상문서수는 단계별로 보여 주세요. 운영지원팀의 단계별 시간, 보고 건수, 건당 시간, 최종 오류 비율을 제시하세요. 팀과 시점에 해당하는 원자료 값은 첨부한 분석조건에서 확인하세요. 계산에 쓴 방법을 남기고 실행이 어려우면 계산이 필요한 표와 조건을 표시하세요.\n\n1번 자료 취합, 2번 보고 초안, 3번 검토 지원을 비교해 주세요. 응답자가 많이 고른 과제, 스스로 가장 어렵다고 한 과제, 대표팀의 작업량과 준비 조건이 각각 어떤 선택을 뒷받침하나요? 기대하는 수행과 현재 수행의 차이를 짚고, 가능한 원인마다 교육 요청과 팀장 인터뷰 번호를 붙이세요.\n\n보고서 첫머리에 추천할 과제와 이유를 쓰세요. 이어서 자료 범위와 집계 기준, 설문과 대표팀 표, 교육 요구 1~5번, 개입선정표, 남은 질문을 정리하세요. 개입선정표에는 가르칠 행동, 필요한 서식, 권한·시간·검토 책임을 맡을 사람, 점검일을 넣으세요. 양식이나 권한을 정비해 문제가 풀리거나 오류 비율이 높아지면 누가 어떤 조치를 바꿀지도 적어 주세요.\n\n과정 설계자가 목표 1번 과제 찾기, 2번 시험 계획 짜기, 3번 결과 검토, 4번 적용과 측정을 연습으로 옮길 수 있게 써 주세요. 교육 요구 5번에는 초보자가 연습을 시작하는 데 필요한 도움을 적으세요. 전체 과정은 4차시·12시간, 대표 실습은 30분입니다.\n\n보고서의 결론과 조치는 짧은 명사형 항목으로 쓰세요. 판단 옆에는 근거 파일·ID·수치와 계산 조건을 붙이고, 예상 효과와 아직 승인받아야 할 일을 표시하세요. 개입선정표까지 08_실습산출물/05_AX시연/02_교육요구분석_내결과.md 한 파일에 담아 주세요. 기존 결과가 있으면 먼저 읽고 새 이름으로 저장하세요. ChatGPT에서는 다운로드 파일 또는 저장할 전체 Markdown 본문을 주세요.",
         "sections": [
           {
             "label": "기본 요청문",
-            "text": "첨부한 교원 공개 출처 카드·동향 보고서와 실습용 요청·면담·설문·교육 전 업무기록을 구분하세요. 이 페이지의 네 목소리는 추가 수업 예시로 표시하고 설문 분모에 넣지 마세요. 공개 발언에서 검증 질문을 제안하고, 각 니즈별로 사실(근거 파일·ID·분모), 추론, 추가 검증을 나누세요. 수행 격차와 선행지식, 권한·최신본·절차 담당을 구분하세요. 시범 한 행→함께 단위 변환→스스로 예외와 보고 판단 순으로 설계하세요. 결과는 니즈 | 근거 | 확인 질문 | 팀장 행동 목표 | 활동지 산출물 | 운영 질문 | 평가 기준 | 현업 지표 표로 주세요. 시간은 검토·재작업 포함, 품질은 승인본 오류로 정의하고 비교를 인과로 단정하지 마세요.\n추가 면담 예시는 월간보고 실습실의 니즈표를 함께 첨부했을 때만 활용하세요.\n\n「전사 성과 창출을 위한 우리 팀의 AX 과제 도출 및 수행」의 담당 HRBP입니다. 동향 보고서에서 고른 질문을 사전 자료와 대조해 주세요. 운영지원팀이 월간 보고에서 먼저 시험할 과제 한 개와 현업의 준비 사항을 결정하려고 합니다. 분석 기준일은 2027-07-27입니다.\n\n읽을 파일\n1. 12_시연/02_교육요구분석/02_준비자료/01_팀장과팀_사전명부.csv\n2. 12_시연/02_교육요구분석/02_준비자료/02_부서별_교육요청.csv\n3. 12_시연/02_교육요구분석/02_준비자료/03_교육요구조사.csv\n4. 12_시연/02_교육요구분석/02_준비자료/04_팀장_인터뷰.csv\n5. 12_시연/02_교육요구분석/02_준비자료/05_팀업무_사전기록.csv\n6. 12_시연/02_교육요구분석/02_준비자료/06_업무지표_정의.csv\n7. 12_시연/02_교육요구분석/02_준비자료/07_교육동향_조사보고서.md\n8. 12_시연/02_교육요구분석/02_준비자료/08_분석조건.md\n\n첨부 파일을 우선 사용하세요. 7번을 내 보고서로 바꿨다면 그 이름을 적으세요. 필수 파일이나 열이 없거나 키가 중복되면 해당 위치와 해결 방법을 알려 주고 자료가 갖춰진 뒤 계산하세요.\n\n먼저 동향 보고서에서 교원그룹 공개자료 1·2번의 발언 주체, 날짜, 대상과 주소를 확인하세요. 회장 발언과 그룹 계획에 근거해 현업의 질문을 하나 고르세요. 기대하는 사업 결과, 팀장 행동, 지표(단위·분모), 관련 교육 요청과 팀장 인터뷰 번호, 7월 27일 교육 전 기록을 한 행에 놓고, 어떤 결과면 가설을 다시 검토할지 써 주세요. 월간 보고로 답할 수 있는 범위를 밝히고 실제 상담이나 다른 사업에 필요한 자료는 따로 적으세요.\n\n설문과 업무기록은 계산 도구로 집계해 주세요. 파일별 행 수, 대상 수, ID 중복과 결측부터 점검하세요.\n- 설문은 1인 1후보 선택입니다. 후보별 선택 인원·비율과 중요도·현재수준·격차의 평균을 계산하고 평균마다 분모를 적으세요. 전체 평균, 미응답 인원, 장벽별 응답 수도 제시하세요. 중요도와 현재수준은 자기보고 값입니다.\n- 업무기록의 키는 team_id+wave_id+candidate_id입니다. 7월 27일 교육 전 기록에서 팀별 월 작업시간(task_hours_monthly)을 단계별로 합산하세요. 재작업 시간(rework_hours_included)은 이미 이 합계에 들어 있습니다.\n- report_count와 final_error_reports는 한 팀·한 시점에 한 번만 세고, flagged_documents는 단계별로 보여 주세요. 운영지원팀의 단계별 시간, 보고 건수, 건당 시간, 최종 오류 비율을 제시하세요. 팀과 시점에 해당하는 원자료 값은 첨부한 분석조건에서 확인하세요. 계산에 쓴 방법을 남기고 실행이 어려우면 계산이 필요한 표와 조건을 표시하세요.\n\n1번 자료 취합, 2번 보고 초안, 3번 검토 지원을 비교해 주세요. 응답자가 많이 고른 과제, 스스로 가장 어렵다고 한 과제, 대표팀의 작업량과 준비 조건이 각각 어떤 선택을 뒷받침하나요? 기대하는 수행과 현재 수행의 차이를 짚고, 가능한 원인마다 교육 요청과 팀장 인터뷰 번호를 붙이세요.\n\n보고서 첫머리에 추천할 과제와 이유를 쓰세요. 이어서 자료 범위와 집계 기준, 설문과 대표팀 표, 교육 요구 1~5번, 개입선정표, 남은 질문을 정리하세요. 개입선정표에는 가르칠 행동, 필요한 서식, 권한·시간·검토 책임을 맡을 사람, 점검일을 넣으세요. 양식이나 권한을 정비해 문제가 풀리거나 오류 비율이 높아지면 누가 어떤 조치를 바꿀지도 적어 주세요.\n\n과정 설계자가 목표 1번 과제 찾기, 2번 시험 계획 짜기, 3번 결과 검토, 4번 적용과 측정을 연습으로 옮길 수 있게 써 주세요. 교육 요구 5번에는 초보자가 연습을 시작하는 데 필요한 도움을 적으세요. 전체 과정은 4차시·12시간, 대표 실습은 30분입니다.\n\n보고서의 결론과 조치는 짧은 명사형 항목으로 쓰세요. 판단 옆에는 근거 파일·ID·수치와 계산 조건을 붙이고, 예상 효과와 아직 승인받아야 할 일을 표시하세요. 개입선정표까지 08_실습산출물/05_AX시연/02_교육요구분석_내결과.md 한 파일에 담아 주세요. 기존 결과가 있으면 먼저 읽고 새 이름으로 저장하세요. ChatGPT에서는 다운로드 파일 또는 저장할 전체 Markdown 본문을 주세요."
+            "text": "첨부한 교원 공개 출처 카드·동향 보고서와 실습용 요청·면담·설문·교육 전 업무기록을 구분하세요. 이 페이지의 네 목소리는 추가 수업 예시로 표시하고 설문 분모에 넣지 마세요. 공개 발언에서 검증 질문을 제안하고, 각 니즈별로 사실(근거 파일·ID·분모), 추론, 추가 검증을 나누세요. 수행 격차와 선행지식, 권한·최신본·절차 담당을 구분하세요. 시범 한 행→함께 단위 변환→스스로 예외와 보고 판단 순으로 설계하세요. 결과는 니즈 | 근거 | 확인 질문 | 팀장 행동 목표 | 활동지 산출물 | 운영 질문 | 평가 기준 | 현업 지표 표로 주세요. 시간은 검토·재작업 포함, 품질은 승인본 오류로 정의하고 비교를 인과로 단정하지 마세요.\n추가 면담 예시는 월간보고 실습실의 니즈표를 함께 첨부했을 때만 활용하세요.\n\n「전사 성과 창출을 위한 우리 팀의 AX 과제 도출 및 수행」의 담당 HRBP입니다. 동향 보고서에서 고른 질문을 사전 자료와 대조해 주세요. 운영지원팀이 월간 보고에서 먼저 시험할 과제 한 개와 현업의 준비 사항을 결정하려고 합니다. 분석 기준일은 2027-07-27입니다.\n\n읽을 파일\n1. 12_시연/02_교육요구분석/02_준비자료/01_팀장과팀_사전명부.csv\n2. 12_시연/02_교육요구분석/02_준비자료/02_부서별_교육요청.csv\n3. 12_시연/02_교육요구분석/02_준비자료/03_교육요구조사.csv\n4. 12_시연/02_교육요구분석/02_준비자료/04_팀장_인터뷰.csv\n5. 12_시연/02_교육요구분석/02_준비자료/05_팀업무_사전기록.csv\n6. 12_시연/02_교육요구분석/02_준비자료/06_업무지표_정의.csv\n7. 12_시연/02_교육요구분석/02_준비자료/07_교육동향_조사보고서.md\n8. 12_시연/02_교육요구분석/02_준비자료/08_분석조건.md\n\n첨부 파일을 우선 사용하세요. 7번을 내 보고서로 바꿨다면 그 이름을 적으세요. 필수 파일이나 열이 없거나 키가 중복되면 해당 위치와 해결 방법을 알려 주고 자료가 갖춰진 뒤 계산하세요.\n\n먼저 동향 보고서에서 교원그룹 공개자료 1·2번의 발언 주체, 날짜, 대상과 주소를 확인하세요. 회장 발언과 그룹 계획에 근거해 현업의 질문을 하나 고르세요. 기대하는 사업 결과, 팀장 행동, 지표(단위·분모), 관련 교육 요청과 팀장 인터뷰 번호, 7월 27일 교육 전 기록을 한 행에 놓고, 어떤 결과면 가설을 다시 검토할지 써 주세요. 월간 보고로 답할 수 있는 범위를 밝히고 실제 상담이나 다른 사업에 필요한 자료는 따로 적으세요.\n\n설문과 업무기록은 계산 도구로 집계해 주세요. 파일별 행 수, 대상 수, ID 중복과 결측부터 점검하세요.\n- 설문은 1인 1후보 선택입니다. 후보별 선택 인원·비율과 중요도·현재수준·격차의 평균을 계산하고 평균마다 분모를 적으세요. 전체 평균, 미응답 인원, 장벽별 응답 수도 제시하세요. 중요도와 현재수준은 자기보고 값입니다.\n- 업무기록의 키는 팀번호+측정시점+후보과제번호입니다. 7월 27일 교육 전 기록에서 팀별 월 작업시간(월간업무시간)을 단계별로 합산하세요. 재작업 시간(포함된재작업시간)은 이미 이 합계에 들어 있습니다.\n- 보고서건수와 최종오류보고서건수는 한 팀·한 시점에 한 번만 세고, 점검대상문서수는 단계별로 보여 주세요. 운영지원팀의 단계별 시간, 보고 건수, 건당 시간, 최종 오류 비율을 제시하세요. 팀과 시점에 해당하는 원자료 값은 첨부한 분석조건에서 확인하세요. 계산에 쓴 방법을 남기고 실행이 어려우면 계산이 필요한 표와 조건을 표시하세요.\n\n1번 자료 취합, 2번 보고 초안, 3번 검토 지원을 비교해 주세요. 응답자가 많이 고른 과제, 스스로 가장 어렵다고 한 과제, 대표팀의 작업량과 준비 조건이 각각 어떤 선택을 뒷받침하나요? 기대하는 수행과 현재 수행의 차이를 짚고, 가능한 원인마다 교육 요청과 팀장 인터뷰 번호를 붙이세요.\n\n보고서 첫머리에 추천할 과제와 이유를 쓰세요. 이어서 자료 범위와 집계 기준, 설문과 대표팀 표, 교육 요구 1~5번, 개입선정표, 남은 질문을 정리하세요. 개입선정표에는 가르칠 행동, 필요한 서식, 권한·시간·검토 책임을 맡을 사람, 점검일을 넣으세요. 양식이나 권한을 정비해 문제가 풀리거나 오류 비율이 높아지면 누가 어떤 조치를 바꿀지도 적어 주세요.\n\n과정 설계자가 목표 1번 과제 찾기, 2번 시험 계획 짜기, 3번 결과 검토, 4번 적용과 측정을 연습으로 옮길 수 있게 써 주세요. 교육 요구 5번에는 초보자가 연습을 시작하는 데 필요한 도움을 적으세요. 전체 과정은 4차시·12시간, 대표 실습은 30분입니다.\n\n보고서의 결론과 조치는 짧은 명사형 항목으로 쓰세요. 판단 옆에는 근거 파일·ID·수치와 계산 조건을 붙이고, 예상 효과와 아직 승인받아야 할 일을 표시하세요. 개입선정표까지 08_실습산출물/05_AX시연/02_교육요구분석_내결과.md 한 파일에 담아 주세요. 기존 결과가 있으면 먼저 읽고 새 이름으로 저장하세요. ChatGPT에서는 다운로드 파일 또는 저장할 전체 Markdown 본문을 주세요."
           },
           {
             "label": "집계가 맞는지 다시 볼 때",
@@ -319,20 +306,6 @@ window.AX_DEMO_FLOW = {
           "status": "author_example"
         },
         {
-          "label": "01_인공지능작성결과",
-          "path": "12_시연/02_교육요구분석/04_완성자료/05_Codex실행결과/01_AI작성결과.md",
-          "filename": "01_인공지능작성결과.md",
-          "description": "기존 Codex 실행본 · 개편 전 요청문",
-          "status": "executed"
-        },
-        {
-          "label": "00_읽기안내",
-          "path": "12_시연/02_교육요구분석/04_완성자료/05_Codex실행결과/00_읽기안내.md",
-          "filename": "00_읽기안내.md",
-          "description": "기존 실행 범위와 입력 자료",
-          "status": "provided"
-        },
-        {
           "label": "15_실무자동화와역량설계",
           "path": "12_시연/00_강의안내/15_실무자동화와역량설계.html",
           "filename": "15_실무자동화와역량설계.html",
@@ -356,12 +329,15 @@ window.AX_DEMO_FLOW = {
       ],
       "screenshots": [
         {
-          "filename": "02_엑셀_업무기록선택.png",
-          "alt": "Mac Excel 업무 시트의 월간 보고 단계별 시간 데이터",
-          "caption": "macOS 조작 예시 · Excel의 ‘업무’ 시트에서 자료 취합 24시간, 초안 작성 12시간, 검토 8시간의 근거 셀을 확인합니다.",
-          "width": 1400,
-          "height": 860,
-          "path": "12_시연/00_강의안내/17_조작화면/02_엑셀_업무기록선택.png"
+          "filename": "02_Windows_엑셀_업무기록선택.png",
+          "alt": "Windows Excel의 한글 업무 시트와 월간 업무시간 선택",
+          "caption": "Windows 실제 화면 · 한글 머리글의 ‘업무’ 시트에서 자료 취합 24시간, 초안 작성 12시간, 검토 8시간을 선택합니다. 아래 상태 표시줄의 합계는 44시간입니다.",
+          "width": 1440,
+          "height": 784,
+          "platform": "Windows 11",
+          "capture_date": "2026-12-09",
+          "sha256": "3adf2c00ba23f33009906ce4a2b9a8ddc1217b7271ca2b8e5843e10284e7a7dd",
+          "path": "12_시연/00_강의안내/17_조작화면/02_Windows_엑셀_업무기록선택.png"
         }
       ]
     },
@@ -447,20 +423,6 @@ window.AX_DEMO_FLOW = {
           "filename": "02_대표학습구간_활동지.md",
           "description": "대표 학습 활동지",
           "status": "author_example"
-        },
-        {
-          "label": "01_인공지능작성결과",
-          "path": "12_시연/03_교육과정설계/04_완성자료/05_Codex실행결과/01_AI작성결과.md",
-          "filename": "01_인공지능작성결과.md",
-          "description": "기존 Codex 실행본 · 개편 전 요청문",
-          "status": "executed"
-        },
-        {
-          "label": "00_읽기안내",
-          "path": "12_시연/03_교육과정설계/04_완성자료/05_Codex실행결과/00_읽기안내.md",
-          "filename": "00_읽기안내.md",
-          "description": "기존 실행 범위와 입력 자료",
-          "status": "provided"
         }
       ],
       "nextFiles": [
@@ -479,20 +441,26 @@ window.AX_DEMO_FLOW = {
       ],
       "screenshots": [
         {
-          "filename": "03_챗GPT_설계프롬프트.png",
-          "alt": "ChatGPT 입력란에 설계 프롬프트를 작성한 전송 전 화면",
-          "caption": "macOS 조작 예시 · ChatGPT 입력란에 30분 실습 설계 요청문을 작성한 상태입니다. 월간 보고 건수·작업시간과 원본 대조 기준을 함께 적습니다.",
-          "width": 1360,
-          "height": 920,
-          "path": "12_시연/00_강의안내/17_조작화면/03_챗GPT_설계프롬프트.png"
+          "filename": "03_Windows_챗GPT_설계프롬프트.png",
+          "alt": "Windows ChatGPT 앱에서 참조 JSON과 설계 요청문을 준비한 화면",
+          "caption": "Windows 실제 화면 · ChatGPT 새 대화에 요구이력 JSON을 첨부하고 30분 실습 설계 요청문을 입력한 상태입니다. 첨부 자료와 수치·평가 조건을 확인한 뒤 요청을 실행합니다.",
+          "width": 1384,
+          "height": 824,
+          "platform": "Windows 11",
+          "capture_date": "2026-12-09",
+          "sha256": "476adb268d9b0e3cb90970ab9247533f337da54cb97e9da36f311e493f030b0f",
+          "path": "12_시연/00_강의안내/17_조작화면/03_Windows_챗GPT_설계프롬프트.png"
         },
         {
-          "filename": "03_설계요청문과_설계안.png",
-          "alt": "VS Code에서 설계 요청문을 읽고 설계안 파일 탭을 함께 연 화면",
-          "caption": "macOS 조작 예시 · VS Code에서 설계 요청문을 읽습니다. 설계안 탭으로 이동해 요구 근거와 학습목표를 대조할 수 있습니다.",
-          "width": 1200,
-          "height": 800,
-          "path": "12_시연/00_강의안내/17_조작화면/03_설계요청문과_설계안.png"
+          "filename": "03_Windows_설계요청문과_설계안.png",
+          "alt": "Windows VS Code에서 나란히 연 교육설계 요청문과 설계안",
+          "caption": "Windows 실제 화면 · 교육설계 요청문과 설계안을 나란히 열어 요구 근거, 학습목표, 연습과 평가 조건을 대조합니다.",
+          "width": 1440,
+          "height": 824,
+          "platform": "Windows 11",
+          "capture_date": "2026-12-09",
+          "sha256": "5feb6cf22b07cac516007e0d0b3193ed2f5bf609a6d3c3712f3a59517f5483e1",
+          "path": "12_시연/00_강의안내/17_조작화면/03_Windows_설계요청문과_설계안.png"
         }
       ]
     },
@@ -508,13 +476,8 @@ window.AX_DEMO_FLOW = {
       "snippets": [
         {
           "label": "강사용 HTML 다시 만들기",
-          "target": "macOS 터미널",
-          "text": "python3 12_시연/04_교육자료제작/06_제작도구/01_HTML자료_생성.py"
-        },
-        {
-          "label": "강사용 HTML 다시 만들기",
           "target": "Windows PowerShell",
-          "text": "python 12_시연/04_교육자료제작/06_제작도구/01_HTML자료_생성.py"
+          "text": "py -3.11 12_시연/04_교육자료제작/06_제작도구/01_HTML자료_생성.py"
         }
       ],
       "inputs": [
@@ -600,12 +563,15 @@ window.AX_DEMO_FLOW = {
       ],
       "screenshots": [
         {
-          "filename": "04_파워포인트_슬라이드5.png",
-          "alt": "Mac PowerPoint에서 아홉 장 중 다섯 번째 슬라이드를 선택한 상태",
-          "caption": "macOS 조작 예시 · PowerPoint에서 5번째 슬라이드를 선택해 원본 확인 화면과 참가자에게 보여 줄 질문을 점검합니다.",
-          "width": 1600,
-          "height": 900,
-          "path": "12_시연/00_강의안내/17_조작화면/04_파워포인트_슬라이드5.png"
+          "filename": "04_Windows_파워포인트_슬라이드5.png",
+          "alt": "Windows PowerPoint에서 선택한 아홉 장 중 다섯 번째 슬라이드",
+          "caption": "Windows 실제 화면 · PowerPoint에서 5번째 슬라이드를 열어 보고 초안의 검토 기준과 참가자에게 제시할 질문을 확인합니다.",
+          "width": 1440,
+          "height": 784,
+          "platform": "Windows 11",
+          "capture_date": "2026-12-09",
+          "sha256": "e1ffb3b847854fc6ee5795044e06239c4b8cff36220983fafbad7640dd0dc1b8",
+          "path": "12_시연/00_강의안내/17_조작화면/04_Windows_파워포인트_슬라이드5.png"
         }
       ]
     },
@@ -618,18 +584,7 @@ window.AX_DEMO_FLOW = {
       "task": "교육 안내에 자료를 연결하고 질문·답변·투표를 모읍니다. Excel과 Outlook에서 개인화 메일을 미리 보고, 반복 문의를 다음 공지에 반영합니다.",
       "guide": "12_시연/05_교육운영/01_진행안내.md",
       "reproduce": "12_시연/05_교육운영/05_직접실행하기.md",
-      "snippets": [
-        {
-          "label": "화면을 다시 만드는 경로",
-          "target": "macOS 터미널",
-          "text": "python3 12_시연/05_교육운영/06_제작도구/01_운영화면_생성.py"
-        },
-        {
-          "label": "화면을 다시 만드는 경로",
-          "target": "Windows PowerShell",
-          "text": "python 12_시연/05_교육운영/06_제작도구/01_운영화면_생성.py"
-        }
-      ],
+      "snippets": [],
       "inputs": [
         {
           "label": "01_운영안내_초안",
@@ -758,20 +713,26 @@ window.AX_DEMO_FLOW = {
       ],
       "screenshots": [
         {
-          "filename": "05_엑셀멀티메일_수신자.png",
-          "alt": "Mac Excel의 XLMultimail 촬영용 사본에서 수신자와 개인화 대체값을 확인하는 화면",
-          "caption": "macOS 입력 예시 · XLMultimail 촬영용 사본의 Mail List에서 수신자와 개인화 대체값을 확인합니다. 발송 여부는 No로 설정되어 있습니다.",
-          "width": 1280,
-          "height": 650,
-          "path": "12_시연/00_강의안내/17_조작화면/05_엑셀멀티메일_수신자.png"
+          "filename": "05_Windows_엑셀멀티메일_수신자.png",
+          "alt": "Windows Excel의 XLMultimail 수신자 표와 한글 개인화 항목",
+          "caption": "Windows 실제 화면 · Mail List의 수신·참조·숨은참조와 이름·교육과정·일시·장소를 확인합니다. 예시 수신자 2명의 발송 여부는 NO입니다.",
+          "width": 1440,
+          "height": 744,
+          "platform": "Windows 11",
+          "capture_date": "2026-12-09",
+          "sha256": "b0c969addf164434f5c2b05a8b65d709f19d80de3fe0e61cf618649ea44baa68",
+          "path": "12_시연/00_강의안내/17_조작화면/05_Windows_엑셀멀티메일_수신자.png"
         },
         {
-          "filename": "05_엑셀멀티메일_본문.png",
-          "alt": "XLMultimail 촬영용 사본의 Mail Contents에 개인화 HTML 본문을 입력한 화면",
-          "caption": "macOS 입력 예시 · 촬영용 사본의 Mail Contents에서 제목·HTML 본문의 {4}·{5}·{6}을 Mail List 값에 맞춥니다. Windows Outlook 연동은 시연 컴퓨터에서 별도로 확인합니다.",
-          "width": 1280,
-          "height": 650,
-          "path": "12_시연/00_강의안내/17_조작화면/05_엑셀멀티메일_본문.png"
+          "filename": "05_Windows_엑셀멀티메일_본문.png",
+          "alt": "Windows XLMultimail의 메일 제목과 개인화 HTML 본문",
+          "caption": "Windows 실제 화면 · Mail Contents의 제목과 HTML 본문에 이름 {4}, 교육과정 {5}, 일시 {6}, 장소 {7}을 연결합니다. Outlook Classic에서 개인화 결과를 미리 확인합니다.",
+          "width": 1440,
+          "height": 804,
+          "platform": "Windows 11",
+          "capture_date": "2026-12-09",
+          "sha256": "17aa62e6113d973cea37aa0e1d6de2a7ec9b5fe2e40bf5fd428c577856f1c6ab",
+          "path": "12_시연/00_강의안내/17_조작화면/05_Windows_엑셀멀티메일_본문.png"
         }
       ]
     },
@@ -786,61 +747,26 @@ window.AX_DEMO_FLOW = {
       "reproduce": "12_시연/06_교육결과분석/05_직접실행하기.md",
       "snippets": [
         {
-          "label": "가상환경 준비",
-          "target": "macOS 터미널",
-          "text": "python3.12 -m venv .venv-ax\nsource .venv-ax/bin/activate"
-        },
-        {
-          "label": "가상환경 준비",
+          "label": "가상환경과 패키지 준비",
           "target": "Windows PowerShell",
-          "text": "py -3.12 -m venv .venv-ax"
-        },
-        {
-          "label": "패키지 설치",
-          "target": "macOS 터미널",
-          "text": "python -m pip install numpy==2.3.5 pandas==2.2.3 scipy==1.17.0 matplotlib==3.10.8"
-        },
-        {
-          "label": "패키지 설치",
-          "target": "Windows PowerShell",
-          "text": ".\\.venv-ax\\Scripts\\python.exe -m pip install numpy==2.3.5 pandas==2.2.3 scipy==1.17.0 matplotlib==3.10.8"
-        },
-        {
-          "label": "분석 실행",
-          "target": "macOS 터미널",
-          "text": "python \"12_시연/06_교육결과분석/06_분석실행.py\" --mode all --output-dir \"12_시연/06_교육결과분석/내_재실행결과\""
+          "text": "py -3.11 -m venv .venv-ax\n.\\.venv-ax\\Scripts\\python.exe -m pip install numpy==2.3.5 pandas==2.2.3 scipy==1.17.0 matplotlib==3.10.8"
         },
         {
           "label": "분석 실행",
           "target": "Windows PowerShell",
-          "text": ".\\.venv-ax\\Scripts\\python.exe \"12_시연/06_교육결과분석/06_분석실행.py\" --mode all --output-dir \"12_시연/06_교육결과분석/내_재실행결과\""
+          "text": ".\\.venv-ax\\Scripts\\python.exe \"12_시연/06_교육결과분석/06_분석실행.py\" --mode all --output-dir \"08_실습산출물/05_AX시연/평가_내결과\""
         },
         {
-          "label": "CSV가 다른 폴더에 있는 경우",
-          "target": "macOS 터미널",
-          "text": "python \"06_분석실행.py\" --mode all --input-dir \"첨부자료\" --output-dir \"새_분석결과\""
-        },
-        {
-          "label": "CSV가 다른 폴더에 있는 경우",
+          "label": "다른 폴더의 CSV 사용",
           "target": "Windows PowerShell",
-          "text": ".\\.venv-ax\\Scripts\\python.exe \"12_시연/06_교육결과분석/06_분석실행.py\" --mode all --input-dir \"첨부자료\" --output-dir \"새_분석결과\""
-        },
-        {
-          "label": "검증",
-          "target": "macOS 터미널",
-          "text": "python \"12_시연/06_교육결과분석/11_독립검증.py\""
-        },
-        {
-          "label": "검증",
-          "target": "Windows PowerShell",
-          "text": ".\\.venv-ax\\Scripts\\python.exe \"12_시연/06_교육결과분석/11_독립검증.py\""
+          "text": ".\\.venv-ax\\Scripts\\python.exe \"12_시연/06_교육결과분석/06_분석실행.py\" --mode all --input-dir \"첨부자료\" --output-dir \"08_실습산출물/05_AX시연/새_분석결과\""
         },
         {
           "kind": "python",
           "label": "저장한 E5 벡터로 후기 군집 재현",
           "target": "VS Code의 .py 파일",
           "source": "12_시연/06_교육결과분석/15_후기프로파일/09_임베딩군집_스니펫.py",
-          "text": "\"\"\"후기 CSV와 문장 임베딩 JSON에서 군집을 직접 계산합니다.\"\"\"\nimport csv\nimport json\nimport re\nfrom collections import defaultdict\nfrom itertools import combinations\nfrom math import atan2, cos, isfinite, sin, sqrt\nfrom pathlib import Path\nfrom statistics import mean\n\n\ndef response_label(response_id):\n    match = re.fullmatch(r\"AX_S([0-9]{3})\", response_id)\n    return f\"응답 {int(match[1])}번\" if match else response_id\n\n\ndef cosine_distances(vectors):\n    rows = []\n    for row in vectors:\n        norm = sqrt(sum(x * x for x in row))\n        if not isfinite(norm) or norm == 0:\n            raise ValueError(\"코사인 거리를 계산하려면 유한한 0 이외의 벡터가 필요합니다.\")\n        rows.append([x / norm for x in row])\n    return [[max(0.0, 1.0 - sum(a * b for a, b in zip(left, right)))\n             for right in rows] for left in rows]\n\n\ndef average_linkage(ids, distances, min_k, merges=None):\n    \"\"\"동거리 병합 시 고유 문장의 첫 등장 순서 사용.\"\"\"\n    groups = [(i,) for i in ids]\n    node_ids = {group: group[0] for group in groups}\n    partitions = {len(groups): list(groups)}\n    while len(groups) > min_k:\n        def between(pair):\n            left, right = pair\n            return (mean(distances[i][j] for i in left for j in right), left, right)\n        height, left, right = min(between(pair) for pair in combinations(groups, 2))\n        joined = tuple(sorted(left + right))\n        if merges is not None:\n            node_ids[joined] = len(distances) + len(merges)\n            merges.append(dict(id=node_ids[joined], left=node_ids[left], right=node_ids[right],\n                               height=height, size=len(joined)))\n        groups = [group for group in groups if group != left and group != right]\n        groups.append(joined)\n        groups.sort()\n        partitions[len(groups)] = list(groups)\n    return partitions\n\n\ndef silhouette(groups, distances):\n    scores = []\n    for group in groups:\n        for i in group:\n            if len(group) == 1:\n                scores.append(0.0)\n                continue\n            within = mean(distances[i][j] for j in group if j != i)\n            nearest = min(mean(distances[i][j] for j in other)\n                          for other in groups if other != group)\n            largest = max(within, nearest)\n            scores.append((nearest - within) / largest if largest else 0.0)\n    return mean(scores)\n\n\ndef rank_partitions(fits, distances):\n    candidates = []\n    n = len(distances)\n    for k in range(2, min(5, n - 2) + 1):\n        groups = fits[k]\n        candidates.append(dict(k=k, min_unique=min(map(len, groups)),\n                               silhouette=silhouette(groups, distances)))\n    eligible = [row for row in candidates if row[\"min_unique\"] >= 2] or candidates\n    best = max(eligible, key=lambda row: (row[\"silhouette\"], -row[\"k\"]))\n    return candidates, best\n\n\ndef pca_map(vectors):\n    \"\"\"중심화한 문장 간 내적 행렬을 Jacobi 회전으로 대각화해 PC1·PC2 산출.\"\"\"\n    n = len(vectors)\n    center = [mean(column) for column in zip(*vectors)]\n    centered = [[x - m for x, m in zip(row, center)] for row in vectors]\n    gram = [[sum(x * y for x, y in zip(left, right)) for right in centered]\n            for left in centered]\n    axes = [[float(i == j) for j in range(n)] for i in range(n)]\n    total = sum(gram[i][i] for i in range(n))\n    tolerance = total * 1e-14\n    for _ in range(50):\n        changed = False\n        for p, q in combinations(range(n), 2):\n            cross = gram[p][q]\n            if abs(cross) <= tolerance:\n                continue\n            changed = True\n            a, b = gram[p][p], gram[q][q]\n            angle = atan2(2 * cross, a - b) / 2\n            c, s = cos(angle), sin(angle)\n            for i in range(n):\n                if i != p and i != q:\n                    u, v = gram[i][p], gram[i][q]\n                    gram[i][p] = gram[p][i] = c * u + s * v\n                    gram[i][q] = gram[q][i] = -s * u + c * v\n                u, v = axes[i][p], axes[i][q]\n                axes[i][p], axes[i][q] = c * u + s * v, -s * u + c * v\n            gram[p][p] = c * c * a + 2 * c * s * cross + s * s * b\n            gram[q][q] = s * s * a - 2 * c * s * cross + c * c * b\n            gram[p][q] = gram[q][p] = 0.0\n        if not changed:\n            break\n    else:\n        raise ArithmeticError(\"주성분 계산이 수렴하지 않았습니다.\")\n\n    coordinates, ratios = [], []\n    for j in sorted(range(n), key=lambda i: -gram[i][i])[:2]:\n        eigenvalue = gram[j][j] if gram[j][j] > tolerance else 0.0\n        scores = [axes[i][j] * sqrt(eigenvalue) for i in range(n)]\n        # 절댓값이 가장 큰 문장을 양의 방향에 두어 축 방향을 고정합니다.\n        if max(scores, key=abs) < 0:\n            scores = [-value for value in scores]\n        coordinates.append(scores)\n        ratios.append(min(1.0, eigenvalue / total) if total else 0.0)\n    return list(zip(*coordinates)), ratios\n\n\ndef medoid_index(group, distances):\n    return min(group, key=lambda i: sum(distances[i][j] for j in group if i != j))\n\n\ndef build_visualization(vectors, responses, groups, distances, score, merges=None):\n    coordinates, ratios = pca_map(vectors)\n    if merges is None:\n        merges = []\n        average_linkage(range(len(vectors)), distances, min_k=1, merges=merges)\n    texts = list(responses)\n    points = []\n    for number, group in enumerate(groups, start=1):\n        medoid = medoid_index(group, distances)\n        for i in group:\n            x, y = coordinates[i]\n            ids = responses[texts[i]]\n            points.append(dict(index=i, x=x, y=y, cluster=f\"G{number}\", text=texts[i],\n                               response_ids=ids, n_responses=len(ids), is_medoid=i == medoid))\n    return dict(version=1, n_unique=len(vectors), n_responses=sum(map(len, responses.values())),\n                selected_k=len(groups), silhouette=score,\n                projection=dict(method=\"PCA\", dimensions=len(vectors[0]), explained_variance_ratio=ratios),\n                points=sorted(points, key=lambda point: point[\"index\"]), merges=merges)\n\n\ndef cluster_plot_svg(payload):\n    \"\"\"PCA 좌표와 군집 배정을 독립적으로 열 수 있는 SVG 그림으로 만듭니다.\"\"\"\n    from html import escape\n    from math import floor, log10\n\n    points = payload[\"points\"]\n    ratios = payload[\"projection\"][\"explained_variance_ratio\"]\n    xs, ys = ([p[axis] for p in points] for axis in (\"x\", \"y\"))\n    middle_x, middle_y = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2\n    span = 1.18 * max(max(xs) - min(xs), max(ys) - min(ys)) or 1.0\n    left, top, side = 49, 45, 235\n    groups = sorted({p[\"cluster\"] for p in points})\n    colors = (\"#21618c\", \"#a54b10\", \"#504ca1\", \"#865176\", \"#446529\")\n    height = max(342, 125 + 64 * len(groups))\n    svg = [f'<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"530\" height=\"{height}\" viewBox=\"0 0 530 {height}\" role=\"img\" '\n           'aria-label=\"고유 후기 문장의 PCA 군집도\" font-family=\"Noto Sans KR, Malgun Gothic, sans-serif\" fill=\"#222\">',\n           '<title>후기 문장 군집도</title>', '<rect width=\"100%\" height=\"100%\" fill=\"white\"/>']\n\n    def label(x, y, value, size=12, anchor=\"start\", color=\"#36404a\"):\n        svg.append(f'<text x=\"{x:.1f}\" y=\"{y:.1f}\" font-size=\"{size}\" text-anchor=\"{anchor}\" '\n                   f'fill=\"{color}\">{escape(str(value))}</text>')\n\n    def marker(x, y, group_index, medoid):\n        color = colors[group_index % len(colors)]\n        if group_index == 1:\n            svg.append(f'<path d=\"M{x:.2f},{y-6:.2f} l6,6 -6,6 -6,-6 Z\" fill=\"{color}\"/>')\n        elif group_index == 2:\n            svg.append(f'<rect x=\"{x-5:.2f}\" y=\"{y-5:.2f}\" width=\"10\" height=\"10\" fill=\"{color}\"/>')\n        elif group_index == 3:\n            svg.append(f'<path d=\"M{x:.2f},{y-6:.2f} l6,10 h-12 Z\" fill=\"{color}\"/>')\n        elif group_index == 4:\n            svg.append(f'<path d=\"M{x-3:.2f},{y-5:.2f} h6 l3,5 -3,5 h-6 l-3,-5 Z\" fill=\"{color}\"/>')\n        else:\n            svg.append(f'<circle cx=\"{x:.2f}\" cy=\"{y:.2f}\" r=\"5.7\" fill=\"{color}\"/>')\n        if medoid:\n            svg.append(f'<circle cx=\"{x:.2f}\" cy=\"{y:.2f}\" r=\"2.6\" fill=\"none\" stroke=\"white\" stroke-width=\"1.4\"/>')\n\n    label(left, 27, f'주성분 2 ({ratios[1]:.1%})', 14)\n    ideal_step = span / 4\n    magnitude = 10 ** floor(log10(ideal_step))\n    step = min((magnitude * n for n in (1, 2, 2.5, 5, 10)), key=lambda v: abs(v - ideal_step))\n    for axis, middle in ((\"x\", middle_x), (\"y\", middle_y)):\n        low = middle - span / 2\n        for tick_index in range(floor(low / step), floor((low + span) / step) + 1):\n            value = tick_index * step\n            if value < low:\n                continue\n            position = (value - low) * side / span\n            x, y = left + position, top + side - position\n            endpoints = (x, top, x, top + side) if axis == \"x\" else (left, y, left + side, y)\n            x1, y1, x2, y2 = endpoints\n            stroke = \"#a9b7bf\" if tick_index == 0 else \"#e4e9ed\"\n            svg.append(f'<line x1=\"{x1:.2f}\" y1=\"{y1:.2f}\" x2=\"{x2:.2f}\" y2=\"{y2:.2f}\" stroke=\"{stroke}\"/>')\n            if axis == \"x\":\n                label(x, top + side + 16, f\"{value:.2g}\", 11, \"middle\")\n            else:\n                label(left - 5, y + 4, f\"{value:.2g}\", 11, \"end\")\n    label(left + side / 2, top + side + 36, f'주성분 1 ({ratios[0]:.1%})', 14, \"middle\")\n    for p in points:\n        x = left + side * (0.5 + (p[\"x\"] - middle_x) / span)\n        y = top + side * (0.5 - (p[\"y\"] - middle_y) / span)\n        group = escape(p[\"cluster\"])\n        response_id = p[\"response_ids\"][0]\n        svg.append(f'<g data-leaf=\"{p[\"index\"]}\" data-cluster=\"{group}\" '\n                   f'data-response-id=\"{escape(response_id)}\" data-n-responses=\"{p[\"n_responses\"]}\">'\n                   f'<title>{group} · {escape(response_label(response_id))} · '\n                   f'{p[\"n_responses\"]}건 · {escape(p[\"text\"])}</title>')\n        marker(x, y, groups.index(p[\"cluster\"]), p[\"is_medoid\"])\n        svg.append('</g>')\n    label(310, 54, \"군집별 문장과 응답\", 17)\n    for i, group in enumerate(groups):\n        members = [p for p in points if p[\"cluster\"] == group]\n        representative = next(p for p in members if p[\"is_medoid\"])\n        y = 88 + i * 64\n        marker(317, y - 5, i, False)\n        label(330, y, f'{group} · {len(members)}문장 / {sum(p[\"n_responses\"] for p in members)}건', 15)\n        label(330, y + 21, f'대표 문장 · {response_label(representative[\"response_ids\"][0])}', 13)\n    label(310, 103 + 64 * len(groups), \"흰 고리 = 대표 문장\", 12)\n    label(20, height - 8, f'점 하나 = 고유 문장 하나 · 두 축의 설명 분산 {sum(ratios):.1%}', 13)\n    return \"\".join(svg) + \"</svg>\"\n\n\ndef save_cluster_plot(payload, output):\n    path = output / \"군집도.svg\"\n    path.write_text(cluster_plot_svg(payload), encoding=\"utf-8\")\n    print(f\"그림 {path}\")\n    try:\n        shell = get_ipython()\n    except NameError:\n        return\n    if getattr(shell, \"kernel\", None) is not None:\n        from IPython.display import SVG, display\n        display(SVG(filename=str(path)))\n\n\ndef main():\n    # 저장소에서 실행하거나 CSV와 JSON을 현재 작업 폴더에 둡니다.\n    here = Path.cwd()\n    evaluation = Path(\"12_시연/06_교육결과분석\")\n    survey_name = \"02_교육후_설문.csv\"\n    prepared = evaluation / \"02_준비자료\" / survey_name\n    root = next((p for p in (here, *here.parents) if (p / prepared).is_file()), None)\n    survey = root / prepared if root else here / survey_name\n    vectors_folder = root / evaluation / \"15_후기프로파일\" if root else here\n    output = (root / \"08_실습산출물/05_AX시연\" if root else here) / \"후기군집실습\"\n    vectors_file = output / \"내_문장임베딩.json\"\n    if not vectors_file.exists():\n        vectors_file = vectors_folder / \"05_문장별모델값.json\"\n    model = json.loads(vectors_file.read_text(encoding=\"utf-8\"))\n\n    # 고유 문장마다 한 번만 군집을 계산하고, 응답 ID로 반복 건수를 복원합니다.\n    responses = defaultdict(list)\n    with survey.open(encoding=\"utf-8-sig\", newline=\"\") as file:\n        for row in csv.DictReader(file):\n            text = row[\"comment\"].strip()\n            if text:\n                responses[text].append(row[\"response_id\"])\n    texts = list(responses)\n    vectors = model[\"embeddings\"]\n    if texts != model[\"texts\"] or len(vectors) != len(texts):\n        raise ValueError(\"입력 CSV의 고유 문장과 JSON의 벡터 순서를 확인하세요.\")\n    if len(texts) < 5 or any(len(vector) != 384 for vector in vectors):\n        raise ValueError(\"이 실습에는 고유 문장 5개 이상과 384차원 E5 벡터가 필요합니다.\")\n\n    distances = cosine_distances(vectors)\n    merges = []\n    partitions = average_linkage(range(len(texts)), distances, min_k=1, merges=merges)\n    candidates, best = rank_partitions(partitions, distances)\n    print(f\"입력 {vectors_file.name} · 유효 후기 {sum(map(len, responses.values()))}건 · 고유 {len(texts)}문장\")\n    for row in candidates:\n        print(f\"  k={row['k']}  실루엣 {row['silhouette']:.3f}  최소 {row['min_unique']}문장\")\n    print(f\"선정 k={best['k']} · 실루엣 {best['silhouette']:.3f}\")\n\n    output.mkdir(parents=True, exist_ok=True)\n    destination = output / \"문장별_군집.csv\"\n    groups = partitions[best['k']]\n    with destination.open(\"w\", encoding=\"utf-8-sig\", newline=\"\") as file:\n        writer = csv.writer(file)\n        writer.writerow([\"군집\", \"원문\", \"응답수\", \"응답ID\", \"대표문장\"])\n        for number, group in enumerate(groups, start=1):\n            center = medoid_index(group, distances)\n            count = sum(len(responses[texts[i]]) for i in group)\n            representative = response_label(responses[texts[center]][0])\n            print(f\"G{number} · {len(group)}문장 · {count}건 · {representative} {texts[center]}\")\n            for i in group:\n                ids = responses[texts[i]]\n                writer.writerow([f\"G{number}\", texts[i], len(ids), \"|\".join(ids), int(i == center)])\n    print(f\"저장 {destination}\")\n    payload = build_visualization(vectors, responses, groups, distances, best[\"silhouette\"], merges)\n    (output / \"군집시각화.json\").write_text(json.dumps(payload, ensure_ascii=False, allow_nan=False),\n                                       encoding=\"utf-8\")\n    save_cluster_plot(payload, output)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "text": "\"\"\"후기 CSV와 문장 임베딩 JSON에서 군집을 직접 계산합니다.\"\"\"\n\n# HRD_KOREAN_TABLE_IO_BEGIN\nimport csv as _hrd_csv\n_HRD_INTERNAL = {'응답번호': 'response_id', '주관식의견': 'comment'}\n\ndef _hrd_dict_reader(*args, **kwargs):\n    reader = _hrd_csv.DictReader(*args, **kwargs)\n    reader.fieldnames = [_HRD_INTERNAL.get(k, k) for k in (reader.fieldnames or [])]\n    return reader\n\n# HRD_KOREAN_TABLE_IO_END\n\nimport csv\nimport json\nimport re\nfrom collections import defaultdict\nfrom itertools import combinations\nfrom math import atan2, cos, isfinite, sin, sqrt\nfrom pathlib import Path\nfrom statistics import mean\n\n\ndef response_label(response_id):\n    match = re.fullmatch(r\"AX_S([0-9]{3})\", response_id)\n    return f\"응답 {int(match[1])}번\" if match else response_id\n\n\ndef cosine_distances(vectors):\n    rows = []\n    for row in vectors:\n        norm = sqrt(sum(x * x for x in row))\n        if not isfinite(norm) or norm == 0:\n            raise ValueError(\"코사인 거리를 계산하려면 유한한 0 이외의 벡터가 필요합니다.\")\n        rows.append([x / norm for x in row])\n    return [[max(0.0, 1.0 - sum(a * b for a, b in zip(left, right)))\n             for right in rows] for left in rows]\n\n\ndef average_linkage(ids, distances, min_k, merges=None):\n    \"\"\"동거리 병합 시 고유 문장의 첫 등장 순서 사용.\"\"\"\n    groups = [(i,) for i in ids]\n    node_ids = {group: group[0] for group in groups}\n    partitions = {len(groups): list(groups)}\n    while len(groups) > min_k:\n        def between(pair):\n            left, right = pair\n            return (mean(distances[i][j] for i in left for j in right), left, right)\n        height, left, right = min(between(pair) for pair in combinations(groups, 2))\n        joined = tuple(sorted(left + right))\n        if merges is not None:\n            node_ids[joined] = len(distances) + len(merges)\n            merges.append(dict(id=node_ids[joined], left=node_ids[left], right=node_ids[right],\n                               height=height, size=len(joined)))\n        groups = [group for group in groups if group != left and group != right]\n        groups.append(joined)\n        groups.sort()\n        partitions[len(groups)] = list(groups)\n    return partitions\n\n\ndef silhouette(groups, distances):\n    scores = []\n    for group in groups:\n        for i in group:\n            if len(group) == 1:\n                scores.append(0.0)\n                continue\n            within = mean(distances[i][j] for j in group if j != i)\n            nearest = min(mean(distances[i][j] for j in other)\n                          for other in groups if other != group)\n            largest = max(within, nearest)\n            scores.append((nearest - within) / largest if largest else 0.0)\n    return mean(scores)\n\n\ndef rank_partitions(fits, distances):\n    candidates = []\n    n = len(distances)\n    for k in range(2, min(5, n - 2) + 1):\n        groups = fits[k]\n        candidates.append(dict(k=k, min_unique=min(map(len, groups)),\n                               silhouette=silhouette(groups, distances)))\n    eligible = [row for row in candidates if row[\"min_unique\"] >= 2] or candidates\n    best = max(eligible, key=lambda row: (row[\"silhouette\"], -row[\"k\"]))\n    return candidates, best\n\n\ndef pca_map(vectors):\n    \"\"\"중심화한 문장 간 내적 행렬을 Jacobi 회전으로 대각화해 PC1·PC2 산출.\"\"\"\n    n = len(vectors)\n    center = [mean(column) for column in zip(*vectors)]\n    centered = [[x - m for x, m in zip(row, center)] for row in vectors]\n    gram = [[sum(x * y for x, y in zip(left, right)) for right in centered]\n            for left in centered]\n    axes = [[float(i == j) for j in range(n)] for i in range(n)]\n    total = sum(gram[i][i] for i in range(n))\n    tolerance = total * 1e-14\n    for _ in range(50):\n        changed = False\n        for p, q in combinations(range(n), 2):\n            cross = gram[p][q]\n            if abs(cross) <= tolerance:\n                continue\n            changed = True\n            a, b = gram[p][p], gram[q][q]\n            angle = atan2(2 * cross, a - b) / 2\n            c, s = cos(angle), sin(angle)\n            for i in range(n):\n                if i != p and i != q:\n                    u, v = gram[i][p], gram[i][q]\n                    gram[i][p] = gram[p][i] = c * u + s * v\n                    gram[i][q] = gram[q][i] = -s * u + c * v\n                u, v = axes[i][p], axes[i][q]\n                axes[i][p], axes[i][q] = c * u + s * v, -s * u + c * v\n            gram[p][p] = c * c * a + 2 * c * s * cross + s * s * b\n            gram[q][q] = s * s * a - 2 * c * s * cross + c * c * b\n            gram[p][q] = gram[q][p] = 0.0\n        if not changed:\n            break\n    else:\n        raise ArithmeticError(\"주성분 계산이 수렴하지 않았습니다.\")\n\n    coordinates, ratios = [], []\n    for j in sorted(range(n), key=lambda i: -gram[i][i])[:2]:\n        eigenvalue = gram[j][j] if gram[j][j] > tolerance else 0.0\n        scores = [axes[i][j] * sqrt(eigenvalue) for i in range(n)]\n        # 절댓값이 가장 큰 문장을 양의 방향에 두어 축 방향을 고정합니다.\n        if max(scores, key=abs) < 0:\n            scores = [-value for value in scores]\n        coordinates.append(scores)\n        ratios.append(min(1.0, eigenvalue / total) if total else 0.0)\n    return list(zip(*coordinates)), ratios\n\n\ndef medoid_index(group, distances):\n    return min(group, key=lambda i: sum(distances[i][j] for j in group if i != j))\n\n\ndef build_visualization(vectors, responses, groups, distances, score, merges=None):\n    coordinates, ratios = pca_map(vectors)\n    if merges is None:\n        merges = []\n        average_linkage(range(len(vectors)), distances, min_k=1, merges=merges)\n    texts = list(responses)\n    points = []\n    for number, group in enumerate(groups, start=1):\n        medoid = medoid_index(group, distances)\n        for i in group:\n            x, y = coordinates[i]\n            ids = responses[texts[i]]\n            points.append(dict(index=i, x=x, y=y, cluster=f\"G{number}\", text=texts[i],\n                               response_ids=ids, n_responses=len(ids), is_medoid=i == medoid))\n    return dict(version=1, n_unique=len(vectors), n_responses=sum(map(len, responses.values())),\n                selected_k=len(groups), silhouette=score,\n                projection=dict(method=\"PCA\", dimensions=len(vectors[0]), explained_variance_ratio=ratios),\n                points=sorted(points, key=lambda point: point[\"index\"]), merges=merges)\n\n\ndef cluster_plot_svg(payload):\n    \"\"\"PCA 좌표와 군집 배정을 독립적으로 열 수 있는 SVG 그림으로 만듭니다.\"\"\"\n    from html import escape\n    from math import floor, log10\n\n    points = payload[\"points\"]\n    ratios = payload[\"projection\"][\"explained_variance_ratio\"]\n    xs, ys = ([p[axis] for p in points] for axis in (\"x\", \"y\"))\n    middle_x, middle_y = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2\n    span = 1.18 * max(max(xs) - min(xs), max(ys) - min(ys)) or 1.0\n    left, top, side = 49, 45, 235\n    groups = sorted({p[\"cluster\"] for p in points})\n    colors = (\"#21618c\", \"#a54b10\", \"#504ca1\", \"#865176\", \"#446529\")\n    height = max(342, 125 + 64 * len(groups))\n    svg = [f'<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"530\" height=\"{height}\" viewBox=\"0 0 530 {height}\" role=\"img\" '\n           'aria-label=\"고유 후기 문장의 PCA 군집도\" font-family=\"Noto Sans KR, Malgun Gothic, sans-serif\" fill=\"#222\">',\n           '<title>후기 문장 군집도</title>', '<rect width=\"100%\" height=\"100%\" fill=\"white\"/>']\n\n    def label(x, y, value, size=12, anchor=\"start\", color=\"#36404a\"):\n        svg.append(f'<text x=\"{x:.1f}\" y=\"{y:.1f}\" font-size=\"{size}\" text-anchor=\"{anchor}\" '\n                   f'fill=\"{color}\">{escape(str(value))}</text>')\n\n    def marker(x, y, group_index, medoid):\n        color = colors[group_index % len(colors)]\n        if group_index == 1:\n            svg.append(f'<path d=\"M{x:.2f},{y-6:.2f} l6,6 -6,6 -6,-6 Z\" fill=\"{color}\"/>')\n        elif group_index == 2:\n            svg.append(f'<rect x=\"{x-5:.2f}\" y=\"{y-5:.2f}\" width=\"10\" height=\"10\" fill=\"{color}\"/>')\n        elif group_index == 3:\n            svg.append(f'<path d=\"M{x:.2f},{y-6:.2f} l6,10 h-12 Z\" fill=\"{color}\"/>')\n        elif group_index == 4:\n            svg.append(f'<path d=\"M{x-3:.2f},{y-5:.2f} h6 l3,5 -3,5 h-6 l-3,-5 Z\" fill=\"{color}\"/>')\n        else:\n            svg.append(f'<circle cx=\"{x:.2f}\" cy=\"{y:.2f}\" r=\"5.7\" fill=\"{color}\"/>')\n        if medoid:\n            svg.append(f'<circle cx=\"{x:.2f}\" cy=\"{y:.2f}\" r=\"2.6\" fill=\"none\" stroke=\"white\" stroke-width=\"1.4\"/>')\n\n    label(left, 27, f'주성분 2 ({ratios[1]:.1%})', 14)\n    ideal_step = span / 4\n    magnitude = 10 ** floor(log10(ideal_step))\n    step = min((magnitude * n for n in (1, 2, 2.5, 5, 10)), key=lambda v: abs(v - ideal_step))\n    for axis, middle in ((\"x\", middle_x), (\"y\", middle_y)):\n        low = middle - span / 2\n        for tick_index in range(floor(low / step), floor((low + span) / step) + 1):\n            value = tick_index * step\n            if value < low:\n                continue\n            position = (value - low) * side / span\n            x, y = left + position, top + side - position\n            endpoints = (x, top, x, top + side) if axis == \"x\" else (left, y, left + side, y)\n            x1, y1, x2, y2 = endpoints\n            stroke = \"#a9b7bf\" if tick_index == 0 else \"#e4e9ed\"\n            svg.append(f'<line x1=\"{x1:.2f}\" y1=\"{y1:.2f}\" x2=\"{x2:.2f}\" y2=\"{y2:.2f}\" stroke=\"{stroke}\"/>')\n            if axis == \"x\":\n                label(x, top + side + 16, f\"{value:.2g}\", 11, \"middle\")\n            else:\n                label(left - 5, y + 4, f\"{value:.2g}\", 11, \"end\")\n    label(left + side / 2, top + side + 36, f'주성분 1 ({ratios[0]:.1%})', 14, \"middle\")\n    for p in points:\n        x = left + side * (0.5 + (p[\"x\"] - middle_x) / span)\n        y = top + side * (0.5 - (p[\"y\"] - middle_y) / span)\n        group = escape(p[\"cluster\"])\n        response_id = p[\"response_ids\"][0]\n        svg.append(f'<g data-leaf=\"{p[\"index\"]}\" data-cluster=\"{group}\" '\n                   f'data-response-id=\"{escape(response_id)}\" data-n-responses=\"{p[\"n_responses\"]}\">'\n                   f'<title>{group} · {escape(response_label(response_id))} · '\n                   f'{p[\"n_responses\"]}건 · {escape(p[\"text\"])}</title>')\n        marker(x, y, groups.index(p[\"cluster\"]), p[\"is_medoid\"])\n        svg.append('</g>')\n    label(310, 54, \"군집별 문장과 응답\", 17)\n    for i, group in enumerate(groups):\n        members = [p for p in points if p[\"cluster\"] == group]\n        representative = next(p for p in members if p[\"is_medoid\"])\n        y = 88 + i * 64\n        marker(317, y - 5, i, False)\n        label(330, y, f'{group} · {len(members)}문장 / {sum(p[\"n_responses\"] for p in members)}건', 15)\n        label(330, y + 21, f'대표 문장 · {response_label(representative[\"response_ids\"][0])}', 13)\n    label(310, 103 + 64 * len(groups), \"흰 고리 = 대표 문장\", 12)\n    label(20, height - 8, f'점 하나 = 고유 문장 하나 · 두 축의 설명 분산 {sum(ratios):.1%}', 13)\n    return \"\".join(svg) + \"</svg>\"\n\n\ndef save_cluster_plot(payload, output):\n    path = output / \"군집도.svg\"\n    path.write_text(cluster_plot_svg(payload), encoding=\"utf-8\")\n    print(f\"그림 {path}\")\n    try:\n        shell = get_ipython()\n    except NameError:\n        return\n    if getattr(shell, \"kernel\", None) is not None:\n        from IPython.display import SVG, display\n        display(SVG(filename=str(path)))\n\n\ndef main():\n    # 저장소에서 실행하거나 CSV와 JSON을 현재 작업 폴더에 둡니다.\n    here = Path.cwd()\n    evaluation = Path(\"12_시연/06_교육결과분석\")\n    survey_name = \"02_교육후_설문.csv\"\n    prepared = evaluation / \"02_준비자료\" / survey_name\n    root = next((p for p in (here, *here.parents) if (p / prepared).is_file()), None)\n    survey = root / prepared if root else here / survey_name\n    vectors_folder = root / evaluation / \"15_후기프로파일\" if root else here\n    output = (root / \"08_실습산출물/05_AX시연\" if root else here) / \"후기군집실습\"\n    vectors_file = output / \"내_문장임베딩.json\"\n    if not vectors_file.exists():\n        vectors_file = vectors_folder / \"05_문장별모델값.json\"\n    model = json.loads(vectors_file.read_text(encoding=\"utf-8\"))\n\n    # 고유 문장마다 한 번만 군집을 계산하고, 응답 ID로 반복 건수를 복원합니다.\n    responses = defaultdict(list)\n    with survey.open(encoding=\"utf-8-sig\", newline=\"\") as file:\n        for row in _hrd_dict_reader(file):\n            text = row[\"comment\"].strip()\n            if text:\n                responses[text].append(row[\"response_id\"])\n    texts = list(responses)\n    vectors = model[\"embeddings\"]\n    if texts != model[\"texts\"] or len(vectors) != len(texts):\n        raise ValueError(\"입력 CSV의 고유 문장과 JSON의 벡터 순서를 확인하세요.\")\n    if len(texts) < 5 or any(len(vector) != 384 for vector in vectors):\n        raise ValueError(\"이 실습에는 고유 문장 5개 이상과 384차원 E5 벡터가 필요합니다.\")\n\n    distances = cosine_distances(vectors)\n    merges = []\n    partitions = average_linkage(range(len(texts)), distances, min_k=1, merges=merges)\n    candidates, best = rank_partitions(partitions, distances)\n    print(f\"입력 {vectors_file.name} · 유효 후기 {sum(map(len, responses.values()))}건 · 고유 {len(texts)}문장\")\n    for row in candidates:\n        print(f\"  k={row['k']}  실루엣 {row['silhouette']:.3f}  최소 {row['min_unique']}문장\")\n    print(f\"선정 k={best['k']} · 실루엣 {best['silhouette']:.3f}\")\n\n    output.mkdir(parents=True, exist_ok=True)\n    destination = output / \"문장별_군집.csv\"\n    groups = partitions[best['k']]\n    with destination.open(\"w\", encoding=\"utf-8-sig\", newline=\"\") as file:\n        writer = csv.writer(file)\n        writer.writerow([\"군집\", \"원문\", \"응답수\", \"응답ID\", \"대표문장\"])\n        for number, group in enumerate(groups, start=1):\n            center = medoid_index(group, distances)\n            count = sum(len(responses[texts[i]]) for i in group)\n            representative = response_label(responses[texts[center]][0])\n            print(f\"G{number} · {len(group)}문장 · {count}건 · {representative} {texts[center]}\")\n            for i in group:\n                ids = responses[texts[i]]\n                writer.writerow([f\"G{number}\", texts[i], len(ids), \"|\".join(ids), int(i == center)])\n    print(f\"저장 {destination}\")\n    payload = build_visualization(vectors, responses, groups, distances, best[\"silhouette\"], merges)\n    (output / \"군집시각화.json\").write_text(json.dumps(payload, ensure_ascii=False, allow_nan=False),\n                                       encoding=\"utf-8\")\n    save_cluster_plot(payload, output)\n\n\nif __name__ == \"__main__\":\n    main()\n",
           "instructions": "VS Code에서 저장소를 열고 실행하세요. 군집도.svg에서 대표 후기를 고른 뒤 문장별_군집.csv의 응답 ID를 개선안에 적습니다."
         },
         {
@@ -848,8 +774,8 @@ window.AX_DEMO_FLOW = {
           "label": "새 문장을 E5 벡터로 변환",
           "target": "VS Code의 .py 파일",
           "source": "12_시연/06_교육결과분석/15_후기프로파일/10_문장임베딩_스니펫.py",
-          "text": "\"\"\"반응설문 CSV에서 한국어 후기의 E5 문장 임베딩을 계산합니다.\"\"\"\nimport csv\nimport hashlib\nimport json\nimport sys\nfrom pathlib import Path\nfrom tempfile import NamedTemporaryFile\n\nimport torch\nfrom torch.nn import functional as F\nfrom transformers import AutoModel, AutoTokenizer\n\nmodel_id = \"intfloat/multilingual-e5-small\"\nrevision = \"614241f622f53c4eeff9890bdc4f31cfecc418b3\"\n# 처음 모델을 받을 때 터미널은 --download-model 추가, 노트북은 아래 값을 True로 변경.\nallow_download = \"--download-model\" in sys.argv[1:]\n\n# 저장소에서 실행하거나, 설문 CSV를 노트북·터미널의 작업 폴더에 둡니다.\nhere = Path.cwd()\nsurvey_name = \"02_교육후_설문.csv\"\nrelative_survey = Path(\"12_시연/06_교육결과분석/02_준비자료\") / survey_name\nroot = next((p for p in (here, *here.parents) if (p / relative_survey).is_file()), None)\nsurvey = root / relative_survey if root else here / survey_name\noutput = (root / \"08_실습산출물/05_AX시연\" if root else here) / \"후기군집실습\"\nwith survey.open(encoding=\"utf-8-sig\", newline=\"\") as f:\n    comments = [row[\"comment\"].strip() for row in csv.DictReader(f)]\ntexts = list(dict.fromkeys(comment for comment in comments if comment))\nif not texts:\n    raise ValueError(\"임베딩할 후기 문장이 없습니다.\")\n\n# 모델은 로컬 CPU에서 실행합니다. 각 문장에 query: 접두사를 붙입니다.\noptions = dict(revision=revision, local_files_only=not allow_download)\ntokenizer = AutoTokenizer.from_pretrained(model_id, **options)\nmodel = AutoModel.from_pretrained(model_id, **options).to(\"cpu\").float().eval()\ntorch.set_num_threads(2)\nembeddings = []\nwith torch.inference_mode():\n    for start in range(0, len(texts), 16):\n        batch = [\"query: \" + text for text in texts[start:start + 16]]\n        tokens = tokenizer(batch, padding=True, truncation=True, max_length=512, return_tensors=\"pt\")\n        hidden = model(**tokens).last_hidden_state\n        mask = tokens[\"attention_mask\"]\n        summed = hidden.masked_fill(~mask[..., None].bool(), 0.0).sum(dim=1)\n        averaged = summed / mask.sum(dim=1, keepdim=True)\n        embeddings.extend(F.normalize(averaged, p=2, dim=1).tolist())\n\n# 군집 스니펫이 읽을 JSON을 저장합니다.\nresult = {\n    \"texts\": texts, \"embeddings\": embeddings, \"embedding_model\": model_id,\n    \"provenance\": {\"embedding_revision\": revision,\n                   \"source_sha256\": hashlib.sha256(survey.read_bytes()).hexdigest()},\n}\noutput.mkdir(parents=True, exist_ok=True)\ndestination = output / \"내_문장임베딩.json\"\nwith NamedTemporaryFile(mode=\"w\", encoding=\"utf-8\", dir=output, delete=False) as temp:\n    json.dump(result, temp, ensure_ascii=False, allow_nan=False)\nPath(temp.name).replace(destination)\nprint(f\"고유 {len(texts)}문장 × {len(embeddings[0])}차원 → {destination}\")\n",
-          "instructions": "모델을 준비한 Python 환경에서 설문 CSV의 comment 열을 읽습니다. 생성된 내_문장임베딩.json은 군집 코드의 입력입니다."
+          "text": "\"\"\"반응설문 CSV에서 한국어 후기의 E5 문장 임베딩을 계산합니다.\"\"\"\n\n# HRD_KOREAN_TABLE_IO_BEGIN\nimport csv as _hrd_csv\n_HRD_INTERNAL = {'응답번호': 'response_id', '주관식의견': 'comment'}\n\ndef _hrd_dict_reader(*args, **kwargs):\n    reader = _hrd_csv.DictReader(*args, **kwargs)\n    reader.fieldnames = [_HRD_INTERNAL.get(k, k) for k in (reader.fieldnames or [])]\n    return reader\n\n# HRD_KOREAN_TABLE_IO_END\n\nimport csv\nimport hashlib\nimport json\nimport sys\nfrom pathlib import Path\nfrom tempfile import NamedTemporaryFile\n\nimport torch\nfrom torch.nn import functional as F\nfrom transformers import AutoModel, AutoTokenizer\n\nmodel_id = \"intfloat/multilingual-e5-small\"\nrevision = \"614241f622f53c4eeff9890bdc4f31cfecc418b3\"\n# 처음 모델을 받을 때 터미널은 --download-model 추가, 노트북은 아래 값을 True로 변경.\nallow_download = \"--download-model\" in sys.argv[1:]\n\n# 저장소에서 실행하거나, 설문 CSV를 노트북·터미널의 작업 폴더에 둡니다.\nhere = Path.cwd()\nsurvey_name = \"02_교육후_설문.csv\"\nrelative_survey = Path(\"12_시연/06_교육결과분석/02_준비자료\") / survey_name\nroot = next((p for p in (here, *here.parents) if (p / relative_survey).is_file()), None)\nsurvey = root / relative_survey if root else here / survey_name\noutput = (root / \"08_실습산출물/05_AX시연\" if root else here) / \"후기군집실습\"\nwith survey.open(encoding=\"utf-8-sig\", newline=\"\") as f:\n    comments = [row[\"comment\"].strip() for row in _hrd_dict_reader(f)]\ntexts = list(dict.fromkeys(comment for comment in comments if comment))\nif not texts:\n    raise ValueError(\"임베딩할 후기 문장이 없습니다.\")\n\n# 모델은 로컬 CPU에서 실행합니다. 각 문장에 query: 접두사를 붙입니다.\noptions = dict(revision=revision, local_files_only=not allow_download)\ntokenizer = AutoTokenizer.from_pretrained(model_id, **options)\nmodel = AutoModel.from_pretrained(model_id, **options).to(\"cpu\").float().eval()\ntorch.set_num_threads(2)\nembeddings = []\nwith torch.inference_mode():\n    for start in range(0, len(texts), 16):\n        batch = [\"query: \" + text for text in texts[start:start + 16]]\n        tokens = tokenizer(batch, padding=True, truncation=True, max_length=512, return_tensors=\"pt\")\n        hidden = model(**tokens).last_hidden_state\n        mask = tokens[\"attention_mask\"]\n        summed = hidden.masked_fill(~mask[..., None].bool(), 0.0).sum(dim=1)\n        averaged = summed / mask.sum(dim=1, keepdim=True)\n        embeddings.extend(F.normalize(averaged, p=2, dim=1).tolist())\n\n# 군집 스니펫이 읽을 JSON을 저장합니다.\nresult = {\n    \"texts\": texts, \"embeddings\": embeddings, \"embedding_model\": model_id,\n    \"provenance\": {\"embedding_revision\": revision,\n                   \"source_sha256\": hashlib.sha256(survey.read_bytes()).hexdigest()},\n}\noutput.mkdir(parents=True, exist_ok=True)\ndestination = output / \"내_문장임베딩.json\"\nwith NamedTemporaryFile(mode=\"w\", encoding=\"utf-8\", dir=output, delete=False) as temp:\n    json.dump(result, temp, ensure_ascii=False, allow_nan=False)\nPath(temp.name).replace(destination)\nprint(f\"고유 {len(texts)}문장 × {len(embeddings[0])}차원 → {destination}\")\n",
+          "instructions": "모델을 준비한 Python 환경에서 설문 CSV의 ‘주관식의견’ 열을 읽습니다. 생성된 내_문장임베딩.json은 군집 코드의 입력입니다."
         }
       ],
       "inputs": [
@@ -940,11 +866,11 @@ window.AX_DEMO_FLOW = {
       ],
       "prompt": {
         "path": "12_시연/06_교육결과분석/03_AI요청문.md",
-        "text": "다음 기수의 실습 속도와 연습 방식을 정하려 합니다. 첨부한 반응 설문에서 어떤 활동이 업무에 도움이 됐고 어디에서 따라가기 어려웠는지 찾아 주세요.\n\n운영 때 작성한 05_교육운영_내기록요약.md가 있으면 시연방 질문 하나를 골라 관련 설문 문항이나 후기를 찾아 주세요. 질문과 후기 각각의 출처를 적고, 관련 문항이 없으면 다음 조사에 넣을 질문으로 남겨 주세요. 시연방 참여자는 실습용 설문 인원에서 제외하세요. 운영 요약 없이 예시를 실습할 때는 설계안의 평가 질문을 사용하세요.\n\n1. 파일의 경로와 과정 ID를 확인하고, 첨부한 Python 코드를 아래 명령으로 실행하세요. 입력 원본은 보존하고 결과는 새 폴더에 저장하세요. 실행에 필요한 파일이나 환경이 없으면 무엇이 필요한지 알려 주고 제공 결과를 요청하세요.\n   python 06_분석실행.py --mode reaction --input-dir 첨부파일폴더 --output-dir 새결과폴더\n2. 참석자 중 응답자와 미응답자가 몇 명인지 적어 주세요. 문항별로 유효 응답과 결측 수, 점수 분포, 평균, 중앙값, 4~5점 비율을 표에 담으세요. 비율은 각 문항에 답한 사람을 기준으로 계산하세요.\n3. 긍정·부정·혼합·중립·불확실 분류는 원문과 대조하세요. 두 의견이 섞인 문장, 조건이 붙은 기대, 단순 사실 진술도 읽어 주세요. 키워드 분류를 고치면 response_id와 수정 이유를 남기세요. 한 답변에 주제가 여러 개면 각각 집계하세요.\n4. 가장 먼저 보완할 실습 한 가지와 그 판단을 뒷받침하는 문항·원문 번호를 적으세요. 참가 의향이나 제안에 그친 내용은 다음 확인 질문으로 남겨 주세요.\n\n평가 메모 첫 줄에 개선안을 짧은 명사형으로 적으세요. 이어서 사용 파일·표본, 결과표, 원문 근거와 해석 범위를 제시하세요. 코드를 실행했다면 명령과 종료 상태, 생성 파일의 다운로드 링크를 붙이세요.",
+        "text": "다음 기수의 실습 속도와 연습 방식을 정하려 합니다. 첨부한 반응 설문에서 어떤 활동이 업무에 도움이 됐고 어디에서 따라가기 어려웠는지 찾아 주세요.\n\n운영 때 작성한 05_교육운영_내기록요약.md가 있으면 시연방 질문 하나를 골라 관련 설문 문항이나 후기를 찾아 주세요. 질문과 후기 각각의 출처를 적고, 관련 문항이 없으면 다음 조사에 넣을 질문으로 남겨 주세요. 시연방 참여자는 실습용 설문 인원에서 제외하세요. 운영 요약 없이 예시를 실습할 때는 설계안의 평가 질문을 사용하세요.\n\n1. 파일의 경로와 과정 ID를 확인하고, 첨부한 Python 코드를 아래 명령으로 실행하세요. 입력 원본은 보존하고 결과는 새 폴더에 저장하세요. 실행에 필요한 파일이나 환경이 없으면 무엇이 필요한지 알려 주고 제공 결과를 요청하세요.\n   python 06_분석실행.py --mode reaction --input-dir 첨부파일폴더 --output-dir 새결과폴더\n2. 참석자 중 응답자와 미응답자가 몇 명인지 적어 주세요. 문항별로 유효 응답과 결측 수, 점수 분포, 평균, 중앙값, 4~5점 비율을 표에 담으세요. 비율은 각 문항에 답한 사람을 기준으로 계산하세요.\n3. 긍정·부정·혼합·중립·불확실 분류는 원문과 대조하세요. 두 의견이 섞인 문장, 조건이 붙은 기대, 단순 사실 진술도 읽어 주세요. 키워드 분류를 고치면 응답번호와 수정 이유를 남기세요. 한 답변에 주제가 여러 개면 각각 집계하세요.\n4. 가장 먼저 보완할 실습 한 가지와 그 판단을 뒷받침하는 문항·원문 번호를 적으세요. 참가 의향이나 제안에 그친 내용은 다음 확인 질문으로 남겨 주세요.\n\n평가 메모 첫 줄에 개선안을 짧은 명사형으로 적으세요. 이어서 사용 파일·표본, 결과표, 원문 근거와 해석 범위를 제시하세요. 코드를 실행했다면 명령과 종료 상태, 생성 파일의 다운로드 링크를 붙이세요.",
         "sections": [
           {
             "label": "1. 참여자들은 어떤 실습에서 어려움을 겪었나?",
-            "text": "다음 기수의 실습 속도와 연습 방식을 정하려 합니다. 첨부한 반응 설문에서 어떤 활동이 업무에 도움이 됐고 어디에서 따라가기 어려웠는지 찾아 주세요.\n\n운영 때 작성한 05_교육운영_내기록요약.md가 있으면 시연방 질문 하나를 골라 관련 설문 문항이나 후기를 찾아 주세요. 질문과 후기 각각의 출처를 적고, 관련 문항이 없으면 다음 조사에 넣을 질문으로 남겨 주세요. 시연방 참여자는 실습용 설문 인원에서 제외하세요. 운영 요약 없이 예시를 실습할 때는 설계안의 평가 질문을 사용하세요.\n\n1. 파일의 경로와 과정 ID를 확인하고, 첨부한 Python 코드를 아래 명령으로 실행하세요. 입력 원본은 보존하고 결과는 새 폴더에 저장하세요. 실행에 필요한 파일이나 환경이 없으면 무엇이 필요한지 알려 주고 제공 결과를 요청하세요.\n   python 06_분석실행.py --mode reaction --input-dir 첨부파일폴더 --output-dir 새결과폴더\n2. 참석자 중 응답자와 미응답자가 몇 명인지 적어 주세요. 문항별로 유효 응답과 결측 수, 점수 분포, 평균, 중앙값, 4~5점 비율을 표에 담으세요. 비율은 각 문항에 답한 사람을 기준으로 계산하세요.\n3. 긍정·부정·혼합·중립·불확실 분류는 원문과 대조하세요. 두 의견이 섞인 문장, 조건이 붙은 기대, 단순 사실 진술도 읽어 주세요. 키워드 분류를 고치면 response_id와 수정 이유를 남기세요. 한 답변에 주제가 여러 개면 각각 집계하세요.\n4. 가장 먼저 보완할 실습 한 가지와 그 판단을 뒷받침하는 문항·원문 번호를 적으세요. 참가 의향이나 제안에 그친 내용은 다음 확인 질문으로 남겨 주세요.\n\n평가 메모 첫 줄에 개선안을 짧은 명사형으로 적으세요. 이어서 사용 파일·표본, 결과표, 원문 근거와 해석 범위를 제시하세요. 코드를 실행했다면 명령과 종료 상태, 생성 파일의 다운로드 링크를 붙이세요."
+            "text": "다음 기수의 실습 속도와 연습 방식을 정하려 합니다. 첨부한 반응 설문에서 어떤 활동이 업무에 도움이 됐고 어디에서 따라가기 어려웠는지 찾아 주세요.\n\n운영 때 작성한 05_교육운영_내기록요약.md가 있으면 시연방 질문 하나를 골라 관련 설문 문항이나 후기를 찾아 주세요. 질문과 후기 각각의 출처를 적고, 관련 문항이 없으면 다음 조사에 넣을 질문으로 남겨 주세요. 시연방 참여자는 실습용 설문 인원에서 제외하세요. 운영 요약 없이 예시를 실습할 때는 설계안의 평가 질문을 사용하세요.\n\n1. 파일의 경로와 과정 ID를 확인하고, 첨부한 Python 코드를 아래 명령으로 실행하세요. 입력 원본은 보존하고 결과는 새 폴더에 저장하세요. 실행에 필요한 파일이나 환경이 없으면 무엇이 필요한지 알려 주고 제공 결과를 요청하세요.\n   python 06_분석실행.py --mode reaction --input-dir 첨부파일폴더 --output-dir 새결과폴더\n2. 참석자 중 응답자와 미응답자가 몇 명인지 적어 주세요. 문항별로 유효 응답과 결측 수, 점수 분포, 평균, 중앙값, 4~5점 비율을 표에 담으세요. 비율은 각 문항에 답한 사람을 기준으로 계산하세요.\n3. 긍정·부정·혼합·중립·불확실 분류는 원문과 대조하세요. 두 의견이 섞인 문장, 조건이 붙은 기대, 단순 사실 진술도 읽어 주세요. 키워드 분류를 고치면 응답번호와 수정 이유를 남기세요. 한 답변에 주제가 여러 개면 각각 집계하세요.\n4. 가장 먼저 보완할 실습 한 가지와 그 판단을 뒷받침하는 문항·원문 번호를 적으세요. 참가 의향이나 제안에 그친 내용은 다음 확인 질문으로 남겨 주세요.\n\n평가 메모 첫 줄에 개선안을 짧은 명사형으로 적으세요. 이어서 사용 파일·표본, 결과표, 원문 근거와 해석 범위를 제시하세요. 코드를 실행했다면 명령과 종료 상태, 생성 파일의 다운로드 링크를 붙이세요."
           },
           {
             "label": "2. 리더 행동과 팀의 보고 업무는 어떻게 달라졌나?",
@@ -1018,12 +944,15 @@ window.AX_DEMO_FLOW = {
       ],
       "screenshots": [
         {
-          "filename": "06_터미널_후기군집실행.png",
-          "alt": "macOS Ghostty에서 Python 후기 군집 분석과 생성 파일 목록을 확인하는 화면",
-          "caption": "macOS 실행 예시 · 교육 후기 CSV와 저장된 E5 벡터로 군집을 계산하고 군집도·결과 CSV를 확인합니다. Windows 실행 명령은 위의 실행 패널에서 복사합니다.",
-          "width": 1344,
-          "height": 943,
-          "path": "12_시연/00_강의안내/17_조작화면/06_터미널_후기군집실행.png"
+          "filename": "06_Windows_터미널_후기군집실행.png",
+          "alt": "Windows PowerShell의 한글 교육 후기 분석 실행 결과",
+          "caption": "Windows 실제 화면 · 한글 머리글의 설문 CSV와 저장된 E5 벡터로 분석을 다시 실행했습니다. 전체 72건 중 유효 후기 68건, 고유 문장 15개, 선택 군집 2개와 생성 파일을 확인합니다.",
+          "width": 1440,
+          "height": 584,
+          "platform": "Windows 11",
+          "capture_date": "2026-12-09",
+          "sha256": "e5cee64466e0c8f6ab0966e92f0a031d8d245a2016cdfc1bfe4e4ecca7074c07",
+          "path": "12_시연/00_강의안내/17_조작화면/06_Windows_터미널_후기군집실행.png"
         }
       ]
     },
@@ -1039,23 +968,13 @@ window.AX_DEMO_FLOW = {
       "snippets": [
         {
           "label": "Markdown·HTML 재생성",
-          "target": "macOS 터미널",
-          "text": "python3 \"12_시연/07_결과보고/06_보고서제작.py\" --without-docx"
-        },
-        {
-          "label": "Markdown·HTML 재생성",
           "target": "Windows PowerShell",
-          "text": "python \"12_시연/07_결과보고/06_보고서제작.py\" --without-docx"
-        },
-        {
-          "label": "Word 재생성",
-          "target": "macOS 터미널",
-          "text": "python3 \"12_시연/07_결과보고/06_보고서제작.py\""
+          "text": "py -3.11 \"12_시연/07_결과보고/06_보고서제작.py\" --without-docx"
         },
         {
           "label": "Word 재생성",
           "target": "Windows PowerShell",
-          "text": "python \"12_시연/07_결과보고/06_보고서제작.py\""
+          "text": "py -3.11 \"12_시연/07_결과보고/06_보고서제작.py\""
         }
       ],
       "inputs": [
@@ -1132,11 +1051,11 @@ window.AX_DEMO_FLOW = {
       ],
       "prompt": {
         "path": "12_시연/07_결과보고/03_AI요청문.md",
-        "text": "다음 기수의 운영 방식을 정할 교육 책임자가 읽을 보고서를 써 주세요. 과정명은 「전사 성과 창출을 위한 우리 팀의 AX 과제 도출 및 수행」입니다. 첫머리에 지금 바꿀 일, 그 판단을 뒷받침하는 수치, 추가 자료가 있어야 결정할 일을 적어 주세요.\n\n사용할 파일\n1. 12_시연/07_결과보고/02_준비자료/01_교육요구분석_보고서.md\n2. 12_시연/07_결과보고/02_준비자료/02_교육과정_설계안.md\n3. 12_시연/07_결과보고/02_준비자료/03_교육운영_요약.json\n4. 12_시연/07_결과보고/02_준비자료/04_평가요약.json\n5. 12_시연/07_결과보고/02_준비자료/05_개선안_작성기준.md\n6. 12_시연/07_결과보고/02_준비자료/06_반응_원문검토초안.csv\n7. 12_시연/07_결과보고/02_준비자료/07_후기프로파일_분석요약.json\n8. 12_시연/07_결과보고/02_준비자료/08_후기별_모델결과.csv\n\n함께 첨부한 06_평가개선_내메모.md에서 내가 고른 조치와 이유를 읽어 주세요. 예시로 실습하는 경우 06_교육결과분석의 04_완성자료/02_질문별_결과해설.md가 평가 메모입니다. 판단에 필요한 파일을 열 수 없다면 파일명과 빠진 근거를 먼저 알려 주세요.\n\n1. 교원그룹 경영진이 공개한 방향과 그룹 실행계획의 출처·적용 범위를 적고, 사례 속 팀에서는 어떤 업무를 골라 어떤 행동을 연습했는지 설명해 주세요. 교육 후 실제로 측정한 지표와 다음 기수에 수집할 지표를 구분해 주세요.\n2. 교육 경험과 적용 준비도, 리더 행동, 팀의 처리시간과 오류율을 다뤄 주세요. 수치는 첨부한 계산표에서 가져오고, 문항별 분모·단위·분석 표본·비교 시점·결측을 밝혀 주세요. 회귀는 교육 전 특성을 조정한 관련성, DID는 두 시점의 기록이 있는 표본에서 두 집단의 변화 차이로 해석해 주세요. 조건부 95% 구간과 매칭 후 남은 차이도 적어 주세요.\n3. 후기에서는 대표 의견과 결이 다른 의견을 원문 그대로 인용하고 response_id를 붙여 주세요. comment와 대조해 draft_label이나 theme_candidates를 고쳤다면 그 이유를 기록해 주세요. 혼합·중립·판단 유보·소수 의견과 빈칸도 살펴보세요. 주제는 한 응답에서 여럿 나올 수 있습니다.\n4. KOTE 감정 후보는 임계값·분모·복수 라벨 기준을 적고, 임베딩 군집마다 응답 건수·서로 다른 문장 수·대표 ID를 제시해 주세요. 분류 대상은 후기 문장입니다. 대표 후기와 예외에서 확인한 어려움을 토대로 학습 활동이나 현업 지원을 제안해 주세요.\n5. 처리시간이 줄었다면 확보할 수 있는 업무 시간으로 설명하고, 비용 절감을 판단하는 데 추가로 필요한 자료를 적어 주세요. 오류율 차이의 구간에 0이 들어가면 품질 판단을 유보하고 비열등성을 확인할 기준을 제안해 주세요.\n6. 개선안마다 바꿀 활동, 맡을 역할, 점검 시점, 확인할 기록을 적어 주세요. 아직 합의하지 않은 조치나 일정에는 ‘제안’을 붙여 주세요. 팀장 교육 사례의 수치, 강의 당일의 운영 기록, 별도 사례(RDD800·TEXT600)는 각각의 자료 범위를 밝혀 주세요.\n\n핵심 결론 다음에 과정과 자료 범위, 평가 질문별 결과와 해석 조건, 다음 기수 개선안과 확대 여부, 근거 자료를 배치해 주세요. 본문은 짧은 명사형 항목으로 쓰되 누가 무엇을 바꾸는지 드러내 주세요. 같은 수치를 표와 본문에 반복할 때는 그 숫자로 어떤 결정을 내릴 수 있는지 설명해 주세요.\n\n완성본은 08_실습산출물/05_AX시연/07_최종결과보고서_내결과.md로 저장해 주세요. Word 생성이 가능하면 같은 내용의 DOCX도 만들어 각 페이지의 표와 줄바꿈을 확인해 주세요. 파일을 만들 수 없으면 직접 저장할 수 있도록 본문 전체를 제공해 주세요. 입력 원본과 제공 예시는 그대로 두세요.",
+        "text": "다음 기수의 운영 방식을 정할 교육 책임자가 읽을 보고서를 써 주세요. 과정명은 「전사 성과 창출을 위한 우리 팀의 AX 과제 도출 및 수행」입니다. 첫머리에 지금 바꿀 일, 그 판단을 뒷받침하는 수치, 추가 자료가 있어야 결정할 일을 적어 주세요.\n\n사용할 파일\n1. 12_시연/07_결과보고/02_준비자료/01_교육요구분석_보고서.md\n2. 12_시연/07_결과보고/02_준비자료/02_교육과정_설계안.md\n3. 12_시연/07_결과보고/02_준비자료/03_교육운영_요약.json\n4. 12_시연/07_결과보고/02_준비자료/04_평가요약.json\n5. 12_시연/07_결과보고/02_준비자료/05_개선안_작성기준.md\n6. 12_시연/07_결과보고/02_준비자료/06_반응_원문검토초안.csv\n7. 12_시연/07_결과보고/02_준비자료/07_후기프로파일_분석요약.json\n8. 12_시연/07_결과보고/02_준비자료/08_후기별_모델결과.csv\n\n함께 첨부한 06_평가개선_내메모.md에서 내가 고른 조치와 이유를 읽어 주세요. 예시로 실습하는 경우 06_교육결과분석의 04_완성자료/02_질문별_결과해설.md가 평가 메모입니다. 판단에 필요한 파일을 열 수 없다면 파일명과 빠진 근거를 먼저 알려 주세요.\n\n1. 교원그룹 경영진이 공개한 방향과 그룹 실행계획의 출처·적용 범위를 적고, 사례 속 팀에서는 어떤 업무를 골라 어떤 행동을 연습했는지 설명해 주세요. 교육 후 실제로 측정한 지표와 다음 기수에 수집할 지표를 구분해 주세요.\n2. 교육 경험과 적용 준비도, 리더 행동, 팀의 처리시간과 오류율을 다뤄 주세요. 수치는 첨부한 계산표에서 가져오고, 문항별 분모·단위·분석 표본·비교 시점·결측을 밝혀 주세요. 회귀는 교육 전 특성을 조정한 관련성, DID는 두 시점의 기록이 있는 표본에서 두 집단의 변화 차이로 해석해 주세요. 조건부 95% 구간과 매칭 후 남은 차이도 적어 주세요.\n3. 후기에서는 대표 의견과 결이 다른 의견을 원문 그대로 인용하고 응답번호를 붙여 주세요. 주관식의견와 대조해 검토초안분류이나 주제검토후보를 고쳤다면 그 이유를 기록해 주세요. 혼합·중립·판단 유보·소수 의견과 빈칸도 살펴보세요. 주제는 한 응답에서 여럿 나올 수 있습니다.\n4. KOTE 감정 후보는 임계값·분모·복수 라벨 기준을 적고, 임베딩 군집마다 응답 건수·서로 다른 문장 수·대표 ID를 제시해 주세요. 분류 대상은 후기 문장입니다. 대표 후기와 예외에서 확인한 어려움을 토대로 학습 활동이나 현업 지원을 제안해 주세요.\n5. 처리시간이 줄었다면 확보할 수 있는 업무 시간으로 설명하고, 비용 절감을 판단하는 데 추가로 필요한 자료를 적어 주세요. 오류율 차이의 구간에 0이 들어가면 품질 판단을 유보하고 비열등성을 확인할 기준을 제안해 주세요.\n6. 개선안마다 바꿀 활동, 맡을 역할, 점검 시점, 확인할 기록을 적어 주세요. 아직 합의하지 않은 조치나 일정에는 ‘제안’을 붙여 주세요. 팀장 교육 사례의 수치, 강의 당일의 운영 기록, 별도 사례(RDD800·TEXT600)는 각각의 자료 범위를 밝혀 주세요.\n\n핵심 결론 다음에 과정과 자료 범위, 평가 질문별 결과와 해석 조건, 다음 기수 개선안과 확대 여부, 근거 자료를 배치해 주세요. 본문은 짧은 명사형 항목으로 쓰되 누가 무엇을 바꾸는지 드러내 주세요. 같은 수치를 표와 본문에 반복할 때는 그 숫자로 어떤 결정을 내릴 수 있는지 설명해 주세요.\n\n완성본은 08_실습산출물/05_AX시연/07_최종결과보고서_내결과.md로 저장해 주세요. Word 생성이 가능하면 같은 내용의 DOCX도 만들어 각 페이지의 표와 줄바꿈을 확인해 주세요. 파일을 만들 수 없으면 직접 저장할 수 있도록 본문 전체를 제공해 주세요. 입력 원본과 제공 예시는 그대로 두세요.",
         "sections": [
           {
             "label": "결과보고서 작성",
-            "text": "다음 기수의 운영 방식을 정할 교육 책임자가 읽을 보고서를 써 주세요. 과정명은 「전사 성과 창출을 위한 우리 팀의 AX 과제 도출 및 수행」입니다. 첫머리에 지금 바꿀 일, 그 판단을 뒷받침하는 수치, 추가 자료가 있어야 결정할 일을 적어 주세요.\n\n사용할 파일\n1. 12_시연/07_결과보고/02_준비자료/01_교육요구분석_보고서.md\n2. 12_시연/07_결과보고/02_준비자료/02_교육과정_설계안.md\n3. 12_시연/07_결과보고/02_준비자료/03_교육운영_요약.json\n4. 12_시연/07_결과보고/02_준비자료/04_평가요약.json\n5. 12_시연/07_결과보고/02_준비자료/05_개선안_작성기준.md\n6. 12_시연/07_결과보고/02_준비자료/06_반응_원문검토초안.csv\n7. 12_시연/07_결과보고/02_준비자료/07_후기프로파일_분석요약.json\n8. 12_시연/07_결과보고/02_준비자료/08_후기별_모델결과.csv\n\n함께 첨부한 06_평가개선_내메모.md에서 내가 고른 조치와 이유를 읽어 주세요. 예시로 실습하는 경우 06_교육결과분석의 04_완성자료/02_질문별_결과해설.md가 평가 메모입니다. 판단에 필요한 파일을 열 수 없다면 파일명과 빠진 근거를 먼저 알려 주세요.\n\n1. 교원그룹 경영진이 공개한 방향과 그룹 실행계획의 출처·적용 범위를 적고, 사례 속 팀에서는 어떤 업무를 골라 어떤 행동을 연습했는지 설명해 주세요. 교육 후 실제로 측정한 지표와 다음 기수에 수집할 지표를 구분해 주세요.\n2. 교육 경험과 적용 준비도, 리더 행동, 팀의 처리시간과 오류율을 다뤄 주세요. 수치는 첨부한 계산표에서 가져오고, 문항별 분모·단위·분석 표본·비교 시점·결측을 밝혀 주세요. 회귀는 교육 전 특성을 조정한 관련성, DID는 두 시점의 기록이 있는 표본에서 두 집단의 변화 차이로 해석해 주세요. 조건부 95% 구간과 매칭 후 남은 차이도 적어 주세요.\n3. 후기에서는 대표 의견과 결이 다른 의견을 원문 그대로 인용하고 response_id를 붙여 주세요. comment와 대조해 draft_label이나 theme_candidates를 고쳤다면 그 이유를 기록해 주세요. 혼합·중립·판단 유보·소수 의견과 빈칸도 살펴보세요. 주제는 한 응답에서 여럿 나올 수 있습니다.\n4. KOTE 감정 후보는 임계값·분모·복수 라벨 기준을 적고, 임베딩 군집마다 응답 건수·서로 다른 문장 수·대표 ID를 제시해 주세요. 분류 대상은 후기 문장입니다. 대표 후기와 예외에서 확인한 어려움을 토대로 학습 활동이나 현업 지원을 제안해 주세요.\n5. 처리시간이 줄었다면 확보할 수 있는 업무 시간으로 설명하고, 비용 절감을 판단하는 데 추가로 필요한 자료를 적어 주세요. 오류율 차이의 구간에 0이 들어가면 품질 판단을 유보하고 비열등성을 확인할 기준을 제안해 주세요.\n6. 개선안마다 바꿀 활동, 맡을 역할, 점검 시점, 확인할 기록을 적어 주세요. 아직 합의하지 않은 조치나 일정에는 ‘제안’을 붙여 주세요. 팀장 교육 사례의 수치, 강의 당일의 운영 기록, 별도 사례(RDD800·TEXT600)는 각각의 자료 범위를 밝혀 주세요.\n\n핵심 결론 다음에 과정과 자료 범위, 평가 질문별 결과와 해석 조건, 다음 기수 개선안과 확대 여부, 근거 자료를 배치해 주세요. 본문은 짧은 명사형 항목으로 쓰되 누가 무엇을 바꾸는지 드러내 주세요. 같은 수치를 표와 본문에 반복할 때는 그 숫자로 어떤 결정을 내릴 수 있는지 설명해 주세요.\n\n완성본은 08_실습산출물/05_AX시연/07_최종결과보고서_내결과.md로 저장해 주세요. Word 생성이 가능하면 같은 내용의 DOCX도 만들어 각 페이지의 표와 줄바꿈을 확인해 주세요. 파일을 만들 수 없으면 직접 저장할 수 있도록 본문 전체를 제공해 주세요. 입력 원본과 제공 예시는 그대로 두세요."
+            "text": "다음 기수의 운영 방식을 정할 교육 책임자가 읽을 보고서를 써 주세요. 과정명은 「전사 성과 창출을 위한 우리 팀의 AX 과제 도출 및 수행」입니다. 첫머리에 지금 바꿀 일, 그 판단을 뒷받침하는 수치, 추가 자료가 있어야 결정할 일을 적어 주세요.\n\n사용할 파일\n1. 12_시연/07_결과보고/02_준비자료/01_교육요구분석_보고서.md\n2. 12_시연/07_결과보고/02_준비자료/02_교육과정_설계안.md\n3. 12_시연/07_결과보고/02_준비자료/03_교육운영_요약.json\n4. 12_시연/07_결과보고/02_준비자료/04_평가요약.json\n5. 12_시연/07_결과보고/02_준비자료/05_개선안_작성기준.md\n6. 12_시연/07_결과보고/02_준비자료/06_반응_원문검토초안.csv\n7. 12_시연/07_결과보고/02_준비자료/07_후기프로파일_분석요약.json\n8. 12_시연/07_결과보고/02_준비자료/08_후기별_모델결과.csv\n\n함께 첨부한 06_평가개선_내메모.md에서 내가 고른 조치와 이유를 읽어 주세요. 예시로 실습하는 경우 06_교육결과분석의 04_완성자료/02_질문별_결과해설.md가 평가 메모입니다. 판단에 필요한 파일을 열 수 없다면 파일명과 빠진 근거를 먼저 알려 주세요.\n\n1. 교원그룹 경영진이 공개한 방향과 그룹 실행계획의 출처·적용 범위를 적고, 사례 속 팀에서는 어떤 업무를 골라 어떤 행동을 연습했는지 설명해 주세요. 교육 후 실제로 측정한 지표와 다음 기수에 수집할 지표를 구분해 주세요.\n2. 교육 경험과 적용 준비도, 리더 행동, 팀의 처리시간과 오류율을 다뤄 주세요. 수치는 첨부한 계산표에서 가져오고, 문항별 분모·단위·분석 표본·비교 시점·결측을 밝혀 주세요. 회귀는 교육 전 특성을 조정한 관련성, DID는 두 시점의 기록이 있는 표본에서 두 집단의 변화 차이로 해석해 주세요. 조건부 95% 구간과 매칭 후 남은 차이도 적어 주세요.\n3. 후기에서는 대표 의견과 결이 다른 의견을 원문 그대로 인용하고 응답번호를 붙여 주세요. 주관식의견와 대조해 검토초안분류이나 주제검토후보를 고쳤다면 그 이유를 기록해 주세요. 혼합·중립·판단 유보·소수 의견과 빈칸도 살펴보세요. 주제는 한 응답에서 여럿 나올 수 있습니다.\n4. KOTE 감정 후보는 임계값·분모·복수 라벨 기준을 적고, 임베딩 군집마다 응답 건수·서로 다른 문장 수·대표 ID를 제시해 주세요. 분류 대상은 후기 문장입니다. 대표 후기와 예외에서 확인한 어려움을 토대로 학습 활동이나 현업 지원을 제안해 주세요.\n5. 처리시간이 줄었다면 확보할 수 있는 업무 시간으로 설명하고, 비용 절감을 판단하는 데 추가로 필요한 자료를 적어 주세요. 오류율 차이의 구간에 0이 들어가면 품질 판단을 유보하고 비열등성을 확인할 기준을 제안해 주세요.\n6. 개선안마다 바꿀 활동, 맡을 역할, 점검 시점, 확인할 기록을 적어 주세요. 아직 합의하지 않은 조치나 일정에는 ‘제안’을 붙여 주세요. 팀장 교육 사례의 수치, 강의 당일의 운영 기록, 별도 사례(RDD800·TEXT600)는 각각의 자료 범위를 밝혀 주세요.\n\n핵심 결론 다음에 과정과 자료 범위, 평가 질문별 결과와 해석 조건, 다음 기수 개선안과 확대 여부, 근거 자료를 배치해 주세요. 본문은 짧은 명사형 항목으로 쓰되 누가 무엇을 바꾸는지 드러내 주세요. 같은 수치를 표와 본문에 반복할 때는 그 숫자로 어떤 결정을 내릴 수 있는지 설명해 주세요.\n\n완성본은 08_실습산출물/05_AX시연/07_최종결과보고서_내결과.md로 저장해 주세요. Word 생성이 가능하면 같은 내용의 DOCX도 만들어 각 페이지의 표와 줄바꿈을 확인해 주세요. 파일을 만들 수 없으면 직접 저장할 수 있도록 본문 전체를 제공해 주세요. 입력 원본과 제공 예시는 그대로 두세요."
           },
           {
             "label": "다음 기수의 활동지 수정",
@@ -1189,12 +1108,15 @@ window.AX_DEMO_FLOW = {
       ],
       "screenshots": [
         {
-          "filename": "07_워드_최종결과보고서.png",
-          "alt": "Mac Word에서 교육 결과보고서 본문과 핵심 결론을 확인하는 화면",
-          "caption": "macOS 조작 예시 · Word에서 최종결과보고서를 열어 교육 반응과 업무 변화의 핵심 결론을 확인합니다.",
-          "width": 1380,
-          "height": 900,
-          "path": "12_시연/00_강의안내/17_조작화면/07_워드_최종결과보고서.png"
+          "filename": "07_Windows_워드_최종결과보고서.png",
+          "alt": "Windows Word의 최종결과보고서와 핵심 결론",
+          "caption": "Windows 실제 화면 · Word에서 교육 결과보고서의 핵심 결론을 읽고 분석 수치·비교 인원·차기 개선안을 확인합니다.",
+          "width": 1440,
+          "height": 784,
+          "platform": "Windows 11",
+          "capture_date": "2026-12-09",
+          "sha256": "01ff9513c2b8ae23b04741dcbd357d150b95f18a60bfba77f8cffeb58bc03c25",
+          "path": "12_시연/00_강의안내/17_조작화면/07_Windows_워드_최종결과보고서.png"
         }
       ]
     }

@@ -4,32 +4,38 @@
     {
       "source": "12_시연/02_교육요구분석/04_완성자료/01_교육요구분석_보고서.md",
       "copy": "12_시연/07_결과보고/02_준비자료/01_교육요구분석_보고서.md",
-      "sha256": "a02a9a996e2479c8f0aea18333f1ba11266910e53de40a2c127817ff02eecfc7"
+      "sha256": "7610c8294e3c14ba639467357cdec272e359949ad4139c0529fbad68eeaf079a",
+      "original_sha256": "a02a9a996e2479c8f0aea18333f1ba11266910e53de40a2c127817ff02eecfc7"
     },
     {
       "source": "12_시연/03_교육과정설계/04_완성자료/01_교육과정_설계안.md",
       "copy": "12_시연/07_결과보고/02_준비자료/02_교육과정_설계안.md",
-      "sha256": "26b1394dc594130055aaed412e4cdbfc55a2bdb5ec6fee4c4ece3811ede285aa"
+      "sha256": "8cec8697e92cc94973bccc71ee6677ea3ab6d733de9e1e8a8b74343d8b6c5995",
+      "original_sha256": "26b1394dc594130055aaed412e4cdbfc55a2bdb5ec6fee4c4ece3811ede285aa"
     },
     {
       "source": "12_시연/06_교육결과분석/04_완성자료/01_평가요약.json",
       "copy": "12_시연/07_결과보고/02_준비자료/04_평가요약.json",
-      "sha256": "86ddf3185a5735d00cfbf26c3066e4bfcbe0b9bfb687e3d5c542c8068b34f7b4"
+      "sha256": "6f64fac93ff633f68752d12a4a92902632b791a1dea422d639684cd6767ff448",
+      "original_sha256": "86ddf3185a5735d00cfbf26c3066e4bfcbe0b9bfb687e3d5c542c8068b34f7b4"
     },
     {
       "source": "12_시연/06_교육결과분석/04_완성자료/04_반응_원문검토초안.csv",
       "copy": "12_시연/07_결과보고/02_준비자료/06_반응_원문검토초안.csv",
-      "sha256": "68ba9b02768fc458d29647fd9598d30ebcc653d62d2137319aa7d599cb24cccc"
+      "sha256": "91cd932a8bd7099a98d509c4822ed25364f7a431fe3056eed0a5686c026d198d",
+      "original_sha256": "68ba9b02768fc458d29647fd9598d30ebcc653d62d2137319aa7d599cb24cccc"
     },
     {
       "source": "12_시연/06_교육결과분석/15_후기프로파일/02_분석요약.json",
       "copy": "12_시연/07_결과보고/02_준비자료/07_후기프로파일_분석요약.json",
-      "sha256": "a2cdfa61b6c188b17a5232e17b5654cf21ce9fb14389620d7d7a2810721cebe9"
+      "sha256": "afdf2685446f8f390484fb4183ee2596ffae8133f3443659e7bf828955d95a10",
+      "original_sha256": "a2cdfa61b6c188b17a5232e17b5654cf21ce9fb14389620d7d7a2810721cebe9"
     },
     {
       "source": "12_시연/06_교육결과분석/15_후기프로파일/03_후기별결과.csv",
       "copy": "12_시연/07_결과보고/02_준비자료/08_후기별_모델결과.csv",
-      "sha256": "a49403ced2d35bebc7eae3c3103ada50e6fd88afcb021a415988ffda58596620"
+      "sha256": "e77439f467f0f51419d4c2301e3b9e5c58fefadf4110b1e2653b095abb2c4353",
+      "original_sha256": "a49403ced2d35bebc7eae3c3103ada50e6fd88afcb021a415988ffda58596620"
     }
   ],
   "reaction_text_check": {
@@ -45,5 +51,11 @@
     "unique_texts": 15,
     "cluster_count": 2,
     "representative_texts_match_source": true
+  },
+  "table_header_migration": {
+    "headers": "Korean",
+    "original_data_values_preserved": true,
+    "copies_refreshed_from_current_sources": true,
+    "mapping": "12_시연/08_실습공통/01_표항목_대응.csv"
   }
 }

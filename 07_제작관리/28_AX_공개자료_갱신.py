@@ -13,9 +13,16 @@ AREA=ROOT/"12_시연"
 KINDS={".md":"markdown",".csv":"csv",".html":"html",".js":"javascript",".mjs":"javascript",
        ".py":"code",".r":"code",".ps1":"code",".sql":"code",".css":"code",".sh":"code",
        ".json":"json",".txt":"text",".pdf":"pdf",".png":"image",".jpg":"image",".jpeg":"image",
-       ".svg":"image",".webp":"image",".woff2":"font",".pptx":"presentation",".docx":"document",".hwpx":"document",".xlsx":"spreadsheet",".mp3":"audio"}
-TEXT={".md",".csv",".html",".js",".mjs",".py",".r",".ps1",".sql",".css",".sh",".json",".txt",".svg"}
+       ".svg":"image",".webp":"image",".woff2":"font",".pptx":"presentation",".docx":"document",".hwpx":"document",".xlsx":"spreadsheet",".mp3":"audio",".wav":"audio",".ttf":"font",".srt":"text"}
+TEXT={".md",".csv",".html",".js",".mjs",".py",".r",".ps1",".sql",".css",".sh",".json",".txt",".svg",".srt"}
 SKIP={"__pycache__","node_modules","private","_site","_learner",".git"}
+# The lecture distributes the briefing player; production notes and renderer stay
+# in the author repository, outside the public lesson and learner bundle.
+BRIEFING_AUTHORING = {
+ "00_강의안내/19_강의브리핑/" + name for name in (
+  "README.md", "render.py", "research.md", "review.md", "storyboard.md",
+  "subs/hrd_briefing.ko.srt", "진행상황.md")
+}
 CHECKS={
  "email":re.compile(r"(?<![\w.+-])[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}(?![\w.-])"),
  "phone":re.compile(r"(?<![\w.])(?:\+82[-. ]?1[016789]|01[016789])[-. ]?\d{3,4}[-. ]?\d{4}(?![\w.])"),
@@ -40,20 +47,30 @@ def main():
  reviewed=[]
  for path in sorted(AREA.rglob("*"), key=lambda entry: tuple(part.lower() for part in entry.relative_to(AREA).parts)):
   parts=path.relative_to(AREA).parts
+  if path.relative_to(AREA).as_posix() in BRIEFING_AUTHORING:continue
   if any(part.startswith(".") or part in SKIP for part in parts):continue
   if path.is_symlink():raise ValueError("Symlink excluded from publication: "+str(path.relative_to(ROOT)))
   if not path.is_file():continue
   if path.parent == runtime_dir:continue
   suffix=path.suffix.lower()
-  if suffix not in KINDS:raise ValueError("Unreviewed public file kind: "+str(path.relative_to(ROOT)))
+  kind = "text" if path.name == "LICENSE" else KINDS.get(suffix)
+  if kind is None:raise ValueError("Unreviewed public file kind: "+str(path.relative_to(ROOT)))
   source=""
-  if suffix in TEXT:source=path.read_text(encoding="utf-8-sig")
+  if suffix in TEXT or path.name == "LICENSE":source=path.read_text(encoding="utf-8-sig")
   elif suffix in {".pptx",".docx",".hwpx",".xlsx"}:
    with zipfile.ZipFile(path) as package:
     source="\n".join(package.read(name).decode("utf-8") for name in package.namelist() if name.endswith((".xml",".rels")))
+  # Keep GSAP's required public author credit intact in the distributed library.
+  # Exempt only this exact reviewed license-header line from the personal-email scan.
+  if path.parent == AREA/"00_강의안내/19_강의브리핑/vendor/gsap" and path.name.endswith(".min.js"):
+   header_end = source.find("*/", 0, 600)
+   if header_end >= 0:
+    header = source[:header_end].replace("* @author: Jack Doyle, jack@greensock.com",
+                                        "* @author: Jack Doyle, [public GSAP author]", 1)
+    source = header + source[header_end:]
   for label,pattern in CHECKS.items():
    if pattern.search(source):raise ValueError("Public-text review required ("+label+"): "+str(path.relative_to(ROOT)))
-  reviewed.append({"path":path.relative_to(ROOT).as_posix(),"kind":KINDS[suffix]})
+  reviewed.append({"path":path.relative_to(ROOT).as_posix(),"kind":kind})
  result=legacy+reviewed
  assert len(result)==len({item["path"] for item in result})
  changed=result!=original

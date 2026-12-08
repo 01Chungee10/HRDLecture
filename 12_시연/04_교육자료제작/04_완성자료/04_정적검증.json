@@ -9,7 +9,7 @@
     "shared_source_hash": true,
     "baseline_csv_agreement": true
   },
-  "html_bytes": 6128529,
+  "html_bytes": 6174997,
   "source_sha256": "874051f4873f70f72c432145e36c394fba832f642480b8a701bfff7bdb451d7e",
   "browser_observation": "not performed",
   "scope": "static contract only"

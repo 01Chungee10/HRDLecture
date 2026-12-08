@@ -1,4 +1,4 @@
-﻿course_id,scenario_id,is_synthetic,team_id,leader_id,unit_id,wave_id,observed_date,candidate_id,task_name,task_hours_monthly,report_count,flagged_documents,final_error_reports,rework_hours_included,data_readiness_1to5,feasibility_1to5
+﻿과정번호,사례번호,실습용가상자료여부,팀번호,팀장번호,조직단위번호,측정시점,관측일,후보과제번호,업무명,월간업무시간,보고서건수,점검대상문서수,최종오류보고서건수,포함된재작업시간,자료준비도(1~5점),실행가능성(1~5점)
 과정01,자료01,1,AX_T001,AX_L001,AX_U01,PRE1,2027-06-29,C1,자료취합,23.44000000,19,3,3,3.05000000,4,4
 과정01,자료01,1,AX_T001,AX_L001,AX_U01,PRE1,2027-06-29,C2,보고초안,11.97000000,19,6,3,1.56000000,3,4
 과정01,자료01,1,AX_T001,AX_L001,AX_U01,PRE1,2027-06-29,C3,검토지원,7.15000000,19,5,3,0.93000000,2,3

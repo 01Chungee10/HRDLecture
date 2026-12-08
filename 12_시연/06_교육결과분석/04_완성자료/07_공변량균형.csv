@@ -1,4 +1,4 @@
-﻿sample,variable,n_treated,n_control,treated_mean,control_mean,smd,abs_smd,flag_abs_smd_gt_point1,denominator
+﻿표본구분,변수명,참여집단수,비교집단수,참여집단평균,비교집단평균,표준화평균차이,절대표준화평균차이,집단간차이점검필요(0.1초과),분모
 before,pre_ax_score,90,150,43.2233796297,41.4565972225,0.3284515557,0.3284515557,True,"original full-sample pooled SD, fixed across stages"
 matched,pre_ax_score,30,30,43.0121527770,41.8055555553,0.2243110034,0.2243110034,True,"original full-sample pooled SD, fixed across stages"
 behavior_complete,pre_ax_score,27,27,43.4413580237,42.3225308641,0.2079942157,0.2079942157,True,"original full-sample pooled SD, fixed across stages"

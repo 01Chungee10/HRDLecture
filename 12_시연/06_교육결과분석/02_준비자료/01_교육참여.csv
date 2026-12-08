@@ -1,4 +1,4 @@
-﻿course_id,scenario_id,is_synthetic,leader_id,team_id,unit_id,invitation_date,invited,attended,sessions_attended,hours_attended,completed,status,course_start,course_end
+﻿과정번호,사례번호,실습용가상자료여부,팀장번호,팀번호,조직단위번호,안내일,교육안내대상여부,교육참석여부,참석차시수,참석시간,수료여부,처리상태,과정시작일,과정종료일
 과정01,자료01,1,AX_L001,AX_T001,AX_U01,2027-07-28,1,1,4,12,1,completed,2027-08-03,2027-08-07
 과정01,자료01,1,AX_L002,AX_T002,AX_U01,2027-07-28,1,1,4,12,1,completed,2027-08-03,2027-08-07
 과정01,자료01,1,AX_L003,AX_T003,AX_U01,2027-07-28,0,0,0,0,0,not_invited,2027-08-03,2027-08-07

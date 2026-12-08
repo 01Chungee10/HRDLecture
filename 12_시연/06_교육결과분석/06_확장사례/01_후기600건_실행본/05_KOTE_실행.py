@@ -3,6 +3,27 @@
 Default is offline. Download requires --allow-download. No remote code is used.
 Emotion scores are sigmoid scores; they are not a satisfaction or accuracy rate.
 """
+
+# HRD_KOREAN_TABLE_IO_BEGIN
+# 한글 CSV 항목명은 입출력 경계에서 코드 내부 키로 대응합니다.
+from pathlib import Path as _HrdPath
+import importlib.util as _hrd_importlib
+_hrd_helper_path = next((p / "12_시연/08_실습공통/표입출력.py"
+                         for p in _HrdPath(__file__).resolve().parents
+                         if (p / "12_시연/08_실습공통/표입출력.py").is_file()), None)
+if _hrd_helper_path is None:
+    raise FileNotFoundError("저장소의 12_시연/08_실습공통/표입출력.py 파일이 필요합니다.")
+_hrd_spec = _hrd_importlib.spec_from_file_location("_hrd_table_io", _hrd_helper_path)
+_hrd_table_io = _hrd_importlib.module_from_spec(_hrd_spec)
+_hrd_spec.loader.exec_module(_hrd_table_io)
+_hrd_dict_reader = _hrd_table_io._hrd_dict_reader
+_hrd_dict_writer = _hrd_table_io._hrd_dict_writer
+_hrd_writer = _hrd_table_io._hrd_writer
+_hrd_read_csv = _hrd_table_io._hrd_read_csv
+_hrd_to_csv = _hrd_table_io._hrd_to_csv
+
+# HRD_KOREAN_TABLE_IO_END
+
 from pathlib import Path
 import argparse
 import csv
@@ -26,7 +47,7 @@ def run(args):
     start=time.time()
     source = Path(args.input)
     with source.open(encoding="utf-8-sig", newline="") as f:
-        rows=list(csv.DictReader(f))
+        rows=list(_hrd_dict_reader(f))
     if args.limit: rows=rows[:args.limit]
     assert rows and all(r.get("document_id") and r.get("text","").strip() for r in rows)
     assert len({r["document_id"] for r in rows})==len(rows)
@@ -65,7 +86,7 @@ def run(args):
     with (out/"01_KOTE_문서별결과.json").open("w",encoding="utf-8") as f:
         json.dump(scores,f,ensure_ascii=False,indent=2)
     with (out/"02_KOTE_감정별집계.csv").open("w",encoding="utf-8-sig",newline="") as f:
-        w=csv.writer(f);w.writerow(["emotion_label","documents_at_or_above_threshold","denominator","threshold"])
+        w=_hrd_writer(f);w.writerow(["emotion_label","documents_at_or_above_threshold","denominator","threshold"])
         w.writerows((l,counts[l],len(rows),args.threshold) for l in labels)
     summary={"status":"executed","model":MODEL,"revision":REVISION,"documents":len(rows),
       "input_file":source.name,"input_sha256":hashlib.sha256(source.read_bytes()).hexdigest(),

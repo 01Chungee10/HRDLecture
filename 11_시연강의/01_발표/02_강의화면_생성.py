@@ -9,11 +9,14 @@ import argparse
 import hashlib
 import json
 import re
+import sys
 
 HERE = Path(__file__).resolve().parent
 BASE = HERE.parent
 ROOT = BASE.parent
 AX = ROOT / '12_시연'
+sys.path.insert(0, str(AX / '08_실습공통'))
+from 표입출력 import _hrd_dict_reader
 FILE_NAMES = json.loads((ROOT / '07_제작관리/33_자료명칭.json').read_text(encoding='utf-8'))
 S1 = AX / '01_교육동향조사'
 S2 = AX / '02_교육요구분석'
@@ -31,7 +34,7 @@ def read_json(path):
 
 def read_csv(path):
     with path.open(encoding='utf-8-sig') as stream:
-        return list(csv.DictReader(stream))
+        return list(_hrd_dict_reader(stream))
 
 q = read_json(QDIR / '01_평가요약.json')
 rq = read_json(XDIR / '00_RDD만_읽을요약.json')['original_result']
@@ -160,9 +163,9 @@ add('instructor', '도입', '강사 한충석',
     '<li><strong>2010–2015 · 현대하이스코 채용·인재개발</strong><br>채용·신입사원 육성, 역량 기반 선발·면접관 교육</li>'
     '</ul>'
     '<p class="small">발표　HR after AI, PA | AI Connect<br>기고　월간HRD, 월간 인사관리　　발표 소개　HR Insight</p>'
-    +actions(link('경력·활동 상세와 근거','../09_강사소개/00_강사소개와출처.md','action secondary'),link('공개 프로젝트','https://github.com/01chungee10?tab=repositories','instructor-github'))+'</div></div>',
-    notes(resources=[('경력·수행 경험','https://01chungee10.github.io/hcs-profile/#career'),('강사 소개와 활동 근거','../09_강사소개/00_강사소개와출처.md'),('HR after AI 2026','https://hrai.edaily.co.kr/'),('PA | AI Connect 2026','https://www.offpiste.ai/paai2026'),('HR Insight 발표 소개 기사','https://www.hrinsight.co.kr/view/view.asp?bi_pidx=39731&in_cate=115')]),
-    theme='instructor',eyebrow='강사 소개',source=link('주요 경력·수행 경험','https://01chungee10.github.io/hcs-profile/#career'),state='연구 · 강의 · 실무')
+    +actions(link('이데일리 발표 현장 기사','https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=04811766645510256','action secondary'),link('HR Insight 발표 소개 기사','https://www.hrinsight.co.kr/view/view.asp?bi_pidx=39731&in_cate=115','action secondary'))+'</div></div>',
+    notes(),
+    theme='instructor',eyebrow='강사 소개',source='기고 · 발표 소개 기사',state='연구 · 강의 · 실무')
 
 
 agenda=[('15:00','도입','15','강사 소개와 생성형 AI'),('15:15','분석','35','문서에서 JSON과 요구 이력 만들기'),('15:50','설계','25','목표·전략·채점기준'),('16:15','개발','20','이미지·영상·노트북·음성'),('16:35','휴식','10','16:45 재개'),('16:45','운영','20','안내 페이지와 참가자 기록'),('17:05','평가','20','응답 통합·텍스트·효과 비교'),('17:25','마무리','5','다음 기수 개선')]
@@ -471,7 +474,7 @@ original_cue = next(scene['activity'] for scene in worksheet_scenes if scene['id
 revision_text = (S7 / '04_완성자료/05_차기활동지_개정예시.md').read_text(encoding='utf-8')
 revised_cue, = (line for line in revision_text.splitlines() if line.startswith('먼저 3분 동안'))
 
-add('take-home','보고·현업 적용','차기 활동지 개정과 내 업무 적용',
+add('take-home','보고·현업 적용','차기 활동지 개정과 업무 활용 팁',
     f'<div class="grid two"><div class="stack"><h3>기존 활동지</h3><p class="quote compact">“{escape(original_cue)}”</p></div>'
     + f'<div class="surface stack"><h3>다음 기수 · 같은 4분</h3><p class="quote compact">“{escape(revised_cue)}”</p></div></div>'
     + '<p><strong>내 업무에 적용하기</strong>　다음 교육에서 AI에 맡길 초안과 직접 대조할 자료를 한 가지씩 정합니다. 예: 반복 문의의 답변 초안 → 실제 운영 공지와 대조.</p>'
@@ -480,6 +483,50 @@ add('take-home','보고·현업 적용','차기 활동지 개정과 내 업무 �
     theme='navy',state='내 자료로 이어서 실행')
 
 
+
+# 본 강의의 마지막 장면에서 바로 꺼내 쓰는 현업 적용 예시.
+WORK_TIPS = [
+    ('daily-intel', '현대제철 데일리 인텔리전스',
+     '기존 구현 사례', '사업 판단에 필요한 변화를 매일 선별',
+     '공개 기사·정책 수집 → 사업 관련성 선별 → 원문 확인 → 같은 사건 통합 → 메일 검수',
+     '기사의 사실, 업무 영향에 대한 해석, 다음 확인 질문을 나눠 적습니다. 발행일과 발송 기록으로 중복 배포를 막습니다.'),
+    ('ai-od', 'AI·OD 동향분석 메일',
+     '교육·조직문화 업무', '읽은 정보를 현업의 작은 실험으로',
+     '제품 변화·연구·조직개발 사례 수집 → 근거와 적용 조건 확인 → HTML 메일 초안 → 검토 후 배포',
+     '이번 주 변화 3건, 현업 질문 1개, 작은 실험 1개로 구성합니다. 독자의 사용 결과와 추가 질문을 다음 편에 반영합니다.'),
+    ('github-trending', '생성형 AI 관련 GitHub Trending',
+     '주기적으로 점검', '새 도구를 발견하고 업무에 맞는지 판단',
+     'Today·This week 비교 → README·최근 변경 확인 → Windows 조건 확인 → 예제 입력으로 시험',
+     '기능과 입력·출력을 보고 관심·시험·보류로 나눕니다. 다음 점검에서는 새 후보와 바뀐 점을 확인합니다.'),
+    ('x-watch', 'X에서 동향 살펴보기',
+     '빠른 신호와 원출처', '게시물에서 발견한 주장을 공식 자료와 대조',
+     '계정·기간·키워드 설정 → 게시물과 원출처 저장 → 같은 발표 통합 → 확인 상태 구분',
+     '확인된 변화, 개인 의견, 미확인 주장을 구분합니다. 업무에 영향을 줄 신호와 더 확인할 질문을 남깁니다.'),
+    ('skill-search', '필요한 기능을 GitHub에서 찾아 AI에 연결',
+     '도구·스킬 확장', '입력과 원하는 출력부터 정하고 한 가지씩 적용',
+     '업무 정의 → 저장소 비교 → 구성 파일 확보 → 프로젝트에 연결 → 예제 입력으로 확인',
+     '스킬은 SKILL.md와 참조자료·스크립트·자산을 함께 확보합니다. Codex에서 /skills로 확인하고 $스킬이름으로 호출합니다. ChatGPT 앱은 Skills에서 선택하고 입력 파일을 연결합니다.'),
+]
+tip_cards = []
+for number, (key, title, label, purpose, flow, detail) in enumerate(WORK_TIPS, 1):
+    tip_cards.append(
+        f'<article class="work-tip" aria-labelledby="tip-{key}"><p class="tip-index">{number:02d} · {escape(label)}</p>'
+        f'<h4 id="tip-{key}">{escape(title)}</h4><p class="tip-purpose">{escape(purpose)}</p>'
+        f'<p class="tip-flow">{escape(flow)}</p><p>{escape(detail)}</p>'
+        + actions(prompt_button('요청문', key))
+        + '</article>'
+    )
+next(item for item in slides if item['id'] == 'take-home')['content'] += (
+    '<section class="work-tips" id="work-tips" aria-labelledby="work-tips-title">'
+    '<header><p class="eyebrow">추가 활용 팁</p><h3 id="work-tips-title">동향을 읽고, 메일로 정리하고, 필요한 기능을 붙입니다.</h3>'
+    '<p>공개자료 수집 → AI 정리 → 담당자 검토 → 확정본 배포 → 독자 반응 반영. 반복할 순서를 먼저 정하고 자동화로 연결합니다.</p></header>'
+    '<div class="work-tip-grid">' + ''.join(tip_cards) + '</div>'
+    '<div class="work-tips-start"><h4>Windows에서 바로 시작하기</h4>'
+    '<p>설정 양식을 Excel에서 열어 관심주제와 수집범위를 바꿉니다. ChatGPT에 양식을 첨부하거나 Codex에 파일 경로를 알려준 뒤 위 요청문을 사용하세요. Edge에서 원문을 대조하고, 메일은 Outlook 또는 XLMultimail 미리보기로 확인합니다.</p>'
+    + actions(action('동향 수집 설정 양식 내려받기', ax('00_강의안내/22_동향수집_설정양식.csv')),
+              action('활용 절차와 전체 요청문', ax('00_강의안내/21_실무활용팁.md')))
+    + '<p class="small">설정 양식의 주기와 주제는 실습 예시입니다. 내 업무에 맞게 바꾸고, 결과는 개인 폴더 _learner/업무동향/에 저장합니다.</p></div></section>'
+)
 
 def text_blocks(raw):
     """백틱·틸드 펜스를 구분하고 text 요청문만 추출한다."""
@@ -504,6 +551,11 @@ prompt_specs={
     'improve':('평가 결과에서 개선안 작성',S6/'03_AI요청문.md',3),
     'redesign':('최종보고서로 차기 활동지 개정',S7/'03_AI요청문.md',1),
     'report':('최종 결과보고 요청문',S7/'03_AI요청문.md',0),
+    'daily-intel':('현대제철 데일리 인텔리전스 초안',AX/'00_강의안내/21_실무활용팁.md',0),
+    'ai-od':('AI·OD 동향분석 메일 초안',AX/'00_강의안내/21_실무활용팁.md',1),
+    'github-trending':('생성형 AI 관련 GitHub Trending 점검',AX/'00_강의안내/21_실무활용팁.md',2),
+    'x-watch':('X의 동향과 원출처 대조',AX/'00_강의안내/21_실무활용팁.md',3),
+    'skill-search':('GitHub 도구·스킬 검색과 AI 연결',AX/'00_강의안내/21_실무활용팁.md',4),
 }
 prompts={}
 for key,(title,path,index) in prompt_specs.items():
@@ -542,6 +594,13 @@ prompt_inputs={
     'improve':{'groups':[{'label':'계산한 결과와 내 해석 메모','items':[resource('내 평가 메모'),resource('01_평가요약.json',ax('06_교육결과분석/04_완성자료/01_평가요약.json')),resource('08_질문별_변화차이.csv',ax('06_교육결과분석/04_완성자료/08_질문별_변화차이.csv')),resource('검토한 교육설계와 실제 운영 기록')]}],'handoff':'개선안 한 가지를 고르고 그 근거가 된 결과와 해석 조건을 적으세요. 누가 맡고 언제 다시 확인할지도 보고서에 넣습니다.'},
     'report':{'groups':[{'label':'기본 자료 8개와 검토한 평가 메모','items':items('07_결과보고',['01_교육요구분석_보고서.md','02_교육과정_설계안.md','03_교육운영_요약.json','04_평가요약.json','05_개선안_작성기준.md','06_반응_원문검토초안.csv','07_후기프로파일_분석요약.json','08_후기별_모델결과.csv'])+[resource('내 평가 메모 또는 예시 결과해설',ax('06_교육결과분석/04_완성자료/02_질문별_결과해설.md'))]}],'handoff':'07_최종결과보고서_내결과.md로 저장하세요. Word 파일도 만들었다면 열어서 두 파일의 수치와 표를 비교합니다.'},
 }
+for key, *_ in WORK_TIPS:
+    prompt_inputs[key] = {
+        'groups': [{'label': '관심주제와 수집범위를 바꿀 공통 입력 파일', 'items': [
+            resource('동향 수집 설정 양식', ax('00_강의안내/22_동향수집_설정양식.csv')),
+            resource('활용 절차와 원문 요청', ax('00_강의안내/21_실무활용팁.md'))]}],
+        'handoff': '설정 양식의 해당 행을 바꾸고 요청문의 대괄호를 채우세요. 원문과 대조한 초안·검토표를 _learner/업무동향/에 저장합니다.'
+    }
 for key,info in prompt_inputs.items():
     prompts[key].update(info)
     prompts[key]['target'] = 'Codex 입력창' if key == 'codex' else ('ChatGPT Enterprise 대화' if key == 'research' else 'AI 대화 입력창')
@@ -550,13 +609,11 @@ for key,info in prompt_inputs.items():
 demo_dir = '08_실습산출물/05_AX시연'
 reaction_args = f'"{(S6 / "06_분석실행.py").relative_to(ROOT).as_posix()}" --mode reaction --no-plots --output-dir "$out"'
 reaction_command = f'python {reaction_args}'
-mac_reaction = f'out=$(mktemp -d "{demo_dir}/06_reaction_XXXXXX") && {reaction_command}'
 win_reaction = f'$out = "{demo_dir}/06_reaction_$([guid]::NewGuid())"; ' + r'.\.venv-ax\Scripts\python.exe ' + reaction_args
 command_specs = {
     'invoke-skill': ('공개 리서치 스킬 호출어', 'Codex 입력창', '$literature-review', S1, '호출어 다음 줄에 조사할 주제와 자료를 입력합니다.'),
-    'start-cli': ('Codex 시작', 'Windows PowerShell', 'codex.cmd', S1, 'HRDLecture 폴더의 PowerShell에서 실행해 Codex 입력창을 엽니다. macOS에서는 직접 실행 안내의 codex 명령을 사용합니다.'),
+    'start-cli': ('Codex 시작', 'Windows PowerShell', 'codex.cmd', S1, 'HRDLecture-Kyowon 폴더의 PowerShell에서 실행해 Codex 입력창을 엽니다.'),
     'list-skills': ('프로젝트 스킬 목록', 'Codex 입력창', '/skills', S1, 'literature-review의 프로젝트 경로를 확인합니다.'),
-    'reaction-mac': ('반응 분석', 'macOS 터미널', mac_reaction, S6, '준비한 평가용 Python 환경에서 저장소 루트를 엽니다. 실행 후 $out의 01_평가요약.json에서 응답자 수와 진행 속도 점수를 확인합니다.'),
     'reaction-win': ('반응 분석', 'Windows PowerShell', win_reaction, S6, '저장소 루트의 .venv-ax에 분석 패키지를 준비한 뒤 실행합니다. 가상환경의 Python을 직접 사용합니다. 실행 후 $out의 01_평가요약.json에서 응답자 수와 진행 속도 점수를 확인합니다.')
 }
 cluster_source = AX / profile_folder / '09_임베딩군집_스니펫.py'

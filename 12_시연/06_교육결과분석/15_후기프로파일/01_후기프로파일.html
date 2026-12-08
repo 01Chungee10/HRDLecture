@@ -180,6 +180,18 @@ a{color:#873300;text-underline-offset:4px}pre{white-space:pre-wrap;overflow-wrap
 <img src="16_후기군집_미리보기.svg" alt="두 주성분에 투영한 후기 군집도. 군집별 대표 문장은 아래 원문 표에서 확인할 수 있습니다."></figure></noscript>
 <details id="cluster-run-log" hidden><summary>Python 실행 기록</summary><pre id="cluster-run-output"></pre></details>
 <div class="code-actions"><button type="button" data-copy="cluster-python">군집분석 코드 복사</button><span role="status" class="status"></span><a href="09_임베딩군집_스니펫.py" download>Python 파일 내려받기</a></div><details><summary>Python 소스 펼치기</summary><pre id="cluster-python" class="source-code" tabindex="0" data-cluster-python>&quot;&quot;&quot;후기 CSV와 문장 임베딩 JSON에서 군집을 직접 계산합니다.&quot;&quot;&quot;
+
+# HRD_KOREAN_TABLE_IO_BEGIN
+import csv as _hrd_csv
+_HRD_INTERNAL = {&#x27;응답번호&#x27;: &#x27;response_id&#x27;, &#x27;주관식의견&#x27;: &#x27;comment&#x27;}
+
+def _hrd_dict_reader(*args, **kwargs):
+    reader = _hrd_csv.DictReader(*args, **kwargs)
+    reader.fieldnames = [_HRD_INTERNAL.get(k, k) for k in (reader.fieldnames or [])]
+    return reader
+
+# HRD_KOREAN_TABLE_IO_END
+
 import csv
 import json
 import re
@@ -439,7 +451,7 @@ def main():
     # 고유 문장마다 한 번만 군집을 계산하고, 응답 ID로 반복 건수를 복원합니다.
     responses = defaultdict(list)
     with survey.open(encoding=&quot;utf-8-sig&quot;, newline=&quot;&quot;) as file:
-        for row in csv.DictReader(file):
+        for row in _hrd_dict_reader(file):
             text = row[&quot;comment&quot;].strip()
             if text:
                 responses[text].append(row[&quot;response_id&quot;])
@@ -509,6 +521,18 @@ VS Code에서는 <code>.py</code> 파일에 붙여넣어 저장하고 <strong>Ru
 <section id="embed-text"><h2>원문에서 문장 임베딩 재생성</h2>
 <p>설문에서 빈칸과 중복 문장을 빼고 multilingual-e5-small로 문장 벡터를 만듭니다. 새로 저장한 <code>내_문장임베딩.json</code>을 위 군집 코드가 우선 읽습니다.</p>
 <div class="code-actions"><button type="button" data-copy="embedding-python">E5 임베딩 코드 복사</button><span role="status" class="status"></span><a href="10_문장임베딩_스니펫.py" download>Python 파일 내려받기</a></div><details><summary>Python 소스 펼치기</summary><pre id="embedding-python" class="source-code" tabindex="0">&quot;&quot;&quot;반응설문 CSV에서 한국어 후기의 E5 문장 임베딩을 계산합니다.&quot;&quot;&quot;
+
+# HRD_KOREAN_TABLE_IO_BEGIN
+import csv as _hrd_csv
+_HRD_INTERNAL = {&#x27;응답번호&#x27;: &#x27;response_id&#x27;, &#x27;주관식의견&#x27;: &#x27;comment&#x27;}
+
+def _hrd_dict_reader(*args, **kwargs):
+    reader = _hrd_csv.DictReader(*args, **kwargs)
+    reader.fieldnames = [_HRD_INTERNAL.get(k, k) for k in (reader.fieldnames or [])]
+    return reader
+
+# HRD_KOREAN_TABLE_IO_END
+
 import csv
 import hashlib
 import json
@@ -533,7 +557,7 @@ root = next((p for p in (here, *here.parents) if (p / relative_survey).is_file()
 survey = root / relative_survey if root else here / survey_name
 output = (root / &quot;08_실습산출물/05_AX시연&quot; if root else here) / &quot;후기군집실습&quot;
 with survey.open(encoding=&quot;utf-8-sig&quot;, newline=&quot;&quot;) as f:
-    comments = [row[&quot;comment&quot;].strip() for row in csv.DictReader(f)]
+    comments = [row[&quot;comment&quot;].strip() for row in _hrd_dict_reader(f)]
 texts = list(dict.fromkeys(comment for comment in comments if comment))
 if not texts:
     raise ValueError(&quot;임베딩할 후기 문장이 없습니다.&quot;)

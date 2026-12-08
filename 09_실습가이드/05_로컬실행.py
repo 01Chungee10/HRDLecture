@@ -30,6 +30,10 @@ class LocalGuide(SimpleHTTPRequestHandler):
         return candidate.is_relative_to(ROOT)
 
     def do_GET(self):
+        if urlsplit(self.path).path == "/favicon.ico":
+            self.send_response(204)
+            self.end_headers()
+            return
         if not self.allowed():
             self.send_error(403, "This path is not served.")
             return

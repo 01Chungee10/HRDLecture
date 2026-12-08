@@ -42,6 +42,7 @@ PUBLIC_SUPPORT = {
     "08_실습산출물/01_Enterprise/00_저장안내.md", "00_시작하기.md",
     "00_강의안내/09_이전Codex_작업지침.md", "00_강의안내/10_Enterprise_강의운영.md",
     "00_강의안내/11_Windows_시연준비.ps1", "00_강의안내/12_Windows_시연안내.md",
+    "00_강의안내/14_실습자료_확인.py",
     "00_Start_Windows.cmd", "09_실습가이드/05_로컬실행.py",
 }
 SOURCE_SUFFIXES = {".py", ".ps1", ".js", ".mjs", ".r", ".json", ".html", ".txt", ".sql", ".css"}

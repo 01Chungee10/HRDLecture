@@ -1,16 +1,47 @@
 #!/usr/bin/env python3
 """Build Korean reading guides from actually executed AX summary; no estimates invented."""
+
+# HRD_KOREAN_TABLE_IO_BEGIN
+# 한글 CSV 항목명은 입출력 경계에서 코드 내부 키로 대응합니다.
+from pathlib import Path as _HrdPath
+import importlib.util as _hrd_importlib
+_hrd_helper_path = next((p / "12_시연/08_실습공통/표입출력.py"
+                         for p in _HrdPath(__file__).resolve().parents
+                         if (p / "12_시연/08_실습공통/표입출력.py").is_file()), None)
+if _hrd_helper_path is None:
+    raise FileNotFoundError("저장소의 12_시연/08_실습공통/표입출력.py 파일이 필요합니다.")
+_hrd_spec = _hrd_importlib.spec_from_file_location("_hrd_table_io", _hrd_helper_path)
+_hrd_table_io = _hrd_importlib.module_from_spec(_hrd_spec)
+_hrd_spec.loader.exec_module(_hrd_table_io)
+_hrd_dict_reader = _hrd_table_io._hrd_dict_reader
+_hrd_dict_writer = _hrd_table_io._hrd_dict_writer
+_hrd_writer = _hrd_table_io._hrd_writer
+_hrd_read_csv = _hrd_table_io._hrd_read_csv
+_hrd_to_csv = _hrd_table_io._hrd_to_csv
+
+# HRD_KOREAN_TABLE_IO_END
+
 from pathlib import Path
 import json, csv, re
 HERE=Path(__file__).resolve().parent
 OUT=HERE/"04_완성자료";INP=HERE/"02_준비자료"
-def put(path,text):path.parent.mkdir(parents=True,exist_ok=True);path.write_text(re.sub(r"(?<=[가-힣])(?=[0-9])", " ", text.strip())+"\n",encoding="utf-8")
+def put(path,text):
+    text = re.sub(r"(?<=[가-힣])(?=[0-9])", " ", text.strip())
+    if path.name in {"03_AI요청문.md", "07_변수와분석기준.md"}:
+        labels = dict(_hrd_table_io._HRD_LABELS)
+        labels.update({k: labels[k + "_1to5"] for k in ("relevance", "practice", "clarity", "pace", "transfer_plan")})
+        keys = {k for k in labels if "_" in k or re.fullmatch(r"q\d\d", k)}
+        keys.update(("observed", "submitted", "assigned", "participated", "relevance", "practice", "clarity", "pace", "transfer_plan", "comment"))
+        pattern = r"(?<![A-Za-z0-9_])(" + "|".join(re.escape(k) for k in sorted(keys, key=len, reverse=True)) + r")(?![A-Za-z0-9_])"
+        text = re.sub(pattern, lambda match: labels[match.group()], text)
+    path.parent.mkdir(parents=True,exist_ok=True)
+    path.write_text(text+"\n",encoding="utf-8")
 def interval(r):return f'{r["estimate"]:+.2f} (95% CI {r["ci95_low"]:+.2f}~{r["ci95_high"]:+.2f})'
 def main():
     s=json.loads((OUT/"01_평가요약.json").read_text())
     r=s["reaction"];b=s["behavior"];p=s["productivity"];q=s["quality"];reg=s["regression"];ps=s["psm"]
     reaction_table="\n".join(f'| {x["label"]} | {x["mean_1to5"]:.2f} | {x["n_valid"]} | {x["n_item_missing"]} | {x["positive_percent_valid"]:.1f}% |' for x in r["items"])
-    balance=list(csv.DictReader((OUT/"07_공변량균형.csv").open(encoding="utf-8-sig")))
+    balance=list(_hrd_dict_reader((OUT/"07_공변량균형.csv").open(encoding="utf-8-sig")))
     top=sorted([x for x in balance if x["sample"]=="matched"],key=lambda x:abs(float(x["smd"])),reverse=True)
     balance_labels = {"pre_minutes_per_report":"보고서 한 건당 시간(분)", "process_standard_1to5":"업무 표준화(5점)", "prior_ai_hours":"AI 사전 학습시간", "pre_ax_score":"외부 행동점수(100점)", "manager_support_1to5":"관리자 지원(5점)", "data_access_1to5":"자료 접근(5점)", "leader_tenure_years":"리더 경력(년)", "team_size":"팀원 수(명)"}
     balance_table="\n".join(f'| {balance_labels.get(x["variable"], x["variable"])} | {float(x["treated_mean"]):.2f} | {float(x["control_mean"]):.2f} | {float(x["smd"]):+.3f} |' for x in top[:8])

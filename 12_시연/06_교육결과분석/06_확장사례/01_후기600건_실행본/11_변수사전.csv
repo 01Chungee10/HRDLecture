@@ -1,4 +1,4 @@
-﻿variable,meaning,measurement_time,use_and_limit
+﻿변수명,의미,측정시기,활용과한계
 document_id,문서 고유 ID,후기,후기 600건의 문서별 고유 ID
 respondent_id,"가상 응답자 ID, 1인 1문서",후기,가상 참여자 내부 식별자
 course_id,별도 텍스트 확장 과정,설계,SYN_TEXT_REVIEW_2027_V1

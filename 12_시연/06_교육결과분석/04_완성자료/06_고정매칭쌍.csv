@@ -1,4 +1,4 @@
-﻿pair_id,unit_id,treated_id,control_id,treated_team,control_team,treated_ps,control_ps,logit_distance
+﻿매칭쌍번호,조직단위번호,참여대상번호,비교대상번호,참여대상팀,비교대상팀,참여대상성향점수,비교대상성향점수,로그오즈거리
 AX_M001,AX_U02,AX_L011,AX_L014,AX_T011,AX_T014,0.6611627363,0.6739560362,0.0576525876
 AX_M002,AX_U09,AX_L090,AX_L089,AX_T090,AX_T089,0.5821991894,0.6120674131,0.1242029993
 AX_M003,AX_U14,AX_L131,AX_L138,AX_T131,AX_T138,0.5453549267,0.5510721701,0.0230838727

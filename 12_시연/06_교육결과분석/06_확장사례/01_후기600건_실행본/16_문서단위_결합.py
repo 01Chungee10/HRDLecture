@@ -1,4 +1,25 @@
 """Join observed covariates and real KOTE/STM output by document ID only."""
+
+# HRD_KOREAN_TABLE_IO_BEGIN
+# 한글 CSV 항목명은 입출력 경계에서 코드 내부 키로 대응합니다.
+from pathlib import Path as _HrdPath
+import importlib.util as _hrd_importlib
+_hrd_helper_path = next((p / "12_시연/08_실습공통/표입출력.py"
+                         for p in _HrdPath(__file__).resolve().parents
+                         if (p / "12_시연/08_실습공통/표입출력.py").is_file()), None)
+if _hrd_helper_path is None:
+    raise FileNotFoundError("저장소의 12_시연/08_실습공통/표입출력.py 파일이 필요합니다.")
+_hrd_spec = _hrd_importlib.spec_from_file_location("_hrd_table_io", _hrd_helper_path)
+_hrd_table_io = _hrd_importlib.module_from_spec(_hrd_spec)
+_hrd_spec.loader.exec_module(_hrd_table_io)
+_hrd_dict_reader = _hrd_table_io._hrd_dict_reader
+_hrd_dict_writer = _hrd_table_io._hrd_dict_writer
+_hrd_writer = _hrd_table_io._hrd_writer
+_hrd_read_csv = _hrd_table_io._hrd_read_csv
+_hrd_to_csv = _hrd_table_io._hrd_to_csv
+
+# HRD_KOREAN_TABLE_IO_END
+
 from pathlib import Path
 import csv
 import json
@@ -6,7 +27,7 @@ from collections import defaultdict
 
 ROOT=Path(__file__).resolve().parent
 def read_csv(p):
-    with p.open(encoding="utf-8-sig",newline="") as f:return list(csv.DictReader(f))
+    with p.open(encoding="utf-8-sig",newline="") as f:return list(_hrd_dict_reader(f))
 
 def main():
     source=read_csv(ROOT/"02_교육후기.csv")
@@ -31,7 +52,7 @@ def main():
         rows.append(row)
     out=ROOT/"07_실행결과/05_결합검토";out.mkdir(exist_ok=True)
     with (out/'01_문서별_정서토픽공변량.csv').open('w',encoding='utf-8-sig',newline='') as f:
-        w=csv.DictWriter(f,fieldnames=rows[0]);w.writeheader();w.writerows(rows)
+        w=_hrd_dict_writer(f,fieldnames=rows[0]);w.writeheader();w.writerows(rows)
     groups=defaultdict(list)
     for r in rows:groups[(r['role_pre'],r['prior_ai_experience_pre'])].append(r)
     group_rows=[]

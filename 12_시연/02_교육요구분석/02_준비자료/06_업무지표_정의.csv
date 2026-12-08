@@ -1,4 +1,4 @@
-﻿variable,unit,definition,aggregation_rule
+﻿변수명,단위,정의,집계기준
 task_hours_monthly,시간/월,팀의 월간 보고 업무 단계별 투입 시간,C1+C2+C3 합계. 재작업 시간 포함.
 report_count,보고 건/월,세 단계가 처리한 동일 보고 건수,후보별 반복값을 합산하지 않는다.
 flagged_documents,건/월,각 단계에서 누락·수정·검토 문제가 발견된 문서,단계 간 중복 가능. 합산 금지.

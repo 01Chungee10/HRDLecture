@@ -1,5 +1,26 @@
 #!/usr/bin/env python3
 """Static evidence only: not a substitute for the browser observation."""
+
+# HRD_KOREAN_TABLE_IO_BEGIN
+# 한글 CSV 항목명은 입출력 경계에서 코드 내부 키로 대응합니다.
+from pathlib import Path as _HrdPath
+import importlib.util as _hrd_importlib
+_hrd_helper_path = next((p / "12_시연/08_실습공통/표입출력.py"
+                         for p in _HrdPath(__file__).resolve().parents
+                         if (p / "12_시연/08_실습공통/표입출력.py").is_file()), None)
+if _hrd_helper_path is None:
+    raise FileNotFoundError("저장소의 12_시연/08_실습공통/표입출력.py 파일이 필요합니다.")
+_hrd_spec = _hrd_importlib.spec_from_file_location("_hrd_table_io", _hrd_helper_path)
+_hrd_table_io = _hrd_importlib.module_from_spec(_hrd_spec)
+_hrd_spec.loader.exec_module(_hrd_table_io)
+_hrd_dict_reader = _hrd_table_io._hrd_dict_reader
+_hrd_dict_writer = _hrd_table_io._hrd_dict_writer
+_hrd_writer = _hrd_table_io._hrd_writer
+_hrd_read_csv = _hrd_table_io._hrd_read_csv
+_hrd_to_csv = _hrd_table_io._hrd_to_csv
+
+# HRD_KOREAN_TABLE_IO_END
+
 from pathlib import Path
 from html.parser import HTMLParser
 from collections import Counter
@@ -39,7 +60,7 @@ for attrs,code in audit.scripts:
     assert process.returncode==0,process.stderr
 subprocess.run(["node","--check",str(ROOT/"12_시연/00_강의안내/09_시연앱.js")],check=True)
 raw=ROOT/"12_시연/02_교육요구분석/02_준비자료/05_팀업무_사전기록.csv"
-with raw.open(encoding="utf-8-sig",newline="") as f: rows=[r for r in csv.DictReader(f) if r["team_id"]=="AX_T001" and r["wave_id"]=="PRE2"]
+with raw.open(encoding="utf-8-sig",newline="") as f: rows=[r for r in _hrd_dict_reader(f) if r["team_id"]=="AX_T001" and r["wave_id"]=="PRE2"]
 assert len(rows)==3 and sum(float(r["task_hours_monthly"]) for r in rows)==44
 assert {float(r["report_count"]) for r in rows}=={20}
 assert {float(r["final_error_reports"]) for r in rows}=={4}

@@ -1,5 +1,26 @@
 #!/usr/bin/env python3
 """Build a standalone activity from the shared nine-scene design. Standard library only."""
+
+# HRD_KOREAN_TABLE_IO_BEGIN
+# 한글 CSV 항목명은 입출력 경계에서 코드 내부 키로 대응합니다.
+from pathlib import Path as _HrdPath
+import importlib.util as _hrd_importlib
+_hrd_helper_path = next((p / "12_시연/08_실습공통/표입출력.py"
+                         for p in _HrdPath(__file__).resolve().parents
+                         if (p / "12_시연/08_실습공통/표입출력.py").is_file()), None)
+if _hrd_helper_path is None:
+    raise FileNotFoundError("저장소의 12_시연/08_실습공통/표입출력.py 파일이 필요합니다.")
+_hrd_spec = _hrd_importlib.spec_from_file_location("_hrd_table_io", _hrd_helper_path)
+_hrd_table_io = _hrd_importlib.module_from_spec(_hrd_spec)
+_hrd_spec.loader.exec_module(_hrd_table_io)
+_hrd_dict_reader = _hrd_table_io._hrd_dict_reader
+_hrd_dict_writer = _hrd_table_io._hrd_dict_writer
+_hrd_writer = _hrd_table_io._hrd_writer
+_hrd_read_csv = _hrd_table_io._hrd_read_csv
+_hrd_to_csv = _hrd_table_io._hrd_to_csv
+
+# HRD_KOREAN_TABLE_IO_END
+
 from pathlib import Path
 import base64, csv, hashlib, html, io, json
 ROOT=Path(__file__).resolve().parents[3]
@@ -78,7 +99,7 @@ for s in slides:
     part.append('<p class="activity-cue"><strong>할 일</strong> '+esc(s["activity"])+'</p></section>')
     sections.append("".join(part))
 stream=io.StringIO(newline="")
-writer=csv.writer(stream)
+writer=_hrd_writer(stream)
 writer.writerow(["team_id","as_of","candidate_id","task_name","task_hours_monthly","report_count","flagged_documents","flag_definition","data_readiness","feasibility"])
 for c in data["candidates"]:
     writer.writerow([b["team_id"],b["as_of"],c["id"],c["name"],c["current_task_hours"],b["monthly_reports"],c["flagged_documents"],c["flag_type"],c["data_readiness"],c["feasibility"]])

@@ -1,4 +1,4 @@
-﻿course_id,scenario_id,is_synthetic,interview_id,leader_id,team_id,observed_date,candidate_id,speaker_role,quote,topic_hint,source_type
+﻿과정번호,사례번호,실습용가상자료여부,면담번호,팀장번호,팀번호,관측일,후보과제번호,발언자역할,인용문,주제참고분류,자료유형
 과정01,자료01,1,AX_I01,AX_L003,AX_T003,2027-07-22,C1,가상 팀 리더,자료 취합을 시작하기 전에 어떤 파일이 최신인지부터 확인합니다. 표준 양식이 있으면 반복 확인을 줄일 수 있을 것 같습니다.,양식·버전 관리,synthetic_interview_not_real_quote
 과정01,자료01,1,AX_I02,AX_L029,AX_T029,2027-07-22,C2,가상 팀 리더,초안을 빨리 만들어도 수치가 원본과 맞는지 직접 확인해야 합니다. 근거를 연결하는 연습이 필요합니다.,근거 대조,synthetic_interview_not_real_quote
 과정01,자료01,1,AX_I03,AX_L053,AX_T053,2027-07-22,C3,가상 팀 리더,검토자가 다르면 오류의 기준도 달라집니다. 먼저 팀 안에서 기준을 합의해야 합니다.,오류 기준,synthetic_interview_not_real_quote

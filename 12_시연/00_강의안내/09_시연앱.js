@@ -94,11 +94,11 @@ function commandRow(number,title,text,note){
 }
 function windowsSetup(){
  const section=el('section',null,'windows-setup');section.id='windows-start';section.tabIndex=-1;
- section.append(el('h3','Windows에서 강의 자료 열기'),el('p','Windows에서 PowerShell을 엽니다. 아래 명령을 한 줄씩 실행합니다. 자료를 이미 내려받았다면 HRDLecture 폴더의 00_Start_Windows.cmd를 두 번 클릭합니다.'));
- section.append(commandRow('1','강의 자료 내려받기','git clone https://github.com/01chungee10/HRDLecture.git','처음 한 번만 내려받습니다. Git이 설치되어 있어야 합니다.'),
- commandRow('2','강의 폴더로 이동','cd HRDLecture','방금 내려받은 폴더에서 다음 명령을 실행합니다.'),
+ section.append(el('h3','Windows에서 강의 자료 열기'),el('p','Windows에서 PowerShell을 엽니다. 아래 명령을 한 줄씩 실행합니다. 자료를 이미 내려받았다면 HRDLecture-Kyowon 폴더의 00_Start_Windows.cmd를 두 번 클릭합니다.'));
+ section.append(commandRow('1','강의 자료 내려받기','git clone https://github.com/01Chungee10/HRDLecture-Kyowon.git','처음 한 번만 내려받습니다. Git이 설치되어 있어야 합니다.'),
+ commandRow('2','강의 폴더로 이동','cd HRDLecture-Kyowon','방금 내려받은 폴더에서 다음 명령을 실행합니다.'),
  commandRow('3','통합 강의 화면 열기','.\\00_Start_Windows.cmd','로컬 서버와 브라우저가 열립니다. 강의 중에는 실행 창을 열어 둡니다.'));
- section.append(el('h4','코드를 실행할 때'),commandRow('4','VS Code에서 강의 폴더 열기','code .','VS Code의 파일 → 폴더 열기에서 HRDLecture를 선택해도 됩니다.'),commandRow('5','Codex 시작','codex.cmd','VS Code에서 터미널 → 새 터미널을 열고 실행합니다. 처음 사용한다면 안내에 따라 본인 계정으로 로그인합니다.'));
+ section.append(el('h4','코드를 실행할 때'),commandRow('4','VS Code에서 강의 폴더 열기','code .','VS Code의 파일 → 폴더 열기에서 HRDLecture-Kyowon를 선택해도 됩니다.'),commandRow('5','Codex 시작','codex.cmd','VS Code에서 터미널 → 새 터미널을 열고 실행합니다. 처음 사용한다면 안내에 따라 본인 계정으로 로그인합니다.'));
  const tools=el('div',null,'setup-links'),guide=el('a','Windows 준비와 실행 안내');guide.href=viewURL('00_강의안내/12_Windows_시연안내.md');guide.target='_blank';guide.rel='noopener noreferrer';
  const publicLink=el('a','배포 주소 열기');publicLink.href='https://01chungee10.github.io/HRDLecture/';publicLink.target='_blank';publicLink.rel='noopener noreferrer';
  tools.append(guide,publicLink);section.append(tools,el('p','웹에서 자료를 보거나 ChatGPT Enterprise로 첨부 실습을 할 때는 개발 도구 설치 없이 이 페이지를 사용할 수 있습니다.','setup-note'));
@@ -169,7 +169,7 @@ function showPrompt(key,trigger){
  (p.groups||[]).forEach(group=>{const box=el('section',null,'input-group');box.append(el('h3',group.label));const list=el('ul');(group.items||[]).forEach(item=>{const li=el('li');if(item.href){const a=el('a',item.name);a.href=resolveOriginal(item.href);a.target='_blank';a.rel='noopener noreferrer';li.append(a);}else li.textContent=item.name;list.append(li);});box.append(list);inputs.append(box);});
  openDialog('prompt-dialog',trigger);
 }
-async function copyPrompt(key,trigger){const p=lecture.prompts[key];if(!p)return;try{if(!navigator.clipboard||!window.isSecureContext)throw new Error('manual');await navigator.clipboard.writeText(p.text);notify('복사 완료 · '+p.target+'에 붙여넣으세요.');}catch(_){if(!$('prompt-dialog').open)showPrompt(key,trigger);$('prompt-text').focus();$('prompt-text').select();$('prompt-status').textContent='본문을 선택했습니다. Ctrl+C 또는 ⌘C로 복사합니다.';}}
+async function copyPrompt(key,trigger){const p=lecture.prompts[key];if(!p)return;try{if(!navigator.clipboard||!window.isSecureContext)throw new Error('manual');await navigator.clipboard.writeText(p.text);notify('복사 완료 · '+p.target+'에 붙여넣으세요.');}catch(_){if(!$('prompt-dialog').open)showPrompt(key,trigger);$('prompt-text').focus();$('prompt-text').select();$('prompt-status').textContent='본문을 선택했습니다. Ctrl+C로 복사합니다.';}}
 if(!flow||!Array.isArray(flow.stages)||!lecture||!Array.isArray(lecture.lessons)){$('loading').textContent='강의 자료를 불러오지 못했습니다. 07_시연흐름.js와 18_통합강의본문.js 파일이 같은 폴더에 있는지 확인합니다.';return;}
 const stages=flow.stages.filter(s=>s&&/^[a-z][a-z0-9_-]*$/.test(s.id)),nav=$('toc-list'),main=$('stage-list');
 stages.forEach(stage=>{const li=el('li'),a=el('a');a.href='#'+stage.id;a.append(el('span',stage.number,'nav-number'),el('span',stage.id==='start'?'도입·Windows 준비':stage.navTitle||stage.title));li.append(a);nav.append(li);main.append(renderStage(stage));});
@@ -183,7 +183,7 @@ document.addEventListener('click',event=>{
   if(target.dataset.prompt){showPrompt(target.dataset.prompt,target);return;}
   if(target.dataset.action==='copy-value'){void copyText(target.dataset.copyValue,target.dataset.destination||'입력창');return;}
   if(target.id==='copy-prompt'){void copyPrompt($('prompt-dialog').dataset.key,target);return;}
-  if(target.id==='select-prompt'){$('prompt-text').focus();$('prompt-text').select();$('prompt-status').textContent='선택한 본문을 Ctrl+C 또는 ⌘C로 복사합니다.';return;}
+  if(target.id==='select-prompt'){$('prompt-text').focus();$('prompt-text').select();$('prompt-status').textContent='선택한 본문을 Ctrl+C로 복사합니다.';return;}
   if(target.id==='large-text'){const enabled=document.body.classList.toggle('large-text');target.setAttribute('aria-pressed',String(enabled));target.querySelector('.xb3r6kr')?.replaceChildren(document.createTextNode(enabled?'기본 글자':'글자 크게'));measure();return;}
   if(target.id==='print-page'){window.print();return;}
   if(target.id==='fullscreen'){void fullscreen();return;}

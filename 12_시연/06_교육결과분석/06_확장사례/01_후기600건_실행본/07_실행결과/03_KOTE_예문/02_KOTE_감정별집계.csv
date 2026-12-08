@@ -1,4 +1,4 @@
-﻿emotion_label,documents_at_or_above_threshold,denominator,threshold
+﻿정서명,기준이상문서수,분모,판정기준
 불평/불만,2,8,0.4
 환영/호의,2,8,0.4
 감동/감탄,3,8,0.4

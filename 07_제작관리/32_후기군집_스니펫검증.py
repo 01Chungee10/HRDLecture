@@ -1,6 +1,7 @@
 """공개 페이지의 Python 코드와 두 입력 파일만으로 군집 결과를 재현한다."""
 import csv
 import json
+import runpy
 from math import isclose
 from xml.etree import ElementTree
 import shutil
@@ -12,6 +13,7 @@ from pathlib import Path
 
 BASE = Path(__file__).resolve().parents[1] / "12_시연/06_교육결과분석"
 PROFILE = BASE / "15_후기프로파일"
+_hrd_dict_reader = runpy.run_path(str(BASE.parent / "08_실습공통/표입출력.py"))["_hrd_dict_reader"]
 
 
 class PythonBlock(HTMLParser):
@@ -83,7 +85,7 @@ def main():
     actual = {r["원문"]: (r["군집"], int(r["응답수"]), int(r["대표문장"])) for r in rows}
     assert actual == expected and len(rows) == summary["n_unique"]
     with survey.open(encoding="utf-8-sig", newline="") as data:
-        survey_ids = {r["response_id"]: r["comment"].strip() for r in csv.DictReader(data) if r["comment"].strip()}
+        survey_ids = {r["response_id"]: r["comment"].strip() for r in _hrd_dict_reader(data) if r["comment"].strip()}
     mapped = [(i, r["원문"]) for r in rows for i in r["응답ID"].split("|")]
     assert len(mapped) == len(survey_ids) == summary["n_valid"] and dict(mapped) == survey_ids
     print(f"PASS: {len(mapped)} responses, {len(actual)} unique texts, {chosen['k']} clusters")

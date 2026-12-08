@@ -7,16 +7,19 @@
 Windows PowerShell에서 자료를 둘 폴더로 이동한 뒤, 아래 명령을 한 줄씩 실행합니다.
 
 ```powershell
-git clone https://github.com/01chungee10/HRDLecture.git
-cd HRDLecture
+git clone https://github.com/01chungee10/HRDLecture-Kyowon.git
+cd HRDLecture-Kyowon
+.\00_Start_Windows.cmd --check
 .\00_Start_Windows.cmd
 ```
 
-다음부터는 `HRDLecture` 폴더의 **00_Start_Windows.cmd**를 두 번 클릭하면 됩니다. 브라우저에 강의 화면이 열립니다. 수업 중에는 서버 창을 열어 두고, 마칠 때 서버 창에서 **Ctrl+C**를 누릅니다.
+다음부터는 **HRDLecture-Kyowon** 폴더의 **00_Start_Windows.cmd**를 두 번 클릭하면 됩니다. 자료 검사를 통과하면 브라우저에 강의 화면이 열립니다. 같은 폴더의 강의 서버가 이미 실행 중이면 그 화면을 다시 엽니다. 수업 중에는 서버 창을 열어 두고, 마칠 때 서버 창에서 **Ctrl+C**를 누릅니다.
 
 - 로컬 주소: [http://127.0.0.1:8765/](http://127.0.0.1:8765/)
 - 공개 주소: [HRD × AI 강의 화면](https://01chungee10.github.io/HRDLecture/)
 - HTML 원본: `12_시연/00_강의안내/02_시연따라보기.html`
+
+수강생 저장소에는 이번 강의의 입력자료·요청문·완성자료와 화면·실행 코드가 들어 있습니다. 리서치에 쓰는 `.agents/skills/literature-review/`의 스킬 본문·참고자료·스크립트·라이선스 등 **14개 파일**도 함께 내려옵니다. 다른 프로젝트에만 등록된 개인 스킬, 설치한 프로그램, 계정 로그인과 API 권한은 Clone으로 옮겨지지 않습니다.
 
 ## 2. 필요한 프로그램
 
@@ -33,22 +36,26 @@ cd HRDLecture
 
 Windows의 **설정 → 시스템 → 정보**에서 시스템 종류를 확인하고, 각 프로그램의 공식 설치 화면에서 해당 Windows용 설치본을 선택합니다. 분석에는 Python 3.12와 아래의 프로젝트 가상환경을 사용합니다.
 
-## 3. ChatGPT 앱 설치와 로그인
+`00_Start_Windows.cmd --check`는 자료의 누락·변경을 검사한 뒤 프로그램과 로그인 상태를 표시합니다. 파일 **PASS**는 자료가 배포본과 같다는 뜻입니다. 필요한 프로그램의 설치·로그인 상태는 별도로 확인합니다.
 
-[OpenAI 공식 다운로드 페이지](https://chatgpt.com/download/)에서 Windows용 ChatGPT를 설치합니다. Microsoft Store에서 받는 경우 게시자가 **OpenAI**이고 설명에 **Chat·ChatGPT Work·Codex**가 있는 **ChatGPT**를 선택합니다.
+## 3. ChatGPT 앱과 첨부자료
+
+[OpenAI 공식 다운로드 페이지](https://chatgpt.com/download/)에서 Windows용 ChatGPT를 설치합니다. Microsoft Store에서 받는 경우 게시자가 **OpenAI**인 **ChatGPT**인지 확인합니다.
 
 1. Windows 시작 메뉴에서 **ChatGPT**를 엽니다.
 2. 앱의 로그인 버튼을 누르고 사용할 계정으로 로그인합니다.
 3. 파일 첨부 버튼에서 저장소의 `12_시연` 폴더에 있는 준비자료를 선택합니다.
-4. 같은 단계의 AI 요청문을 강의 페이지에서 복사해 앱 입력창에 붙여넣습니다.
+4. 같은 단계의 **ChatGPT용 요청문**을 강의 페이지에서 복사해 앱 입력창에 붙여넣습니다.
 
-앱이 실행되어 로그인 화면이 열리면 설치 확인을 마친 상태입니다. 계정 로그인 후에는 파일 선택과 요청 입력까지 확인합니다. Codex CLI는 아래 명령으로 별도 로그인 상태를 확인할 수 있습니다.
+일반 ChatGPT 대화는 Git Clone만으로 PC 폴더와 스킬을 자동으로 읽지 않습니다. 파일을 첨부하거나 사용할 프로젝트·로컬 작업 폴더를 연결하고 스킬을 선택해야 합니다. 앱·프로젝트에서 스킬을 등록하고 선택하는 방법은 [OpenAI 스킬 안내](https://learn.chatgpt.com/docs/build-skills)를 참고하세요.
 
-```powershell
-codex.cmd login status
-```
+첫 동향조사의 첨부 파일은 `12_시연/01_교육동향조사/03_AI요청문.md`에 정리되어 있습니다. 요청문에서 지정한 파일을 모두 첨부한 뒤 시작합니다. 파일을 읽을 수 있는지와 필요한 웹 출처에 접근할 수 있는지도 확인합니다.
 
-## 4. VS Code와 Codex 열기
+앱이 실행되어 로그인 화면이 열리면 설치 확인을 마친 상태입니다. 계정 로그인 후 파일 선택과 요청 입력까지 확인합니다.
+
+## 4. VS Code와 Codex에서 리서치 스킬 사용하기
+
+**HRDLecture-Kyowon** 폴더에서 실행합니다.
 
 ```powershell
 code .
@@ -57,6 +64,12 @@ codex.cmd
 ```
 
 로그인 상태가 **Not logged in**이면 `codex.cmd login`을 실행해 Windows 브라우저에서 로그인합니다. VS Code 터미널에 `PS …>`가 보일 때는 PowerShell 명령을, Codex 입력창이 보일 때는 강의 페이지에서 복사한 AI 요청문을 넣습니다.
+
+Codex는 열린 작업 폴더에서 저장소 루트까지의 `.agents/skills/`를 탐색합니다. `/skills`에서 **literature-review**를 확인하고, 동향조사의 **Codex용 요청문**에 있는 `$literature-review`로 스킬을 호출합니다. 스킬의 `SKILL.md`, 참고 문서, 요청문에 적힌 준비자료를 같은 저장소에서 읽습니다.
+
+스킬이 보이지 않으면 작업 폴더가 **HRDLecture-Kyowon**인지 확인하고 `00_Start_Windows.cmd --check`로 파일을 점검한 뒤 Codex를 다시 엽니다. 다른 컴퓨터의 전역 스킬 설정이나 인증키를 복사할 필요는 없습니다.
+
+스킬에 포함된 PDF·AI 그림 등 선택 기능에는 별도 프로그램이나 API 권한이 필요할 수 있습니다. 첫 동향조사는 제공한 준비자료와 확인한 공식 출처를 바탕으로 Markdown 보고서를 작성합니다.
 
 ## 5. 평가 코드 재실행
 
@@ -112,6 +125,18 @@ git pull --ff-only
 .\00_Start_Windows.cmd
 ```
 
-다른 프로그램이 8765 포트를 사용하면 서버가 오류를 표시합니다. 기존 서버 창이 열려 있는지 먼저 확인합니다. 브라우저가 자동으로 열리지 않으면 Edge 또는 Chrome 주소창에 `http://127.0.0.1:8765/`를 직접 입력합니다.
+파일 검사는 `00_강의안내/13_실습묶음_명세.json`의 파일 경로·크기·SHA-256을 기준으로 합니다. 입력자료나 스킬이 빠졌거나 내용이 달라지면 **FAIL**과 해당 경로를 표시하며 강의 서버를 새로 열지 않습니다. 개인 결과를 보관한 뒤 변경한 배포 파일과 다운로드 상태를 확인하세요. 배포 자료를 직접 고쳐 연습할 때는 먼저 개인 결과 폴더에 사본을 만듭니다.
 
-상세 도구 점검 파일은 같은 폴더의 `11_Windows_시연준비.ps1`입니다. 강의 화면을 여는 기본 경로는 **00_Start_Windows.cmd**입니다.
+파일 검사만 별도로 실행해 JSON 결과를 받을 수도 있습니다.
+
+```powershell
+py -3 "00_강의안내/14_실습자료_확인.py" --json
+```
+
+기본 포트 8765에 **같은 폴더의 확인된 강의 서버**가 있으면 그 화면을 다시 엽니다. 다른 폴더나 다른 프로그램의 서버이면 **STOP**을 표시하고 브라우저를 열지 않습니다. 기존 서버 창을 확인한 뒤 사용하지 않는 포트를 직접 지정할 수 있습니다.
+
+```powershell
+py -3 "00_강의안내/14_실습자료_확인.py" --open --port 8766
+```
+
+서버가 정상 실행되었다는 안내를 확인했는데 브라우저만 열리지 않으면, Edge 또는 Chrome에서 안내된 로컬 주소를 입력합니다. 상세 도구 점검 파일은 같은 폴더의 `11_Windows_시연준비.ps1`입니다. 기본 진입점인 **00_Start_Windows.cmd**는 PowerShell 스크립트 실행 정책을 변경하지 않고 사용할 수 있습니다.

@@ -1,4 +1,4 @@
-﻿domain,wave_id,attended,planned,observed,missing
+﻿영역,측정시점,교육참석여부,계획값,관측값,결측여부
 behavior,FOLLOWUP,0,150,139,11
 behavior,FOLLOWUP,1,90,80,10
 behavior,POST1,0,150,141,9
