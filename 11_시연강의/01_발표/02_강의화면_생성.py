@@ -289,7 +289,7 @@ add('operations-handoff','운영','엑셀 명단과 질문 기록으로 메일�
 case_feedback = {row['response_id']:row for row in read_csv(AX / profile_folder / '03_후기별결과.csv')}
 
 add('evaluation-cohorts', '평가', '반응과 행동, 성과를 각각 어떤 자료로 볼까요?',
-    '<div class="grid two"><div class="surface stack"><h3>반응</h3><p>웹 설문·현장 응답·방의 질문을 모읍니다. 중복과 결측을 확인하고 응답 수와 평균을 봅니다. 후기는 KOTE와 STM으로 살펴봅니다.</p></div><div class="surface stack"><h3>행동과 성과</h3><p>행동의 관계는 구조방정식, 비교집단이 있는 전후 변화는 매칭과 이중차분에서 살펴봅니다.</p></div></div>'
+    '<div class="grid two"><div class="surface stack"><h3>반응</h3><p>웹 설문·현장 응답·방의 질문을 모읍니다. 중복과 결측을 확인하고 응답 수와 평균을 봅니다. 후기는 KOTE 감정 점수와 문장 임베딩 군집으로 살펴봅니다.</p></div><div class="surface stack"><h3>행동과 성과</h3><p>행동의 관계는 구조방정식, 비교집단이 있는 전후 변화는 매칭과 이중차분에서 살펴봅니다.</p></div></div>'
     +actions(link('평가 방법별 시연 열기',ax('06_교육결과분석/16_평가방법_시연/01_평가방법_시연.html'),'action')),
     notes())
 
@@ -540,15 +540,16 @@ for key,info in prompt_inputs.items():
 
 # 같은 분석 코드와 입력을 쓰되, 시연을 반복할 때마다 개인 결과 폴더를 새로 만든다.
 demo_dir = '08_실습산출물/05_AX시연'
-reaction_command = f'python "{(S6 / "06_분석실행.py").relative_to(ROOT).as_posix()}" --mode reaction --no-plots --output-dir "$out"'
+reaction_args = f'"{(S6 / "06_분석실행.py").relative_to(ROOT).as_posix()}" --mode reaction --no-plots --output-dir "$out"'
+reaction_command = f'python {reaction_args}'
 mac_reaction = f'out=$(mktemp -d "{demo_dir}/06_reaction_XXXXXX") && {reaction_command}'
-win_reaction = f'$out = "{demo_dir}/06_reaction_$([guid]::NewGuid())"; {reaction_command}'
+win_reaction = f'$out = "{demo_dir}/06_reaction_$([guid]::NewGuid())"; ' + r'.\.venv-ax\Scripts\python.exe ' + reaction_args
 command_specs = {
     'invoke-skill': ('공개 리서치 스킬 호출어', 'Codex 입력창', '$literature-review', S1, '호출어 다음 줄에 조사할 주제와 자료를 입력합니다.'),
-    'start-cli': ('Codex 시작', 'VS Code 터미널', 'codex', S1, 'HRDLecture 폴더에서 실행해 Codex 입력창을 엽니다.'),
+    'start-cli': ('Codex 시작', 'Windows PowerShell', 'codex.cmd', S1, 'HRDLecture 폴더의 PowerShell에서 실행해 Codex 입력창을 엽니다. macOS에서는 직접 실행 안내의 codex 명령을 사용합니다.'),
     'list-skills': ('프로젝트 스킬 목록', 'Codex 입력창', '/skills', S1, 'literature-review의 프로젝트 경로를 확인합니다.'),
     'reaction-mac': ('반응 분석', 'macOS 터미널', mac_reaction, S6, '준비한 평가용 Python 환경에서 저장소 루트를 엽니다. 실행 후 $out의 01_평가요약.json에서 응답자 수와 진행 속도 점수를 확인합니다.'),
-    'reaction-win': ('반응 분석', 'Windows PowerShell', win_reaction, S6, '준비한 평가용 Python 환경에서 저장소 루트를 엽니다. 실행 후 $out의 01_평가요약.json에서 응답자 수와 진행 속도 점수를 확인합니다.')
+    'reaction-win': ('반응 분석', 'Windows PowerShell', win_reaction, S6, '저장소 루트의 .venv-ax에 분석 패키지를 준비한 뒤 실행합니다. 가상환경의 Python을 직접 사용합니다. 실행 후 $out의 01_평가요약.json에서 응답자 수와 진행 속도 점수를 확인합니다.')
 }
 cluster_source = AX / profile_folder / '09_임베딩군집_스니펫.py'
 prompts['ax-cluster-python'] = {
@@ -613,10 +614,63 @@ html='''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="v
 <dialog id="prompt-dialog" aria-labelledby="prompt-title"><div class="modal-head"><h2 id="prompt-title">전체 요청문</h2><button type="button" class="close" data-close>닫기</button></div><div class="modal-body"><div id="prompt-inputs" class="prompt-inputs"></div><p id="prompt-handoff" class="prompt-handoff"></p><p id="prompt-status" class="hint" role="status"></p><label class="sr-only" for="prompt-text">복사할 내용</label><textarea id="prompt-text" readonly spellcheck="false"></textarea></div><div class="modal-actions"><button id="copy-prompt" type="button">전체 복사</button><button id="select-prompt" type="button">전체 선택</button><a id="prompt-source" href="../../12_시연/00_강의안내/02_시연따라보기.html" target="_blank" rel="noopener">자료 원문 열기</a></div></dialog>
 <script id="prompt-data" type="application/json">'''+prompt_json+'''</script><script src="../08_디자인/06_AstryxUI.js"></script><script>window.HRD_ASTRYX?.upgradeButtons([...document.querySelectorAll('button')]);</script><script>'''+js+'''</script></body></html>'''
 manifest={'slide_count':len(slides),'slides':[{'id':s['id'],'section':s['section'],'title':s['title'].replace('\n',' '),'state':s['state']} for s in slides],'prompts':{k:{'characters':len(v['text']),'source':v['source']} for k,v in prompts.items() if k in prompt_specs},'commands':{k:{'target':v[1],'source':prompts[k]['source']} for k,v in command_specs.items()},'code_snippets':{'ax-cluster-python':{'source':prompts['ax-cluster-python']['source'],'sha256':hashlib.sha256(cluster_source.read_bytes()).hexdigest()}},'graphs':svg_sources,'html_bytes':len(html.encode('utf-8')),'static_assets_embedded':False,'runtime_assets_local':True,'validation_scope':'정적 소스 생성. 브라우저 관찰은 별도 검증 기록을 따릅니다.','browser_validation_record':None,'scenario_id':'자료01','course_id':'과정01','workshop_minutes':sum(int(row[2]) for row in agenda),'optional_extension_ids':list(EXTENSION_IDS),'prior_execution_scope':'지원자 800명 자료와 후기 600건은 팀장 240팀 자료와 각각 별도로 분석했습니다.'}
+# The lecture and distributed guide share this data and the same vertical document.
+LESSON_STAGES = {
+    'start': ['opening', 'instructor', 'today', 'one-case'],
+    'research': [],
+    'needs': ['baseline', 'research-question', 'source-cards', 'codex-skill',
+              'combine-inputs', 'needs-signals', 'skills-model', 'evidence-chain'],
+    'design': ['intervention-choice', 'alignment', 'scaffolding', 'transfer'],
+    'content': ['content-demo', 'media-production', 'notebook-audio', 'break'],
+    'operations': ['operations-entry', 'tool-roles', 'live-edit', 'live-interaction', 'operations-handoff'],
+    'evaluation': ['evaluation-cohorts', 'reaction', 'regression', 'matching', 'did',
+                   'rdd', 'kote', 'stm-topics', 'stm-covariates', 'stm-content', 'joint-reading'],
+    'report': ['report', 'take-home'],
+}
+lesson_stage = {lesson_id: stage for stage, ids in LESSON_STAGES.items() for lesson_id in ids}
+assert len(lesson_stage) == len(slides) and set(lesson_stage) == set(EXPECTED_SLIDE_IDS)
+unified = {
+    'version': 1,
+    'base': '11_시연강의/01_발표/',
+    'course_id': '과정01',
+    'canonical': '12_시연/00_강의안내/02_시연따라보기.html',
+    'lessons': [
+        dict(s, stage=lesson_stage[s['id']], optional=s['id'] in EXTENSION_IDS)
+        for s in slides
+    ],
+    'prompts': prompts,
+    'agenda': agenda,
+}
+unified_js = 'window.HRD_UNIFIED_LECTURE = ' + json.dumps(
+    unified, ensure_ascii=False, separators=(',', ':')
+).replace('<', '\\u003c') + ';\n'
+canonical_relative = '../../12_시연/00_강의안내/02_시연따라보기.html'
+legacy_ids_json = json.dumps(EXPECTED_SLIDE_IDS, ensure_ascii=False)
+html = '''<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>통합 강의 화면 · HRD × AI</title>
+<style>body{font:18px/1.8 "Malgun Gothic",sans-serif;color:#333;max-width:42rem;margin:4rem auto;padding:1.5rem}a{color:#a43f00}</style>
+</head><body><main><h1>강의 화면으로 이동합니다</h1>
+<p>강의 설명과 시연 자료를 한 페이지에서 위에서 아래로 확인합니다.</p>
+<p><a id="unified-entry" href="''' + canonical_relative + '''">통합 강의 화면 열기</a></p></main>
+<script>(function(){const target=new URL(document.getElementById('unified-entry').getAttribute('href'),location.href);
+const ids=''' + legacy_ids_json + ''';const old=decodeURIComponent(location.hash.slice(1));
+target.search=location.search;target.hash=ids.includes(old)?'lesson-'+old:old;location.replace(target.href);})();</script>
+</body></html>
+'''
+manifest.update({
+    'layout': 'unified-vertical-scroll',
+    'canonical_entry': unified['canonical'],
+    'unified_data': '12_시연/00_강의안내/18_통합강의본문.js',
+    'lesson_count': len(slides),
+    'html_bytes': len(html.encode('utf-8')),
+    'validation_scope': '공통 강의 본문·요청문·기존 주소 연결의 정적 소스 생성. 브라우저 관찰은 별도 검증 기록을 따릅니다.',
+})
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--check',action='store_true',help='제공 HTML과 구성명세가 입력 소스와 일치하는지만 확인합니다.')
 args=parser.parse_args()
-outputs={'01_시연슬라이드.html':html,'06_구성명세.json':json.dumps(manifest,ensure_ascii=False,indent=2)+'\n'}
+outputs={'01_시연슬라이드.html':html,'06_구성명세.json':json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',
+         '../../12_시연/00_강의안내/18_통합강의본문.js':unified_js}
 for name,content in outputs.items():
     path=HERE/name
     if args.check:

@@ -2,8 +2,8 @@
   "start": [
     {
       "filename": "00_VS코드_폴더경로.png",
-      "alt": "VS Code에서 실습 폴더 경로를 입력하는 화면",
-      "caption": "VS Code에서 폴더 열기를 선택하고 공개 실습 자료가 있는 폴더의 경로를 입력합니다.",
+      "alt": "macOS VS Code에서 실습 폴더 경로를 입력하는 화면",
+      "caption": "macOS 조작 예시 · VS Code의 폴더 열기에 실습 자료 폴더 경로를 입력한 장면입니다. Windows에서는 복제한 HRDLecture 폴더를 선택합니다.",
       "width": 1200,
       "height": 800
     }
@@ -12,7 +12,7 @@
     {
       "filename": "01_교원그룹_보도자료.png",
       "alt": "Chrome에 열린 교원그룹 뉴스룸 원문",
-      "caption": "Chrome으로 교원그룹 뉴스룸 원문을 열어 AI 전환 관련 발언과 게시일을 확인합니다.",
+      "caption": "macOS 조작 예시 · Chrome에서 교원그룹 뉴스룸 원문을 열어 발언 주체와 게시일을 확인합니다.",
       "width": 1250,
       "height": 900
     }
@@ -20,8 +20,8 @@
   "needs": [
     {
       "filename": "02_엑셀_업무기록선택.png",
-      "alt": "Microsoft Excel의 업무 시트에서 월간 보고 단계별 시간 데이터가 보이는 화면",
-      "caption": "Excel에서 ‘업무’ 시트를 열어 자료 취합 24시간, 초안 작성 12시간, 검토 8시간의 근거 셀을 확인합니다.",
+      "alt": "Mac Excel 업무 시트의 월간 보고 단계별 시간 데이터",
+      "caption": "macOS 조작 예시 · Excel의 ‘업무’ 시트에서 자료 취합 24시간, 초안 작성 12시간, 검토 8시간의 근거 셀을 확인합니다.",
       "width": 1400,
       "height": 860
     }
@@ -29,15 +29,15 @@
   "design": [
     {
       "filename": "03_챗GPT_설계프롬프트.png",
-      "alt": "ChatGPT 입력란에 팀장 교육 설계 프롬프트를 작성한 화면",
-      "caption": "ChatGPT 입력란에 월간 보고 건수와 작업시간을 적고, 원본의 수치와 단위를 대조하는 30분 실습을 요청합니다.",
+      "alt": "ChatGPT 입력란에 설계 프롬프트를 작성한 전송 전 화면",
+      "caption": "macOS 조작 예시 · ChatGPT 입력란에 30분 실습 설계 요청문을 작성한 상태입니다. 월간 보고 건수·작업시간과 원본 대조 기준을 함께 적습니다.",
       "width": 1360,
       "height": 920
     },
     {
       "filename": "03_설계요청문과_설계안.png",
-      "alt": "VS Code의 설계 요청문과 설계안 파일",
-      "caption": "VS Code에서 설계 요청문과 설계안 파일을 함께 열어 요구 근거와 학습목표를 대조합니다.",
+      "alt": "VS Code에서 설계 요청문을 읽고 설계안 파일 탭을 함께 연 화면",
+      "caption": "macOS 조작 예시 · VS Code에서 설계 요청문을 읽습니다. 설계안 탭으로 이동해 요구 근거와 학습목표를 대조할 수 있습니다.",
       "width": 1200,
       "height": 800
     }
@@ -45,8 +45,8 @@
   "content": [
     {
       "filename": "04_파워포인트_슬라이드5.png",
-      "alt": "PowerPoint 편집 화면에서 원본 대조 실습 슬라이드가 선택된 상태",
-      "caption": "PowerPoint에서 실습 자료 5장을 선택해 원본 확인 화면과 참가자에게 보여 줄 질문을 점검합니다.",
+      "alt": "Mac PowerPoint에서 아홉 장 중 다섯 번째 슬라이드를 선택한 상태",
+      "caption": "macOS 조작 예시 · PowerPoint에서 5번째 슬라이드를 선택해 원본 확인 화면과 참가자에게 보여 줄 질문을 점검합니다.",
       "width": 1600,
       "height": 900
     }
@@ -54,15 +54,15 @@
   "operations": [
     {
       "filename": "05_엑셀멀티메일_수신자.png",
-      "alt": "Excel에서 XLMultimail 3.0의 Mail List와 실습 수신자 두 행을 연 화면",
-      "caption": "XLMultimail 3.0의 Mail List 시트에서 받는 사람과 개인화 대체값을 확인합니다. 발송 여부는 No입니다.",
+      "alt": "Mac Excel의 XLMultimail 촬영용 사본에서 수신자와 개인화 대체값을 확인하는 화면",
+      "caption": "macOS 입력 예시 · XLMultimail 촬영용 사본의 Mail List에서 수신자와 개인화 대체값을 확인합니다. 발송 여부는 No로 설정되어 있습니다.",
       "width": 1280,
       "height": 650
     },
     {
       "filename": "05_엑셀멀티메일_본문.png",
-      "alt": "Excel의 XLMultimail 3.0 Mail Contents 시트에 준비 안내 HTML 본문을 입력한 화면",
-      "caption": "Mail Contents 시트에서 메일 제목과 HTML 본문의 {4}·{5}·{6}을 Mail List의 값과 맞춥니다. 두 화면은 촬영용 통합문서 사본에서 확인했습니다.",
+      "alt": "XLMultimail 촬영용 사본의 Mail Contents에 개인화 HTML 본문을 입력한 화면",
+      "caption": "macOS 입력 예시 · 촬영용 사본의 Mail Contents에서 제목·HTML 본문의 {4}·{5}·{6}을 Mail List 값에 맞춥니다. Windows Outlook 연동은 시연 컴퓨터에서 별도로 확인합니다.",
       "width": 1280,
       "height": 650
     }
@@ -70,8 +70,8 @@
   "evaluation": [
     {
       "filename": "06_터미널_후기군집실행.png",
-      "alt": "Ghostty 터미널의 Python 후기 군집 분석과 생성 파일 목록",
-      "caption": "터미널에서 교육 후기 CSV와 저장된 임베딩을 사용해 군집을 계산하고, 군집도와 결과 CSV가 생성됐는지 확인합니다.",
+      "alt": "macOS Ghostty에서 Python 후기 군집 분석과 생성 파일 목록을 확인하는 화면",
+      "caption": "macOS 실행 예시 · 교육 후기 CSV와 저장된 E5 벡터로 군집을 계산하고 군집도·결과 CSV를 확인합니다. Windows 실행 명령은 위의 실행 패널에서 복사합니다.",
       "width": 1344,
       "height": 943
     }
@@ -79,8 +79,8 @@
   "report": [
     {
       "filename": "07_워드_최종결과보고서.png",
-      "alt": "Microsoft Word의 교육 결과보고서 본문과 핵심 결론",
-      "caption": "Word에서 최종결과보고서를 열어 교육 반응과 업무 변화를 해석한 핵심 결론을 확인합니다.",
+      "alt": "Mac Word에서 교육 결과보고서 본문과 핵심 결론을 확인하는 화면",
+      "caption": "macOS 조작 예시 · Word에서 최종결과보고서를 열어 교육 반응과 업무 변화의 핵심 결론을 확인합니다.",
       "width": 1380,
       "height": 900
     }

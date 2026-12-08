@@ -15,7 +15,7 @@ SPEC=[
 ('design', '03', '교육과정설계', 25, '교육 요구를 목표·전략·채점기준으로 바꿉니다', '검토한 요구 JSON을 설계 요청에 첨부합니다. 출처·기준일·단위·누락을 확인하는 행동을 목표로 삼고, 시범·힌트 연습·독립 수행으로 30분을 구성합니다.', [('교육과정 설계안', '01_교육과정_설계안.md', 'author_example'), ('대표 학습 활동지', '02_대표학습구간_활동지.md', 'author_example')]),
 ('content', '04', '교육자료제작', 20, '한 설계로 이미지·영상·노트북·음성 자료를 만듭니다', '판단 근거는 이미지, 확인 순서는 짧은 영상, 독립 수행은 활동지에 담습니다. Gemini Notebook의 오디오 개요와 STT·TTS 적용 방법도 살펴봅니다.', [('PPT 강의자료', '01_AX과제선정_강의자료.pptx', 'author_example'), ('HTML 학습활동', '02_AX과제선정_학습활동.html', 'author_example')]),
 ('operations', '05', '교육운영', 20, '워크숍 안내를 열고 질문과 응답을 남깁니다', 'CL 워크숍 방식의 참가자 화면에 공지와 제작 자료를 연결합니다. 질문과 투표를 모으고, 반복 문의를 다음 공지로 옮깁니다.', [('교육 운영 페이지', '01_교육운영페이지.html', 'author_example')]),
-('evaluation', '06', '교육결과분석', 20, '여러 경로의 응답을 합치고 질문에 맞는 방법을 고릅니다', '반응 데이터의 중복과 결측을 확인하고 기술통계를 봅니다. KOTE는 감정 후보, STM은 반복 주제를 읽습니다. 구조방정식, 매칭, 이중차분의 자료 요건을 비교합니다.', [('평가 질문별 결과', '02_평가질문별결과.html', 'executed'), ('분석 수치와 표본', '01_평가요약.json', 'executed')]),
+('evaluation', '06', '교육결과분석', 20, '여러 경로의 응답을 합치고 질문에 맞는 방법을 고릅니다', '응답 수와 결측을 확인한 뒤 KOTE 감정 점수와 E5 문장 임베딩 군집에서 대표 후기를 읽습니다. 행동·성과는 비슷한 팀의 전후 변화를 비교합니다. 별도 심화에서 후기 600건의 STM과 지원자 800명의 RDD를 살펴봅니다.', [('평가 질문별 결과', '02_평가질문별결과.html', 'executed'), ('분석 수치와 표본', '01_평가요약.json', 'executed')]),
 ('report', '07', '결과보고', 5, '평가 근거로 다음 기수에서 바꿀 일을 고릅니다', '참가자가 막힌 장면의 근거를 찾아 활동지나 공지 한 곳을 고칩니다. 담당자가 후속 점검에 쓸 기록을 정합니다.', [('최종 보고서', '02_최종결과보고서.html', 'author_example'), ('Word 보고서', '03_최종결과보고서.docx', 'author_example'), ('차기 활동지 개정 예시', '05_차기활동지_개정예시.md', 'author_example')]),
 ]
 DEMO_PAGES = {
@@ -48,7 +48,7 @@ def execution_snippets(guide):
     for heading, language, body in fenced_sections(guide.read_text(encoding="utf-8")):
         if language in ("bash", "sh", "powershell"):
             target = "Windows PowerShell" if language == "powershell" else "macOS 터미널"
-            if language != "powershell" and (body.startswith(("python ", "git clone ")) or body in {"pwd","codex"}):
+            if language != "powershell" and (body.startswith("git clone ") or body == "pwd"):
                 target = "PowerShell · macOS 터미널"
         elif language == "text" and body == "/skills":
             target = "Codex 입력창"
@@ -57,7 +57,7 @@ def execution_snippets(guide):
         label = re.sub(r"^\d+\.\s*", "", heading)
         if body == "pwd":
             label = "현재 작업 폴더 확인"
-        elif body == "codex":
+        elif body in {"codex", "codex.cmd"}:
             label = "Codex 시작"
         elif body == "/skills":
             label = "사용할 스킬 확인"
@@ -102,7 +102,7 @@ for sid,no,topic,minutes,goal,task,outputs in SPEC:
     actual=base/"04_완성자료"/"05_Codex실행결과"/"01_AI작성결과.md"
     if actual.exists():
         results.extend([dict(item("기존 Codex 실행본 · 개편 전 요청문",rel(actual)),status="executed"),dict(item("기존 실행 범위와 입력 자료",rel(actual.parent/"00_읽기안내.md")),status="provided")])
-    if sid=="start":results=[dict(item("16:9 강의 슬라이드","11_시연강의/01_발표/01_시연슬라이드.html"),status="author_example")]
+    if sid=="start":results=[]  # 강의 본문은 공통 스크롤 페이지에 직접 표시한다.
     if sid in DEMO_PAGES:
         results.insert(0, dict(item("강의 핵심 시연", DEMO_PAGES[sid]), status="author_example"))
     if sid == "needs":

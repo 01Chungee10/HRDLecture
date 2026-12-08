@@ -306,7 +306,7 @@
       "source": "../../12_시연/01_교육동향조사/05_직접실행하기.md"
     },
     "start-cli": {
-      "target": "VS Code 터미널",
+      "target": "Windows PowerShell",
       "source": "../../12_시연/01_교육동향조사/05_직접실행하기.md"
     },
     "list-skills": {
@@ -350,10 +350,10 @@
       "id_prefix": "extension-stm"
     }
   ],
-  "html_bytes": 539809,
+  "html_bytes": 1495,
   "static_assets_embedded": false,
   "runtime_assets_local": true,
-  "validation_scope": "정적 소스 생성. 브라우저 관찰은 별도 검증 기록을 따릅니다.",
+  "validation_scope": "공통 강의 본문·요청문·기존 주소 연결의 정적 소스 생성. 브라우저 관찰은 별도 검증 기록을 따릅니다.",
   "browser_validation_record": null,
   "scenario_id": "자료01",
   "course_id": "과정01",
@@ -365,5 +365,9 @@
     "stm-covariates",
     "stm-content"
   ],
-  "prior_execution_scope": "지원자 800명 자료와 후기 600건은 팀장 240팀 자료와 각각 별도로 분석했습니다."
+  "prior_execution_scope": "지원자 800명 자료와 후기 600건은 팀장 240팀 자료와 각각 별도로 분석했습니다.",
+  "layout": "unified-vertical-scroll",
+  "canonical_entry": "12_시연/00_강의안내/02_시연따라보기.html",
+  "unified_data": "12_시연/00_강의안내/18_통합강의본문.js",
+  "lesson_count": 38
 }

@@ -10,6 +10,7 @@ _site/
 _learner/
 *.pyc
 .text-venv/
+.venv-ax/
 .model-cache/
 .r-library/
 

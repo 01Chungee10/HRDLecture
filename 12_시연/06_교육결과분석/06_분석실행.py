@@ -352,6 +352,14 @@ def quant_analysis(roster,attendance,raw,panel,prod,out):
 
 def plots(summary,out):
     candidates=["/System/Library/Fonts/AppleSDGothicNeo.ttc","/System/Library/Fonts/Supplemental/AppleGothic.ttf"]
+    if platform.system()=="Windows":
+        # Matplotlib can otherwise fall back to DejaVu Sans, which lacks Hangul.
+        for family in ("Malgun Gothic","Noto Sans CJK KR","NanumGothic"):
+            try:
+                candidates.insert(0,font_manager.findfont(family,fallback_to_default=False))
+                break
+            except ValueError:
+                continue
     for path in candidates:
         if Path(path).exists():
             font_manager.fontManager.addfont(path)

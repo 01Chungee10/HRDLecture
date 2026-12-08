@@ -7,14 +7,17 @@ PowerShell: py -3.11 09_실습가이드/05_로컬실행.py [--port 8765]
 from __future__ import annotations
 
 import argparse
+import webbrowser
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import quote, unquote, urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
-ENTRY = "/09_%EC%8B%A4%EC%8A%B5%EA%B0%80%EC%9D%B4%EB%93%9C/01_%EC%8B%A4%EC%8A%B5%ED%8E%98%EC%9D%B4%EC%A7%80.html"
+ENTRY = quote("/12_시연/00_강의안내/02_시연따라보기.html")
+ENTERPRISE_ENTRY = quote("/09_실습가이드/01_실습페이지.html")
+LEGACY_ENTRY = quote("/09_실습가이드/19_이전실습페이지.html")
 
 
 class LocalGuide(SimpleHTTPRequestHandler):
@@ -56,7 +59,10 @@ class LocalGuide(SimpleHTTPRequestHandler):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--port", type=int, default=8765)
-    parser.add_argument("--legacy", action="store_true", help="이전 Codex 상세 안내 열기")
+    parser.add_argument("--open", action="store_true", help="서버가 준비되면 기본 브라우저로 강의 화면 열기")
+    routes = parser.add_mutually_exclusive_group()
+    routes.add_argument("--legacy", action="store_true", help="이전 Codex 상세 안내 열기")
+    routes.add_argument("--enterprise", action="store_true", help="이전 Enterprise 실습 안내 열기")
     args = parser.parse_args()
     if not 1 <= args.port <= 65535:
         parser.error("포트는 1~65535 정수여야 합니다.")
@@ -65,10 +71,12 @@ def main():
         server = ThreadingHTTPServer(("127.0.0.1", args.port), handler)
     except OSError as error:
         parser.exit(1, f"로컬 서버를 시작하지 못했습니다: {error}\n다른 포트를 선택하세요: --port 8766\n")
-    server.entry = ENTRY.replace("01_%EC%8B%A4%EC%8A%B5%ED%8E%98%EC%9D%B4%EC%A7%80", "19_%EC%9D%B4%EC%A0%84%EC%8B%A4%EC%8A%B5%ED%8E%98%EC%9D%B4%EC%A7%80") if args.legacy else ENTRY
+    server.entry = LEGACY_ENTRY if args.legacy else ENTERPRISE_ENTRY if args.enterprise else ENTRY
     print(f"HRD AI 실습실: http://127.0.0.1:{args.port}/", flush=True)
     print(f"Clone한 파일을 제공합니다: {ROOT}", flush=True)
     print("수정한 HTML은 저장 후 브라우저를 새로고침하세요. 종료: Ctrl+C", flush=True)
+    if args.open:
+        webbrowser.open(f"http://127.0.0.1:{args.port}/")
     try:
         server.serve_forever()
     except KeyboardInterrupt:

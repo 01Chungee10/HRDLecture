@@ -42,6 +42,8 @@ PUBLIC_SUPPORT = {
     "09_실습가이드/13_실습도우미.py", "AGENTS.md",
     "08_실습산출물/01_Enterprise/00_저장안내.md", "00_시작하기.md",
     "00_강의안내/09_이전Codex_작업지침.md", "00_강의안내/10_Enterprise_강의운영.md",
+    "00_강의안내/11_Windows_시연준비.ps1", "00_강의안내/12_Windows_시연안내.md",
+    "00_Start_Windows.cmd", "09_실습가이드/05_로컬실행.py",
 }
 SOURCE_SUFFIXES = {".py", ".ps1", ".js", ".mjs", ".r", ".json", ".html", ".txt", ".sql", ".css"}
 ASSETS = {
@@ -201,11 +203,221 @@ def resolve_link(site, origin, value):
     return destination.relative_to(site).as_posix(), unquote(parsed.fragment)
 
 
-def verify_links(site, inventory):
+UNIFIED_DATA = "12_시연/00_강의안내/18_통합강의본문.js"
+UNIFIED_RENDERER = "12_시연/00_강의안내/09_시연앱.js"
+UNIFIED_ENTRY = "12_시연/00_강의안내/02_시연따라보기.html"
+LEGACY_DECK = "11_시연강의/01_발표/01_시연슬라이드.html"
+UNIFIED_LESSON_IDS = (
+    "opening", "instructor", "today", "one-case", "baseline", "research-question",
+    "source-cards", "codex-skill", "combine-inputs", "needs-signals", "skills-model",
+    "evidence-chain", "intervention-choice", "alignment", "scaffolding", "transfer",
+    "content-demo", "media-production", "notebook-audio", "break", "operations-entry",
+    "tool-roles", "live-edit", "live-interaction", "operations-handoff",
+    "evaluation-cohorts", "reaction", "regression", "matching", "did", "rdd", "kote",
+    "stm-topics", "stm-covariates", "stm-content", "joint-reading", "report", "take-home",
+)
+UNIFIED_OPTIONAL_IDS = {"rdd", "kote", "stm-topics", "stm-covariates", "stm-content"}
+
+
+def verify_unified_lecture(root, site, allowed, docs):
+    """검증한 데이터와 실제 렌더러에서만 동적 앵커를 유도한다."""
+    require({UNIFIED_DATA, UNIFIED_RENDERER, UNIFIED_ENTRY, LEGACY_DECK} <= allowed,
+            "통합 강의 필수 파일이 공개 목록에 없습니다.")
+    data_text = (site / "materials" / UNIFIED_DATA).read_text(encoding="utf-8")
+    match = re.fullmatch(r"\s*window\.HRD_UNIFIED_LECTURE\s*=\s*(\{.*\})\s*;\s*", data_text, re.S)
+    require(bool(match), "통합 강의 데이터는 JSON 객체 한 개의 classic script여야 합니다.")
+    lecture = json.loads(match.group(1))
+    require(lecture.get("version") == 1 and lecture.get("course_id") == COURSE_ID,
+            "통합 강의 version/course_id 오류")
+    require(lecture.get("canonical") == UNIFIED_ENTRY and lecture.get("base") == "11_시연강의/01_발표/",
+            "통합 강의 정본/상대경로 기준 오류")
+    lessons, prompts = lecture.get("lessons", []), lecture.get("prompts", {})
+    require(isinstance(lessons, list) and all(isinstance(item, dict) for item in lessons),
+            "통합 강의 lessons 형식 오류")
+    ids = [item.get("id") for item in lessons]
+    require(ids == list(UNIFIED_LESSON_IDS), "기존 강의 38개 내용의 ID·순서가 누락되거나 변경되었습니다.")
+    require(all(item.get("stage") in AX_ROUTES and isinstance(item.get("optional"), bool) for item in lessons),
+            "통합 강의 단계 또는 심화 표시 오류")
+    require({item["id"] for item in lessons if item["optional"]} == UNIFIED_OPTIONAL_IDS,
+            "선택 심화 5개와 본 과정의 구분 오류")
+    require(all(item["stage"] == "evaluation" for item in lessons if item["optional"]),
+            "선택 심화가 평가 단계 밖에 배치되었습니다.")
+    specification = read_json(root / "11_시연강의/01_발표/06_구성명세.json")
+    require(specification.get("layout") == "unified-vertical-scroll" and
+            specification.get("canonical_entry") == UNIFIED_ENTRY and
+            specification.get("unified_data") == UNIFIED_DATA,
+            "구성명세의 통합 강의 경로 오류")
+    require([item.get("id") for item in specification.get("slides", [])] == ids and
+            specification.get("lesson_count") == 38 and specification.get("slide_count") == 38,
+            "통합 본문과 구성명세의 내용 개수·ID 불일치")
+    require(set(specification.get("optional_extension_ids", [])) == UNIFIED_OPTIONAL_IDS,
+            "구성명세의 선택 심화 목록 불일치")
+    require(sum(int(item[2]) for item in lecture.get("agenda", [])) == 150,
+            "통합 강의 150분 시간표 오류")
+    renderer = (site / "materials" / UNIFIED_RENDERER).read_text(encoding="utf-8")
+    # These are the renderer's narrow contracts, not a general exemption for JS anchors.
+    require("article.id='lesson-'+lesson.id" in renderer and
+            "lecture.lessons.filter(l=>l.stage===stage.id)" in renderer,
+            "통합 강의 본문 생성 계약이 없어졌습니다.")
+    require("return $(id)||$('lesson-'+id)" in renderer and
+            "lecture.lessons.some(l=>l.id===id)?'lesson-'+id:id" in renderer,
+            "기존 강의 앵커를 실제 본문으로 연결하는 렌더러가 없습니다.")
+    require("lessons.filter(l=>!l.optional&&l.id!=='break')" in renderer and
+            "optional.forEach(l=>extra.append(renderLesson(l)))" in renderer and
+            "lessons.filter(l=>l.id==='break')" in renderer,
+            "본 과정·선택 심화·휴식 중 렌더하지 않는 강의 내용이 있습니다.")
+    require("target.dataset.copyKey" in renderer and "target.dataset.prompt" in renderer and
+            "function showPrompt(" in renderer and "async function copyPrompt(" in renderer,
+            "통합 본문 요청문 열기/복사 처리 누락")
+    require(isinstance(prompts, dict), "통합 강의 prompts는 객체여야 합니다.")
+    declared_prompt_keys = set(specification.get("prompts", {}))
+    command_keys = set(specification.get("commands", {}))
+    python_keys = set(specification.get("code_snippets", {}))
+    require(set(prompts) == declared_prompt_keys | command_keys | python_keys,
+            "통합 강의 복사 항목과 구성명세 불일치")
+
+    fragment_text = ""
+    prompt_buttons = []
+    for lesson in lessons:
+        require(isinstance(lesson.get("title"), str) and bool(lesson["title"].strip()),
+                "통합 강의 제목 누락: " + lesson["id"])
+        for field in ("content", "note", "source"):
+            value = lesson.get(field)
+            require(isinstance(value, str), "통합 강의 HTML 형식 오류: " + lesson["id"] + "/" + field)
+            fragment_text += value
+            prompt_buttons += re.findall(r'data-(?:copy-key|prompt)=["\']([^"\']+)["\']', value)
+    require(set(prompt_buttons) <= set(prompts), "본문의 요청문 버튼이 존재하지 않는 항목을 가리킵니다.")
+    fragments = Document(fragment_text, "통합 강의 본문")
+    require(not fragments.scripts, "통합 강의 본문에 실행 스크립트 삽입")
+    dynamic_ids = {"lesson-" + item["id"] for item in lessons}
+    dynamic_ids |= {"lesson-" + item["id"] + "-title" for item in lessons if item["id"] != "opening"}
+    require(not dynamic_ids & fragments.ids, "통합 본문과 그래프의 ID가 충돌합니다.")
+    dynamic_ids |= fragments.ids
+    flow = read_json(root / "12_시연/00_강의안내/01_시연흐름.json")
+    for stage in flow.get("stages", []):
+        stage_id = stage.get("id")
+        require(stage_id in AX_ROUTES, "통합 본문의 알 수 없는 단계")
+        dynamic_ids.update({stage_id, stage_id + "-title", stage_id + "-practice"})
+        if stage.get("screenshots"):
+            dynamic_ids.add(stage_id + "-screenshots")
+        if stage.get("prompt", {}).get("text") or stage.get("prompt", {}).get("sections") or stage.get("snippets"):
+            dynamic_ids.update({"copy-heading-" + stage_id, "demo-source-" + stage_id, "copy-" + stage_id})
+    for anchor in ("windows-start", "research-context", "evaluation-extensions"):
+        require(".id='" + anchor + "'" in renderer, "필수 시작/본문 앵커의 렌더러 누락: " + anchor)
+        dynamic_ids.add(anchor)
+    canonical_pages = {"index.html", "materials/" + UNIFIED_ENTRY}
+    for page in canonical_pages:
+        require(page in docs and not (docs[page].ids & dynamic_ids),
+                "정적/동적 통합 화면 ID 충돌 또는 정본 누락: " + page)
+        script_targets = [
+            resolve_link(site, page, attrs["src"])[0]
+            for attrs in docs[page].scripts if attrs.get("src")
+        ]
+        expected_scripts = [
+            "materials/12_시연/00_강의안내/07_시연흐름.js",
+            "materials/" + UNIFIED_DATA,
+            "materials/" + UNIFIED_RENDERER,
+        ]
+        require(all(script_targets.count(target) == 1 for target in expected_scripts) and
+                [script_targets.index(target) for target in expected_scripts] ==
+                sorted(script_targets.index(target) for target in expected_scripts),
+                "공통 화면의 흐름·강의본문·렌더러 로딩 순서 오류: " + page)
+    anchor_map = {page: dynamic_ids for page in canonical_pages}
+    legacy_page = "materials/" + LEGACY_DECK
+    require(legacy_page in docs, "이전 강의 URL 연결 파일 누락")
+    redirect = (site / legacy_page).read_text(encoding="utf-8")
+    legacy_ids_match = re.search(r"\bconst ids=(\[.*?\]);const old=decodeURIComponent", redirect, re.S)
+    require(bool(legacy_ids_match) and json.loads(legacy_ids_match.group(1)) == ids,
+            "이전 발표 앵커 38개가 연결 목록과 일치하지 않습니다.")
+    require("target.hash=ids.includes(old)?'lesson-'+old:old" in redirect and
+            "location.replace(target.href)" in redirect and
+            "document.getElementById('unified-entry').getAttribute('href')" in redirect,
+            "이전 발표 URL의 실제 해시 연결 동작 누락")
+    require(len(docs[legacy_page].links) == 1, "이전 발표 URL의 정본 연결이 모호합니다.")
+    tag, attribute, value = docs[legacy_page].links[0]
+    target, anchor = resolve_link(site, legacy_page, value)
+    require(tag == "a" and attribute == "href" and target in canonical_pages and not anchor,
+            "이전 발표 URL이 공통 강의 화면을 가리키지 않습니다.")
+    anchor_map[legacy_page] = set(ids) | dynamic_ids | docs[target].ids
+
+    def original_target(value):
+        parsed = urlsplit(value)
+        require(not parsed.scheme and not parsed.netloc, "내부 강의 경로에 외부 주소 사용")
+        decoded = unquote(parsed.path)
+        require(not decoded.startswith("/") and "\\" not in decoded and "\x00" not in decoded,
+                "비정상 강의 상대경로: " + value)
+        relative = posixpath.normpath(posixpath.join(lecture["base"], decoded))
+        require(safe_relative(relative) and relative in allowed, "미공개 강의 참조: " + value)
+        return relative
+
+    checked_links = 0
+    def check_reference(tag, attribute, value):
+        nonlocal checked_links
+        parsed = urlsplit(value)
+        if parsed.scheme or parsed.netloc:
+            require(tag == "a" and attribute == "href" and parsed.scheme in ("http", "https") and bool(parsed.netloc),
+                    "통합 강의의 외부 실행 자산/위험한 URL: " + value)
+            return
+        anchor = unquote(parsed.fragment)
+        if not parsed.path:
+            require(bool(anchor), "비어 있는 강의 링크")
+            target = "index.html"
+            if tag == "a" and anchor in ids:
+                anchor = "lesson-" + anchor
+        else:
+            relative = original_target(value)
+            target = ("index.html" if relative == UNIFIED_ENTRY else
+                      "reading/" + relative + ".html" if relative.endswith(".md") else "materials/" + relative)
+            require((site / target).is_file(), "통합 강의 참조 파일의 배포 누락: " + relative)
+        if anchor and target.endswith(".html"):
+            require(anchor in anchor_map.get(target, set()) or
+                    (target in docs and anchor in docs[target].ids),
+                    "통합 강의의 없는 앵커: " + value)
+        checked_links += 1
+
+    for tag, attribute, value in fragments.links:
+        check_reference(tag, attribute, value)
+    for key, prompt in prompts.items():
+        require(isinstance(prompt, dict) and isinstance(prompt.get("text"), str) and
+                bool(prompt["text"].strip()) and bool(prompt.get("title")) and bool(prompt.get("target")),
+                "통합 강의 복사 항목 전문/제목/입력 위치 누락: " + key)
+        relative = original_target(prompt.get("source", ""))
+        original = source_file(root, relative).read_text(encoding="utf-8-sig")
+        if key in declared_prompt_keys:
+            require(prompt["text"].strip() in original and
+                    len(prompt["text"]) == specification["prompts"][key]["characters"],
+                    "통합 강의 요청문과 원문 불일치: " + key)
+        if key in command_keys:
+            require(prompt.get("kind") == "command" and
+                    prompt["target"] == specification["commands"][key]["target"],
+                    "통합 강의 명령 입력 위치/형식 오류: " + key)
+        if key in python_keys:
+            require(prompt.get("kind") == "python" and prompt["text"] == original and
+                    sha256(source_file(root, relative)) == specification["code_snippets"][key]["sha256"],
+                    "통합 강의 Python 코드가 원본과 다릅니다: " + key)
+        check_reference("a", "href", prompt["source"])
+        for group in prompt.get("groups", []):
+            for item in group.get("items", []):
+                if item.get("href"):
+                    check_reference("a", "href", item["href"])
+    return anchor_map, {
+        "unified_lessons": len(lessons),
+        "unified_optional_lessons": len(UNIFIED_OPTIONAL_IDS),
+        "unified_prompts": len(declared_prompt_keys),
+        "unified_commands": len(command_keys),
+        "unified_python_snippets": len(python_keys),
+        "unified_dynamic_ids": len(dynamic_ids),
+        "unified_internal_links": checked_links,
+        "preserved_legacy_anchors": len(ids),
+    }
+
+
+def verify_links(root, site, inventory, allowed):
     docs = {
         relative: Document((site / relative).read_text(encoding="utf-8-sig"), relative)
         for relative in inventory if relative.endswith(".html")
     }
+    dynamic_anchors, unified_counts = verify_unified_lecture(root, site, allowed, docs)
     links = 0
     for relative, document in docs.items():
         for attrs in document.scripts:
@@ -218,9 +430,9 @@ def verify_links(site, inventory):
                 continue
             target, anchor = resolve_link(site, relative, value)
             if anchor and target.endswith(".html"):
-                # Enterprise 단계와 AX 섹션은 classic script에서 생성한다.
-                # 실제 route 함수는 07_가이드기능_검증.mjs에서 별도로 실행한다.
-                route = (target in {"enterprise.html", "19_이전실습페이지.html"} and anchor in STEP_ROUTES) or (target in {"index.html", "materials/12_시연/00_강의안내/02_시연따라보기.html"} and (anchor in AX_ROUTES or anchor.removesuffix("-screenshots") in AX_ROUTES))
+                # Enterprise routes retain their separate behavioral verification.
+                # Unified anchors are admitted only after their data, renderer and redirect checks.
+                route = (target in {"enterprise.html", "19_이전실습페이지.html"} and anchor in STEP_ROUTES) or anchor in dynamic_anchors.get(target, set())
                 require(route or (target in docs and anchor in docs[target].ids),
                         f"없는 HTML 앵커: {relative}: {value}")
             links += 1
@@ -252,7 +464,7 @@ def verify_links(site, inventory):
             else:
                 resolve_link(site, relative, value)
             links += 1
-    return {"html_files": len(docs), "local_links": links}
+    return {"html_files": len(docs), "local_links": links, **unified_counts}
 
 
 def verify_public_text(site, inventory):
@@ -474,7 +686,7 @@ def verify_site(root, site):
             byte_exact += 1
         else:
             transformed += 1
-    link_counts = verify_links(site, inventory)
+    link_counts = verify_links(root, site, inventory, allowed)
     copy_counts = verify_copyable_sources(root, site, allowed)
     ax_counts = verify_ax_demo(root, site, allowed)
     return {"result": "PASS", "public_source_files": len(allowed), "artifact_files": len(inventory),

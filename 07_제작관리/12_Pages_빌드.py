@@ -41,6 +41,8 @@ PUBLIC_SUPPORT = {
     "09_실습가이드/13_실습도우미.py", "AGENTS.md",
     "08_실습산출물/01_Enterprise/00_저장안내.md", "00_시작하기.md",
     "00_강의안내/09_이전Codex_작업지침.md", "00_강의안내/10_Enterprise_강의운영.md",
+    "00_강의안내/11_Windows_시연준비.ps1", "00_강의안내/12_Windows_시연안내.md",
+    "00_Start_Windows.cmd", "09_실습가이드/05_로컬실행.py",
 }
 SOURCE_SUFFIXES = {".py", ".ps1", ".js", ".mjs", ".r", ".json", ".html", ".txt", ".sql", ".css"}
 KINDS = {"markdown", "csv", "html", "javascript", "code", "json", "text", "pdf", "image", "font", "presentation", "document", "spreadsheet", "audio"}
@@ -363,7 +365,8 @@ def render_source(text, origin):
 
 def render_document(title, body, origin, download_label):
     destination = "reading/" + origin + ".html"
-    back_page = "index.html" if origin.startswith(("11_시연강의/", "12_시연/")) else "enterprise.html"
+    unified_origins = {"00_시작하기.md", "00_강의안내/12_Windows_시연안내.md", "00_강의안내/11_Windows_시연준비.ps1", "00_Start_Windows.cmd"}
+    back_page = "index.html" if origin in unified_origins or origin.startswith(("11_시연강의/", "12_시연/")) else "enterprise.html"
     back = url_path(posixpath.relpath(back_page, posixpath.dirname(destination)))
     raw = url_path(posixpath.relpath("materials/" + origin, posixpath.dirname(destination)))
     copy_script = url_path(posixpath.relpath("10_문서복사.js", posixpath.dirname(destination)))

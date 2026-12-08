@@ -1,0 +1,99 @@
+# Windows에서 강의 화면 열기
+
+강사와 수강생은 같은 HTML을 사용합니다. 공개 웹사이트와 Clone한 저장소의 본문·자료·프롬프트 순서가 같습니다.
+
+## 1. 저장소 내려받기
+
+Windows PowerShell에서 자료를 둘 폴더로 이동한 뒤, 아래 명령을 한 줄씩 실행합니다.
+
+```powershell
+git clone https://github.com/01chungee10/HRDLecture.git
+cd HRDLecture
+.\00_Start_Windows.cmd
+```
+
+다음부터는 `HRDLecture` 폴더의 **00_Start_Windows.cmd**를 두 번 클릭하면 됩니다. 브라우저에 강의 화면이 열립니다. 수업 중에는 서버 창을 열어 두고, 마칠 때 서버 창에서 **Ctrl+C**를 누릅니다.
+
+- 로컬 주소: [http://127.0.0.1:8765/](http://127.0.0.1:8765/)
+- 공개 주소: [HRD × AI 강의 화면](https://01chungee10.github.io/HRDLecture/)
+- HTML 원본: `12_시연/00_강의안내/02_시연따라보기.html`
+
+## 2. 필요한 프로그램
+
+| 할 일 | 사용할 프로그램 |
+|---|---|
+| 강의 화면·첨부자료 보기 | Windows 웹브라우저 |
+| Clone한 강의 화면 실행 | Python 3.11 또는 3.12 |
+| 공개 자료 내려받기·갱신 | Git |
+| 파일 편집·명령 실행 | VS Code |
+| ChatGPT 앱에서 파일 첨부·요청 입력 | OpenAI 공식 ChatGPT 앱·계정 로그인 |
+| Codex 시연 | Node.js·Codex CLI·Codex 로그인 |
+| 평가 코드 재실행 | Python 3.12·프로젝트 가상환경 |
+| 개인화 메일 미리보기 | Windows Excel·클래식 Outlook·XLMultimail 3.0 |
+
+Apple Silicon의 Parallels Windows는 ARM64입니다. Git·Node.js·VS Code는 ARM64 설치본을 사용할 수 있습니다. 분석 환경은 Python 3.12 x64와 Windows의 x64 실행 지원을 이용합니다.
+
+## 3. ChatGPT 앱 설치와 로그인
+
+[OpenAI 공식 다운로드 페이지](https://chatgpt.com/download/)에서 Windows용 ChatGPT를 설치합니다. Microsoft Store에서 받는 경우 게시자가 **OpenAI**이고 설명에 **Chat·ChatGPT Work·Codex**가 있는 **ChatGPT**를 선택합니다.
+
+1. Windows 시작 메뉴에서 **ChatGPT**를 엽니다.
+2. 앱의 로그인 버튼을 누르고 사용할 계정으로 로그인합니다.
+3. 파일 첨부 버튼에서 저장소의 `12_시연` 폴더에 있는 준비자료를 선택합니다.
+4. 같은 단계의 AI 요청문을 강의 페이지에서 복사해 앱 입력창에 붙여넣습니다.
+
+앱이 실행되어 로그인 화면이 열리면 설치 확인을 마친 상태입니다. 계정 로그인 후에는 파일 선택과 요청 입력까지 확인합니다. Codex CLI는 아래 명령으로 별도 로그인 상태를 확인할 수 있습니다.
+
+```powershell
+codex.cmd login status
+```
+
+## 4. VS Code와 Codex 열기
+
+```powershell
+code .
+codex.cmd login
+codex.cmd
+```
+
+로그인은 Windows 브라우저에서 완료합니다. VS Code 터미널에 `PS …>`가 보일 때는 PowerShell 명령을, Codex 입력창이 보일 때는 강의 페이지에서 복사한 AI 요청문을 넣습니다.
+
+## 5. 평가 코드 재실행
+
+저장소 루트에서 실행합니다. 가상환경의 Python을 직접 지정하므로 PowerShell 실행 정책을 바꿀 필요가 없습니다.
+
+```powershell
+py -3.12 -m venv .venv-ax
+.\.venv-ax\Scripts\python.exe -m pip install numpy==2.3.5 pandas==2.2.3 scipy==1.17.0 matplotlib==3.10.8
+.\.venv-ax\Scripts\python.exe "12_시연/06_교육결과분석/06_분석실행.py" --mode reaction --output-dir "_learner/my-reaction"
+.\.venv-ax\Scripts\python.exe "12_시연/06_교육결과분석/15_후기프로파일/04_재실행.py" --output "_learner/my-profile"
+```
+
+같은 이름의 결과 폴더가 이미 있으면 `my-reaction-02`, `my-profile-02`처럼 새 폴더 이름을 지정합니다.
+
+마지막 명령은 저장된 KOTE 점수와 E5 벡터를 읽어 감정 집계·군집·시각화를 다시 계산합니다. 새 원문으로 모델을 추론하는 명령은 [후기 분석 안내](../12_시연/06_교육결과분석/15_후기프로파일/00_읽기안내.md)에 있습니다.
+
+## 6. XLMultimail 개인화 메일 시연
+
+[XLWorks 공식 안내](https://xlworks.net/mail-send-using-outlook/)에서 XLMultimail 3.0 원본 `.xlsm`을 받습니다. 클래식 Outlook을 먼저 열어 사용할 메일 계정을 확인합니다.
+
+1. Excel에서 원본의 사본을 열고 **Mail Contents** 시트에 제목·본문을 작성합니다.
+2. **Mail List** 시트에 수신자와 대체값을 넣습니다. 수업에서는 `.invalid` 도메인의 실습용 주소를 사용합니다.
+3. 시연할 한 행의 **발송여부**를 `YES`로 바꾼 뒤 **보내기 전에 한 건만 미리보기**를 실행합니다.
+4. Outlook 작성 창에서 이름·일시·첨부파일이 맞게 바뀌었는지 확인한 뒤 창을 닫습니다. 연습이 끝나면 발송여부를 `NO`로 되돌립니다.
+
+발송 버튼을 누르기 전의 검토 과정을 시연합니다. Excel의 보안 알림이나 Outlook 로그인이 표시되면 해당 앱에서 확인합니다. 새 Outlook 대신 **Outlook (classic)**을 사용합니다.
+
+## 7. 수업 전 갱신과 점검
+
+개인 결과는 `08_실습산출물/05_AX시연/` 또는 `_learner/`에 저장합니다. 배포 자료가 갱신되면 서버를 종료한 뒤 아래 명령을 실행합니다.
+
+```powershell
+git pull --ff-only
+.\00_Start_Windows.cmd --check
+.\00_Start_Windows.cmd
+```
+
+다른 프로그램이 8765 포트를 사용하면 서버가 오류를 표시합니다. 기존 서버 창이 열려 있는지 먼저 확인합니다. Mac 브라우저로 주소가 넘어가면 Windows의 Edge 또는 Chrome 주소창에 `http://127.0.0.1:8765/`를 직접 입력합니다.
+
+상세 도구 점검 파일은 같은 폴더의 `11_Windows_시연준비.ps1`입니다. 강의 화면을 여는 기본 경로는 **00_Start_Windows.cmd**입니다.
