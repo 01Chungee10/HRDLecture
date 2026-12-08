@@ -213,7 +213,7 @@ add('codex-skill', '동향·요구분석', 'AI가 인용한 연구를 원문과 
     source=link('ILO 연구와 열람 기록',ax('01_교육동향조사/04_완성자료/03_기존스킬실행결과/01_두출처검토_실제결과.md')),state='강사의 사전 실행 사례')
 
 add('combine-inputs','동향·요구분석','자료가 달라도 근거표의 열은 같습니다',
-    '<p class="lead">먼저 면담 대본 한 문장을 받아씁니다. 메모장에서 Win+H를 누르고, 인식된 문장을 원문과 대조하세요.</p><div class="surface stack"><p>관찰한 사실 옆에 출처·쪽·행을 붙입니다. 해석과 추가 질문은 별도 칸에 씁니다.</p></div>'+actions(action('HRD 요구분석 실습',ax('02_교육요구분석/06_HRD요구분석시연/00_요구분석실습.html')+'#voice'),prompt_button('기존 요구분석 요청문','synthesis')),
+    '<p class="lead">먼저 면담 대본 한 문장을 받아씁니다. 메모장에서 Win+H를 누르고, 인식된 문장을 원문과 대조하세요.</p><div class="surface stack"><p>관찰한 사실 옆에 출처·쪽·행을 붙입니다. 해석과 추가 질문은 별도 칸에 씁니다.</p></div>'+actions(link('분석 팁 · 근거 JSON 검사',ax('00_강의안내/13_단계별AI활용.html')+'#analysis','action secondary'),action('HRD 요구분석 실습',ax('02_교육요구분석/06_HRD요구분석시연/00_요구분석실습.html')+'#voice'),prompt_button('기존 요구분석 요청문','synthesis')),
     notes(),state='HRD 담당자 시연')
 
 add('needs-signals','동향·요구분석','설문과 업무기록이 같은 질문에 답할까요?',
@@ -233,7 +233,7 @@ add('alignment','개입·과정설계','AI가 제안한 전원 교육을 승인�
     notes(),state='HRD 담당자 시연')
 
 add('scaffolding','개입·과정설계','새 자료에서 무엇을 해야 통과할까요?',
-    '<p class="lead">9월 말 승인대장 22건, 20일 회의자료 19건, 반품 수량은 판독 불가입니다.</p><div class="surface stack"><p>두 판단을 채점합니다. 원본 위치 · 기준일과 단위 · 추정 없이 보류 · 재확인 책임자, 각 1점입니다. 통과 예시는 4/4입니다.</p></div>'+actions(action('직후 평가와 채점기준',ax('02_교육요구분석/06_HRD요구분석시연/00_요구분석실습.html')+'#assessment')),
+    '<p class="lead">9월 말 승인대장 22건, 20일 회의자료 19건, 반품 수량은 판독 불가입니다.</p><div class="surface stack"><p>두 판단을 채점합니다. 원본 위치 · 기준일과 단위 · 추정 없이 보류 · 재확인 책임자, 각 1점입니다. 통과 예시는 4/4입니다.</p></div>'+actions(link('설계 팁 · AI 오답 검수',ax('00_강의안내/13_단계별AI활용.html')+'#design','action secondary'),action('직후 평가와 채점기준',ax('02_교육요구분석/06_HRD요구분석시연/00_요구분석실습.html')+'#assessment')),
     notes(),state='HRD 담당자 시연')
 
 add('transfer','개입·과정설계','4주 뒤 누가 무엇을 확인할까요?',
@@ -241,7 +241,7 @@ add('transfer','개입·과정설계','4주 뒤 누가 무엇을 확인할까요
     notes(),state='HRD 담당자 시연')
 
 add('content-demo','교육자료','채점기준에서 필요한 콘텐츠만 고릅니다',
-    '<p class="lead">출처와 기준일은 PPT에서 한 행을 시범 보입니다. 보류와 문의는 활동지에서 위치 힌트로 연습합니다.</p><p>마지막 9월 사례는 팀장이 혼자 판단합니다. 운영 페이지에서 같은 활동지를 열고, 빈칸을 0으로 쓴 답에 어떤 피드백이 뜨는지 봅니다.</p>'+actions(action('강사용 PPT',ax('02_교육요구분석/06_HRD요구분석시연/07_원본대조_강사용.pptx')),action('참가자 활동지',ax('02_교육요구분석/06_HRD요구분석시연/08_원본대조_참가자활동지.html')),action('선택 콘텐츠',ax('04_교육자료제작/07_혼합문서시연/00_월간보고실습.html')),prompt_button('자료 제작 요청문','content')),
+    '<p class="lead">출처와 기준일은 PPT에서 한 행을 시범 보입니다. 보류와 문의는 활동지에서 위치 힌트로 연습합니다.</p><p>마지막 9월 사례는 팀장이 혼자 판단합니다. 운영 페이지에서 같은 활동지를 열고, 빈칸을 0으로 쓴 답에 어떤 피드백이 뜨는지 봅니다.</p>'+actions(link('개발 팁 · 삽화 생성',ax('00_강의안내/13_단계별AI활용.html')+'#development','action secondary'),action('강사용 PPT',ax('02_교육요구분석/06_HRD요구분석시연/07_원본대조_강사용.pptx')),action('참가자 활동지',ax('02_교육요구분석/06_HRD요구분석시연/08_원본대조_참가자활동지.html')),action('선택 콘텐츠',ax('04_교육자료제작/07_혼합문서시연/00_월간보고실습.html')),prompt_button('자료 제작 요청문','content')),
     notes(),state='HRD 담당자 시연')
 
 add('break','휴식','10분 쉬고 16시 25분에 다시 만납니다',
@@ -270,7 +270,7 @@ add('live-interaction','교육 운영','참가자 질문에 답하고 두 화면
     state='실제 연결 상태에서 확인')
 
 add('operations-handoff','교육 운영','반복 질문을 다음 차시 안내로 바꿉니다',
-    '<p>내려받은 질문·응답 기록을 AI에 주고 공지에서 미리 답할 문의를 찾습니다. 담당자는 요약 옆에 실제 질문을 열어 답이 맞는지 확인합니다.</p><div class="grid two"><div class="surface stack"><p class="mini-label">다음 기수 공지에 넣을 문장 예시</p><p>“2차시에는 활동지에 있는 월간 보고 사례를 씁니다. 개인이나 팀의 원본 파일은 수업에 가져오지 않아도 됩니다.”</p></div><div class="surface stack"><p class="mini-label">수업 뒤 확인할 질문</p><p>승인된 최신본이 열리나요? 열리지 않으면 파일명과 담당자를 확인하고 실습 자료로 진행합니다.</p></div></div>'+actions(action('서버 사전 실행 기록',ax('05_교육운영/04_완성자료/07_실행확인.json')),prompt_button('시연방 기록 요약 요청문','ops-summary')),
+    '<p>내려받은 질문·응답 기록을 AI에 주고 공지에서 미리 답할 문의를 찾습니다. 담당자는 요약 옆에 실제 질문을 열어 답이 맞는지 확인합니다.</p><div class="grid two"><div class="surface stack"><p class="mini-label">다음 기수 공지에 넣을 문장 예시</p><p>“2차시에는 활동지에 있는 월간 보고 사례를 씁니다. 개인이나 팀의 원본 파일은 수업에 가져오지 않아도 됩니다.”</p></div><div class="surface stack"><p class="mini-label">수업 뒤 확인할 질문</p><p>승인된 최신본이 열리나요? 열리지 않으면 파일명과 담당자를 확인하고 실습 자료로 진행합니다.</p></div></div>'+actions(link('운영 팁 · Codex와 Copilot',ax('00_강의안내/13_단계별AI활용.html')+'#implementation','action secondary'),action('서버 사전 실행 기록',ax('05_교육운영/04_완성자료/07_실행확인.json')),prompt_button('시연방 기록 요약 요청문','ops-summary')),
     notes(resources=[('운영 기록 요약양식',ax('05_교육운영/02_준비자료/06_운영기록_요약양식.md'))]),
     state='운영 기록 요약')
 
@@ -283,7 +283,7 @@ add('evaluation-cohorts','교육 결과','수업, 팀장 행동, 업무 결과�
     + '<tr><td>팀장이 일하는 방식도 달라졌을까?</td><td>상사·동료·부하의 행동 점수와 원본 대조·예외 확인 기록</td></tr>'
     + '<tr><td>월간 보고가 빨라지고 오류도 줄었을까?</td><td>팀별 보고 건수, 작업시간, 최종본의 오류 기록</td></tr>'
     + '</tbody></table><p>먼저 설문 파일을 첨부하고, 수업에서 따라가기 어려웠던 대목을 찾아 달라고 요청합니다.</p>'
-    + actions(prompt_button('후기 분석 요청문','reaction',False),prompt_button('행동·업무 기록 분석 요청문','quant')),
+    + actions(link('평가 팁 · 분모 검산',ax('00_강의안내/13_단계별AI활용.html')+'#evaluation','action secondary'),prompt_button('후기 분석 요청문','reaction',False),prompt_button('행동·업무 기록 분석 요청문','quant')),
     notes(resources=[('평가 질문별 결과',quant_viewer),('별도 확장 사례의 범위',ax('06_교육결과분석/06_확장사례/00_확장사례_안내.md'))]),
     state='팀장 교육 사례 · 240명')
 
