@@ -38,7 +38,7 @@ def main():
  original=data["files"]
  legacy=[item for item in original if not item["path"].startswith("12_시연/")]
  reviewed=[]
- for path in sorted(AREA.rglob("*")):
+ for path in sorted(AREA.rglob("*"), key=lambda entry: tuple(part.lower() for part in entry.relative_to(AREA).parts)):
   parts=path.relative_to(AREA).parts
   if any(part.startswith(".") or part in SKIP for part in parts):continue
   if path.is_symlink():raise ValueError("Symlink excluded from publication: "+str(path.relative_to(ROOT)))
