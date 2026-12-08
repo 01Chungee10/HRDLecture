@@ -69,7 +69,8 @@ def file_name(href):
 
 def action(label, href):
     name = file_name(href)
-    anchor = link(name.rsplit('.', 1)[0] if name else label, href, 'action')
+    display_name = name.rsplit('.', 1)[0].replace('_가상', '_') if name else label
+    anchor = link(display_name, href, 'action')
     if name and Path(name).suffix in {'.pptx', '.docx', '.xlsx'}:
         return anchor.replace('<a ', f'<a download="{escape(name, quote=True)}" ', 1)
     return anchor
@@ -153,11 +154,11 @@ EXPECTED_SLIDE_IDS = ['opening', 'instructor', 'today', 'one-case', 'baseline', 
 
 add('opening', '도입', '인재개발 업무에서 AI 쓰기',
     '<div class="case-opening"><p class="opening-brief">팀장 AI 교육을 의뢰받았습니다.<br>어떤 일부터 연습시키면 좋을까요?</p>'
-    '<p class="opening-role">가상 운영지원팀이 한 달에 처리한 보고서 20건을 놓고, 어느 일부터 AI로 시험할지 살펴봅니다.</p>'
+    '<p class="opening-role">운영지원팀의 월간 보고 20건을 담은 실습용 업무기록을 읽고, 어느 일부터 AI로 시험할지 정합니다.</p>'
     '<p class="opening-end">교육 담당자가 설문을 읽고, 공지를 고치고, 다음 기수 수업을 준비하는 과정을 시연합니다.</p></div>',
     notes('특강의 주제는 교육 담당자의 AI 활용이다. AI에 설문을 정리시키고도 교육으로 다룰 일을 고르는 판단은 담당자에게 남는다. 오늘은 우선순위를 정하는 장면과 운영 질문을 다시 쓰는 장면에서 잠시 멈춰 청중의 결정을 듣는다.',
-          '월간 보고 기록은 2027년 가상 팀장 교육 사례에서 가져왔다. 실제 교원그룹 자료는 이후 장의 경영진 공개 발언과 그룹 실행계획이다.',resources=[('150분 운영안',ax('00_강의안내/01_진행안내.md'))]),
-    theme='cover', eyebrow='교원그룹 인재개발팀 워크숍 · 가상 사례', source='2026년 12월 9일 (수) 15:00–17:30　·　강사 한충석', state='')
+          '월간 보고 기록과 교육 전후 조사에는 실습용 데이터를 쓴다. 다음 장에서 읽을 경영진 발언과 실행계획은 교원그룹의 공개 발표다.',resources=[('150분 운영안',ax('00_강의안내/01_진행안내.md'))]),
+    theme='cover', eyebrow='교원그룹 인재개발팀 워크숍', source='2026년 12월 9일 (수) 15:00–17:30　·　강사 한충석', state='')
 
 add('instructor', '도입', '강사 한충석',
     '<div class="instructor-layout"><img class="instructor-portrait" src="../09_강사소개/01_프로필.jpg" width="953" height="1280" alt="한충석 강사">'
@@ -178,29 +179,29 @@ add('today','도입','오늘 시연할 인재개발 업무',
     '<li><time>16:25–17:00</time><div><h3>공지 수정하고 질문에 답하기</h3><p>참가자와 진행자 화면을 오가며 질문을 받고, 반복될 문의는 공지에 넣습니다.</p></div></li>'
     '<li><time>17:00–17:30</time><div><h3>후기를 읽고 다음 수업 고치기</h3><p>후기와 업무기록을 검토해 어떤 연습에 시간을 더 줄지 정합니다.</p></div></li></ol>',
     notes('15:00~15:10 도입, 15:10~15:30 동향 조사, 15:30~15:45 요구분석, 15:45~16:05 설계, 16:05~16:15 제작 순서다. 16:25부터 35분은 운영 시연이다. 17:00~17:25 평가와 17:25~17:30 보고로 마친다.',
-          '누가 무엇을 만드는지 먼저 짚는다. 오늘 특강은 강사가 시연하고 교육 담당자가 결정하는 150분이다. 가상 팀장 과정은 12시간이며 그중 30분에 쓸 수업 자료를 제작한다.',resources=[('세부 시간표',ax('00_강의안내/01_진행안내.md'))]),
+          '누가 무엇을 만드는지 먼저 짚는다. 오늘 특강은 강사가 시연하고 교육 담당자가 결정하는 150분이다. 사례 속 팀장 과정은 12시간이며 그중 30분에 쓸 수업 자료를 제작한다.',resources=[('세부 시간표',ax('00_강의안내/01_진행안내.md'))]),
     source='16:15–16:25 휴식',state='워크숍 진행 순서')
 
 add('one-case', '도입', '팀장 AI 교육 의뢰가 들어왔습니다',
-    '<div class="stack"><p class="small">가상 교육 의뢰서에서 발췌 · 운영지원 부서장</p>'
+    '<div class="stack"><p class="small">교육 의뢰서 예시 · 운영지원 부서장</p>'
     '<p class="quote">“새 도구 사용법보다 어떤 업무에 적용할지 판단이 어렵습니다.”</p></div>'
     '<div class="grid split-even"><section class="step"><h3>월간 보고서가 나오기까지</h3><p>부서별 실적 파일을 모아 수치와 단위를 맞춥니다. 그 표로 초안을 쓰고 원본과 대조합니다. 지난달에는 보고서 20건에 44시간이 들었습니다.</p></section>'
     '<section class="step"><h3>의뢰를 받은 인재개발팀</h3><p>취합·초안·검토 중 어떤 일을 먼저 가르칠지 정해야 합니다. 교육을 마친 팀장은 고른 일을 다음 보고 주기에 4주간 시험합니다.</p></section></div>',
-    notes('가상 부서장 요청의 ‘현장에서 겪는 문제’를 인용했다(요청 번호 AX_R05). 보고에 걸린 시간은 가상 운영지원팀의 별도 업무기록에서 가져왔다(팀 번호 AX_T001).',
+    notes('교육 의뢰서 예시의 ‘현장에서 겪는 문제’를 인용했다(요청 번호 AX_R05). 보고에 걸린 시간은 운영지원팀 업무기록 예시에서 가져왔다(팀 번호 AX_T001).',
           '오늘 워크숍은 HRD 담당자의 150분 시연이고, 사례 속 팀장 교육은 4차시 12시간이다. 뒤에서 그중 30분짜리 실습을 활동지로 만든다.',
           resources=[('부서 교육 요청 8건',ax('02_교육요구분석/02_준비자료/02_가상교육요구_요청.csv')),('대표팀의 월간 보고 기록',ax('03_교육과정설계/02_준비자료/05_대표팀_업무자료.md')),('공통 사례와 조건',ax('00_강의안내/06_시나리오기준.json'))]),
-    state='가상 운영지원팀')
+    state='운영지원팀')
 
 add('baseline', '동향·요구분석', '담당자가 먼저 확인할 세 가지',
     '<table class="data-table large-table"><thead><tr><th>교육 담당자의 질문</th><th>답을 찾을 자료</th></tr></thead><tbody>'
     '<tr><td>회사가 AI로 바꾸려는 일은?</td><td>교원그룹의 공개 발표에서 어떤 업무를 바꾸려는지 확인합니다.</td></tr>'
-    '<tr><td>팀장이 어디서 시간을 쓰나?</td><td>가상 교육 요청 8건, 인터뷰 8건을 읽고 설문 응답 120명과 대조합니다.</td></tr>'
+    '<tr><td>팀장이 어디서 시간을 쓰나?</td><td>교육 요청 8건, 인터뷰 8건을 읽고 설문 응답 120명과 대조합니다.</td></tr>'
     '<tr><td>다음 보고 때 바로 시험할 수 있나?</td><td>대표팀의 작업별 소요시간과 쓸 수 있는 자료를 확인합니다.</td></tr></tbody></table>'
-    +actions(action('가상 사전자료의 구성 보기',ax('02_교육요구분석/02_준비자료/08_분석조건.md'))),
-    notes('교원그룹 자료는 공개 발표다. 월간 보고 자료는 2027년 7월 27일을 기준으로 만든 가상 사례다. 다음 장에서는 공개 발표부터 연다.',
-          '가상 명부는 240명·240팀이다. 설문은 120명이 답해 미응답자 120명의 선호는 알 수 없다. 사전 업무기록 1,440행은 240팀의 후보 세 개를 두 시점에 기록한 것이다. 같은 팀·시점의 보고 건수와 최종 오류는 한 번만 센다.',
+    +actions(action('사전 자료 구성 보기',ax('02_교육요구분석/02_준비자료/08_분석조건.md'))),
+    notes('월간 보고 사례의 교육 전 기준일은 2027년 7월 27일이다. 다음 장에서는 교원그룹의 공개 발표부터 연다.',
+          '명부에는 팀장 240명과 각 팀이 담겨 있다. 설문은 120명이 답해 미응답자 120명의 선호는 알 수 없다. 사전 업무기록 1,440행은 240팀의 후보 세 개를 두 시점에 기록한 것이다. 같은 팀·시점의 보고 건수와 최종 오류는 한 번만 센다.',
           resources=[('사전 CSV와 집계 기준',ax('02_교육요구분석/02_준비자료/08_분석조건.md'))]),
-    state='가상 사전자료 기준일 2027.07.27',source=link('사전명부와 설문 집계 기준',ax('02_교육요구분석/02_준비자료/08_분석조건.md')))
+    state='사전 자료 기준일 2027.07.27',source=link('사전명부와 설문 집계 기준',ax('02_교육요구분석/02_준비자료/08_분석조건.md')))
 
 add('research-question', '동향·요구분석', '교원그룹은 AI를 어디에 쓰려 하나',
     '<div class="grid split-even"><section class="step"><h3>장평순 회장의 교육사업 구상</h3><p>구몬·빨간펜의 학습데이터와 AI를 활용해 회원별 학습관리와 상담을 더 정교하게 하려 합니다.</p></section>'
@@ -215,8 +216,8 @@ add('research-question', '동향·요구분석', '교원그룹은 AI를 어디�
 
 add('source-cards', '동향·요구분석', '경영진 발표를 읽고 현업에 물을 것',
     '<div class="grid two"><section class="step"><h3>회원 상담에서 물을 질문</h3><p>“최근 상담 한 건을 함께 볼까요? 회원 자료를 찾는 데 얼마나 걸렸고, 어떤 안내를 다시 해야 했나요?”</p><p class="small">교육사업 책임자에게 물을 면담 예시</p></section>'
-    '<section class="step"><h3>가상 운영지원팀에 가져갈 질문</h3><p>“취합에 오래 걸리는 이유는 자료를 다루는 방법, 부서별 양식 차이, 접근 승인 중 어디에 있습니까?”</p><p class="small">교육동향 조사보고서의 면담 질문</p></section></div>'
-    '<p class="callout">가상 운영지원팀에는 취합이 오래 걸린 구간을 묻습니다. 다음 장에서 팀장 인터뷰와 업무기록으로 그 답을 찾아봅니다.</p>'
+    '<section class="step"><h3>운영지원팀 사례에서 물을 질문</h3><p>“취합에 오래 걸리는 이유는 자료를 다루는 방법, 부서별 양식 차이, 접근 승인 중 어디에 있습니까?”</p><p class="small">교육동향 조사보고서의 면담 질문</p></section></div>'
+    '<p class="callout">운영지원팀 사례에서는 취합이 오래 걸린 구간을 짚어 봅니다. 다음 장에서 팀장 인터뷰와 업무기록으로 그 답을 찾아봅니다.</p>'
     +actions(prompt_button('면담 질문 좁히기','hrbp'),action('교원그룹 발표 원문',kyowon_announcement)),
     notes('왼쪽은 실제 상담 부서에 제안할 면담 질문이며 상담 준비시간과 정정·재안내 건수는 아직 수집하지 않았다. 오른쪽은 교육동향 조사보고서 1절의 질문 원문이다. 월간 보고 사례에는 시행해 볼 업무를 고르는 그룹의 접근을 적용했다.',
           '보고서를 내려받아 02 교육요구분석에 첨부한다. 직접 작성한 보고서가 있으면 제공 사본 대신 그 파일을 쓴다.',
@@ -237,15 +238,15 @@ add('codex-skill', '동향·요구분석', 'AI가 인용한 연구를 원문과 
     source=link('ILO 연구와 열람 기록',ax('01_교육동향조사/04_완성자료/03_기존스킬실행결과/01_두출처검토_실제결과.md')),state='강사의 사전 실행 사례')
 
 add('combine-inputs', '동향·요구분석', '취합은 최신 파일을 찾는 일부터 막혔습니다',
-    '<p>가상 팀장 두 명에게 취합을 시작할 때 어디서 막히는지 물었습니다.</p>'
+    '<p>팀장 인터뷰 예시 두 건에서 자료 취합이 막히는 대목을 읽습니다.</p>'
     '<div class="grid split-even"><section class="step"><h3>최신 파일 찾기</h3><p>“자료 취합을 시작하기 전에 어떤 파일이 최신인지부터 확인합니다.”</p></section>'
     '<section class="step"><h3>승인된 파일 열기</h3><p>“도구 사용은 배울 수 있지만 승인된 자료에 접근하지 못하면 현업에서 시험하기 어렵습니다.”</p></section></div>'
     '<p class="callout">AI에 인터뷰와 사전자료를 주고, 문제를 정리할 때 해당 인터뷰 번호를 붙여 달라고 합니다. 담당자는 원문을 열어 최신본과 접근권한을 누가 해결할지 확인합니다.</p>'
     +actions(prompt_button('요구분석 요청문','synthesis',False)),
     notes('최신 파일 문제는 인터뷰 1번(AX_I01), 자료 접근 문제는 인터뷰 4번(AX_I04)에서 읽는다. 공통 양식과 접근권한에 관한 부서 요청도 확인한다(요청 번호 AX_R01·AX_R04).',
           '파일 첨부 목록에서 7번 동향 보고서를 확인한다. 요청에서 응답 ID와 근거 문장을 연결한 뒤 누가 무엇을 준비해야 하는지 제안하도록 한다.',
-          resources=[('가상 팀장 인터뷰',ax('02_교육요구분석/02_준비자료/04_가상인터뷰.csv')),('요구분석 진행 안내',ax('02_교육요구분석/01_진행안내.md')),('완성 보고서',needs_source)]),
-    source=link('가상 팀장 인터뷰 원문',ax('02_교육요구분석/02_준비자료/04_가상인터뷰.csv')),state='가상 팀장 인터뷰')
+          resources=[('팀장 인터뷰',ax('02_교육요구분석/02_준비자료/04_가상인터뷰.csv')),('요구분석 진행 안내',ax('02_교육요구분석/01_진행안내.md')),('완성 보고서',needs_source)]),
+    source=link('팀장 인터뷰 원문',ax('02_교육요구분석/02_준비자료/04_가상인터뷰.csv')),state='팀장 인터뷰')
 
 add('needs-signals', '동향·요구분석', '설문에서 가장 많이 고른 일은 자료 취합',
     '<table class="data-table large-table"><thead><tr><th>설문에서 고른 작업</th><th class="numeric">먼저 개선하고 싶다</th><th class="numeric">중요도와 현재 수준의 차이</th></tr></thead><tbody>'
@@ -256,19 +257,19 @@ add('needs-signals', '동향·요구분석', '설문에서 가장 많이 고른 
     notes('취합을 고른 62명의 격차 평균은 1.05점이고 초안을 고른 36명의 평균은 1.44점이다. 비교집단의 분모가 다르며 개인의 수행을 직접 평가한 값은 아니다. 응답하지 않은 120명까지 선호가 같다고 가정하지 않는다.',
           '응답자가 고른 장벽은 검토 기준 28명, 공통 양식과 접근권한 각 27명, 시간 24명, 기초 역량 14명이다. 이 질문은 한 사람당 한 항목을 골랐다.',
           resources=[('설문 집계와 해석',needs_source),('설문 원본',ax('02_교육요구분석/02_준비자료/03_가상니즈설문.csv'))]),
-    source=link('가상 요구조사 120명',needs_source),state='가상 요구조사')
+    source=link('교육 요구조사 응답 120명',needs_source),state='교육 요구조사')
 
 add('evidence-chain', '동향·요구분석', '월간 보고 20건, 자료 취합에만 24시간',
-    '<p>가상 운영지원팀의 기록입니다. 44시간 중 24시간이 취합에 들었고, 시험에 쓸 자료도 세 후보 중 가장 잘 갖춰져 있습니다.</p>'
+    '<p>운영지원팀의 업무기록 예시입니다. 44시간 중 24시간이 취합에 들었고, 시험에 쓸 자료도 세 후보 중 가장 잘 갖춰져 있습니다.</p>'
     '<table class="data-table large-table"><thead><tr><th>작업</th><th class="numeric">한 달 소요시간</th><th class="numeric">자료 준비도</th><th class="numeric">실행 가능성</th></tr></thead><tbody>'
     '<tr><td><strong>자료 취합</strong></td><td class="numeric"><strong>24시간</strong></td><td class="numeric">4/5</td><td class="numeric">4/5</td></tr>'
     '<tr><td>보고 초안</td><td class="numeric">12시간</td><td class="numeric">3/5</td><td class="numeric">4/5</td></tr>'
     '<tr><td>검토 지원</td><td class="numeric">8시간</td><td class="numeric">2/5</td><td class="numeric">3/5</td></tr></tbody></table>'
     '<p class="callout">다음 보고 주기에는 취합부터 시험합니다. AI가 옮긴 실적값과 단위를 담당자가 원본과 대조하고, 빠진 칸은 표시합니다.</p>',
-    notes('가상 운영지원팀의 교육 전(7월 27일) 기록에서 세 작업을 펼친다. 원자료에서 팀 번호 AX_T001과 시점 PRE2로 찾는다. 월간 보고 총 44시간에는 재작업 6시간이 들어 있다. 최종본 20건 중 오류가 남은 보고서는 4건이다.',
+    notes('운영지원팀의 교육 전(7월 27일) 기록에서 세 작업을 펼친다. 원자료에서 팀 번호 AX_T001과 시점 PRE2로 찾는다. 월간 보고 총 44시간에는 재작업 6시간이 들어 있다. 최종본 20건 중 오류가 남은 보고서는 4건이다.',
           '취합을 고르는 판단에는 대표팀의 작업량·자료 준비·실행 가능성과 설문을 함께 쓴다. 검토 지원은 업무 담당자와 오류 기준과 최종검토 책임을 먼저 합의한다.',
           resources=[('대표팀 업무자료',ax('03_교육과정설계/02_준비자료/05_대표팀_업무자료.md')),('교육과 현업 지원의 선택',ax('02_교육요구분석/04_완성자료/02_개입선정_검토표.md'))]),
-    source=link('가상 운영지원팀의 사전 업무기록',ax('03_교육과정설계/02_준비자료/05_대표팀_업무자료.md')),state='대표팀 과제 선정')
+    source=link('운영지원팀의 사전 업무기록',ax('03_교육과정설계/02_준비자료/05_대표팀_업무자료.md')),state='대표팀 과제 선정')
 
 add('intervention-choice', '개입·과정설계', '수업에서 연습할 일, 부서에 부탁할 일',
     '<div class="grid split-even"><section class="step"><h3>팀장이 수업에서 연습할 일</h3><p>AI가 한 표에 묶은 실적값·단위·원본 위치를 확인합니다. 같은 항목에 값이 두 개라면 기준 파일을 열고, 빈칸에는 ‘확인 필요’를 적습니다.</p></section>'
@@ -281,17 +282,17 @@ add('intervention-choice', '개입·과정설계', '수업에서 연습할 일, 
     state='과정 설계에 넘길 역할 분담')
 
 add('alignment','개입·과정설계','팀장은 선택 이유를 어떻게 설명할까',
-    '<p class="lead">활동지에서 시험할 업무, 고른 근거, 착수 전에 확인할 일을 읽습니다.</p><div class="surface stack"><p class="mini-label">가상 운영지원팀장의 활동지 답안 예시</p><p class="quote compact">“지난달엔 취합에만 24시간이 들었습니다. 다음 달엔 취합부터 해 보겠습니다. 먼저 어느 파일을 기준으로 쓸지 담당자와 정하겠습니다.”</p></div><p>24시간은 업무기록에서 확인하고, 기준 파일은 시험을 시작하기 전에 정합니다.</p>'+actions(prompt_button('이 활동을 설계한 요청문','design'),action('4차시 과정 설계안',ax('03_교육과정설계/04_완성자료/01_교육과정_설계안.md'))),
-    notes('가상 과정은 차시당 180분씩 4차시다. 휴식은 별도다. 교육 요구 네 가지에 각각 학습목표를 붙였다.', '과제 선택을 다룬 첫 번째 목표와 활동, 평가를 한 행에서 읽어 본다. 과제를 고르는 능력은 후보를 어떻게 비교했고 왜 골랐는지 쓴 활동지에서 확인할 수 있다.', '목표·활동·평가를 맞추는 방식은 Biggs의 정렬 개념을 참고했다. 출처와 읽은 범위는 참고자료에 있다.', resources=[('교수학습 참고자료와 확인 범위',ax('03_교육과정설계/02_준비자료/04_교수학습_참고자료.md'))]),
+    '<p class="lead">활동지에서 시험할 업무, 고른 근거, 착수 전에 확인할 일을 읽습니다.</p><div class="surface stack"><p class="mini-label">운영지원팀장의 활동지 답안 예시</p><p class="quote compact">“지난달엔 취합에만 24시간이 들었습니다. 다음 달엔 취합부터 해 보겠습니다. 먼저 어느 파일을 기준으로 쓸지 담당자와 정하겠습니다.”</p></div><p>24시간은 업무기록에서 확인하고, 기준 파일은 시험을 시작하기 전에 정합니다.</p>'+actions(prompt_button('이 활동을 설계한 요청문','design'),action('4차시 과정 설계안',ax('03_교육과정설계/04_완성자료/01_교육과정_설계안.md'))),
+    notes('팀장 과정은 차시당 180분씩 4차시다. 휴식은 별도다. 교육 요구 네 가지에 각각 학습목표를 붙였다.', '과제 선택을 다룬 첫 번째 목표와 활동, 평가를 한 행에서 읽어 본다. 과제를 고르는 능력은 후보를 어떻게 비교했고 왜 골랐는지 쓴 활동지에서 확인할 수 있다.', '목표·활동·평가를 맞추는 방식은 Biggs의 정렬 개념을 참고했다. 출처와 읽은 범위는 참고자료에 있다.', resources=[('교수학습 참고자료와 확인 범위',ax('03_교육과정설계/02_준비자료/04_교수학습_참고자료.md'))]),
     state='교육과정 설계 예시')
 
 add('scaffolding','개입·과정설계','보고 초안에서 원문과 맞춰 볼 것',
-    '<p>이번에는 가상 팀장 역할로 <strong>보고 초안</strong>을 검토합니다. 활동지의 두 번째 칸에 한 문장을 써 보세요.</p><div class="surface stack"><p class="mini-label">팀장용 활동지 · 5번째 장면</p><h3>2. 사람이 확인할 내용</h3><p style="border-bottom:1px solid currentColor;height:1.3em" aria-label="수강생이 작성할 빈칸"></p></div><details><summary>작성한 뒤 활동지의 예시 답안 열기</summary><p>“초안에 쓴 수치와 증감 이유를 원문에서 각각 확인합니다.”</p></details>'+actions(action('팀장용 활동지 · 5번째 장면',ax('04_교육자료제작/04_완성자료/02_AX과제선정_학습활동.html')+'#AX05')),
+    '<p>이번에는 팀장 역할로 <strong>보고 초안</strong>을 검토합니다. 활동지의 두 번째 칸에 한 문장을 써 보세요.</p><div class="surface stack"><p class="mini-label">팀장용 활동지 · 5번째 장면</p><h3>2. 사람이 확인할 내용</h3><p style="border-bottom:1px solid currentColor;height:1.3em" aria-label="수강생이 작성할 빈칸"></p></div><details><summary>작성한 뒤 활동지의 예시 답안 열기</summary><p>“초안에 쓴 수치와 증감 이유를 원문에서 각각 확인합니다.”</p></details>'+actions(action('팀장용 활동지 · 5번째 장면',ax('04_교육자료제작/04_완성자료/02_AX과제선정_학습활동.html')+'#AX05')),
     notes('자료 취합 예시와 보고 초안 예시는 같은 표 양식을 쓴다. 계산값을 미리 제공해 학습자가 후보 선택과 계획에 시간을 쓸 수 있게 했다.', '처음 해보는 사람에게는 선택 이유의 첫 문장과 일부 채운 표를 준다. 익숙한 사람에게는 다른 후보나 예외 파일을 하나 더 검토하게 한다.', '개별 작성 뒤에 예시를 열어 다섯 기준에 비춰 한 군데를 고친다.', resources=[('대표 활동지',ax('03_교육과정설계/04_완성자료/02_대표학습구간_활동지.md'))]),
     state='초보자의 시작과 독립 작성 지원')
 
 add('transfer','개입·과정설계','4주 뒤, 자료 취합을 계속 맡겨도 될까요?',
-    '<p>가상 팀장은 지난달과 같은 월간 보고 20건을 시험합니다. 준비와 연습에 쓴 시간은 따로 적습니다.</p><table class="data-table large-table"><thead><tr><th>비교할 항목</th><th>지난달 실적</th><th>4주 뒤 기록할 값</th></tr></thead><tbody><tr><td>보고서 한 건을 끝내는 시간</td><td>132분 (총 44시간 ÷ 20건)</td><td>_____분 / 건</td></tr><tr><td>최종본에 오류가 남은 보고서</td><td>4건 / 20건</td><td>_____건 / 20건</td></tr></tbody></table><p>예를 들어 시간이 줄어도 오류가 늘었다면, 어느 단계에서 틀렸는지 찾아 시험 방법을 고칩니다.</p>',
+    '<p>사례 속 팀장은 지난달과 같은 월간 보고 20건을 대상으로 시험합니다. 준비와 연습에 쓴 시간은 따로 적습니다.</p><table class="data-table large-table"><thead><tr><th>비교할 항목</th><th>지난달 실적</th><th>4주 뒤 기록할 값</th></tr></thead><tbody><tr><td>보고서 한 건을 끝내는 시간</td><td>132분 (총 44시간 ÷ 20건)</td><td>_____분 / 건</td></tr><tr><td>최종본에 오류가 남은 보고서</td><td>4건 / 20건</td><td>_____건 / 20건</td></tr></tbody></table><p>예를 들어 시간이 줄어도 오류가 늘었다면, 어느 단계에서 틀렸는지 찾아 시험 방법을 고칩니다.</p>',
     notes('대표팀의 다음 월간 보고 20건을 시험 대상으로 잡는다. 자료 담당자와 최종 검토자를 정하고, 공통 양식과 이용 권한을 받아 둔다. 관리자가 볼 날짜도 이때 잡는다.', '준비·연습에 쓴 시간과 보고서 처리시간을 나눠 기록한다. 같은 건수의 보고서에서 최종 오류까지 세어야 시간과 품질을 함께 비교할 수 있다.', resources=[('현업 지원과 점검 조건',ax('02_교육요구분석/04_완성자료/02_개입선정_검토표.md'))]),
     state='담당·자료·기간·확인 방법')
 
@@ -301,7 +302,7 @@ add('content-demo','교육자료','같은 연습을 강사용 PPT와 활동지�
     state='PPTX·HTML 제작 결과')
 
 add('break','휴식','10분 쉬고 16시 25분에 다시 만납니다',
-    '<p class="lead">돌아오면 가상 팀장이 받은 교육 공지를 열겠습니다.<br>방금 만든 활동지를 그 공지만 보고 찾을 수 있을까요?</p>',
+    '<p class="lead">돌아오면 팀장 교육 공지를 참가자 화면에서 열겠습니다.<br>방금 만든 활동지를 그 공지만 보고 찾을 수 있을까요?</p>',
     notes('휴식은 16:15~16:25다. 재개 전 진행자와 참여자가 같은 방에 들어왔는지 각 화면에서 확인한다.'),
     theme='navy',state='16:15–16:25')
 
@@ -333,15 +334,15 @@ add('operations-handoff','교육 운영','다음 공지에 실적표 준비 여�
 case_feedback = {row['response_id']:row for row in read_csv(AX / profile_folder / '03_후기별결과.csv')}
 
 add('evaluation-cohorts','교육 결과','수업, 팀장 행동, 업무 결과를 확인합니다',
-    '<p class="lead">교육 책임자에게 답하려면 세 가지 기록이 필요합니다.</p>'
+    '<p class="lead">실습용 데이터에서 수강 경험과 팀장 행동, 업무 결과를 살펴봅니다.</p>'
     + '<table class="data-table large-table"><thead><tr><th>판단할 일</th><th>교육 담당자가 열 자료</th></tr></thead><tbody>'
-    + '<tr><td>수업에서 어느 대목을 고칠까?</td><td>수강 후 설문과 후기 · 가상 참가자 90명 중 72명 응답</td></tr>'
+    + '<tr><td>수업에서 어느 대목을 고칠까?</td><td>수강 후 설문과 후기 · 참가자 90명 중 72명 응답</td></tr>'
     + '<tr><td>팀장이 일하는 방식도 달라졌을까?</td><td>교육 전후에 상사·동료·부하가 매긴 행동 점수</td></tr>'
     + '<tr><td>월간 보고가 빨라지고 오류도 줄었을까?</td><td>팀별 보고 건수, 작업시간, 최종본의 오류 기록</td></tr>'
     + '</tbody></table><p>먼저 설문 파일을 첨부하고, 수업에서 따라가기 어려웠던 대목을 찾아 달라고 요청합니다.</p>'
     + actions(prompt_button('후기 분석 요청문','reaction',False),prompt_button('행동·업무 기록 분석 요청문','quant')),
-    notes('2027년 가상 팀장 교육에는 팀장 240명과 각자의 팀이 나온다. 교육 참석은 90명, 수료는 76명이며 반응 설문에는 72명이 답했다.', '시연방에서 자료 접근에 관한 질문이 나왔다면 가상 설문의 응답 12번을 함께 읽는다. 시연방의 기록은 평가 질문을 정할 때 쓰고, 통계는 가상 설문을 집계한다.', '설문은 수강 경험을, 다면평가는 리더의 행동을, 업무기록은 처리시간과 품질을 보여준다. 결과마다 몇 명 혹은 몇 팀이 남았는지 확인한다. 심화 사례의 지원자 800명 자료와 후기 600건은 각각 별도 가상 자료다.', resources=[('평가 질문별 결과',quant_viewer),('별도 확장 사례의 범위',ax('06_교육결과분석/06_확장사례/00_확장사례_안내.md'))]),
-    state='가상 팀장 교육 · 240명')
+    notes('2027년 팀장 교육 사례에는 팀장 240명과 각자의 팀이 나온다. 교육 참석은 90명, 수료는 76명이며 반응 설문에는 72명이 답했다.', '시연방에서 자료 접근에 관한 질문이 나왔다면 수강 후 설문의 응답 12번을 함께 읽는다. 시연방에서 나온 질문으로 평가할 항목을 정하고, 통계는 실습용 설문으로 계산한다.', '설문은 수강 경험을, 다면평가는 리더의 행동을, 업무기록은 처리시간과 품질을 보여준다. 결과마다 몇 명 혹은 몇 팀이 남았는지 확인한다. 심화 분석에는 별도로 준비한 지원자 800명 자료와 후기 600건을 쓴다.', resources=[('평가 질문별 결과',quant_viewer),('별도 확장 사례의 범위',ax('06_교육결과분석/06_확장사례/00_확장사례_안내.md'))]),
+    state='팀장 교육 사례 · 240명')
 
 def response_label(response_id):
     return f'응답 {int(response_id.removeprefix("AX_S"))}번'
@@ -407,7 +408,7 @@ add('reaction','교육 결과','후기에서 오류 검토 연습이 필요하�
 
 add('regression','교육 결과','업무에서도 팀장이 수치를 원본과 대조했을까',
     '<div class="grid two"><div class="surface stack"><h3>수업에서 한 연습</h3><p class="quote compact">보고 초안을 원문과 대조하고, 고칠 곳에 이유를 적는다.</p></div>'
-    + '<div class="surface stack"><h3>현업에서 관찰할 행동</h3><p class="quote compact">팀장이 수치와 원문을 대조하고 필요한 수정을 판단했는가?</p><p class="small">가상 다면평가의 ‘근거 검토’ 항목에서 확인</p></div></div>'
+    + '<div class="surface stack"><h3>현업에서 관찰할 행동</h3><p class="quote compact">팀장이 수치와 원문을 대조하고 필요한 수정을 판단했는가?</p><p class="small">다면평가의 ‘근거 검토’ 항목에서 확인</p></div></div>'
     + '<p>같이 일한 사람들이 관찰 빈도를 1~5점으로 표시합니다. 교육 전과 추적 시점에 같은 기준으로 매긴 점수를 비교합니다.</p>'
     + '<p class="small">100점 환산 종합점수는 과제 선정·실험 설계·근거 검토·정착 및 측정의 네 행동을 포함합니다. 상사 25%, 동료 25%, 부하 50% 반영.</p>',
     notes('문항·평가자·시점별로 응답한 사람 수를 확인한다. 상사 25%, 동료 25%, 부하 50%를 반영해 행동점수를 계산한다. 자기평가는 따로 읽는다.', '참여집단과 비교집단에서 사전에 측정한 특성과 결측을 먼저 본다. 보조 회귀에서는 완전관측 219명의 사전 특성을 조정했다. 참석과 관련된 추적 점수 차이는 3.55점, 조건부 95% 구간은 2.72~4.37점이다. 이 해석은 해당 표본과 모형에 한정한다.', resources=[('다면평가와 목표별 집계',ax('06_교육결과분석/04_완성자료/18_다면과목표별_기술통계.csv')),('보조 회귀의 실제 계수',ax('06_교육결과분석/04_완성자료/09_회귀계수.csv'))]),
@@ -416,8 +417,8 @@ add('regression','교육 결과','업무에서도 팀장이 수치를 원본과 
 pair_example = next(row for row in read_csv(QDIR / '17_생산성_완전관측쌍.csv') if row['pair_id']=='AX_M001')
 
 add('matching','교육 결과','교육을 듣지 않은 팀도 보고 시간이 줄었습니다',
-    '<p class="lead">교육 전 특성이 비슷한 참여팀과 미참여팀을 짝지었습니다. 그중 한 쌍의 가상 업무기록으로 계산한 예입니다.</p>'
-    + '<table class="data-table large-table"><thead><tr><th>가상 팀 한 쌍</th><th>교육 전</th><th>추적 시점</th><th>보고 한 건당 절약한 시간</th></tr></thead><tbody>'
+    '<p class="lead">교육 전 특성이 비슷한 참여팀과 미참여팀을 짝지었습니다. 그중 한 쌍의 업무기록을 예로 들어 계산했습니다.</p>'
+    + '<table class="data-table large-table"><thead><tr><th>비교한 두 팀</th><th>교육 전</th><th>추적 시점</th><th>보고 한 건당 절약한 시간</th></tr></thead><tbody>'
     + ''.join(f'<tr><td>{role}</td><td>{float(pair_example[key+"_pre"]):.1f}분</td><td>{float(pair_example[key+"_post"]):.1f}분</td><td>{-float(pair_example[key+"_change"]):.1f}분</td></tr>' for role,key in [('교육 참여팀','treated'),('미참여 비교팀','control')])
     + '</tbody></table><p>이 두 팀은 모두 빨라졌습니다. 다른 쌍에서도 두 팀의 변화를 각각 구한 뒤 평균을 비교합니다.</p>'
     + '<p class="small">전체 30쌍 중 두 시점의 기록이 있는 쌍은 처리시간 25쌍, 행동 점수 27쌍입니다. 짝을 지은 뒤에도 교육 전 보고 시간에는 차이가 남았습니다.</p>',
@@ -435,23 +436,23 @@ add('did','교육 결과','참여팀의 건당 보고 시간이 12.21분 더 줄
     source=link('DID는 같은 표본의 두 변화 비교',quant_viewer),state='질문 2·3 · 조건을 붙여 읽기')
 
 add('rdd','교육 결과','선발선 바로 위와 아래를 비교하면 어떨까요?',
-    '<div class="chart-layout">' + chart(XDIR/'08_결과/13_RDD기준점.svg','extension-rdd','별도 가상 지원자 800명 중 교육 배정선 60점에서 두 집단의 결과를 비교한 그래프')
-    + '<div class="stack"><p class="small">별도 가상 사례 · 지원자 800명</p><p>지원 필요 점수가 60점 이상이면 교육을 받는 경우입니다. 경계 양옆에서 추정한 교육 후 점수를 읽습니다.</p>'
+    '<div class="chart-layout">' + chart(XDIR/'08_결과/13_RDD기준점.svg','extension-rdd','지원자 800명을 다룬 심화 사례에서 교육 배정선 60점에서 두 집단의 결과를 비교한 그래프')
+    + '<div class="stack"><p class="small">심화 사례 · 지원자 800명</p><p>지원 필요 점수가 60점 이상이면 교육을 받는 경우입니다. 경계 양옆에서 추정한 교육 후 점수를 읽습니다.</p>'
     + f'<p><strong>60점 주변에서 {rq["primary"]["estimate"]:.2f}점 차이</strong><br>48~72점에 있는 314명 기준</p>'
     + '<p class="small">범위를 52~68점으로 좁히면 추정 구간에 0이 들어갑니다. 어느 범위를 비교했는지 함께 보고합니다.</p>'
     + jump('본 강의 개선안으로','joint-reading') + '</div></div>',
-    notes('지원자 800명이 있는 별도 가상 사례에서는 지원 필요 점수 60점 이상을 교육에 배정했고, 배정된 사람은 모두 참석했다(sharp RDD).', '기준점 ±12점의 314명에서 국소 차이는 2.97점이며 HC3 근사 구간은 0.13~5.82점이다. ±8점으로 좁히면 구간에 0이 들어간다.', '점수를 조정할 여지가 있었는지, 같은 기준으로 시행한 다른 정책이 있었는지 살핀다. 함수 형태와 대역폭을 바꿨을 때의 결과도 비교한다.', resources=[('RDD 확장 읽는 법',ax('06_교육결과분석/06_확장사례/02_RDD800_기존실행본/00_AX에서_읽는법.md')),('보존한 RDD 결과',ax('06_교육결과분석/06_확장사례/02_RDD800_기존실행본/00_RDD만_읽을요약.json'))]),
-    state='선택 확장 · 별도 가상 자료')
+    notes('지원자 800명을 다룬 이 사례에서는 지원 필요 점수 60점 이상을 교육에 배정했고, 배정된 사람은 모두 참석했다(sharp RDD).', '기준점 ±12점의 314명에서 국소 차이는 2.97점이며 HC3 근사 구간은 0.13~5.82점이다. ±8점으로 좁히면 구간에 0이 들어간다.', '점수를 조정할 여지가 있었는지, 같은 기준으로 시행한 다른 정책이 있었는지 살핀다. 함수 형태와 대역폭을 바꿨을 때의 결과도 비교한다.', resources=[('RDD 확장 읽는 법',ax('06_교육결과분석/06_확장사례/02_RDD800_기존실행본/00_AX에서_읽는법.md')),('보존한 RDD 결과',ax('06_교육결과분석/06_확장사례/02_RDD800_기존실행본/00_RDD만_읽을요약.json'))]),
+    state='선택 확장 · 별도 자료')
 
 emotion_example = next(row for row in kote_examples if row['document_id']=='SYN_EMO_02')
 
 add('kote','교육 결과','도움이 됐다는 후기에도 걱정이 담깁니다',
-    '<div class="grid two"><div class="surface stack"><p class="small">별도 가상 후기 예문</p><p class="quote compact">“' + escape(emotion_example['text']) + '”</p></div>'
+    '<div class="grid two"><div class="surface stack"><p class="small">후기 예문</p><p class="quote compact">“' + escape(emotion_example['text']) + '”</p></div>'
     + '<div class="stack"><h3>KOTE가 표시한 감정 후보</h3><div class="emotion-scores">'
     + ''.join(f'<div class="emotion-row"><span>{escape(row["label"])}</span><b>{row["score"]:.3f}</b></div>' for row in emotion_example['top_three'])
     + '</div><p class="small">44개 감정에 각각 점수를 매깁니다. 이 예시의 표시 기준은 0.4점 이상입니다.</p></div></div>'
     + '<p>무엇을 지원할지는 원문에서 찾습니다. 이 응답자가 걱정한 것은 업무에서 연습할 시간입니다.</p>' + jump('본 강의 개선안으로','joint-reading'),
-    notes('별도 예문과 가상 후기 600건에 원저자의 KOTE 모형을 적용한 결과다. 한 문장에 44개 감정 라벨의 점수가 각각 붙기 때문에 둘 이상의 감정이 함께 나타날 수 있다.', '시연에 쓴 임계값은 0.4다. 상위 라벨 두 개를 읽은 뒤 예문의 어느 표현이 그 감정과 어울리는지, 문맥에서 또 무엇이 보이는지 묻는다.', resources=[('텍스트 확장 읽는 법',ax('06_교육결과분석/06_확장사례/01_TEXT600_기존실행본/00_AX에서_읽는법.md')),('보존한 실제 결과',text_viewer),('원저자 논문','https://aclanthology.org/2024.lrec-main.1499/')]),
+    notes('후기 예문과 실습용 후기 600건에 원저자의 KOTE 모형을 적용한 결과다. 한 문장에 44개 감정 라벨의 점수가 각각 붙기 때문에 둘 이상의 감정이 함께 나타날 수 있다.', '시연에 쓴 임계값은 0.4다. 상위 라벨 두 개를 읽은 뒤 예문의 어느 표현이 그 감정과 어울리는지, 문맥에서 또 무엇이 보이는지 묻는다.', resources=[('텍스트 확장 읽는 법',ax('06_교육결과분석/06_확장사례/01_TEXT600_기존실행본/00_AX에서_읽는법.md')),('보존한 실제 결과',text_viewer),('원저자 논문','https://aclanthology.org/2024.lrec-main.1499/')]),
     state='선택 확장 · 기존 실제 모형 결과')
 
 topic_two = next(row for row in stm['topics'] if row['topic']==2)
@@ -459,18 +460,18 @@ representative = next(row for row in topic_docs if row['topic']=='2')
 rep_sentence = next(line for line in representative['text'].split('. ') if '로그인' in line).rstrip('.') + '.'
 
 add('stm-topics','교육 결과','후기 600건에서 반복되는 불편을 찾습니다',
-    '<div class="grid two"><div class="stack"><p class="small">별도 가상 후기 600건 · STM 주제모형</p><h3>두 번째 주제를 구별해 준 단어</h3><p class="quote compact">' + escape(' · '.join(topic_two['frex_words'].split(' · ')[:4])) + '</p></div>'
+    '<div class="grid two"><div class="stack"><p class="small">심화 사례 후기 600건 · STM 주제모형</p><h3>두 번째 주제를 구별해 준 단어</h3><p class="quote compact">' + escape(' · '.join(topic_two['frex_words'].split(' · ')[:4])) + '</p></div>'
     + '<div class="surface stack"><h3>대표 후기에서 찾은 한 문장</h3><p class="quote compact">“' + escape(rep_sentence) + '”</p></div></div>'
     + '<p>이 단어들과 후기를 읽고 주제에 <strong>‘접속과 자료 준비’</strong>라는 이름을 붙였습니다. 다음 수업 전에는 계정과 파일 접근을 먼저 점검해볼 수 있습니다.</p>',
-    notes('별도 가상 후기 600건에 R stm을 적용했다. 상위 단어로 예상한 주제를 대표 원문에서 다시 찾는다. 번호는 모형이 붙인 식별값, 한국어 이름은 읽은 사람이 붙인 제목이다.', '모형이 찾은 네 주제에 담당자가 붙인 이름은 현업 적용과 지원, 접속과 자료 준비, 행동 관찰과 피드백, 기초와 단계별 설명이다. 시연에서는 토픽 수 K=4를 미리 정했다. 다시 적합할 때는 토픽 수, 초기값, 전처리 사전을 달리해 결과가 얼마나 달라지는지 살핀다.', resources=[('대표 원문과 모형 결과',text_viewer)]),
+    notes('심화 사례 후기 600건에 R stm을 적용했다. 상위 단어로 예상한 주제를 대표 원문에서 다시 찾는다. 번호는 모형이 붙인 식별값, 한국어 이름은 읽은 사람이 붙인 제목이다.', '모형이 찾은 네 주제에 담당자가 붙인 이름은 현업 적용과 지원, 접속과 자료 준비, 행동 관찰과 피드백, 기초와 단계별 설명이다. 시연에서는 토픽 수 K=4를 미리 정했다. 다시 적합할 때는 토픽 수, 초기값, 전처리 사전을 달리해 결과가 얼마나 달라지는지 살핀다.', resources=[('대표 원문과 모형 결과',text_viewer)]),
     state='선택 확장 · 별도 600문서')
 
 add('stm-covariates','교육 결과','처음 쓰는 사람에게 어떤 안내를 더 줄까요?',
-    '<div class="chart-layout">' + chart(TDIR/'07_실행결과/04_차트/02_STM_사전경험차이.svg','extension-stm','별도 가상 후기 600건. 교육 전 AI 경험에 따른 후기 주제 비중 차이')
-    + '<div class="stack"><p class="small">별도 가상 후기 600건 · 직무와 근속 고려</p><p>AI 사용 경험이 없는 사람의 후기에서 <strong>기초·단계별 설명</strong>의 비중이 14.12%p 더 높았습니다.</p>'
+    '<div class="chart-layout">' + chart(TDIR/'07_실행결과/04_차트/02_STM_사전경험차이.svg','extension-stm','심화 사례 후기 600건. 교육 전 AI 경험에 따른 후기 주제 비중 차이')
+    + '<div class="stack"><p class="small">심화 사례 후기 600건 · 직무와 근속 고려</p><p>AI 사용 경험이 없는 사람의 후기에서 <strong>기초·단계별 설명</strong>의 비중이 14.12%p 더 높았습니다.</p>'
     + '<p>경험이 있는 사람의 후기에서는 <strong>행동 관찰·피드백</strong> 비중이 10.16%p 더 높았습니다.</p>'
     + '<p class="small">다음 기수 제안 · 첫 사용자를 위한 시작 예시와, 경험자를 위한 피드백 사례를 각각 시험해 봅니다.</p></div></div>',
-    notes('별도 가상 후기 600건에서 주제 비중을 비교할 때 사전 직무·AI 경험·근속을 고려했다. 다른 변수는 패키지 기본 중앙값에 두고 AI 경험 유무에 따른 주제 비중의 차이를 읽는다.', '토픽 3의 구간은 6.38~13.96%p, 토픽 4는 −17.79~−10.34%p다. 나머지 토픽 중에는 0을 포함하는 구간도 있다.', '공변량을 고려하고도 관찰된 관련성이다. 새로운 후기라면 그 글에 맞춰 전처리하고 모형을 적합한 뒤 원문을 다시 읽는다.', resources=[('기존 STM 수치',ax('06_교육결과분석/06_확장사례/01_TEXT600_기존실행본/17_발표용핵심.json')),('STM 공식 방법 문서','https://www.jstatsoft.org/article/view/v091i02')]),
+    notes('심화 사례 후기 600건에서 주제 비중을 비교할 때 사전 직무·AI 경험·근속을 고려했다. 다른 변수는 패키지 기본 중앙값에 두고 AI 경험 유무에 따른 주제 비중의 차이를 읽는다.', '토픽 3의 구간은 6.38~13.96%p, 토픽 4는 −17.79~−10.34%p다. 나머지 토픽 중에는 0을 포함하는 구간도 있다.', '공변량을 고려하고도 관찰된 관련성이다. 새로운 후기라면 그 글에 맞춰 전처리하고 모형을 적합한 뒤 원문을 다시 읽는다.', resources=[('기존 STM 수치',ax('06_교육결과분석/06_확장사례/01_TEXT600_기존실행본/17_발표용핵심.json')),('STM 공식 방법 문서','https://www.jstatsoft.org/article/view/v091i02')]),
     state='선택 확장 · 공변량과 관련성')
 
 office=next(x['top_words'] for x in content_words if x['content_level']=='office' and x['topic']=='1')
@@ -485,21 +486,21 @@ office_excerpt = feedback_sentence('SYN_TXT_0004','office','기획 보고서')
 frontline_excerpt = feedback_sentence('SYN_TXT_0006','frontline','생산 현장의 품질')
 
 add('stm-content','교육 결과','사무와 현장은 어떤 예시를 원했을까요?',
-    '<div class="grid two"><div class="surface stack"><h3>사무 직무 후기</h3><p class="quote compact">“' + escape(office_excerpt) + '”</p><p class="small">가상 후기 발췌</p></div>'
-    + '<div class="surface stack"><h3>현장 직무 후기</h3><p class="quote compact">“' + escape(frontline_excerpt) + '”</p><p class="small">가상 후기 발췌</p></div></div>'
+    '<div class="grid two"><div class="surface stack"><h3>사무 직무 후기</h3><p class="quote compact">“' + escape(office_excerpt) + '”</p><p class="small">후기 발췌</p></div>'
+    + '<div class="surface stack"><h3>현장 직무 후기</h3><p class="quote compact">“' + escape(frontline_excerpt) + '”</p><p class="small">후기 발췌</p></div></div>'
     + '<p>같은 ‘현업 적용’ 주제도 쓰임새가 다릅니다. 다음 수업에서는 어느 사례를 같이 풀지 해당 팀에 물어봅니다.</p>'
     + jump('본 강의 개선안으로','joint-reading'),
-    notes('content 모형에서 같은 주제를 사무와 현장에서 각각 어떤 단어로 표현했는지 본다. 이 모형은 주제 비중을 비교한 prevalence 모형과 별도로 적합했다.', '번호가 같은 토픽도 두 모형의 대표 원문을 각각 읽어 이름을 확인한다. 집단에 익숙한 표현을 하나 고른 뒤 AX 과정 개선안으로 돌아간다.', f'직무별 표현 모형의 상위 단어는 사무에서 {office}, 현장에서 {frontline}이다. 화면의 문장은 해당 직무의 가상 후기 중 한 문장씩 골라 발췌했다.', resources=[('직무가 표시된 후기 원문',ax('06_교육결과분석/06_확장사례/01_TEXT600_기존실행본/02_가상교육후기.csv')),('표현 차이의 원본 표',ax('06_교육결과분석/06_확장사례/01_TEXT600_기존실행본/07_실행결과/02_STM/05_직무별표현_별도모형.csv'))]),
-    state='선택 확장 · 별도 가상 후기')
+    notes('content 모형에서 같은 주제를 사무와 현장에서 각각 어떤 단어로 표현했는지 본다. 이 모형은 주제 비중을 비교한 prevalence 모형과 별도로 적합했다.', '번호가 같은 토픽도 두 모형의 대표 원문을 각각 읽어 이름을 확인한다. 집단에 익숙한 표현을 하나 고른 뒤 AX 과정 개선안으로 돌아간다.', f'직무별 표현 모형의 상위 단어는 사무에서 {office}, 현장에서 {frontline}이다. 화면의 문장은 해당 직무의 후기 예시에서 한 문장씩 골라 발췌했다.', resources=[('직무가 표시된 후기 원문',ax('06_교육결과분석/06_확장사례/01_TEXT600_기존실행본/02_가상교육후기.csv')),('표현 차이의 원본 표',ax('06_교육결과분석/06_확장사례/01_TEXT600_기존실행본/07_실행결과/02_STM/05_직무별표현_별도모형.csv'))]),
+    state='선택 확장 · 직무별 후기')
 
 add('joint-reading','교육 결과','오류 검토는 수업에서, 파일 권한은 현업에서',
-    '<table class="data-table"><thead><tr><th>가상 후기에서 읽은 말</th><th>누가 무엇을 바꿀까?</th></tr></thead><tbody>'
+    '<table class="data-table"><thead><tr><th>후기에 나온 말</th><th>누가 무엇을 바꿀까?</th></tr></thead><tbody>'
     + '<tr><td>“오류 검토는 더 연습해야겠습니다.”<br><span class="small">응답 6번에서 발췌</span></td><td>교육 담당자 · 초안의 수치를 원문과 대조하는 연습 추가</td></tr>'
     + '<tr><td>“다시 확인할 시간이 부족했습니다.”<br><span class="small">응답 4번에서 발췌</span></td><td>강사 · 답을 쓴 뒤 다시 확인할 시간을 수업 안에 배정</td></tr>'
     + '<tr><td>“권한과 표준 양식이 해결되지 않아 현업 적용이 걱정됩니다.”<br><span class="small">응답 12번</span></td><td>현업 책임자 · 팀이 쓸 파일 권한과 공통 양식을 미리 준비</td></tr>'
     + '</tbody></table><p>교육팀은 앞의 두 제안을 활동지 한 곳에 반영합니다. 각자 쓴 답을 원문과 대조할 시간을 넣습니다.</p>'
     + actions(prompt_button('개선안 작성 요청문','improve'),prompt_button('후기별 지원안 요청문','ax-profile'),action('후기 원문 열기',profile_viewer)),
-    notes('응답 6번의 초안 작성과 오류 검토 경험을 바탕으로 다음 기수에 원문 대조 연습을 넣는다. 응답 4번의 후기와 실제 작성시간을 같이 보고 강사가 화면을 멈출 지점을 정한다.', '응답 12번에서 나온 권한·양식 문제는 현업 담당자와 자료 목록을 대조한다. 30일 뒤에는 팀별로 쓸 수 있는 자료가 준비됐는지 확인한다.', '군집 경계는 약하다(실루엣 0.086). 조치를 정할 때는 후기와 운영 기록을 함께 읽는다. 원자료에서 응답 4·6·12번을 찾으려면 각각 AX_S004·AX_S006·AX_S012로 검색한다. 서로 다른 해석이 남는 부분은 다음 면담이나 관찰에서 묻는다.', '통계에서 관찰한 변화와 비교 조건을 읽고 다음 교육에서 어디까지 시험할지 정한다.', resources=[('가상 원문과 분류 초안',ax('06_교육결과분석/04_완성자료/04_반응_원문검토초안.csv')),('AX 후기 프로파일 분석값과 원문',profile_viewer)]),
+    notes('응답 6번의 초안 작성과 오류 검토 경험을 바탕으로 다음 기수에 원문 대조 연습을 넣는다. 응답 4번의 후기와 실제 작성시간을 같이 보고 강사가 화면을 멈출 지점을 정한다.', '응답 12번에서 나온 권한·양식 문제는 현업 담당자와 자료 목록을 대조한다. 30일 뒤에는 팀별로 쓸 수 있는 자료가 준비됐는지 확인한다.', '군집 경계는 약하다(실루엣 0.086). 조치를 정할 때는 후기와 운영 기록을 함께 읽는다. 원자료에서 응답 4·6·12번을 찾으려면 각각 AX_S004·AX_S006·AX_S012로 검색한다. 서로 다른 해석이 남는 부분은 다음 면담이나 관찰에서 묻는다.', '통계에서 관찰한 변화와 비교 조건을 읽고 다음 교육에서 어디까지 시험할지 정한다.', resources=[('후기 원문과 분류 초안',ax('06_교육결과분석/04_완성자료/04_반응_원문검토초안.csv')),('AX 후기 프로파일 분석값과 원문',profile_viewer)]),
     state='질문 4 · 개선안 제안')
 
 add('report','보고·현업 적용','결과보고서에 올릴 두 가지 결정',
@@ -507,8 +508,8 @@ add('report','보고·현업 적용','결과보고서에 올릴 두 가지 결�
     + '<div class="surface stack"><h3>교육 책임자에게 올릴 제안</h3><p><strong>다음 기수</strong><br>오류 검토 연습 시간을 배정하고, 교육 전에 파일 권한을 확인합니다.</p>'
     + '<p><strong>과정 확대</strong><br>보고 시간은 건당 12.21분 더 줄었지만 품질 개선은 불확실합니다. 비교할 팀과 추적 기록을 보완한 뒤 결정합니다.</p></div></div>'
     + actions(prompt_button('결과보고 요청문','report'),action('결과보고서 열기',ax('07_결과보고/04_완성자료/02_최종결과보고서.html')),action('Word 내려받기',ax('07_결과보고/04_완성자료/03_최종결과보고서.docx'))),
-    notes('요구분석·설계·가상 운영 요약, 평가 결과, 후기 프로파일 요약과 후기별 결과를 첨부한다. 보고서에는 교육 책임자가 결정할 내용부터 싣는다.', '행동은 27쌍, 생산성은 25쌍에서 비교했다. 남은 사전 차이와 오류율 변화의 불확실성을 설명하고, 누가 언제 점검할지 제안한다.', '자신이 검토한 내용을 반영해 Markdown과 Word로 저장하고 두 파일의 결론과 표를 열어본다.', resources=[('Markdown 보고서',ax('07_결과보고/04_완성자료/01_최종결과보고서.md'))]),
-    state='가상 교육 결과보고')
+    notes('요구분석·설계·운영 요약, 평가 결과, 후기 프로파일 요약과 후기별 결과를 첨부한다. 보고서에는 교육 책임자가 결정할 내용부터 싣는다.', '행동은 27쌍, 생산성은 25쌍에서 비교했다. 남은 사전 차이와 오류율 변화의 불확실성을 설명하고, 누가 언제 점검할지 제안한다.', '자신이 검토한 내용을 반영해 Markdown과 Word로 저장하고 두 파일의 결론과 표를 열어본다.', resources=[('Markdown 보고서',ax('07_결과보고/04_완성자료/01_최종결과보고서.md'))]),
+    state='팀장 교육 결과보고')
 
 worksheet_scenes = read_json(S3 / '04_완성자료/03_교육자료_구성.json')['slides']
 original_cue = next(scene['activity'] for scene in worksheet_scenes if scene['id'] == 'AX05')
@@ -556,7 +557,8 @@ for key,(title,path,index) in prompt_specs.items():
     prompts[key]={'title':title,'text':blocks[index],'source':'../../'+path.relative_to(ROOT).as_posix()}
 
 def resource(name,path=None):
-    return {'name':(file_name(path) or name) if path else name,**({'href':path} if path else {})}
+    display_name = (file_name(path) or name) if path else name
+    return {'name':display_name.replace('_가상', '_'),**({'href':path} if path else {})}
 
 def items(stage,names):
     return [resource(name,ax(stage+'/02_준비자료/'+name)) for name in names]
@@ -607,7 +609,7 @@ prompts['ax-cluster-python'] = {
     'text':cluster_source.read_text(encoding='utf-8'), 'source':'../../'+cluster_source.relative_to(ROOT).as_posix(),
     'groups':[{'label':'Python 실습 입력·실행 안내', 'items':[
         resource('저장된 E5 문장 벡터',ax(profile_folder+'05_문장별모델값.json')),
-        resource('가상 반응설문 CSV',ax('06_교육결과분석/02_준비자료/02_가상반응설문.csv')),
+        resource('교육 후 설문 CSV',ax('06_교육결과분석/02_준비자료/02_가상반응설문.csv')),
         resource('군집 코드 실행 순서',profile_viewer+'#run-clusters'),
         resource('새 문장의 E5 임베딩 생성',profile_viewer+'#embed-text')]}],
     'handoff':'저장소를 작업 폴더로 열고 Python 파일을 실행합니다. 다운로드 실습은 설문 CSV·벡터 JSON과 코드를 같은 작업 폴더에 둡니다. 출력한 군집도.svg를 열고 문장별_군집.csv에서 대표 원문·응답 ID를 골라 다음 기수 개선안에 옮깁니다.',

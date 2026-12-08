@@ -141,9 +141,11 @@ def public_text(text, origin, allowed):
         raise ValueError(f"공개 문서에서 연락처·차량번호 형식을 발견했습니다: {origin}")
     # A stand-alone case result keeps its provenance even when it is downloaded.
     is_case_result = "/04_완성자료/" in origin or "/06_분석결과/" in origin or "예시답안" in origin
-    if is_case_result and not any(word in text for word in ("가상", "합성", "synthetic")):
+    provenance = ("가상", "합성", "synthetic", "실습용 데이터", "실습 자료")
+    if is_case_result and not any(word in text for word in provenance):
         heading, newline, rest = text.partition("\n")
-        return heading + newline + "\n> 교육 실습용 가상 사례\n\n" + rest.lstrip("\n")
+        notice = "실습용 데이터" if origin.startswith("12_시연/") else "교육 실습용 가상 사례"
+        return heading + newline + f"\n> {notice}\n\n" + rest.lstrip("\n")
     return text
 
 
@@ -351,6 +353,8 @@ def render_source(text, origin):
     suffix = Path(origin).suffix.lower()
     language = {".py": "python", ".ps1": "powershell", ".js": "javascript", ".mjs": "javascript", ".r": "r"}.get(suffix, suffix.lstrip("."))
     filename = published_filename(origin)
+    if origin.startswith("12_시연/"):
+        filename = filename.replace("_가상", "_")
     body = '<h1>' + html.escape(filename) + '</h1>'
     body += code_block(text, language, 1)
     return render_document(filename, body, origin, "원본 파일 내려받기")

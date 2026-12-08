@@ -23,13 +23,13 @@
       "id": "one-case",
       "section": "도입",
       "title": "팀장 AI 교육 의뢰가 들어왔습니다",
-      "state": "가상 운영지원팀"
+      "state": "운영지원팀"
     },
     {
       "id": "baseline",
       "section": "동향·요구분석",
       "title": "담당자가 먼저 확인할 세 가지",
-      "state": "가상 사전자료 기준일 2027.07.27"
+      "state": "사전 자료 기준일 2027.07.27"
     },
     {
       "id": "research-question",
@@ -53,13 +53,13 @@
       "id": "combine-inputs",
       "section": "동향·요구분석",
       "title": "취합은 최신 파일을 찾는 일부터 막혔습니다",
-      "state": "가상 팀장 인터뷰"
+      "state": "팀장 인터뷰"
     },
     {
       "id": "needs-signals",
       "section": "동향·요구분석",
       "title": "설문에서 가장 많이 고른 일은 자료 취합",
-      "state": "가상 요구조사"
+      "state": "교육 요구조사"
     },
     {
       "id": "evidence-chain",
@@ -137,7 +137,7 @@
       "id": "evaluation-cohorts",
       "section": "교육 결과",
       "title": "수업, 팀장 행동, 업무 결과를 확인합니다",
-      "state": "가상 팀장 교육 · 240명"
+      "state": "팀장 교육 사례 · 240명"
     },
     {
       "id": "reaction",
@@ -167,7 +167,7 @@
       "id": "rdd",
       "section": "교육 결과",
       "title": "선발선 바로 위와 아래를 비교하면 어떨까요?",
-      "state": "선택 확장 · 별도 가상 자료"
+      "state": "선택 확장 · 별도 자료"
     },
     {
       "id": "kote",
@@ -191,7 +191,7 @@
       "id": "stm-content",
       "section": "교육 결과",
       "title": "사무와 현장은 어떤 예시를 원했을까요?",
-      "state": "선택 확장 · 별도 가상 후기"
+      "state": "선택 확장 · 직무별 후기"
     },
     {
       "id": "joint-reading",
@@ -203,7 +203,7 @@
       "id": "report",
       "section": "보고·현업 적용",
       "title": "결과보고서에 올릴 두 가지 결정",
-      "state": "가상 교육 결과보고"
+      "state": "팀장 교육 결과보고"
     },
     {
       "id": "take-home",
@@ -214,11 +214,11 @@
   ],
   "prompts": {
     "research": {
-      "characters": 605,
+      "characters": 602,
       "source": "../../12_시연/01_교육동향조사/03_AI요청문.md"
     },
     "hrbp": {
-      "characters": 216,
+      "characters": 213,
       "source": "../../12_시연/01_교육동향조사/03_AI요청문.md"
     },
     "ax-profile": {
@@ -226,31 +226,31 @@
       "source": "../../12_시연/06_교육결과분석/15_후기프로파일/00_읽기안내.md"
     },
     "codex": {
-      "characters": 1622,
+      "characters": 1616,
       "source": "../../12_시연/01_교육동향조사/03_AI요청문.md"
     },
     "synthesis": {
-      "characters": 2162,
+      "characters": 2150,
       "source": "../../12_시연/02_교육요구분석/03_AI요청문.md"
     },
     "needs-followup": {
-      "characters": 175,
+      "characters": 172,
       "source": "../../12_시연/02_교육요구분석/03_AI요청문.md"
     },
     "intervention": {
-      "characters": 2162,
+      "characters": 2150,
       "source": "../../12_시연/02_교육요구분석/03_AI요청문.md"
     },
     "design": {
-      "characters": 1996,
+      "characters": 1987,
       "source": "../../12_시연/03_교육과정설계/03_AI요청문.md"
     },
     "content": {
-      "characters": 1266,
+      "characters": 1267,
       "source": "../../12_시연/04_교육자료제작/03_AI요청문.md"
     },
     "ops-build": {
-      "characters": 975,
+      "characters": 972,
       "source": "../../12_시연/05_교육운영/03_AI요청문.md"
     },
     "ops": {
@@ -262,15 +262,15 @@
       "source": "../../12_시연/05_교육운영/03_AI요청문.md"
     },
     "reaction": {
-      "characters": 938,
+      "characters": 939,
       "source": "../../12_시연/06_교육결과분석/03_AI요청문.md"
     },
     "quant": {
-      "characters": 1158,
+      "characters": 1155,
       "source": "../../12_시연/06_교육결과분석/03_AI요청문.md"
     },
     "improve": {
-      "characters": 665,
+      "characters": 667,
       "source": "../../12_시연/06_교육결과분석/03_AI요청문.md"
     },
     "redesign": {
@@ -278,7 +278,7 @@
       "source": "../../12_시연/07_결과보고/03_AI요청문.md"
     },
     "report": {
-      "characters": 1887,
+      "characters": 1889,
       "source": "../../12_시연/07_결과보고/03_AI요청문.md"
     }
   },
@@ -307,7 +307,7 @@
   "code_snippets": {
     "ax-cluster-python": {
       "source": "../../12_시연/06_교육결과분석/15_후기프로파일/09_임베딩군집_스니펫.py",
-      "sha256": "04b09ea0c3bb725e01eca6d401b2f9f7e7c883b86e147d34b6ec69da89a40b49"
+      "sha256": "97b70f8ff9e2477019f8265a8d5593c02cff9122d5089a9810d6268a19c47eed"
     }
   },
   "graphs": [
@@ -332,7 +332,7 @@
       "id_prefix": "extension-stm"
     }
   ],
-  "html_bytes": 625980,
+  "html_bytes": 625625,
   "static_assets_embedded": false,
   "runtime_assets_local": true,
   "validation_scope": "정적 소스 생성. 브라우저 관찰은 별도 검증 기록을 따릅니다.",

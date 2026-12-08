@@ -357,7 +357,7 @@ def verify_ax_demo(root, site, allowed):
                 name = item.get("filename", "")
                 path = item["path"]
                 require(re.fullmatch(r"[0-9]{2}_[가-힣][가-힣0-9_]*", item.get("label", "")) is not None
-                        and Path(name).stem == item["label"] and Path(name).suffix == Path(path).suffix,
+                        and Path(name).stem.replace("_가상", "_") == item["label"] and Path(name).suffix == Path(path).suffix,
                         "시연 자료 표시명·다운로드명 오류: " + path)
                 require(names.setdefault(path, name) == name, "같은 자료에 다른 이름 사용: " + path)
         refs = [stage.get("guide"), stage.get("reproduce"), stage.get("prompt", {}).get("path")]

@@ -1,4 +1,4 @@
-"""가상 후기 CSV와 문장 임베딩 JSON에서 군집을 직접 계산합니다."""
+"""후기 CSV와 문장 임베딩 JSON에서 군집을 직접 계산합니다."""
 import csv
 import json
 import re

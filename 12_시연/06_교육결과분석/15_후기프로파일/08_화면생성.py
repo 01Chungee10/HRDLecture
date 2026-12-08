@@ -118,8 +118,8 @@ def render(s, features, by_text, prompt, command, powershell, survey_href, visua
     return f"""<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>후기에서 현업 적용 조건 읽기</title><style>{CSS}\n{chart_css}</style></head><body><main>
-<header><p class="kicker">2027년 가상 팀장 교육</p><h1>후기에서 현업 적용 조건 읽기</h1>
-<p>설문 {s['n_total']}건 중 주관식 답변은 {s['n_valid']}건이고 {s['n_missing']}건은 빈칸입니다. 이 가상 자료에서 반복된 문장을 한 번씩만 세면 {s['n_unique']}개입니다.</p></header>
+<header><p class="kicker">2027년 팀장 교육</p><h1>후기에서 현업 적용 조건 읽기</h1>
+<p>실습용 데이터입니다. 설문 {s['n_total']}건 중 주관식 답변은 {s['n_valid']}건이고 {s['n_missing']}건은 빈칸입니다. 반복된 문장을 한 번씩만 세면 {s['n_unique']}개입니다.</p></header>
 <section><h2>한 문장에 담긴 두 가지 평가</h2>{mixed}
 <details><summary>KOTE 집계와 임계값별 변화</summary>
 <p>KOTE는 감정 44개에 각각 점수(sigmoid)를 매깁니다. {kote['threshold']}점 이상을 후보로 잡으면 한 후기에 두 개 이상이 표시되는 경우가 {kote['n_multilabel']}건입니다. ‘없음’도 독립된 후보이므로 다른 감정과 함께 나올 수 있습니다. 응답 건수에는 같은 문장이 나온 횟수도 포함합니다.</p>
@@ -137,7 +137,7 @@ def render(s, features, by_text, prompt, command, powershell, survey_href, visua
 <details id="cluster-run-log" hidden><summary>Python 실행 기록</summary><pre id="cluster-run-output"></pre></details>
 {code_panel("cluster-python", CLUSTER_FILE, "군집분석")}
 <details><summary>VS Code·노트북에서 같은 코드 실행</summary>
-<ol><li>복제한 저장소의 루트 폴더를 VS Code에서 엽니다. 개별 다운로드 시에는 <a data-survey-input href="{escape(survey_href, quote=True)}" download>가상 반응설문 CSV</a>와
+<ol><li>복제한 저장소의 루트 폴더를 VS Code에서 엽니다. 개별 다운로드 시에는 <a data-survey-input href="{escape(survey_href, quote=True)}" download>반응설문 CSV</a>와
 <a data-embedding-input href="05_문장별모델값.json" download>문장 임베딩 JSON</a>을 같은 작업 폴더에 둡니다.</li>
 <li>Python 노트북 셀에 복사한 코드를 붙여넣고 <kbd>Shift</kbd> + <kbd>Enter</kbd>로 실행합니다.
 VS Code에서는 <code>.py</code> 파일에 붙여넣어 저장하고 <strong>Run Python File</strong>을 누릅니다. Python 3.10 이상, 표준 라이브러리 사용.</li>

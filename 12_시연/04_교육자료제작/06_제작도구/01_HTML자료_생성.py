@@ -25,7 +25,7 @@ candidate_labels={
 }
 def esc(v): return html.escape(str(v),quote=True)
 def learner_copy(value):
-    text=str(value)
+    text=str(value).replace("가상 운영지원팀","운영지원팀").replace("허용된 가상 실적표","사용 승인을 받은 실적표")
     for candidate in data["candidates"]:
         code=candidate["id"]
         label=candidate_labels[code]
@@ -50,7 +50,7 @@ for s in slides:
     part.append('<ul class="task-list">'+"".join("<li>%s</li>"%learner_copy(t) for t in s["body"])+"</ul>")
     if "table" in s: part.append(table(s["table"],s["title"]))
     if sid=="AX01":
-        part.append('<p class="status-tag">2027년 가상 팀장 교육</p><p>2차시에서 이 활동에 30분을 씁니다.</p><div class="stage-tools">'+button("download-case","가상 기초자료 받기")+button("download-blank","빈 활동지 받기")+'</div>')
+        part.append('<p class="status-tag">2027년 팀장 교육</p><p>2차시에서 이 활동에 30분을 씁니다.</p><div class="stage-tools">'+button("download-case","대표팀 기초자료 받기")+button("download-blank","빈 활동지 받기")+'</div>')
     elif sid=="AX02":
         part.append('<details><summary>수치를 읽을 때 확인할 점</summary><div class="detail-body"><p>%s</p><p>같은 보고서 20건이 취합, 초안, 검토를 차례로 거칩니다.</p></div></details>'%esc(data["caution"]))
     elif sid=="AX03":
@@ -60,7 +60,7 @@ for s in slides:
         part.append('<div class="candidate-grid">'+"".join(cards)+'</div>')
     elif sid=="AX05":
         candidate=next(c for c in data["candidates"] if c["id"]=="C2")
-        source_excerpt=(f'가상 운영지원팀의 월간 보고 {b["monthly_reports"]}건에서 초안 작성은 {candidate["current_task_hours"]}시간, '
+        source_excerpt=(f'운영지원팀의 월간 보고 {b["monthly_reports"]}건에서 초안 작성은 {candidate["current_task_hours"]}시간, '
                         f'{candidate["flag_type"]}는 {candidate["flagged_documents"]}건입니다. '
                         f'자료 준비도는 {candidate["data_readiness"]}/5점, 실행 가능성은 {candidate["feasibility"]}/5점입니다.')
         part.append('<div class="form-stack">'+field("practice_data","1. 초안 작성 전에 확정할 자료")+field("practice_review","2. 사람이 확인할 내용")+field("practice_decision","3. 계속·수정·중단을 정할 기준")+'</div><details><summary>작성한 뒤 확인 예시 열기</summary><div class="detail-body"><ol>'+"".join("<li>%s</li>"%esc(t) for t in s["sample_answer"])+'</ol><p id="practice-original-record" hidden><strong>대조할 원문 · 대표팀의 시험 전 기록</strong><br>'+esc(source_excerpt)+'</p><p id="practice-check">내 답에서 빠진 점이 있으면 위 칸에 덧붙이세요.</p></div></details>')
@@ -140,7 +140,7 @@ updateSelection();if(!canStore)byId('save-state').textContent='임시 저장이 
 function notify(t){byId('toast').textContent=t;byId('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>byId('toast').hidden=true,5000);}
 function download(name,type,text){const blob=new Blob([text],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);notify('다운로드를 시작했습니다. 파일을 열어 작성한 내용을 확인해 보세요.');}
 function markdown(blank){const v=blank?{}:values,get=k=>v[k]||'(미작성)',candidateName=payload.candidateNames[v.candidate];
-const lines=['# 우리 팀 AX 과제 선정과 실행계획 작성','',(nextEdition?'2027년 가상 팀장 교육 · 다음 기수 활동지':'2027년 가상 팀장 교육 · 개인 활동지'),'작성 상태: '+(blank?'빈 양식':'개인 작성 결과'),'사례: 가상 운영지원팀 · 교육 전(7월 27일)','월 보고 20건, 취합 24시간·초안 12시간·검토 8시간. 총 44시간에 재작업 6시간 포함.','최종 오류 문서 20건 중 4건(20%).','','## 보고 초안에 필요한 세 가지 조건',...(nextEdition?[payload.nextPracticeCue]:[]),'확정할 자료: '+get('practice_data'),'사람의 검토: '+get('practice_review'),'후속 판단: '+get('practice_decision'),'','## 선택','과제: '+(candidateName||'(미선택)'),'이유 1: '+get('reason_one'),'이유 2: '+get('reason_two'),'확인할 조건: '+get('unconfirmed'),'','## 4주 실행계획','과제·범위: '+get('plan_scope'),'담당·지원: '+get('plan_roles'),'확인: '+get('plan_measure'),'후속 결정: '+get('plan_decision'),'','## 자기 확인'];
+const lines=['# 우리 팀 AX 과제 선정과 실행계획 작성','',(nextEdition?'2027년 팀장 교육 · 다음 기수 활동지':'2027년 팀장 교육 · 개인 활동지'),'작성 상태: '+(blank?'빈 양식':'개인 작성 결과'),'사례: 운영지원팀 · 교육 전(7월 27일)','월 보고 20건, 취합 24시간·초안 12시간·검토 8시간. 총 44시간에 재작업 6시간 포함.','최종 오류 문서 20건 중 4건(20%).','','## 보고 초안에 필요한 세 가지 조건',...(nextEdition?[payload.nextPracticeCue]:[]),'확정할 자료: '+get('practice_data'),'사람의 검토: '+get('practice_review'),'후속 판단: '+get('practice_decision'),'','## 선택','과제: '+(candidateName||'(미선택)'),'이유 1: '+get('reason_one'),'이유 2: '+get('reason_two'),'확인할 조건: '+get('unconfirmed'),'','## 4주 실행계획','과제·범위: '+get('plan_scope'),'담당·지원: '+get('plan_roles'),'확인: '+get('plan_measure'),'후속 결정: '+get('plan_decision'),'','## 자기 확인'];
 course.assessment_criteria.forEach((t,i)=>lines.push('- ['+(v['self_'+i]?'x':' ')+'] '+t));
 lines.push('','검토 후 바꾼 곳: '+get('revision'),'','## 다음 점검','지표: '+get('next_indicator'),'시점·담당: '+get('next_review'),'다른 업무 적용·수신팀·재사용 범위: '+get('reuse_scope'),'','공통 설계: 03_교육과정설계/04_완성자료/03_교육자료_구성.json','원본 SHA-256: '+payload.sourceHash,'','');return lines.join('\n');}
 if(window.HRD_ASTRYX)window.HRD_ASTRYX.upgradeButtons(document.querySelectorAll('button'));
@@ -164,7 +164,7 @@ document='''<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>02_팀장과제선정_활동지</title><style>'''+styles+'''</style></head>
 <body class="ax-page activity-page"><a class="skip-link" href="#AX01">본문으로 이동</a><header class="site-header"><a class="wordmark" href="#AX01">HRD <strong>× AI</strong></a><p>우리 팀 AX 과제 선정 · 학습활동</p></header><div class="page-shell"><aside class="toc-shell"><nav class="toc" aria-label="학습 순서"><p class="eyebrow">30분 학습활동</p><ol>'''+"".join(nav)+'''</ol></nav></aside><main>'''+"".join(sections)+'''</main></div>
-<footer class="page-footer"><details><summary>자료 출처와 사용 안내</summary><p>공통 설계: 03_교육과정설계/04_완성자료/03_교육자료_구성.json</p><p>기초 수치: 02_교육요구분석/02_준비자료/05_가상팀업무_사전기록.csv에 수록한 가상 운영지원팀의 교육 전(7월 27일) 기록. 내려받는 기초자료는 공통 설계에서 추린 학습용 표입니다.</p><p>Noto Sans KR 글꼴과 Astryx 0.7.17 구성요소를 포함한 단일 HTML입니다.</p><p>설계 SHA-256: '''+source_hash+'''</p></details><details><summary>글꼴 이용조건</summary><pre>'''+esc(license_text)+'''</pre></details></footer><p id="toast" class="toast" role="status" aria-live="polite" hidden></p><script id="activity-data" type="application/json">'''+json.dumps(payload,ensure_ascii=False).replace("</","<\\/")+'''</script><script>'''+bundle+'''</script><script>'''+script.replace("</script","<\\/script")+'''</script></body></html>'''
+<footer class="page-footer"><details><summary>자료 출처와 사용 안내</summary><p>공통 설계: 03_교육과정설계/04_완성자료/03_교육자료_구성.json</p><p>기초 수치: 02_교육요구분석/02_준비자료/05_가상팀업무_사전기록.csv에 수록한 운영지원팀의 교육 전(7월 27일) 기록. 공통 설계에서 추린 실습용 데이터입니다.</p><p>Noto Sans KR 글꼴과 Astryx 0.7.17 구성요소를 포함한 단일 HTML입니다.</p><p>설계 SHA-256: '''+source_hash+'''</p></details><details><summary>글꼴 이용조건</summary><pre>'''+esc(license_text)+'''</pre></details></footer><p id="toast" class="toast" role="status" aria-live="polite" hidden></p><script id="activity-data" type="application/json">'''+json.dumps(payload,ensure_ascii=False).replace("</","<\\/")+'''</script><script>'''+bundle+'''</script><script>'''+script.replace("</script","<\\/script")+'''</script></body></html>'''
 DEST.parent.mkdir(parents=True,exist_ok=True)
 DEST.write_text(document,encoding="utf-8")
 prep=MODULE/"02_준비자료"; prep.mkdir(parents=True,exist_ok=True)

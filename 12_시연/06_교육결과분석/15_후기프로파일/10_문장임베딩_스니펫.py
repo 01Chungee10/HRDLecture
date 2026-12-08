@@ -1,4 +1,4 @@
-"""가상 반응설문 CSV에서 한국어 후기의 E5 문장 임베딩을 계산합니다."""
+"""반응설문 CSV에서 한국어 후기의 E5 문장 임베딩을 계산합니다."""
 import csv
 import hashlib
 import json

@@ -78,7 +78,7 @@
         status.textContent = "브라우저용 Python 환경을 내려받는 중…";
         runtime = await initializePython();
       }
-      status.textContent = "가상 반응설문과 문장 임베딩을 읽는 중…";
+      status.textContent = "반응설문과 문장 임베딩을 읽는 중…";
       const inputs = await Promise.all([readInput("[data-survey-input]"), readInput("[data-embedding-input]")]);
       for (const { filename, bytes } of inputs) runtime.FS.writeFile(filename, bytes);
       status.textContent = "Python으로 군집을 계산하는 중…";

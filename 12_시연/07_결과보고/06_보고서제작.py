@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""가상 AX 교육의 제공 분석 결과를 MD·HTML·DOCX 보고서로 정리한다."""
+"""팀장 교육의 실습 분석 결과를 MD·HTML·DOCX 보고서로 정리한다."""
 from pathlib import Path
 import argparse,json,html,csv
 from urllib.parse import quote
@@ -37,10 +37,10 @@ f'외부 평가자가 매긴 리더 행동 점수는 참여집단에서 {num(b["
 ])
 section("2. 교육요구 및 과정 설계",[
 "교원그룹의 공개 방향은 학습 데이터를 활용한 학습관리·상담 개선(장평순 회장)과 현업 AX 과제 발굴·검증 사례 확산(그룹 계획, 2026-10-08) [자료 9]",
-"가상 팀에서 시험할 과제는 반복 보고 자료의 취합. 사전 설문 120명 중 62명(51.7%)이 선호한 업무이며, 보고 초안 작성은 중요도와 현재 수준의 격차가 가장 큰 업무 [자료 1]",
+"사례 속 팀에서 시험할 과제는 반복 보고 자료의 취합. 사전 설문 120명 중 62명(51.7%)이 선호한 업무이며, 보고 초안 작성은 중요도와 현재 수준의 격차가 가장 큰 업무 [자료 1]",
 "대표팀의 월간 보고 20건에 총 44시간 소요. 취합 24시간, 초안 12시간, 검토 8시간으로 재작업 6시간을 포함하며 최종 오류 문서는 4건(20%). 업무량과 자료 준비도를 고려해 취합부터 시험하기로 결정 [자료 1]",
 "교육은 4차시 12시간으로 편성. 과제 선정, 실험 설계, 결과 검토, 현업 정착과 측정을 연습. 대표 구간 30분은 자료 취합 사례 읽기, 보고 초안의 빈칸 작성, 자기 팀 과제 선택과 점검 순서 [자료 2]",
-f'대상은 가상 리더 {E["population"]["leaders"]}명({E["population"]["teams"]}개 팀). 96명 초대, 90명 참여. 공지·질의응답·투표·퀴즈를 운영하고 개인 실행계획은 HTML 활동지에 작성 후 저장 [자료 3·4]'
+f'대상은 팀장 {E["population"]["leaders"]}명({E["population"]["teams"]}개 팀). 96명 초대, 90명 참여. 공지·질의응답·투표·퀴즈를 운영하고 개인 실행계획은 HTML 활동지에 작성 후 저장 [자료 3·4]'
 ])
 section("3. 교육 반응 및 적용 준비도",[
 "교육 참여자 90명 중 72명 응답(80.0%). 평균과 4~5점 비율의 분모는 각 문항에 답한 인원 [자료 4]",
@@ -93,7 +93,7 @@ section("9. 후속 의사결정",[
 SOURCES=[
 ("자료 1  교육요구분석 보고서","12_시연/02_교육요구분석/04_완성자료/01_교육요구분석_보고서.md","01_교육요구분석_보고서.md"),
 ("자료 2  교육과정 설계안","12_시연/03_교육과정설계/04_완성자료/01_교육과정_설계안.md","02_교육과정_설계안.md"),
-("자료 3  가상 교육운영 요약","12_시연/07_결과보고/02_준비자료/03_가상교육운영_요약.json","03_가상교육운영_요약.json"),
+("자료 3  교육운영 요약","12_시연/07_결과보고/02_준비자료/03_가상교육운영_요약.json","03_가상교육운영_요약.json"),
 ("자료 4  실제 계산한 평가 요약","12_시연/06_교육결과분석/04_완성자료/01_평가요약.json","04_평가요약.json"),
 ("자료 5  실행 코드와 검증","12_시연/06_교육결과분석/06_분석실행.py",None),
 ("자료 6  반응 원문과 검토 초안","12_시연/07_결과보고/02_준비자료/06_반응_원문검토초안.csv","06_반응_원문검토초안.csv"),
@@ -108,8 +108,8 @@ def source_url(path,local):
 
 title="팀장 교육 결과 및 개선안"
 subtitle="전사 성과 창출을 위한 우리 팀의 AX 과제 도출 및 수행"
-intro="2027년 가상 팀장 교육 결과보고 예시"
-meta="가상 추적평가 기준일 2027-11-02 / 자료 개정일 2026-12-04"
+intro="2027년 팀장 교육 결과보고 예시 · 실습용 데이터"
+meta="추적평가 기준일 2027-11-02 / 자료 개정일 2026-12-04"
 md=["# "+title,"",subtitle,"","> "+intro+"\n> "+meta,""]
 htmlparts=[]
 for i,s in enumerate(sections):
@@ -129,7 +129,7 @@ md+=["","- 재작성: 단계 07의 03_AI요청문.md 및 상기 자료",""]
 links=''.join('<li><a href="'+html.escape(source_url(path,local),quote=True)+'">'+html.escape(label)+'</a></li>'for label,path,local in SOURCES)
 css='''@font-face{font-family:"Noto Sans KR";src:url("../../../11_시연강의/08_디자인/02_NotoSansKR.woff2") format("woff2");font-weight:100 900;font-display:swap}
 :root{color-scheme:light;scroll-padding-top:90px;font-family:"Noto Sans KR",sans-serif;background:#fff;color:#252525}*{box-sizing:border-box}body{margin:0;font-size:17px;line-height:1.85}nav{position:sticky;top:0;background:#ffffffee;border-bottom:1px solid #e4e4e4;padding:12px max(20px,calc((100vw - 1040px)/2));display:flex;flex-wrap:wrap;gap:10px 24px;z-index:2}a{color:#a54400;text-underline-offset:4px}a:focus-visible{outline:3px solid #ff7200;outline-offset:4px}main{max-width:1040px;margin:auto;padding:42px 24px 80px}h1{font-size:clamp(32px,4vw,48px);line-height:1.3;margin:20px 0}h2{font-size:26px;line-height:1.5;margin:0 0 18px}section{padding:34px 0;border-bottom:1px solid #e6e6e6}p{max-width:78ch}.report-points{padding-left:1.4em;margin:0 0 18px;max-width:90ch}.report-points li{margin:0 0 9px;padding-left:.2em}.kicker{font-size:15px;color:#a54400;font-weight:700}.subtitle{font-size:22px}.meta{color:#666;font-size:15px}.download{display:inline-block;padding:12px 18px;border:1px solid #a54400;border-radius:8px}.table-wrap{overflow:auto;margin:24px 0}table{border-collapse:collapse;width:100%;min-width:580px;font-size:16px}th,td{padding:13px 14px;border:1px solid #e6e6e6;text-align:left;vertical-align:top}th{background:#faf6f2}footer{padding-top:24px;font-size:15px;color:#555}@media(max-width:500px){main{padding-inline:18px}nav{padding-inline:18px;gap:8px 18px;font-size:15px}h2{font-size:23px}}@media print{nav,.download{display:none}main{max-width:none;padding:0}section{break-inside:auto}h2{break-after:avoid}table{min-width:0}body{font-size:11pt}a{color:inherit;text-decoration:none}}'''
-page='<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>02_최종결과보고서</title><style>'+css+'</style></head><body><nav aria-label="보고서 목차"><a href="../../00_강의안내/02_시연따라보기.html#report">강의 흐름</a><a href="#section-3">평가 결과</a><a href="#section-8">개선안</a><a href="#sources">자료</a></nav><main><header><p class="kicker">'+intro+'</p><h1>'+title+'</h1><p class="subtitle">'+subtitle+'</p><p class="meta">'+meta+'</p><a class="download" href="03_최종결과보고서.docx" download>Word 보고서 내려받기</a></header>'+''.join(htmlparts)+'<section id="sources"><h2>자료와 재현</h2><ul>'+links+'</ul><p>재작성 자료·요청문: 07_결과보고 폴더</p></section><footer>2027년 가상 팀장 교육 · 교육용 가상 자료</footer></main></body></html>'
+page='<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>02_최종결과보고서</title><style>'+css+'</style></head><body><nav aria-label="보고서 목차"><a href="../../00_강의안내/02_시연따라보기.html#report">강의 흐름</a><a href="#section-3">평가 결과</a><a href="#section-8">개선안</a><a href="#sources">자료</a></nav><main><header><p class="kicker">'+intro+'</p><h1>'+title+'</h1><p class="subtitle">'+subtitle+'</p><p class="meta">'+meta+'</p><a class="download" href="03_최종결과보고서.docx" download>Word 보고서 내려받기</a></header>'+''.join(htmlparts)+'<section id="sources"><h2>자료와 재현</h2><ul>'+links+'</ul><p>재작성 자료·요청문: 07_결과보고 폴더</p></section><footer>2027년 팀장 교육 · 실습용 데이터</footer></main></body></html>'
 (OUT/"02_최종결과보고서.html").write_text(page)
 
 if not args.without_docx:
@@ -208,7 +208,7 @@ if not args.without_docx:
  for i,(label,path,local) in enumerate(SOURCES):
   if i:pp.add_run("   ")
   hyperlink(pp,label,path if path.startswith("https://") else "https://01chungee10.github.io/HRDLecture/materials/"+quote(path,safe="/"))
- footer=sec.footer.paragraphs[0];footer.text="가상 팀장 교육 결과보고 예시"
+ footer=sec.footer.paragraphs[0];footer.text="사례 속 팀장 교육 결과보고 예시"
  tab=OxmlElement("w:ptab")
  for key,val in [("alignment","right"),("relativeTo","margin"),("leader","none")]:tab.set(qn("w:"+key),val)
  footer.add_run()._r.append(tab);field=OxmlElement("w:fldSimple");field.set(qn("w:instr"),"PAGE");footer._p.append(field)

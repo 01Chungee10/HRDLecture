@@ -1,4 +1,4 @@
-"""AX 가상 후기의 KOTE 다중 라벨 집계와 E5 임베딩 군집 재현."""
+"""팀장 교육 후기의 KOTE 다중 라벨 집계와 E5 임베딩 군집 재현."""
 import argparse
 import csv
 import hashlib
@@ -43,7 +43,7 @@ def read_survey(source):
     if not rows or len(set(ids)) != len(ids) or any(not x for x in ids):
         raise ValueError("응답 ID 비어 있음 또는 중복")
     if any(r["course_id"] != COURSE or r["is_synthetic"] != "1" for r in rows):
-        raise ValueError("현재 AX 과정의 가상 입력 자료 필요")
+        raise ValueError("2027년 팀장 교육 실습용 데이터가 필요합니다.")
     by_text = defaultdict(list)
     for row in rows:
         t = row["comment"].strip()
