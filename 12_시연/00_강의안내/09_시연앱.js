@@ -100,7 +100,7 @@ function renderScreenshots(stage){
   if(!entries.length)return null;
   const section=el('section',null,'operation-screens');
   section.id=stage.id+'-screenshots';
-  const heading=el('h3','실제 조작 화면');
+  const heading=el('h3','실제 앱 조작 화면');
   heading.id=section.id+'-title';
   section.setAttribute('aria-labelledby',heading.id);
   section.append(heading);

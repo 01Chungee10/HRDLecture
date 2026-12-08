@@ -584,7 +584,7 @@ def slide_html(s,index):
     title=escape(s['title']).replace('\n','<br>')
     screen_stage = SCREEN_STAGES.get(s['id'])
     screen_link = (
-        link('실제 조작 화면', ax('00_강의안내/02_시연따라보기.html') + '#' + screen_stage + '-screenshots')
+        link('실제 앱 조작 화면', ax('00_강의안내/02_시연따라보기.html') + '#' + screen_stage + '-screenshots')
         if screen_stage else ''
     )
     source = ' · '.join(filter(None, [s['source'], screen_link]))
