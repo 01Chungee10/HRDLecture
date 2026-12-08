@@ -306,7 +306,7 @@ add('break','휴식','10분 쉬고 16시 25분에 다시 만납니다',
     theme='navy',state='16:15–16:25')
 
 add('operations-entry','교육 운영','교육 공지를 보고 활동지를 찾아봅니다',
-    '<p>참가자 화면에서 <strong>참여 안내 → 운영공지</strong>를 읽고, <strong>학습자료</strong>에서 2차시에 쓸 활동지를 찾습니다.</p><div class="grid two"><div class="surface stack"><p class="mini-label">브라우저에서 작성</p><h3>HTML 활동지</h3><p>「02_팀장과제선정_활동지」을 열면 월간 보고 사례와 입력 칸이 나옵니다.</p></div><div class="surface stack"><p class="mini-label">파일에 작성</p><h3>빈 활동지</h3><p>「04_팀장과제선정_빈활동지」는 내려받아 직접 작성하는 양식입니다.</p></div></div>'+actions(action('팀장이 받는 교육 공지 열기',ops_viewer),prompt_button('운영 페이지를 만든 요청문','ops-build')),
+    '<p>참가자 화면에서 <strong>참여 안내 → 운영공지</strong>를 읽고, <strong>학습자료</strong>에서 2차시에 쓸 활동지를 찾습니다.</p><div class="grid two"><div class="surface stack"><p class="mini-label">브라우저에서 작성</p><h3>HTML 활동지</h3><p>「02_팀장과제선정_활동지」를 열면 월간 보고 사례와 입력 칸이 나옵니다.</p></div><div class="surface stack"><p class="mini-label">파일에 작성</p><h3>빈 활동지</h3><p>「04_팀장과제선정_빈활동지」는 내려받아 직접 작성하는 양식입니다.</p></div></div>'+actions(action('팀장이 받는 교육 공지 열기',ops_viewer),prompt_button('운영 페이지를 만든 요청문','ops-build')),
     notes('공지에서 과정명, 4차시 제목, PPTX와 HTML 링크를 설계안과 맞춰 본다.', '질문을 하나 쓰고 투표와 퀴즈에 응답한다. 개인 활동지는 HTML에서 내려받고, 시연방의 질문과 응답은 운영 기록 JSON으로 저장한다.', resources=[('운영 단계 안내',ax('05_교육운영/01_진행안내.md'))]),
     state='화면과 연결 상태 확인')
 
@@ -316,7 +316,7 @@ add('tool-roles','교육 운영','공지 수정과 실시간 질문에 쓰는 �
     state='파일·요청·실행·화면 확인')
 
 add('live-edit','교육 운영','2차시 공지에 열어야 할 자료를 적습니다',
-    '<p>참가자 화면을 열어 보니 세 후보는 안내돼 있지만 어떤 활동지를 눌러야 할지 공지에 빠져 있습니다. Codex에 첫 문장 수정을 요청합니다.</p><div class="stack"><div><p class="mini-label">현재 공지의 첫 문장</p><p>2차시에는 자료 취합, 보고 초안, 검토 중 먼저 시험할 일을 고릅니다.</p></div><div class="surface"><p class="mini-label">작업 사본에 넣을 문장</p><p class="quote compact">2차시에는 학습자료에서 「02_팀장과제선정_활동지」을 열어 주세요. 월간 보고 사례를 읽고 먼저 시험할 일 하나를 고릅니다.</p></div></div>'+actions(prompt_button('공지 수정 요청문','ops',False),action('팀장이 받는 교육 공지',ops_viewer)),
+    '<p>참가자 화면을 열어 보니 세 후보는 안내돼 있지만 어떤 활동지를 눌러야 할지 공지에 빠져 있습니다. Codex에 첫 문장 수정을 요청합니다.</p><div class="stack"><div><p class="mini-label">현재 공지의 첫 문장</p><p>2차시에는 자료 취합, 보고 초안, 검토 중 먼저 시험할 일을 고릅니다.</p></div><div class="surface"><p class="mini-label">작업 사본에 넣을 문장</p><p class="quote compact">2차시에는 학습자료에서 「02_팀장과제선정_활동지」를 열어 주세요. 월간 보고 사례를 읽고 먼저 시험할 일 하나를 고릅니다.</p></div></div>'+actions(prompt_button('공지 수정 요청문','ops',False),action('팀장이 받는 교육 공지',ops_viewer)),
     notes('운영 요청문에 원래 공지와 바꿀 문장을 적는다. 작업 사본에서 공지와 자료 링크를 읽고 질문·투표·퀴즈 버튼을 눌러본다.', '게시에 쓸 파일을 확인한 뒤 공개 주소에서 새 공지와 링크를 다시 연다. 연결에는 운영 안내에 적힌 공개 설정과 시연방 권한을 쓴다.', resources=[('운영 직접 실행 안내',ax('05_교육운영/05_직접실행하기.md'))]),
     state='수정·확인·게시')
 
