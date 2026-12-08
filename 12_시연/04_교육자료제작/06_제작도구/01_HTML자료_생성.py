@@ -18,17 +18,19 @@ assert sum(s["minutes"] for s in slides)==data["segment"]["minutes"]==30
 assert sum(b[k] for k in ["collection_hours","drafting_hours","review_hours"])==b["total_hours"]==44
 assert (b["monthly_reports"],b["final_error_documents"],b["rework_hours_included_in_total"])==(20,4,6)
 source_hash=hashlib.sha256(raw).hexdigest()
+candidate_names={"C1":"자료 취합","C2":"보고 초안","C3":"검토 지원"}
 candidate_labels={
-    candidate["id"]: f"{number}번 {candidate['name']}"
+    candidate["id"]: f"{number}번 {candidate_names[candidate['id']]}"
     for number, candidate in enumerate(data["candidates"], 1)
 }
 def esc(v): return html.escape(str(v),quote=True)
 def learner_copy(value):
     text=str(value)
     for candidate in data["candidates"]:
-        code, name=candidate["id"], candidate["name"]
+        code=candidate["id"]
         label=candidate_labels[code]
-        text=text.replace(f"{code} {name}",label).replace(f"{name}({code})",label)
+        for name in (candidate["name"],candidate_names[code]):
+            text=text.replace(f"{code} {name}",label).replace(f"{name}({code})",label)
     return esc(text)
 def button(id_,text,variant="secondary"):
     return '<button type="button" id="%s" data-astryx-variant="%s">%s</button>'%(esc(id_),esc(variant),esc(text))
@@ -80,7 +82,7 @@ writer.writerow(["team_id","as_of","candidate_id","task_name","task_hours_monthl
 for c in data["candidates"]:
     writer.writerow([b["team_id"],b["as_of"],c["id"],c["name"],c["current_task_hours"],b["monthly_reports"],c["flagged_documents"],c["flag_type"],c["data_readiness"],c["feasibility"]])
 case_csv=stream.getvalue()
-payload={"course":data,"caseCSV":case_csv,"sourceHash":source_hash,"nextPracticeCue":next_practice_cue}
+payload={"course":data,"caseCSV":case_csv,"sourceHash":source_hash,"nextPracticeCue":next_practice_cue,"candidateNames":candidate_names}
 theme=(DESIGN/"01_교원테마.css").read_text()
 font=base64.b64encode((DESIGN/"02_NotoSansKR.woff2").read_bytes()).decode()
 theme=theme.replace("url('02_NotoSansKR.woff2')","url('data:font/woff2;base64,"+font+"')")
@@ -131,14 +133,14 @@ const allowed=new Set(inputs.map(n=>n.dataset.field));
 let values={},canStore=true,timer;
 try{const saved=JSON.parse(localStorage.getItem(key)||'{}');if(saved&&typeof saved==='object'&&!Array.isArray(saved))Object.keys(saved).forEach(k=>{if(allowed.has(k)){if(k==='candidate'){if(['C1','C2','C3'].includes(saved[k]))values[k]=saved[k];}else if(k.startsWith('self_'))values[k]=saved[k]===true;else if(typeof saved[k]==='string')values[k]=saved[k].slice(0,4000);}});}catch(_){canStore=false;}
 const byId=id=>document.getElementById(id);
-function updateSelection(){const c=course.candidates.find(c=>c.id===values.candidate);byId('chosen-project').textContent=c?'선택한 과제: '+c.name:'위에서 먼저 시험할 과제를 골라 주세요.';}
+function updateSelection(){const name=payload.candidateNames[values.candidate];byId('chosen-project').textContent=name?'선택한 과제: '+name:'위에서 먼저 시험할 과제를 골라 주세요.';}
 function save(){try{localStorage.setItem(key,JSON.stringify(values));canStore=true;}catch(_){canStore=false;}byId('save-state').textContent=canStore?'이 브라우저에 임시 저장했습니다. 다른 기기에서 보려면 파일을 내려받으세요.':'임시 저장이 꺼져 있습니다. 창을 닫기 전에 파일을 내려받으세요.';}
 inputs.forEach(n=>{const k=n.dataset.field;if(n.type==='radio')n.checked=values[k]===n.value;else if(n.type==='checkbox')n.checked=values[k]===true;else n.value=typeof values[k]==='string'?values[k]:'';n.addEventListener(n.type==='checkbox'||n.type==='radio'?'change':'input',()=>{values[k]=n.type==='checkbox'?n.checked:n.value;updateSelection();save();});});
 updateSelection();if(!canStore)byId('save-state').textContent='임시 저장이 꺼져 있습니다. 창을 닫기 전에 파일을 내려받으세요.';
 function notify(t){byId('toast').textContent=t;byId('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>byId('toast').hidden=true,5000);}
 function download(name,type,text){const blob=new Blob([text],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);notify('다운로드를 시작했습니다. 파일을 열어 작성한 내용을 확인해 보세요.');}
-function markdown(blank){const v=blank?{}:values,get=k=>v[k]||'(미작성)',c=course.candidates.find(c=>c.id===v.candidate);
-const lines=['# 우리 팀 AX 과제 선정과 실행계획 작성','',(nextEdition?'2027년 가상 팀장 교육 · 다음 기수 활동지':'2027년 가상 팀장 교육 · 개인 활동지'),'작성 상태: '+(blank?'빈 양식':'개인 작성 결과'),'사례: 가상 운영지원팀 · 교육 전(7월 27일)','월 보고 20건, 취합 24시간·초안 12시간·검토 8시간. 총 44시간에 재작업 6시간 포함.','최종 오류 문서 20건 중 4건(20%).','','## 보고 초안에 필요한 세 가지 조건',...(nextEdition?[payload.nextPracticeCue]:[]),'확정할 자료: '+get('practice_data'),'사람의 검토: '+get('practice_review'),'후속 판단: '+get('practice_decision'),'','## 선택','과제: '+(c?c.name:'(미선택)'),'이유 1: '+get('reason_one'),'이유 2: '+get('reason_two'),'확인할 조건: '+get('unconfirmed'),'','## 4주 실행계획','과제·범위: '+get('plan_scope'),'담당·지원: '+get('plan_roles'),'확인: '+get('plan_measure'),'후속 결정: '+get('plan_decision'),'','## 자기 확인'];
+function markdown(blank){const v=blank?{}:values,get=k=>v[k]||'(미작성)',candidateName=payload.candidateNames[v.candidate];
+const lines=['# 우리 팀 AX 과제 선정과 실행계획 작성','',(nextEdition?'2027년 가상 팀장 교육 · 다음 기수 활동지':'2027년 가상 팀장 교육 · 개인 활동지'),'작성 상태: '+(blank?'빈 양식':'개인 작성 결과'),'사례: 가상 운영지원팀 · 교육 전(7월 27일)','월 보고 20건, 취합 24시간·초안 12시간·검토 8시간. 총 44시간에 재작업 6시간 포함.','최종 오류 문서 20건 중 4건(20%).','','## 보고 초안에 필요한 세 가지 조건',...(nextEdition?[payload.nextPracticeCue]:[]),'확정할 자료: '+get('practice_data'),'사람의 검토: '+get('practice_review'),'후속 판단: '+get('practice_decision'),'','## 선택','과제: '+(candidateName||'(미선택)'),'이유 1: '+get('reason_one'),'이유 2: '+get('reason_two'),'확인할 조건: '+get('unconfirmed'),'','## 4주 실행계획','과제·범위: '+get('plan_scope'),'담당·지원: '+get('plan_roles'),'확인: '+get('plan_measure'),'후속 결정: '+get('plan_decision'),'','## 자기 확인'];
 course.assessment_criteria.forEach((t,i)=>lines.push('- ['+(v['self_'+i]?'x':' ')+'] '+t));
 lines.push('','검토 후 바꾼 곳: '+get('revision'),'','## 다음 점검','지표: '+get('next_indicator'),'시점·담당: '+get('next_review'),'다른 업무 적용·수신팀·재사용 범위: '+get('reuse_scope'),'','공통 설계: 03_교육과정설계/04_완성자료/03_교육자료_구성.json','원본 SHA-256: '+payload.sourceHash,'','');return lines.join('\n');}
 if(window.HRD_ASTRYX)window.HRD_ASTRYX.upgradeButtons(document.querySelectorAll('button'));
