@@ -16,7 +16,7 @@
     {
       "id": "today",
       "section": "도입",
-      "title": "오늘 시연할 인재개발 업무",
+      "title": "인재개발 업무의 어느 단계까지 맡길 수 있을까요?",
       "state": "워크숍 진행 순서"
     },
     {
@@ -28,7 +28,7 @@
     {
       "id": "baseline",
       "section": "동향·요구분석",
-      "title": "담당자가 먼저 확인할 세 가지",
+      "title": "팀장은 무엇을 결정하고, HRD는 무엇을 설계할까요?",
       "state": "사전 자료 기준일 2027.07.27"
     },
     {
@@ -52,50 +52,50 @@
     {
       "id": "combine-inputs",
       "section": "동향·요구분석",
-      "title": "취합은 최신 파일을 찾는 일부터 막혔습니다",
-      "state": "팀장 인터뷰"
+      "title": "자료가 달라도 근거표의 열은 같습니다",
+      "state": "HRD 담당자 시연"
     },
     {
       "id": "needs-signals",
       "section": "동향·요구분석",
-      "title": "설문에서 가장 많이 고른 일은 자료 취합",
-      "state": "교육 요구조사"
+      "title": "설문과 업무기록이 같은 질문에 답할까요?",
+      "state": "HRD 담당자 시연"
     },
     {
       "id": "evidence-chain",
       "section": "동향·요구분석",
-      "title": "월간 보고 20건, 자료 취합에만 24시간",
-      "state": "대표팀 과제 선정"
+      "title": "어느 격차를 먼저 다룰까요?",
+      "state": "HRD 담당자 시연"
     },
     {
       "id": "intervention-choice",
       "section": "개입·과정설계",
-      "title": "수업에서 연습할 일, 부서에 부탁할 일",
-      "state": "과정 설계에 넘길 역할 분담"
+      "title": "교육이 해결할 수 있는 일인가요?",
+      "state": "HRD 담당자 시연"
     },
     {
       "id": "alignment",
       "section": "개입·과정설계",
-      "title": "팀장은 선택 이유를 어떻게 설명할까",
-      "state": "교육과정 설계 예시"
+      "title": "AI가 제안한 전원 교육을 승인할까요?",
+      "state": "HRD 담당자 시연"
     },
     {
       "id": "scaffolding",
       "section": "개입·과정설계",
-      "title": "보고 초안에서 원문과 맞춰 볼 것",
-      "state": "초보자의 시작과 독립 작성 지원"
+      "title": "새 자료에서 무엇을 해야 통과할까요?",
+      "state": "HRD 담당자 시연"
     },
     {
       "id": "transfer",
       "section": "개입·과정설계",
-      "title": "4주 뒤, 자료 취합을 계속 맡겨도 될까요?",
-      "state": "담당·자료·기간·확인 방법"
+      "title": "4주 뒤 누가 무엇을 확인할까요?",
+      "state": "HRD 담당자 시연"
     },
     {
       "id": "content-demo",
       "section": "교육자료",
-      "title": "같은 연습을 강사용 PPT와 활동지로 만들기",
-      "state": "PPTX·HTML 제작 결과"
+      "title": "채점기준에서 필요한 콘텐츠만 고릅니다",
+      "state": "HRD 담당자 시연"
     },
     {
       "id": "break",
@@ -130,7 +130,7 @@
     {
       "id": "operations-handoff",
       "section": "교육 운영",
-      "title": "다음 공지에 실적표 준비 여부를 적습니다",
+      "title": "반복 질문을 다음 차시 안내로 바꿉니다",
       "state": "운영 기록 요약"
     },
     {
@@ -230,7 +230,7 @@
       "source": "../../12_시연/01_교육동향조사/03_AI요청문.md"
     },
     "synthesis": {
-      "characters": 2150,
+      "characters": 2553,
       "source": "../../12_시연/02_교육요구분석/03_AI요청문.md"
     },
     "needs-followup": {
@@ -238,7 +238,7 @@
       "source": "../../12_시연/02_교육요구분석/03_AI요청문.md"
     },
     "intervention": {
-      "characters": 2150,
+      "characters": 2553,
       "source": "../../12_시연/02_교육요구분석/03_AI요청문.md"
     },
     "design": {
@@ -332,7 +332,7 @@
       "id_prefix": "extension-stm"
     }
   ],
-  "html_bytes": 625625,
+  "html_bytes": 547143,
   "static_assets_embedded": false,
   "runtime_assets_local": true,
   "validation_scope": "정적 소스 생성. 브라우저 관찰은 별도 검증 기록을 따릅니다.",

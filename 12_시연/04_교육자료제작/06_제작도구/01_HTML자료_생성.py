@@ -63,6 +63,7 @@ for s in slides:
         source_excerpt=(f'운영지원팀의 월간 보고 {b["monthly_reports"]}건에서 초안 작성은 {candidate["current_task_hours"]}시간, '
                         f'{candidate["flag_type"]}는 {candidate["flagged_documents"]}건입니다. '
                         f'자료 준비도는 {candidate["data_readiness"]}/5점, 실행 가능성은 {candidate["feasibility"]}/5점입니다.')
+        part.append('<div class="surface"><h3>대조할 실습 원본</h3><p>처리 18건 · 비용 30만원 · 반품 수량 빈칸</p><p>초안에는 “반품 0건”이라고 적혔습니다. 원본 위치와 보류 이유, 승인 전에 확인할 사람을 두 번째 칸에 쓰세요.</p></div>')
         part.append('<div class="form-stack">'+field("practice_data","1. 초안 작성 전에 확정할 자료")+field("practice_review","2. 사람이 확인할 내용")+field("practice_decision","3. 계속·수정·중단을 정할 기준")+'</div><details><summary>작성한 뒤 확인 예시 열기</summary><div class="detail-body"><ol>'+"".join("<li>%s</li>"%esc(t) for t in s["sample_answer"])+'</ol><p id="practice-original-record" hidden><strong>대조할 원문 · 대표팀의 시험 전 기록</strong><br>'+esc(source_excerpt)+'</p><p id="practice-check">내 답에서 빠진 점이 있으면 위 칸에 덧붙이세요.</p></div></details>')
     elif sid=="AX06":
         choices="".join('<label class="choice"><input type="radio" name="candidate" data-field="candidate" value="%s"><span>%s</span></label>'%(esc(c["id"]),esc(candidate_labels[c["id"]])) for c in data["candidates"])
