@@ -95,6 +95,35 @@ function copyPanel(stage) {
   update();
   return panel;
 }
+function renderScreenshots(stage){
+  const entries=(stage.screenshots || []).filter(shot=>validPath(shot.path));
+  if(!entries.length)return null;
+  const section=el('section',null,'operation-screens');
+  section.id=stage.id+'-screenshots';
+  const heading=el('h3','실제 조작 화면');
+  heading.id=section.id+'-title';
+  section.setAttribute('aria-labelledby',heading.id);
+  section.append(heading);
+  for(const shot of entries){
+    const figure=el('figure');
+    const original=el('a');
+    original.href=resourceURL(shot.path);
+    original.target='_blank';
+    original.rel='noopener noreferrer';
+    original.setAttribute('aria-label',shot.alt+' 원본 크기로 열기');
+    const img=el('img');
+    img.width=shot.width;
+    img.height=shot.height;
+    img.alt=shot.alt;
+    img.loading='lazy';
+    img.decoding='async';
+    img.src=original.href;
+    original.append(img);
+    figure.append(original,el('figcaption',shot.caption));
+    section.append(figure);
+  }
+  return section;
+}
 function renderStage(stage){
 const section=el('section',null,'stage-section');section.id=stage.id;section.tabIndex=-1;section.setAttribute('aria-labelledby',stage.id+'-title');
 const kicker=el('p',null,'stage-kicker');kicker.append(el('span',stage.number));if(Number.isFinite(stage.minutes))kicker.append(el('span',stage.minutes+'분'));section.append(kicker);
@@ -106,6 +135,8 @@ if(stage.inputs && stage.inputs.length){const material=disclosure('사용할 자
 if(requestParts(stage.prompt).length || stage.snippets?.length)section.append(copyPanel(stage));
 const results=stage.results||[];
 if(results.length){const zone=el('div',null,'result-zone');zone.append(el('h3','미리 준비한 결과'));const first=resultLink(results[0],stage,0);if(first)zone.append(first);if(results.length>1){const more=disclosure('함께 볼 결과 '+(results.length-1)+'개');results.slice(1).forEach((r,i)=>{const item=resultLink(r,stage,i+1);if(item)more.body.append(item);});zone.append(more.d);}section.append(zone);}
+const screenshots=renderScreenshots(stage);
+if(screenshots)section.append(screenshots);
 const help=disclosure('직접 따라 하기');const guides=[];if(stage.guide)guides.push({label:stage.guide.split('/').pop().replace(/\.md$/, ''),path:stage.guide});if(stage.reproduce)guides.push({label:stage.reproduce.split('/').pop().replace(/\.md$/, ''),path:stage.reproduce});if(guides.length){help.body.append(fileList(guides));section.append(help.d);}
 if(stage.nextFiles && stage.nextFiles.length){const next=el('div',null,'handoff');next.append(el('h3',stage.id==='report'?'차기 설계에 사용할 파일':'다음 단계에 쓸 파일'));next.append(fileList(stage.nextFiles,true));section.append(next);}
 const breakMinutes=stage.breakAfterMinutes||(flow.break?.afterStage===stage.id?flow.break.minutes:0);if(breakMinutes)section.append(el('p',breakMinutes+'분 휴식 후 교육운영을 이어갑니다.','break-note'));
@@ -127,6 +158,6 @@ function schedule(){if(!queued){queued=true;requestAnimationFrame(setCurrent);}}
 function measure(){offset=matchMedia('(max-width:56rem)').matches?document.querySelector('.toc-shell').getBoundingClientRect().height+16:24;document.documentElement.style.setProperty('--ax-anchor',offset+'px');document.body.style.setProperty('--ax-anchor',offset+'px');schedule();}
 nav.addEventListener('click',event=>{const a=event.target.closest('a');if(!a)return;const section=sections.find(s=>'#'+s.id===a.hash);if(!section)return;event.preventDefault();history.pushState(null,'',a.hash);section.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});section.focus({preventScroll:true});});
 window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',measure);if(window.ResizeObserver)new ResizeObserver(measure).observe(document.querySelector('.toc-shell'));measure();
-if(location.hash){const section=sections.find(s=>'#'+s.id===location.hash);if(section)requestAnimationFrame(()=>section.scrollIntoView({block:'start'}));}
+if(location.hash){const target=$(location.hash.slice(1));if(target)requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));}
 window.AX_DEMO_UI=Object.freeze({repoBase:repoBase.href,resourceURL,stageIds:stages.map(s=>s.id)});
 })();

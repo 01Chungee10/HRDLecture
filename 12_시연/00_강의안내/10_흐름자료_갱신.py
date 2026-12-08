@@ -5,6 +5,8 @@ import json,re
 ROOT=Path(__file__).resolve().parents[2]
 HERE=Path(__file__).resolve().parent
 SCENARIO=json.loads((HERE/"06_시나리오기준.json").read_text(encoding="utf-8"))
+SCREEN_DIR = HERE / "17_조작화면"
+SCREENSHOTS = json.loads((SCREEN_DIR / "00_화면목록.json").read_text(encoding="utf-8"))
 FILE_NAMES = json.loads((ROOT / "07_제작관리/33_자료명칭.json").read_text(encoding="utf-8"))
 SPEC=[
 ('start', '00', '강의안내', 15, '강사 소개와 생성형 인공지능', '요청과 자료를 주면 AI는 답변 초안을 만듭니다. 월간 보고를 사례로, 요청문을 어떻게 쓰고 판단 근거를 어디에서 확인하는지 살펴봅니다.', []),
@@ -118,7 +120,12 @@ handoff={
 "evaluation":[("개선안에 첨부할 후기 프로파일 요약","12_시연/06_교육결과분석/15_후기프로파일/02_분석요약.json"),("후기별 원문·모델값","12_시연/06_교육결과분석/15_후기프로파일/03_후기별결과.csv"),("평가 메모 예시 · 개선안과 해석 조건","12_시연/06_교육결과분석/04_완성자료/02_질문별_결과해설.md"),("보고서에 첨부할 평가 요약 사본","12_시연/07_결과보고/02_준비자료/04_평가요약.json")],
 "report":[("개정할 기존 활동지","12_시연/03_교육과정설계/04_완성자료/02_대표학습구간_활동지.md"),("최종 보고서 Markdown","12_시연/07_결과보고/04_완성자료/01_최종결과보고서.md"),("최종 보고서 Word","12_시연/07_결과보고/04_완성자료/03_최종결과보고서.docx")]
 }
-for s in stages:s["nextFiles"]=[item(label,path) for label,path in handoff.get(s["id"],[])]
+for stage in stages:
+    stage["nextFiles"] = [item(label, path) for label, path in handoff.get(stage["id"], [])]
+    stage["screenshots"] = [
+        {**shot, "path": rel(SCREEN_DIR / shot["filename"])}
+        for shot in SCREENSHOTS[stage["id"]]
+    ]
 stages[0]["navTitle"] = stages[0]["title"]
 stages[0]["title"] = "HRD 업무 수행과정에서 생성형 인공지능 활용하기"
 flow={"version":2,"course_id":SCENARIO["course_id"],"title":SCENARIO["title"],"workshop":{"date":SCENARIO["workshop_date"],"start":SCENARIO["workshop_start"],"end":SCENARIO["workshop_end"],"minutes":SCENARIO["workshop_minutes"]},"break":{"minutes":10,"afterStage":"content"},"fictional":{"year":2027,"courseHours":12,"population":240},"stages":stages}

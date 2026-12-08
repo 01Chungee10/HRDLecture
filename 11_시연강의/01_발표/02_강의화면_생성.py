@@ -572,11 +572,22 @@ for button in re.findall(r'data-(?:prompt|copy-key)="([^"]+)"',''.join(s['conten
 
 
 EXTENSION_IDS = ('rdd','kote','stm-topics','stm-covariates','stm-content')
+SCREEN_STAGES = {
+    'one-case': 'start', 'evidence-chain': 'research', 'research-question': 'needs',
+    'intervention-choice': 'design', 'content-demo': 'content', 'live-edit': 'operations',
+    'operations-handoff': 'operations', 'evaluation-cohorts': 'evaluation', 'report': 'report',
+}
 
 def slide_html(s,index):
     route='extension' if s['id'] in EXTENSION_IDS else 'core'
     heading='h1' if index==0 else 'h2'
     title=escape(s['title']).replace('\n','<br>')
+    screen_stage = SCREEN_STAGES.get(s['id'])
+    screen_link = (
+        link('실제 조작 화면', ax('00_강의안내/02_시연따라보기.html') + '#' + screen_stage + '-screenshots')
+        if screen_stage else ''
+    )
+    source = ' · '.join(filter(None, [s['source'], screen_link]))
     inline=f'<details class="notes-inline"><summary>참고 자료</summary>{s["note"]}</details>'
     # 출처와 표본 등 해석에 필요한 정보만 하단에 둔다.
     display_state = s['id'] in {'opening','baseline','break','evaluation-cohorts','reaction',
@@ -586,7 +597,7 @@ def slide_html(s,index):
     return f'''<section id="{s['id']}" class="slide {s['theme']}" data-route="{route}" data-section="{escape(s['section'])}" data-title="{escape(s['title'].replace(chr(10),' '),quote=True)}" aria-labelledby="{s['id']}-title">
 <header><p class="eyebrow">{escape(s['eyebrow'])}</p><{heading} id="{s['id']}-title" tabindex="-1">{title}</{heading}></header>
 <div class="content">{s['content']}</div>
-<footer><div class="source">{s['source']}</div>{state}</footer>
+<footer><div class="source">{source}</div>{state}</footer>
 {inline}<template class="notes">{s['note']}</template></section>'''
 
 css=(HERE/'03_화면.css').read_text(encoding='utf-8')

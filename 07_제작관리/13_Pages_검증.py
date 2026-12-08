@@ -220,7 +220,7 @@ def verify_links(site, inventory):
             if anchor and target.endswith(".html"):
                 # Enterprise 단계와 AX 섹션은 classic script에서 생성한다.
                 # 실제 route 함수는 07_가이드기능_검증.mjs에서 별도로 실행한다.
-                route = (target in {"enterprise.html", "19_이전실습페이지.html"} and anchor in STEP_ROUTES) or (target in {"index.html", "materials/12_시연/00_강의안내/02_시연따라보기.html"} and anchor in AX_ROUTES)
+                route = (target in {"enterprise.html", "19_이전실습페이지.html"} and anchor in STEP_ROUTES) or (target in {"index.html", "materials/12_시연/00_강의안내/02_시연따라보기.html"} and (anchor in AX_ROUTES or anchor.removesuffix("-screenshots") in AX_ROUTES))
                 require(route or (target in docs and anchor in docs[target].ids),
                         f"없는 HTML 앵커: {relative}: {value}")
             links += 1
@@ -350,6 +350,7 @@ def verify_ax_demo(root, site, allowed):
     match = re.search(r"window\.AX_DEMO_FLOW\s*=\s*(\{.*\})\s*;", wrapper, re.S)
     require(bool(match) and json.loads(match.group(1)) == flow, "AX JSON과 file://용 JS가 다릅니다. 11_흐름JS_갱신.py를 실행하세요.")
     checked = 0
+    capture_paths = set()
     names = {}
     for stage in stages:
         for key in ("inputs", "results", "nextFiles"):
@@ -362,6 +363,20 @@ def verify_ax_demo(root, site, allowed):
                 require(names.setdefault(path, name) == name, "같은 자료에 다른 이름 사용: " + path)
         refs = [stage.get("guide"), stage.get("reproduce"), stage.get("prompt", {}).get("path")]
         refs += [item if isinstance(item, str) else item.get("path") for key in ("inputs", "results", "nextFiles") for item in stage.get(key, [])]
+        screenshots = stage.get("screenshots", [])
+        require(bool(screenshots), "단계별 실제 조작 화면이 없습니다: " + stage["id"])
+        for shot in screenshots:
+            path = shot["path"]
+            require(safe_relative(path) and path in allowed and path.endswith(".png"),
+                    "실제 조작 화면이 공개 PNG 경로가 아닙니다: " + path)
+            require(path not in capture_paths and bool(shot["alt"] and shot["caption"]),
+                    "조작 화면 또는 설명이 누락·중복되었습니다: " + path)
+            pixels = source_file(root, path).read_bytes()
+            require(pixels[:8] == b"\x89PNG\r\n\x1a\n" and pixels[12:16] == b"IHDR" and
+                    (int.from_bytes(pixels[16:20], "big"), int.from_bytes(pixels[20:24], "big")) ==
+                    (shot["width"], shot["height"]), "조작 화면 크기 오류: " + path)
+            capture_paths.add(path)
+            refs.append(path)
         for ref in filter(None, refs):
             require(safe_relative(ref) and ref in allowed, "AX 단계의 미공개 자료: " + str(ref))
             require((site / "materials" / ref).is_file(), "AX 단계 자료 복사 누락: " + str(ref))
@@ -394,7 +409,8 @@ def verify_ax_demo(root, site, allowed):
     document = Document(source_file(root, html_path).read_text(), html_path)
     require({"AX%02d" % i for i in range(1, 10)} <= document.ids, "AX 활동 9장 누락")
     require(not any(tag in {"script", "link", "img"} for tag, attribute, value in document.links), "AX 단일 활동 파일에 외부 필수 자산 있음")
-    return {"ax_sections": len(stages), "ax_declared_file_links": checked, "ax_activity_scenes": 9}
+    return {"ax_sections": len(stages), "ax_declared_file_links": checked, "ax_activity_scenes": 9,
+            "ax_operation_screenshots": len(capture_paths)}
 
 
 def verify_site(root, site):
