@@ -447,6 +447,14 @@ def verify_links(root, site, inventory, allowed):
         for match in re.finditer(r"url\(\s*(['\"]?)(.*?)\1\s*\)", text, re.I):
             value = match.group(2)
             if value.startswith("data:"):
+                # Fixed procedural paper texture: SVG filter/rect only, no script,
+                # image link or external resource. Any changed URI needs review.
+                if (relative == "materials/12_시연/00_강의안내/19_강의브리핑/css/reckit.css"
+                        and value.startswith("data:image/svg+xml;utf8,")
+                        and hashlib.sha256(value.encode("utf-8")).hexdigest()
+                        == "99c72086990a147c95a073db96f5aaa01322b40df120818cf56c75a9ad541e30"):
+                    links += 1
+                    continue
                 # Astryx's bundled fallback fonts remain usable offline. Permit only
                 # bounded, structurally valid WOFF2 data in this verified asset.
                 prefix = "data:font/woff2;base64,"
@@ -467,6 +475,36 @@ def verify_links(root, site, inventory, allowed):
     return {"html_files": len(docs), "local_links": links, **unified_counts}
 
 
+# Unmodified GSAP 3.15.0 files retain the upstream author's public license notice.
+# Pin each complete file: edited vendor code and every other contact still fail.
+PUBLIC_GSAP_LICENSE_HASHES = {
+    "CustomBounce.min.js": "e6c138934bbf4c25a0bfdba616aa6114da2641f86c9ee1fffdbf6b6f57ff0608",
+    "CustomEase.min.js": "466e426a5c60c21c94b15a30a3dffacac9bb39ce8f4e07d071d7d4bb1be43390",
+    "CustomWiggle.min.js": "606fa03b6e37dbf4d12c3237a1967c3ed9a016bbd1ac600bbe6621673c7935d6",
+    "DrawSVGPlugin.min.js": "beb19529f54c1212f1f5117d027be01afda2f363a4926d32aa979bc11140edc1",
+    "MorphSVGPlugin.min.js": "19c891a412240d8521b13330813d9b551ea5b0f707907c365ffecaf1dfa0f5cf",
+    "MotionPathPlugin.min.js": "ace44a07c6c179f5347d9b46a152d468e4c9f272ee0d68bf0354e00d60000693",
+    "ScrambleTextPlugin.min.js": "a2cfaa7223231459dfde37e9385413ee6df065f18121e946ffdde694f8b11f01",
+    "TextPlugin.min.js": "a24984fa1a33517b4c54c8b25b0bfd7aaf3df9fa7edba661e3bd496a671a2429",
+    "gsap.min.js": "92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb",
+}
+
+
+def privacy_scan_text(site, relative, content):
+    source = relative.removeprefix("materials/")
+    if relative.startswith("reading/") and relative.endswith(".html"):
+        source = relative[len("reading/"):-len(".html")]
+    prefix = "12_시연/00_강의안내/19_강의브리핑/vendor/gsap/"
+    if source.startswith(prefix):
+        filename = source[len(prefix):]
+        expected = PUBLIC_GSAP_LICENSE_HASHES.get(filename)
+        original = site / "materials" / source
+        if expected and original.is_file() and sha256(original) == expected:
+            # Only this original @author notice; no general email/domain exception.
+            return content.replace("@author: Jack Doyle, jack@greensock.com", "@author: Jack Doyle", 1)
+    return content
+
+
 def verify_public_text(site, inventory):
     patterns = {
         "연락처 이메일": re.compile(r"(?<![\w.+-])[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}(?![\w.-])"),
@@ -485,8 +523,9 @@ def verify_public_text(site, inventory):
                 content = "\n".join(package.read(name).decode("utf-8") for name in package.namelist() if name.endswith((".xml", ".rels")))
         else:
             content = (site / relative).read_text(encoding="utf-8-sig")
+        scan_content = privacy_scan_text(site, relative, content)
         for label, pattern in patterns.items():
-            require(not pattern.search(content), f"공개 배포에서 제외할 {label} 발견: {relative}")
+            require(not pattern.search(scan_content), f"공개 배포에서 제외할 {label} 발견: {relative}")
         scanned += 1
     return scanned
 

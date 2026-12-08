@@ -47,16 +47,14 @@ function cleanLabel(label){return String(label||'요청문').replace(/^강사 �
 function copyPanel(stage){
  const prompts=requestParts(stage.prompt).map(p=>({...p,label:cleanLabel(p.label),target:p.text.startsWith('$literature-review')?'Codex 입력창':stage.id==='start'||p.label.includes('Enterprise')?'ChatGPT Enterprise':'ChatGPT Enterprise · Codex 입력창',source:stage.prompt.path}));
  const snippets=(stage.id==='start'?[]:stage.snippets||[]).map(p=>({...p,source:p.source||stage.reproduce}));
- const windows=snippets.filter(p=>p.kind!=='python'&&!p.target.includes('macOS'));
- const shared=snippets.filter(p=>p.kind!=='python'&&p.target.includes('macOS')&&p.target.includes('PowerShell'));
- const mac=snippets.filter(p=>p.kind!=='python'&&p.target.includes('macOS')&&!p.target.includes('PowerShell'));
+ const windows=snippets.filter(p=>p.kind!=='python'&&(!p.target.includes('macOS')||p.target.includes('PowerShell'))).map(p=>({...p,target:p.target.includes('PowerShell')?'Windows PowerShell':p.target}));
  const python=snippets.filter(p=>p.kind==='python');
- const choices=[...prompts,...windows,...shared,...mac,...python];if(!choices.length)return null;
+ const choices=[...prompts,...windows,...python];if(!choices.length)return null;
  const panel=el('section',null,'copy-panel');panel.setAttribute('aria-labelledby','copy-heading-'+stage.id);
  const heading=el('h4','요청문과 실행 명령');heading.id='copy-heading-'+stage.id;
  const label=el('label','복사할 내용');label.htmlFor='demo-source-'+stage.id;
  const select=el('select');select.id=label.htmlFor;select.dataset.demoSource=stage.id;
- for(const [name,entries] of [['AI 요청문',prompts],['Windows 실행',windows],['공통 실행',shared],['Mac 실행',mac],['Python 코드',python]]){
+ for(const [name,entries] of [['AI 요청문',prompts],['Windows 실행',windows],['Python 코드',python]]){
   if(!entries.length)continue;const group=el('optgroup');group.label=name;
   entries.forEach(item=>{const option=el('option',item.label+' · '+item.target);option.value=String(choices.indexOf(item));group.append(option);});select.append(group);
  }
@@ -75,9 +73,7 @@ function renderScreenshots(stage){
   const figure=el('figure'),a=el('a'),img=el('img');
   a.href=resourceURL(shot.path);a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label',shot.alt+' 원본 크기로 열기');
   img.width=shot.width;img.height=shot.height;img.alt=shot.alt;img.loading='lazy';img.decoding='async';img.src=a.href;a.append(img);
-  const platform=shot.platform||(/Windows|윈도우/i.test(shot.filename+' '+shot.path)?'Windows':'macOS');
-  const caption=shot.caption.includes(platform)?shot.caption:platform+'에서 촬영한 조작 예시 · '+shot.caption;
-  figure.append(a,el('figcaption',caption));section.append(figure);
+  figure.append(a,el('figcaption',shot.caption));section.append(figure);
  }return section;
 }
 function renderLesson(lesson){
@@ -98,7 +94,7 @@ function commandRow(number,title,text,note){
 }
 function windowsSetup(){
  const section=el('section',null,'windows-setup');section.id='windows-start';section.tabIndex=-1;
- section.append(el('h3','Windows에서 같은 강의 화면 열기'),el('p','Parallels의 Windows 11을 켜고 PowerShell을 엽니다. 아래 명령을 한 줄씩 실행합니다. 저장소를 이미 내려받았다면 해당 폴더의 00_Start_Windows.cmd를 두 번 클릭합니다.'));
+ section.append(el('h3','Windows에서 강의 자료 열기'),el('p','Windows에서 PowerShell을 엽니다. 아래 명령을 한 줄씩 실행합니다. 자료를 이미 내려받았다면 HRDLecture 폴더의 00_Start_Windows.cmd를 두 번 클릭합니다.'));
  section.append(commandRow('1','강의 자료 내려받기','git clone https://github.com/01chungee10/HRDLecture.git','처음 한 번만 내려받습니다. Git이 설치되어 있어야 합니다.'),
  commandRow('2','강의 폴더로 이동','cd HRDLecture','방금 내려받은 폴더에서 다음 명령을 실행합니다.'),
  commandRow('3','통합 강의 화면 열기','.\\00_Start_Windows.cmd','로컬 서버와 브라우저가 열립니다. 강의 중에는 실행 창을 열어 둡니다.'));
@@ -112,7 +108,7 @@ const stageActions={
  start:['Windows에서 강의 폴더와 통합 페이지를 엽니다.','첨부 메뉴에서 준비 파일을 선택하고 읽기 확인 요청문을 입력합니다.','답변이 파일의 실제 항목을 가리키는지 확인합니다.'],
  research:['출처카드에서 발언자·발표일·적용 범위를 확인합니다.','조사 요청문을 입력하고 팀장에게 물을 질문을 고릅니다.','검토한 동향보고서를 다음 요구분석의 입력으로 저장합니다.'],
  needs:['원본 문서와 표에서 숫자·기준일·출처 위치를 확인합니다.','분석 요청문을 입력하고 요구 JSON을 원본과 대조합니다.','교육으로 연습할 행동과 현업에서 준비할 일을 정합니다.'],
- design:['검토한 요구분석 결과와 설계 조건을 첨부합니다.','학습목표·활동·평가기준을 요청하고 30분 활동의 정렬을 봅니다.','채택한 설계안과 자료 구성 JSON을 개발 단계에 넘깁니다.'],
+ design:['검토한 요구분석 결과와 설계 조건을 첨부합니다.','학습목표·활동·평가기준을 요청하고 30분 활동이 목표에 맞는지 확인합니다.','채택한 설계안과 자료 구성 JSON을 개발 단계에 넘깁니다.'],
  content:['설계안과 같은 사례로 이미지·영상·활동지를 요청합니다.','완성한 PPTX와 HTML을 열고 숫자와 판단 기준을 대조합니다.','참가자가 열 자료를 운영 공지에 연결합니다.'],
  operations:['워크숍 안내를 참가자 화면에서 열고 공지를 수정합니다.','질문·답변·투표를 확인하고 두 사람의 메일 미리보기를 비교합니다.','운영 기록을 내보내 평가 자료와 함께 읽습니다.'],
  evaluation:['참석·설문·업무기록에서 분석 질문과 표본을 확인합니다.','후기 군집의 점을 눌러 대표 원문을 읽고 Python 코드를 재실행합니다.','시간·행동·오류의 변화와 해석 조건을 개선안에 적습니다.'],
@@ -130,6 +126,12 @@ function renderStage(stage){
  const h=el(stage.id==='start'?'h1':'h2',stage.title);h.id=stage.id+'-title';section.append(h);
  if(stage.id==='start'){const w=flow.workshop||{};section.append(el('p',[w.date,w.start+'–'+w.end,w.minutes+'분','강사 한충석'].join(' · '),'workshop-meta'),el('p','운영지원팀의 월간 보고를 사례로 분석·설계·개발·운영·평가를 이어갑니다. 내부 명부·설문·업무기록은 실습용 데이터입니다.','stage-goal'));}
  else {if(stage.goal)section.append(el('p',stage.goal,'stage-goal'));for(const t of Array.isArray(stage.task)?stage.task:[stage.task])if(t)section.append(el('p',t,'stage-description'));}
+ if(stage.id==='start'){
+  const links=el('nav',null,'workshop-links');links.setAttribute('aria-label','강의 자료와 참여');
+  for(const [label,href] of [['Windows에서 시작','#windows-start'],['강의 브리핑',viewURL('12_시연/00_강의안내/19_강의브리핑/index.html')],['질문 남기기','https://01chungee10.github.io/Board/kyowon.html']]){
+   const a=el('a',label);a.href=href;if(!href.startsWith('#')){a.target='_blank';a.rel='noopener noreferrer';}links.append(a);
+  }section.append(links);
+ }
  const lessons=lecture.lessons.filter(l=>l.stage===stage.id);
  if(stage.id==='research')section.append(researchContext());
  lessons.filter(l=>!l.optional&&l.id!=='break').forEach(l=>section.append(renderLesson(l)));

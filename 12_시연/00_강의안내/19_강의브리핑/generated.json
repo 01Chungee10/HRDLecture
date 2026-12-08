@@ -1,0 +1,137 @@
+{
+ "note": "files the skill's tools wrote into this project, with their sha256 — written by the tools; do not edit (check.mjs, SKILL.md → Originality)",
+ "files": {
+  "audio/cues/c01.wav": {
+   "sha256": "10a0f2446c828108da1582c349a11d865f6a7c78a72aa0de450a312bcd0c472a",
+   "by": "tts.mjs"
+  },
+  "audio/cues/c02.wav": {
+   "sha256": "b6d3d9265a67a28bdff10e6f2a7e9ac20da064e1160f04784ef37ae6f5031578",
+   "by": "tts.mjs"
+  },
+  "audio/cues/c03.wav": {
+   "sha256": "8d009af0bb542bd2c2085f73ff5dd24f1ade1ca957f6c92e7f58307286acf084",
+   "by": "tts.mjs"
+  },
+  "audio/cues/c04.wav": {
+   "sha256": "08689fb3ce6fae0aaa89ed9b32d70efedac72b29d11cd9d6a8421d3ecfc5d6a4",
+   "by": "tts.mjs"
+  },
+  "audio/cues/c05.wav": {
+   "sha256": "29f5acdcde38c28c7c7fafa54e404b0707e226bdcd132e8f3c8a90d41ee6206f",
+   "by": "tts.mjs"
+  },
+  "audio/cues/c06.wav": {
+   "sha256": "6bb223b863f28438e60254f26ece2682ee258ec2fd9dd741f98b0e60de7c40ce",
+   "by": "tts.mjs"
+  },
+  "audio/cues/c07.wav": {
+   "sha256": "d038973ad9ac47576ad5349156a8e2443df5534a016872d9e349f8fc6701a0f1",
+   "by": "tts.mjs"
+  },
+  "audio/cues/c08.wav": {
+   "sha256": "fcc76515bcb58381bc7b20d3b7140a58018fbaa2e20ca5602b3d59f9fb4eb486",
+   "by": "tts.mjs"
+  },
+  "audio/cues/c09.wav": {
+   "sha256": "106a0508a21ae147e1490eaca05ef4f4427cc46727d92c20aa61853123a3f773",
+   "by": "tts.mjs"
+  },
+  "audio/cues/c10.wav": {
+   "sha256": "3e258714edaa2d323f244aba872d54e260efc35a384d57bd3aa103afdb4a11b4",
+   "by": "tts.mjs"
+  },
+  "audio/cues/c11.wav": {
+   "sha256": "76ff12e2e77ee7db12cd90cd449ec8ba1d0598729e4c2e8e5e2b5f21ba08aa6a",
+   "by": "tts.mjs"
+  },
+  "audio/cues/c12.wav": {
+   "sha256": "fbe91073ab8e9cb42a910d9eb152b880b080780a41c1f976eea1024d8b63fa2a",
+   "by": "tts.mjs"
+  },
+  "audio/cues/c13.wav": {
+   "sha256": "efbd93f37294caf50d2a05df7593a75e642b5bfa8aa3ee7c79d77a75cb1e2211",
+   "by": "tts.mjs"
+  },
+  "audio/cues/c14.wav": {
+   "sha256": "de0bc71edbf3eedb34f9ef0825dc4d7d791f108224c8281763c5d263479028a7",
+   "by": "tts.mjs"
+  },
+  "audio/cues/c15.wav": {
+   "sha256": "ea3166ff9aecbe36aed84efc59224bd73889f2f9b4965b7cab3b875122541522",
+   "by": "tts.mjs"
+  },
+  "audio/cues/c16.wav": {
+   "sha256": "bfc361acefae4000b4e83899a3829c934f27b546e68a3e35020589bd896bf670",
+   "by": "tts.mjs"
+  },
+  "audio/cues/c17.wav": {
+   "sha256": "a508e5a21879d2ebc8dfb6ca8235c776e575a19d461f20b6db951402ff38748b",
+   "by": "tts.mjs"
+  },
+  "audio/cues/c18.wav": {
+   "sha256": "19e24b01c7936026f29cca3ebf2f706be410270a84f5f8efa61210df42f936b6",
+   "by": "tts.mjs"
+  },
+  "audio/cues/c19.wav": {
+   "sha256": "f5bbbcf9a5c08627cf539ed8dd50d034c883e31c4e7e03557da7749d7b60626b",
+   "by": "tts.mjs"
+  },
+  "audio/cues/c20.wav": {
+   "sha256": "42b69b67b3d22354e02c569ab80cf5f49c441d0087ee9e2b0660d8cf12f6e590",
+   "by": "tts.mjs"
+  },
+  "audio/cues/c21.wav": {
+   "sha256": "a615491057b6aa416db959acb3277fa6a4995040d81c6dd1c7f0f27df0c76682",
+   "by": "tts.mjs"
+  },
+  "audio/cues/c22.wav": {
+   "sha256": "e3fcc096e100139b8704833f4d1a42414f3f6ab5229f34e0b41f707b708df5bd",
+   "by": "tts.mjs"
+  },
+  "audio/cues/c23.wav": {
+   "sha256": "eea4c1cf7d95f4c78551cc7764fa0ee36526c0b78d74bbc00ac3c7dfcad94888",
+   "by": "tts.mjs"
+  },
+  "audio/cues/c24.wav": {
+   "sha256": "8a11a753af6809857132a264d9b2d806ca504fd51391cc9d150a84b24e522c3e",
+   "by": "tts.mjs"
+  },
+  "audio/cues/c25.wav": {
+   "sha256": "e19099887c91738905a8425733ceb88f562deb4591653ee19f0ad1f24b72749f",
+   "by": "tts.mjs"
+  },
+  "audio/cues/c26.wav": {
+   "sha256": "e00bb27069d506907e8d1652a885e01decf99d4629f02936b04e5e88b6c5705b",
+   "by": "tts.mjs"
+  },
+  "audio/cues/c27.wav": {
+   "sha256": "efbd93f37294caf50d2a05df7593a75e642b5bfa8aa3ee7c79d77a75cb1e2211",
+   "by": "tts.mjs"
+  },
+  "audio/cues/c28.wav": {
+   "sha256": "106a0508a21ae147e1490eaca05ef4f4427cc46727d92c20aa61853123a3f773",
+   "by": "tts.mjs"
+  },
+  "audio/cues/c29.wav": {
+   "sha256": "36e000d3741fd6e8c20cd323d5b305919b7395296e9e2bd5fe9475682b0fa3a0",
+   "by": "tts.mjs"
+  },
+  "audio/cues/c30.wav": {
+   "sha256": "15a9c86a0a004b6460e18d0985aac873a3a5e9238fd0d77562b37ca5acbf8b34",
+   "by": "tts.mjs"
+  },
+  "audio/cues/c31.wav": {
+   "sha256": "6aa1bffcdfa897bc780b13ab6a53c064a32ede95070aaf82cf663509892cd705",
+   "by": "tts.mjs"
+  },
+  "audio/narration.mp3": {
+   "sha256": "2ee2b11950df0e25bcb2ea5d2426134bb8e627bcf63f286e57558cbd56ea4b01",
+   "by": "tts.mjs"
+  },
+  "audio/narration.wav": {
+   "sha256": "115b24d279b3c212b8e5627c43ef1d5306798ee1f380cba901c271dac3448fd1",
+   "by": "tts.mjs"
+  }
+ }
+}

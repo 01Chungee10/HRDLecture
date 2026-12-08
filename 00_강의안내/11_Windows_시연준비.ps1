@@ -15,8 +15,11 @@ foreach ($name in @('git.exe','py.exe','node.exe','npm.cmd','code.cmd','codex.cm
 if (Get-Command py.exe -ErrorAction SilentlyContinue) { & py.exe -0p }
 if (Get-Command git.exe -ErrorAction SilentlyContinue) { & git.exe rev-parse --short HEAD }
 if (Get-Command codex.cmd -ErrorAction SilentlyContinue) { & codex.cmd login status }
+$chatgpt = Get-StartApps | Where-Object { $_.Name -eq 'ChatGPT' }
+if ($chatgpt) { Write-Host 'READY   ChatGPT desktop app' }
+else { Write-Host 'MISSING ChatGPT desktop app - https://chatgpt.com/download/' -ForegroundColor Yellow }
 $office = Join-Path $env:ProgramFiles 'Microsoft Office\root\Office16'
-foreach ($name in @('EXCEL.EXE','OUTLOOK.EXE','POWERPNT.EXE')) {
+foreach ($name in @('EXCEL.EXE','OUTLOOK.EXE','POWERPNT.EXE','WINWORD.EXE')) {
     Write-Host ($name + ': ' + (Test-Path (Join-Path $office $name)))
 }
 Write-Host 'Open the workshop: .\00_Start_Windows.cmd'

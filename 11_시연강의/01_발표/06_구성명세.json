@@ -16,217 +16,217 @@
     {
       "id": "today",
       "section": "도입",
-      "title": "ADDIE 단계마다 다음 일에 쓸 결과를 남깁니다",
-      "state": "강의 구성"
+      "title": "강의 순서와 단계별 산출물",
+      "state": ""
     },
     {
       "id": "one-case",
       "section": "도입",
-      "title": "프롬프트를 주면 읽고 쓸 결과를 만들어 줍니다",
-      "state": "강의 구성"
+      "title": "자료·목적·기준을 담은 AI 요청",
+      "state": ""
     },
     {
       "id": "baseline",
       "section": "분석",
-      "title": "월간 보고에 쓰는 44시간 중 어디부터 살펴볼까요?",
-      "state": "강의 구성"
+      "title": "월간 보고 44시간의 업무 문제",
+      "state": ""
     },
     {
       "id": "research-question",
       "section": "분석",
-      "title": "워드·한글·엑셀·PPT·PDF·이미지에서 근거 찾기",
-      "state": "강의 구성"
+      "title": "문서 형식별 요구 근거 확인",
+      "state": ""
     },
     {
       "id": "source-cards",
       "section": "분석",
-      "title": "시스템 지시문에 결과의 형식과 확인 규칙을 적습니다",
-      "state": "강의 구성"
+      "title": "시스템 지시문과 JSON 출력 기준",
+      "state": ""
     },
     {
       "id": "codex-skill",
       "section": "분석",
-      "title": "읽을 수 있는 내용과 사람이 확인할 내용을 표시합니다",
-      "state": "강의 구성"
+      "title": "원문 추출과 검토 대상 구분",
+      "state": ""
     },
     {
       "id": "combine-inputs",
       "section": "분석",
-      "title": "검토한 JSON을 교육 요구의 이력으로 저장합니다",
-      "state": "강의 구성"
+      "title": "교육 요구의 JSON 이력",
+      "state": ""
     },
     {
       "id": "needs-signals",
       "section": "분석",
-      "title": "설계에 넘길 교육 요구를 한 가지 고릅니다",
-      "state": "강의 구성"
+      "title": "설계에 반영할 교육 요구 선정",
+      "state": ""
     },
     {
       "id": "skills-model",
       "section": "분석",
-      "title": "직무기술서와 성과목표에서 역량 후보를 찾습니다",
-      "state": "강의 구성"
+      "title": "직무·성과목표 기반 역량 후보",
+      "state": ""
     },
     {
       "id": "evidence-chain",
       "section": "동향·요구분석",
-      "title": "어느 격차를 먼저 다룰까요?",
+      "title": "수행 격차와 우선순위",
       "state": "HRD 담당자 시연"
     },
     {
       "id": "intervention-choice",
       "section": "설계",
-      "title": "분석 JSON을 첨부하고 교육으로 다룰 행동을 요청합니다",
-      "state": "강의 구성"
+      "title": "요구분석을 학습목표로 전환",
+      "state": ""
     },
     {
       "id": "alignment",
       "section": "설계",
-      "title": "목표에 조건과 통과 기준을 넣습니다",
-      "state": "강의 구성"
+      "title": "학습목표와 평가 기준 정렬",
+      "state": ""
     },
     {
       "id": "scaffolding",
       "section": "설계",
-      "title": "완성 예시부터 혼자 판단하기까지 30분",
-      "state": "강의 구성"
+      "title": "30분 실습: 시범·연습·독립 수행",
+      "state": ""
     },
     {
       "id": "transfer",
       "section": "설계",
-      "title": "수업에서 통과한 행동을 업무에서도 볼 수 있을까요?",
-      "state": "강의 구성"
+      "title": "수업 수행과 현업 적용의 확인",
+      "state": ""
     },
     {
       "id": "content-demo",
       "section": "개발",
-      "title": "한 설계에서 시연용 콘텐츠를 만듭니다",
-      "state": "강의 구성"
+      "title": "설계안 기반 교육자료 제작",
+      "state": ""
     },
     {
       "id": "media-production",
       "section": "개발",
-      "title": "이미지 지시문에서 영상의 장면까지",
-      "state": "강의 구성"
+      "title": "이미지 요청문과 영상 장면 설계",
+      "state": ""
     },
     {
       "id": "notebook-audio",
       "section": "개발",
-      "title": "같은 원본을 읽고 듣는 자료로 바꿉니다",
-      "state": "강의 구성"
+      "title": "원자료를 활용한 복습·음성 자료",
+      "state": ""
     },
     {
       "id": "break",
       "section": "휴식",
-      "title": "10분 쉬고 16시 45분에 다시 만납니다",
+      "title": "휴식 · 16:45 재개",
       "state": "16:35–16:45"
     },
     {
       "id": "operations-entry",
       "section": "운영",
-      "title": "워크숍 안내를 참가자 입장에서 엽니다",
-      "state": "강의 구성"
+      "title": "참가자용 워크숍 안내",
+      "state": ""
     },
     {
       "id": "tool-roles",
       "section": "운영",
-      "title": "브라우저와 Copilot에 어떤 일을 맡길까요?",
-      "state": "강의 구성"
+      "title": "브라우저·Copilot 업무 위임",
+      "state": ""
     },
     {
       "id": "live-edit",
       "section": "교육 운영",
-      "title": "2차시 공지에 열어야 할 자료를 적습니다",
+      "title": "활동지를 바로 찾을 수 있는 교육 공지",
       "state": "수정·확인·게시"
     },
     {
       "id": "live-interaction",
       "section": "교육 운영",
-      "title": "참가자 질문에 답하고 두 화면에서 확인합니다",
+      "title": "질문·답변의 등록과 공유",
       "state": "실제 연결 상태에서 확인"
     },
     {
       "id": "operations-handoff",
       "section": "운영",
-      "title": "엑셀 명단과 질문 기록으로 메일을 개인화합니다",
-      "state": "강의 구성"
+      "title": "수신자별 교육 안내와 피드백 메일",
+      "state": ""
     },
     {
       "id": "evaluation-cohorts",
       "section": "평가",
-      "title": "반응과 행동, 성과를 각각 어떤 자료로 볼까요?",
-      "state": "강의 구성"
+      "title": "평가 질문별 자료와 분석 방법",
+      "state": ""
     },
     {
       "id": "reaction",
       "section": "교육 결과",
-      "title": "후기에서 오류 검토 연습이 필요하다는 말이 나왔습니다",
+      "title": "후기 원문에서 찾은 개선 요구",
       "state": "질문 1 · 교육 경험"
     },
     {
       "id": "regression",
       "section": "평가",
-      "title": "구조방정식으로 어떤 관계를 살펴볼까요?",
-      "state": "강의 구성"
+      "title": "문항과 변수 간 관계: 구조방정식",
+      "state": ""
     },
     {
       "id": "matching",
       "section": "교육 결과",
-      "title": "교육을 듣지 않은 팀도 보고 시간이 줄었습니다",
+      "title": "비슷한 팀끼리 비교한 보고 시간",
       "state": "보고 한 건에 쓴 시간"
     },
     {
       "id": "did",
       "section": "교육 결과",
-      "title": "참여팀의 건당 보고 시간이 12.21분 더 줄었습니다",
+      "title": "참여팀의 보고 시간 추가 단축: 건당 12.21분",
       "state": "질문 2·3 · 조건을 붙여 읽기"
     },
     {
       "id": "rdd",
       "section": "교육 결과",
-      "title": "선발선 바로 위와 아래를 비교하면 어떨까요?",
+      "title": "선발 기준점 주변의 변화 비교",
       "state": "선택 확장 · 별도 자료"
     },
     {
       "id": "kote",
       "section": "교육 결과",
-      "title": "도움이 됐다는 후기에도 걱정이 담깁니다",
+      "title": "후기에 함께 담긴 만족과 걱정",
       "state": "선택 확장 · 기존 실제 모형 결과"
     },
     {
       "id": "stm-topics",
       "section": "교육 결과",
-      "title": "후기 600건에서 반복되는 불편을 찾습니다",
+      "title": "후기 600건의 반복 주제",
       "state": "선택 확장 · 별도 600문서"
     },
     {
       "id": "stm-covariates",
       "section": "교육 결과",
-      "title": "처음 쓰는 사람에게 어떤 안내를 더 줄까요?",
+      "title": "AI 사전 경험에 따른 지원 요구",
       "state": "선택 확장 · 공변량과 관련성"
     },
     {
       "id": "stm-content",
       "section": "교육 결과",
-      "title": "사무와 현장은 어떤 예시를 원했을까요?",
+      "title": "직무별 후기와 교육 사례 선택",
       "state": "선택 확장 · 직무별 후기"
     },
     {
       "id": "joint-reading",
       "section": "교육 결과",
-      "title": "오류 검토는 수업에서, 파일 권한은 현업에서",
+      "title": "교육 개선과 현업 지원의 역할",
       "state": "질문 4 · 개선안 제안"
     },
     {
       "id": "report",
       "section": "보고·현업 적용",
-      "title": "결과보고서에 올릴 두 가지 결정",
+      "title": "결과보고: 다음 기수 개선과 과정 확대",
       "state": "팀장 교육 결과보고"
     },
     {
       "id": "take-home",
       "section": "보고·현업 적용",
-      "title": "다음 기수에는 원문을 다시 볼 1분을 둡니다",
+      "title": "차기 활동지 개정과 내 업무 적용",
       "state": "내 자료로 이어서 실행"
     }
   ],

@@ -4,10 +4,10 @@ import React from 'react';
 import {createRoot} from 'react-dom/client';
 import {flushSync} from 'react-dom';
 import {Theme} from '@astryxdesign/core/theme';
-import {neutralTheme} from '@astryxdesign/theme-neutral/built';
+import {kyowonHrdTheme as kyowonTheme} from './kyowon-hrd.js';
 import {Button} from '@astryxdesign/core/Button';
 import '@astryxdesign/core/astryx.css';
-import '@astryxdesign/theme-neutral/theme.css';
+import './07_교원테마.css';
 import '../../11_시연강의/08_디자인/05_Astryx보완.css';
 
 const roots = new Map();
@@ -38,7 +38,7 @@ function upgradeButton(target) {
   const root = createRoot(host);
   try {
     flushSync(() => root.render(
-      <Theme theme={neutralTheme} mode="light">
+      <Theme theme={kyowonTheme} mode="light">
         <Button label={label} type={type} variant={variant} isDisabled={false} size="md"/>
       </Theme>
     ));

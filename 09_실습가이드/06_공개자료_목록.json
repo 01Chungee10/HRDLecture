@@ -2,11 +2,26 @@
   "version": 1,
   "purpose": "GitHub Pages에 제공할 검토된 교육자료의 목록이다. 공개 원본 저장소에는 제작관리·교수자 자료도 포함된다. 이 목록은 사이트 배포 범위를 정하며 저장소의 접근 권한을 제한하지 않는다.",
   "files": [
-    {"path": "00_Start_Windows.cmd", "kind": "code"},
-    {"path": "00_강의안내/11_Windows_시연준비.ps1", "kind": "code"},
-    {"path": "00_강의안내/12_Windows_시연안내.md", "kind": "markdown"},
-    {"path": "09_실습가이드/05_로컬실행.py", "kind": "code"},
-    {"path": "12_시연/00_강의안내/18_통합강의본문.js", "kind": "javascript"},
+    {
+      "path": "00_Start_Windows.cmd",
+      "kind": "code"
+    },
+    {
+      "path": "00_강의안내/11_Windows_시연준비.ps1",
+      "kind": "code"
+    },
+    {
+      "path": "00_강의안내/12_Windows_시연안내.md",
+      "kind": "markdown"
+    },
+    {
+      "path": "09_실습가이드/05_로컬실행.py",
+      "kind": "code"
+    },
+    {
+      "path": "12_시연/00_강의안내/18_통합강의본문.js",
+      "kind": "javascript"
+    },
     {
       "path": "00_강의안내/06_Clone후_단계별실습.md",
       "kind": "markdown"
@@ -2494,6 +2509,786 @@
     {
       "path": "12_시연/07_결과보고/07_입력사본_검증.json",
       "kind": "json"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/audio/cues/c01.wav",
+      "kind": "audio"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/audio/cues/c02.wav",
+      "kind": "audio"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/audio/cues/c03.wav",
+      "kind": "audio"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/audio/cues/c04.wav",
+      "kind": "audio"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/audio/cues/c05.wav",
+      "kind": "audio"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/audio/cues/c06.wav",
+      "kind": "audio"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/audio/cues/c07.wav",
+      "kind": "audio"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/audio/cues/c08.wav",
+      "kind": "audio"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/audio/cues/c09.wav",
+      "kind": "audio"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/audio/cues/c10.wav",
+      "kind": "audio"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/audio/cues/c11.wav",
+      "kind": "audio"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/audio/cues/c12.wav",
+      "kind": "audio"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/audio/cues/c13.wav",
+      "kind": "audio"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/audio/cues/c14.wav",
+      "kind": "audio"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/audio/cues/c15.wav",
+      "kind": "audio"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/audio/cues/c16.wav",
+      "kind": "audio"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/audio/cues/c17.wav",
+      "kind": "audio"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/audio/cues/c18.wav",
+      "kind": "audio"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/audio/cues/c19.wav",
+      "kind": "audio"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/audio/cues/c20.wav",
+      "kind": "audio"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/audio/cues/c21.wav",
+      "kind": "audio"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/audio/cues/c22.wav",
+      "kind": "audio"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/audio/cues/c23.wav",
+      "kind": "audio"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/audio/cues/c24.wav",
+      "kind": "audio"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/audio/cues/c25.wav",
+      "kind": "audio"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/audio/cues/c26.wav",
+      "kind": "audio"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/audio/cues/c27.wav",
+      "kind": "audio"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/audio/cues/c28.wav",
+      "kind": "audio"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/audio/cues/c29.wav",
+      "kind": "audio"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/audio/cues/c30.wav",
+      "kind": "audio"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/audio/cues/c31.wav",
+      "kind": "audio"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/audio/narration.mp3",
+      "kind": "audio"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/audio/narration.wav",
+      "kind": "audio"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/css/fxkit.css",
+      "kind": "code"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/css/look.css",
+      "kind": "code"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/css/player.css",
+      "kind": "code"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/css/reckit.css",
+      "kind": "code"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/css/style.css",
+      "kind": "code"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/css/typefx.css",
+      "kind": "code"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/Pretendard-LICENSE.txt",
+      "kind": "text"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/PretendardVariable.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/d2coding/D2Coding-Ver1.3.3-20260725.ttf",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/d2coding/D2CodingBold-Ver1.3.3-20260725.ttf",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/d2coding/OFL.txt",
+      "kind": "text"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/LICENSE",
+      "kind": "text"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-0-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-1-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-10-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-100-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-101-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-102-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-103-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-104-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-105-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-106-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-107-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-108-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-109-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-11-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-110-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-111-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-112-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-113-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-114-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-115-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-116-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-117-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-118-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-119-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-12-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-13-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-14-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-15-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-16-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-17-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-18-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-19-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-2-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-20-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-21-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-22-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-23-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-24-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-25-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-26-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-27-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-28-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-29-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-3-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-30-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-31-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-32-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-33-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-34-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-35-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-36-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-37-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-38-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-39-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-4-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-40-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-41-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-42-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-43-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-44-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-45-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-46-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-47-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-48-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-49-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-5-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-50-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-51-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-52-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-53-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-54-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-55-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-56-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-57-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-58-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-59-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-6-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-60-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-61-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-62-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-63-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-64-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-65-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-66-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-67-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-68-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-69-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-7-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-70-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-700.css",
+      "kind": "code"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-71-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-72-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-73-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-74-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-75-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-76-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-77-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-78-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-79-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-8-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-80-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-81-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-82-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-83-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-84-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-85-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-86-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-87-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-88-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-89-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-9-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-90-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-91-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-92-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-93-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-94-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-95-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-96-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-97-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-98-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-99-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-cyrillic-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-korean-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-latin-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-latin-ext-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/fonts/noto-sans-kr/noto-sans-kr-vietnamese-700-normal.woff2",
+      "kind": "font"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/generated.json",
+      "kind": "json"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/index.html",
+      "kind": "html"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/js/art/core.js",
+      "kind": "javascript"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/js/cues.js",
+      "kind": "javascript"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/js/fxkit.js",
+      "kind": "javascript"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/js/media-src.js",
+      "kind": "javascript"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/js/media.js",
+      "kind": "javascript"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/js/player.js",
+      "kind": "javascript"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/js/reckit.js",
+      "kind": "javascript"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/js/scenes.js",
+      "kind": "javascript"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/js/sync.js",
+      "kind": "javascript"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/js/typefx.js",
+      "kind": "javascript"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/script.json",
+      "kind": "json"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/script.txt",
+      "kind": "text"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/vendor/gsap/CustomBounce.min.js",
+      "kind": "javascript"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/vendor/gsap/CustomEase.min.js",
+      "kind": "javascript"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/vendor/gsap/CustomWiggle.min.js",
+      "kind": "javascript"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/vendor/gsap/DrawSVGPlugin.min.js",
+      "kind": "javascript"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/vendor/gsap/MorphSVGPlugin.min.js",
+      "kind": "javascript"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/vendor/gsap/MotionPathPlugin.min.js",
+      "kind": "javascript"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/vendor/gsap/ScrambleTextPlugin.min.js",
+      "kind": "javascript"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/vendor/gsap/SplitText.min.js",
+      "kind": "javascript"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/vendor/gsap/TextPlugin.min.js",
+      "kind": "javascript"
+    },
+    {
+      "path": "12_시연/00_강의안내/19_강의브리핑/vendor/gsap/gsap.min.js",
+      "kind": "javascript"
     }
   ]
 }

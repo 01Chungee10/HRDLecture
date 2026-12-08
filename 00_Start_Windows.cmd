@@ -1,5 +1,6 @@
 @echo off
 setlocal
+title HRD x AI - Windows local lesson
 cd /d "%~dp0"
 for /f "delims=" %%P in ('powershell.exe -NoProfile -Command "[Environment]::GetEnvironmentVariable('Path','Machine')+';'+[Environment]::GetEnvironmentVariable('Path','User')"') do set "PATH=%%P"
 set "HRD_PYTHON=py -3.11"
@@ -31,6 +32,9 @@ node --version
 call npm.cmd --version
 call codex.cmd --version
 call codex.cmd login status
+echo.
+echo ChatGPT desktop app:
+powershell.exe -NoProfile -Command "if (Get-StartApps | Where-Object {$_.Name -eq 'ChatGPT'}) {'ChatGPT installed'} else {'ChatGPT not detected - https://chatgpt.com/download/'}"
 echo.
 echo Office desktop apps:
 if exist "%ProgramFiles%\Microsoft Office\root\Office16\EXCEL.EXE" echo Excel installed

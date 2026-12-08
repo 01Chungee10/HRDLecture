@@ -1,4 +1,5 @@
 import {build} from 'esbuild';
+import {execFileSync} from 'node:child_process';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
@@ -6,6 +7,12 @@ const source=path.dirname(fileURLToPath(import.meta.url));
 const guide=path.dirname(source);
 const design=path.join(path.dirname(guide),'11_시연강의/08_디자인');
 const check=process.argv.includes('--check');
+const themeArgs=[
+  path.join(source,'node_modules/@astryxdesign/cli/clients/cli/bin/astryx.mjs'),
+  'theme','build','06_교원테마.ts','--out','07_교원테마.css',
+  ...(check?['--check']:[]),
+];
+execFileSync(process.execPath,themeArgs,{cwd:source,stdio:'inherit'});
 const jobs=[
   {entry:'01_앱.jsx',directory:guide,js:'22_스크롤앱.js',css:'23_스크롤앱.css'},
   {entry:'05_시연UI.jsx',directory:design,js:'06_AstryxUI.js',css:'07_AstryxUI.css'},

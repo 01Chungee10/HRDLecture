@@ -2,7 +2,7 @@
 import React, {useCallback, useEffect, useRef, useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {Theme} from '@astryxdesign/core/theme';
-import {neutralTheme} from '@astryxdesign/theme-neutral/built';
+import {kyowonHrdTheme as kyowonTheme} from './kyowon-hrd.js';
 import {Heading, Text} from '@astryxdesign/core/Text';
 import {Button} from '@astryxdesign/core/Button';
 import {HStack, VStack} from '@astryxdesign/core/Stack';
@@ -12,8 +12,7 @@ import {Collapsible} from '@astryxdesign/core/Collapsible';
 import {Stage} from './02_학습본문.jsx';
 import '@astryxdesign/core/reset.css';
 import '@astryxdesign/core/astryx.css';
-import '@astryxdesign/theme-neutral/theme.css';
-import '@astryxdesign/theme-neutral/fonts.css';
+import './07_교원테마.css';
 import './03_배치.css';
 
 const data = window.HRD_ENTERPRISE;
@@ -148,7 +147,7 @@ function App() {
     </VStack>
   </Collapsible>;
 
-  return <Theme theme={neutralTheme} mode="light">
+  return <Theme theme={kyowonTheme} mode="light">
     <VStack className="course-page" gap={0}>
       <a className="skip-link" href="#setup" onClick={e=>{e.preventDefault();navigate('setup');}}>실습 본문으로 건너뛰기</a>
       <HStack as="header" className="site-header" gap={4} wrap="wrap" vAlign="center">
