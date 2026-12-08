@@ -270,7 +270,7 @@ add('live-interaction','교육 운영','참가자 질문에 답하고 두 화면
     state='실제 연결 상태에서 확인')
 
 add('operations-handoff','교육 운영','반복 질문을 다음 차시 안내로 바꿉니다',
-    '<p>내려받은 질문·응답 기록을 AI에 주고 공지에서 미리 답할 문의를 찾습니다. 담당자는 요약 옆에 실제 질문을 열어 답이 맞는지 확인합니다.</p><div class="grid two"><div class="surface stack"><p class="mini-label">다음 기수 공지에 넣을 문장 예시</p><p>“2차시에는 활동지에 있는 월간 보고 사례를 씁니다. 개인이나 팀의 원본 파일은 수업에 가져오지 않아도 됩니다.”</p></div><div class="surface stack"><p class="mini-label">수업 뒤 확인할 질문</p><p>승인된 최신본이 열리나요? 열리지 않으면 파일명과 담당자를 확인하고 실습 자료로 진행합니다.</p></div></div>'+actions(link('운영 팁 · Codex와 Copilot',ax('00_강의안내/13_단계별AI활용.html')+'#implementation','action secondary'),action('서버 사전 실행 기록',ax('05_교육운영/04_완성자료/07_실행확인.json')),prompt_button('시연방 기록 요약 요청문','ops-summary')),
+    '<p>내려받은 질문·응답 기록을 AI에 주고 공지에서 미리 답할 문의를 찾습니다. 담당자는 요약 옆에 실제 질문을 열어 답이 맞는지 확인합니다.</p><div class="grid two"><div class="surface stack"><p class="mini-label">다음 기수 공지에 넣을 문장 예시</p><p>“2차시에는 활동지에 있는 월간 보고 사례를 씁니다. 개인이나 팀의 원본 파일은 수업에 가져오지 않아도 됩니다.”</p></div><div class="surface stack"><p class="mini-label">수업 뒤 확인할 질문</p><p>승인된 최신본이 열리나요? 열리지 않으면 파일명과 담당자를 확인하고 실습 자료로 진행합니다.</p></div></div>'+actions(link('워크숍 참가 안내 예시',ax('05_교육운영/04_완성자료/12_워크숍안내.html'),'action secondary'),link('운영 팁 · Codex와 Copilot',ax('00_강의안내/13_단계별AI활용.html')+'#implementation','action secondary'),action('서버 사전 실행 기록',ax('05_교육운영/04_완성자료/07_실행확인.json')),prompt_button('시연방 기록 요약 요청문','ops-summary')),
     notes(resources=[('운영 기록 요약양식',ax('05_교육운영/02_준비자료/06_운영기록_요약양식.md'))]),
     state='운영 기록 요약')
 
