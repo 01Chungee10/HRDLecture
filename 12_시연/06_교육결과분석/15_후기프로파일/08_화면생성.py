@@ -116,7 +116,7 @@ def render(s, features, by_text, prompt, command, powershell, survey_href, visua
     p = s['provenance']
     return f"""<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AX 후기의 정서와 현업 적용 조건</title><style>{CSS}\n{chart_css}</style></head><body><main>
+<title>01_후기프로파일</title><style>{CSS}\n{chart_css}</style></head><body><main>
 <header><p class="kicker">교원그룹 AX 특강 · 가상 자료 시연</p><h1>후기에서 현업 적용 조건 읽기</h1>
 <p>설문 {s['n_total']}건 중 주관식 답변은 {s['n_valid']}건이고 {s['n_missing']}건은 빈칸입니다. 이 가상 자료에서 반복된 문장을 한 번씩만 세면 {s['n_unique']}개입니다.</p></header>
 <section><h2>한 문장에 담긴 두 가지 평가</h2>{mixed}

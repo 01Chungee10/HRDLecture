@@ -22,6 +22,12 @@ from urllib.parse import quote, unquote, urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
+FILE_NAMES = json.loads(Path(__file__).with_name("33_자료명칭.json").read_text(encoding="utf-8"))
+
+
+def published_filename(origin):
+    basename = PurePosixPath(origin).name
+    return FILE_NAMES.get(basename, basename) if origin.startswith(("11_시연강의/", "12_시연/")) else basename
 GUIDE = "09_실습가이드"
 COURSE_ID = "SYN_AX_PRODUCTIVITY_2027_01"
 ENTERPRISE_COURSE_ID = "SYN_COURSE_AI_LEADER_2027_01"
@@ -253,6 +259,8 @@ def render_markdown(text, origin, allowed):
     lines = text.splitlines()
     output = []
     blocks = 0
+    use_filename_heading = origin.startswith(("11_시연강의/", "12_시연/")) and re.match(r"\d{2}_", published_filename(origin))
+    first_heading = True
     i = 0
     while i < len(lines):
         line = lines[i]
@@ -284,7 +292,11 @@ def render_markdown(text, origin, allowed):
         heading = re.match(r"^(#{1,6})\s+(.*)", line)
         if heading:
             level = len(heading.group(1))
-            output.append(f"<h{level}>" + fmt(heading.group(2)) + f"</h{level}>")
+            if level == 1 and first_heading and use_filename_heading:
+                output.append("<h1>" + html.escape(Path(published_filename(origin)).stem) + "</h1>")
+                first_heading = False
+            else:
+                output.append(f"<h{level}>" + fmt(heading.group(2)) + f"</h{level}>")
             i += 1
             continue
         if re.match(r"^\s*[-*_]{3,}\s*$", line):
@@ -329,16 +341,19 @@ def render_markdown(text, origin, allowed):
             i += 1
         output.append("<p>" + fmt(" ".join(paragraph)) + "</p>")
     title_match = re.search(r"^#\s+(.*)", text, re.M)
-    title = title_match.group(1) if title_match else Path(origin).stem
+    title = Path(published_filename(origin)).stem if use_filename_heading else (title_match.group(1) if title_match else Path(origin).stem)
+    if use_filename_heading and first_heading:
+        output.insert(0, "<h1>" + html.escape(title) + "</h1>")
     return render_document(title, "\n".join(output), origin, "Markdown 내려받기")
 
 
 def render_source(text, origin):
     suffix = Path(origin).suffix.lower()
     language = {".py": "python", ".ps1": "powershell", ".js": "javascript", ".mjs": "javascript", ".r": "r"}.get(suffix, suffix.lstrip("."))
-    body = '<h1>' + html.escape(Path(origin).name) + '</h1>'
+    filename = published_filename(origin)
+    body = '<h1>' + html.escape(filename) + '</h1>'
     body += code_block(text, language, 1)
-    return render_document(Path(origin).name, body, origin, "원본 파일 내려받기")
+    return render_document(filename, body, origin, "원본 파일 내려받기")
 
 
 def render_document(title, body, origin, download_label):
@@ -355,7 +370,7 @@ def render_document(title, body, origin, download_label):
 :root{{color-scheme:light;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#333333;background:#ffffff}}body{{margin:0;font-size:17px;line-height:1.8}}main{{max-width:900px;margin:32px auto;padding:30px 36px;background:white;border:1px solid #e5e5e5;border-radius:12px}}nav{{display:flex;flex-wrap:wrap;gap:18px;padding-bottom:20px;border-bottom:1px solid #e5e5e5;font-size:15px}}a{{color:#a43f00;text-underline-offset:4px}}h1{{font-size:30px;line-height:1.4}}h2{{font-size:24px;margin-top:42px}}h3{{font-size:20px;margin-top:30px}}code{{font-size:.88em;background:#f7f7f7;border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}}pre{{background:#f7f7f7;color:#333333;padding:18px;overflow:auto;border-radius:8px;line-height:1.6}}pre code{{background:none;padding:0;color:inherit;white-space:pre;overflow-wrap:normal}}blockquote{{margin:20px 0;padding:4px 18px;border-left:3px solid #ff7200;background:#fafafa;font-size:15px}}.table-wrap{{overflow:auto;margin:20px 0}}table{{border-collapse:collapse;width:100%;font-size:15px}}th,td{{border:1px solid #e5e5e5;padding:10px 12px;text-align:left;vertical-align:top}}th{{background:#f7f7f7}}li{{margin:7px 0}}@media(max-width:650px){{main{{margin:0;padding:22px 18px;border:0;border-radius:0}}h1{{font-size:26px}}}}
 .code-snippet{{margin:20px 0;border:1px solid #e5e5e5;border-radius:9px;overflow:hidden}}.code-header{{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 14px;background:#f7f7f7;font-size:14px;font-weight:600}}.code-snippet pre{{margin:0;border-radius:0;max-height:70vh}}button{{font:inherit;color:#fff;background:#a43f00;border:1px solid #a43f00;border-radius:5px;padding:7px 12px;cursor:pointer}}button:focus-visible,a:focus-visible{{outline:3px solid #cb580b;outline-offset:3px}}.copy-status{{font-size:14px;color:#555555}}.copy-status:empty{{margin:0}}pre:focus-visible{{outline:3px solid #cb580b}}
 .document-image{{display:block;max-width:100%;height:auto;border:1px solid #e5e5e5;border-radius:8px}}
-</style><link rel="stylesheet" href="{brand_css}"></head><body><main><nav aria-label="자료 이동"><a href="{back}">실습 안내로 돌아가기</a><a href="{raw}" download>{html.escape(download_label)}</a></nav>
+</style><link rel="stylesheet" href="{brand_css}"></head><body><main><nav aria-label="자료 이동"><a href="{back}">실습 안내로 돌아가기</a><a href="{raw}" download="{html.escape(published_filename(origin), quote=True)}">{html.escape(download_label)}</a></nav>
 <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
 {body}
 </main><script src="{copy_script}"></script></body></html>'''

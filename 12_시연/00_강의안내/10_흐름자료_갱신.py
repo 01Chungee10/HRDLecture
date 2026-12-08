@@ -5,6 +5,7 @@ import json,re
 ROOT=Path(__file__).resolve().parents[2]
 HERE=Path(__file__).resolve().parent
 SCENARIO=json.loads((HERE/"06_시나리오기준.json").read_text())
+FILE_NAMES = json.loads((ROOT / "07_제작관리/33_자료명칭.json").read_text(encoding="utf-8"))
 SPEC=[
 ('start', '00', '강의안내', 10, '월간 보고 20건에 44시간. 교육으로 어디까지 줄일 수 있을까요?', '가상 운영지원팀의 월간 보고를 예로 듭니다. 무엇을 연습시킬지 정하고, 그 연습이 실제 업무에 도움이 됐는지 살펴봅니다.', []),
 ('research', '01', '교육동향조사', 20, '경영진의 말에서 교육팀이 물어볼 질문 찾기', '교원그룹 경영진이 공개적으로 강조한 내용과 그룹의 실행계획을 읽습니다. 가상 팀의 보고 업무에 적용한다면 무엇이 달라져야 할지, 현업에 물어볼 질문을 적습니다.', [('교육동향 조사보고서', '01_교육동향_조사보고서.md', 'author_example')]),
@@ -17,7 +18,11 @@ SPEC=[
 ]
 def rel(p): return p.relative_to(ROOT).as_posix()
 def item(label,path,kind=None):
-    x={"label":label,"path":path}
+    basename = Path(path).name
+    name = FILE_NAMES.get(basename, basename)
+    x={"label":name.rsplit(".", 1)[0],"path":path,"filename":name}
+    if label != x["label"]:
+        x["description"] = label
     if kind:x["kind"]=kind
     return x
 def fenced_sections(content):

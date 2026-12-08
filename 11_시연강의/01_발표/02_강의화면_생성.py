@@ -2,6 +2,7 @@
 """새 AX 사례의 준비자료·요청문·결과를 35장 강의 화면으로 만든다."""
 from pathlib import Path
 from html import escape
+from urllib.parse import urlsplit
 import xml.etree.ElementTree as ET
 import csv
 import argparse
@@ -13,6 +14,7 @@ HERE = Path(__file__).resolve().parent
 BASE = HERE.parent
 ROOT = BASE.parent
 AX = ROOT / '12_시연'
+FILE_NAMES = json.loads((ROOT / '07_제작관리/33_자료명칭.json').read_text(encoding='utf-8'))
 S1 = AX / '01_교육동향조사'
 S2 = AX / '02_교육요구분석'
 S3 = AX / '03_교육과정설계'
@@ -58,8 +60,19 @@ def jump(label,target):
 def link(label, href, cls=''):
     return f'<a href="{escape(href, quote=True)}" target="_blank" rel="noopener" class="{cls}">{escape(label)}</a>'
 
+def file_name(href):
+    path = urlsplit(href).path
+    if path.startswith('../../12_시연/'):
+        basename = Path(path).name
+        return FILE_NAMES.get(basename, basename)
+    return None
+
 def action(label, href):
-    return link(label, href, 'action')
+    name = file_name(href)
+    anchor = link(name.rsplit('.', 1)[0] if name else label, href, 'action')
+    if name and Path(name).suffix in {'.pptx', '.docx', '.xlsx'}:
+        return anchor.replace('<a ', f'<a download="{escape(name, quote=True)}" ', 1)
+    return anchor
 
 def copy_controls(label, key, target, detail, secondary=True):
     primary_class = 'action secondary' if secondary else 'action'
@@ -293,7 +306,7 @@ add('break','휴식','10분 쉬고 16시 25분에 다시 만납니다',
     theme='navy',state='16:15–16:25')
 
 add('operations-entry','교육 운영','교육 공지를 보고 활동지를 찾아봅니다',
-    '<p>참가자 화면에서 <strong>참여 안내 → 운영공지</strong>를 읽고, <strong>학습자료</strong>에서 2차시에 쓸 활동지를 찾습니다.</p><div class="grid two"><div class="surface stack"><p class="mini-label">브라우저에서 작성</p><h3>HTML 학습활동</h3><p>「나의 과제와 실행계획」을 열면 월간 보고 사례와 입력 칸이 나옵니다.</p></div><div class="surface stack"><p class="mini-label">파일에 작성</p><h3>빈 활동지</h3><p>‘선택 이유와 4주 계획’은 내려받아 직접 작성하는 양식입니다.</p></div></div>'+actions(action('팀장이 받는 교육 공지 열기',ops_viewer),prompt_button('운영 페이지를 만든 요청문','ops-build')),
+    '<p>참가자 화면에서 <strong>참여 안내 → 운영공지</strong>를 읽고, <strong>학습자료</strong>에서 2차시에 쓸 활동지를 찾습니다.</p><div class="grid two"><div class="surface stack"><p class="mini-label">브라우저에서 작성</p><h3>HTML 활동지</h3><p>「02_팀장과제선정_활동지」을 열면 월간 보고 사례와 입력 칸이 나옵니다.</p></div><div class="surface stack"><p class="mini-label">파일에 작성</p><h3>빈 활동지</h3><p>「04_팀장과제선정_빈활동지」는 내려받아 직접 작성하는 양식입니다.</p></div></div>'+actions(action('팀장이 받는 교육 공지 열기',ops_viewer),prompt_button('운영 페이지를 만든 요청문','ops-build')),
     notes('공지에서 과정명, 4차시 제목, PPTX와 HTML 링크를 설계안과 맞춰 본다.', '질문을 하나 쓰고 투표와 퀴즈에 응답한다. 개인 활동지는 HTML에서 내려받고, 시연방의 질문과 응답은 운영 기록 JSON으로 저장한다.', resources=[('운영 단계 안내',ax('05_교육운영/01_진행안내.md'))]),
     state='화면과 연결 상태 확인')
 
@@ -303,7 +316,7 @@ add('tool-roles','교육 운영','공지 수정과 실시간 질문에 쓰는 �
     state='파일·요청·실행·화면 확인')
 
 add('live-edit','교육 운영','2차시 공지에 열어야 할 자료를 적습니다',
-    '<p>참가자 화면을 열어 보니 세 후보는 안내돼 있지만 어떤 활동지를 눌러야 할지 공지에 빠져 있습니다. Codex에 첫 문장 수정을 요청합니다.</p><div class="stack"><div><p class="mini-label">현재 공지의 첫 문장</p><p>2차시에는 자료 취합, 보고 초안, 검토 중 먼저 시험할 일을 고릅니다.</p></div><div class="surface"><p class="mini-label">작업 사본에 넣을 문장</p><p class="quote compact">2차시에는 학습자료에서 「나의 과제와 실행계획」을 열어 주세요. 월간 보고 사례를 읽고 먼저 시험할 일 하나를 고릅니다.</p></div></div>'+actions(prompt_button('공지 수정 요청문','ops',False),action('팀장이 받는 교육 공지',ops_viewer)),
+    '<p>참가자 화면을 열어 보니 세 후보는 안내돼 있지만 어떤 활동지를 눌러야 할지 공지에 빠져 있습니다. Codex에 첫 문장 수정을 요청합니다.</p><div class="stack"><div><p class="mini-label">현재 공지의 첫 문장</p><p>2차시에는 자료 취합, 보고 초안, 검토 중 먼저 시험할 일을 고릅니다.</p></div><div class="surface"><p class="mini-label">작업 사본에 넣을 문장</p><p class="quote compact">2차시에는 학습자료에서 「02_팀장과제선정_활동지」을 열어 주세요. 월간 보고 사례를 읽고 먼저 시험할 일 하나를 고릅니다.</p></div></div>'+actions(prompt_button('공지 수정 요청문','ops',False),action('팀장이 받는 교육 공지',ops_viewer)),
     notes('운영 요청문에 원래 공지와 바꿀 문장을 적는다. 작업 사본에서 공지와 자료 링크를 읽고 질문·투표·퀴즈 버튼을 눌러본다.', '게시에 쓸 파일을 확인한 뒤 공개 주소에서 새 공지와 링크를 다시 연다. 연결에는 운영 안내에 적힌 공개 설정과 시연방 권한을 쓴다.', resources=[('운영 직접 실행 안내',ax('05_교육운영/05_직접실행하기.md'))]),
     state='수정·확인·게시')
 
@@ -531,7 +544,7 @@ for key,(title,path,index) in prompt_specs.items():
     prompts[key]={'title':title,'text':blocks[index],'source':'../../'+path.relative_to(ROOT).as_posix()}
 
 def resource(name,path=None):
-    return {'name':name,**({'href':path} if path else {})}
+    return {'name':(file_name(path) or name) if path else name,**({'href':path} if path else {})}
 
 def items(stage,names):
     return [resource(name,ax(stage+'/02_준비자료/'+name)) for name in names]
@@ -619,7 +632,7 @@ def slide_html(s,index):
 css=(HERE/'03_화면.css').read_text(encoding='utf-8')
 js=(HERE/'04_화면.js').read_text(encoding='utf-8')
 prompt_json=json.dumps(prompts,ensure_ascii=False).replace('<','\\u003c')
-html='''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="2026년 12월 9일 교원그룹 인재개발팀 워크숍. 강사 한충석. 요구분석부터 교육 운영·평가까지 이어지는 150분 HRD AI 실무 시연"><title>인재개발 업무에서 AI 쓰기 | 교원그룹 인재개발팀 워크숍</title><link rel="stylesheet" href="../08_디자인/07_AstryxUI.css"><link rel="stylesheet" href="../08_디자인/01_교원테마.css"><style>'''+css+'''</style></head><body>
+html='''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="2026년 12월 9일 교원그룹 인재개발팀 워크숍. 강사 한충석. 요구분석부터 교육 운영·평가까지 이어지는 150분 HRD AI 실무 시연"><title>01_시연슬라이드 | 교원그룹 인재개발팀 워크숍</title><link rel="stylesheet" href="../08_디자인/07_AstryxUI.css"><link rel="stylesheet" href="../08_디자인/01_교원테마.css"><style>'''+css+'''</style></head><body>
 <a class="skip" href="#slides">강의 화면으로 건너뛰기</a><header class="toolbar"><span class="brand">HRD × AI</span><span id="section-name" class="toolbar-context">도입</span><a href="../../12_시연/00_강의안내/02_시연따라보기.html" target="_blank" rel="noopener">자료 모아보기</a></header>
 <main id="slides" class="stage-wrap"><div class="deck">'''+''.join(slide_html(s,i) for i,s in enumerate(slides))+'''</div></main>
 <nav class="controls" aria-label="강의 화면 이동"><button id="prev-btn" type="button">이전</button><span id="count" class="count" aria-live="off">1 / '''+str(len(slides)-len(EXTENSION_IDS))+'''</span><button id="next-btn" type="button" class="primary">다음</button><span id="route-tools" hidden><button id="route-btn" type="button">심화 사례</button></span><button id="toc-btn" type="button" aria-haspopup="dialog">목차</button><button id="notes-btn" type="button" aria-haspopup="dialog">메모</button><button id="reading-btn" type="button" aria-pressed="false">읽기 보기</button><button id="fullscreen-btn" type="button">전체 화면</button></nav>

@@ -254,7 +254,7 @@
       "source": "../../12_시연/05_교육운영/03_AI요청문.md"
     },
     "ops": {
-      "characters": 250,
+      "characters": 252,
       "source": "../../12_시연/05_교육운영/03_AI요청문.md"
     },
     "ops-summary": {
@@ -332,7 +332,7 @@
       "id_prefix": "extension-stm"
     }
   ],
-  "html_bytes": 621754,
+  "html_bytes": 621898,
   "static_assets_embedded": false,
   "runtime_assets_local": true,
   "validation_scope": "정적 소스 생성. 브라우저 관찰은 별도 검증 기록을 따릅니다.",

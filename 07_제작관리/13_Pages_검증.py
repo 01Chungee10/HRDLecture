@@ -350,7 +350,16 @@ def verify_ax_demo(root, site, allowed):
     match = re.search(r"window\.AX_DEMO_FLOW\s*=\s*(\{.*\})\s*;", wrapper, re.S)
     require(bool(match) and json.loads(match.group(1)) == flow, "AX JSON과 file://용 JS가 다릅니다. 11_흐름JS_갱신.py를 실행하세요.")
     checked = 0
+    names = {}
     for stage in stages:
+        for key in ("inputs", "results", "nextFiles"):
+            for item in stage.get(key, []):
+                name = item.get("filename", "")
+                path = item["path"]
+                require(re.fullmatch(r"[0-9]{2}_[가-힣][가-힣0-9_]*", item.get("label", "")) is not None
+                        and Path(name).stem == item["label"] and Path(name).suffix == Path(path).suffix,
+                        "시연 자료 표시명·다운로드명 오류: " + path)
+                require(names.setdefault(path, name) == name, "같은 자료에 다른 이름 사용: " + path)
         refs = [stage.get("guide"), stage.get("reproduce"), stage.get("prompt", {}).get("path")]
         refs += [item if isinstance(item, str) else item.get("path") for key in ("inputs", "results", "nextFiles") for item in stage.get(key, [])]
         for ref in filter(None, refs):

@@ -25,6 +25,7 @@ replace('href="00_시연안내.md"','href="../01_진행안내.md"')
 replace('href="03_화면.css">','href="03_화면.css"><link rel="stylesheet" href="../../../11_시연강의/08_디자인/05_Astryx보완.css"><link rel="stylesheet" href="08_AX운영보완.css">')
 replace("2027 AI 활용 리더십 과정","우리 팀 AX 과제 도출 및 수행")
 replace("2027년 가상 AI 활용 리더십 과정","2027년 가상 AX 과제 도출 및 수행 과정")
+replace("<title>우리 팀 AX 과제 도출 및 수행 · 가상 교육안내</title>", "<title>01_교육운영페이지</title>")
 replace("2027 LEADERSHIP DEVELOPMENT","2027 AX LEARNING PROGRAM")
 replace("AI 활용<br>리더십 과정","우리 팀의 AX 과제<br>도출 및 수행")
 replace("AI 결과의 근거 검토와<br>리더의 판단·코칭·협업 역량 개발","매달 되풀이하는 일 중 하나를 골라<br>AI로 4주 동안 시험해 봅니다.")
@@ -39,10 +40,10 @@ sessions=[
 schedule="".join('<article class="schedule-item"><div class="schedule-date"><span>%s</span><strong>%s</strong></div><div><h3>%s</h3><p>%s</p></div><div class="deliverable"><span>개인 작성 결과</span><strong>%s</strong></div></article>'%s for s in sessions)
 page,n=re.subn(r'(<div class="schedule-list">).*?(</div><p class="small">사례의 교육 일정)',lambda m:m[1]+schedule+m[2],page,count=1,flags=re.S);assert n==1
 materials='''<section class="course-section" id="materials" aria-labelledby="materials-title"><div class="section-heading"><p class="eyebrow">LEARNING RESOURCES</p><h2 id="materials-title">학습자료</h2><p>2차시에는 운영지원팀의 사례를 보고 내 과제와 4주 계획을 작성합니다.</p></div><div class="resource-grid">
-<a class="resource" href="../../04_교육자료제작/04_완성자료/01_AX과제선정_강의자료.pptx"><span>PPTX 강의자료</span><h3>강의자료 9장</h3><p>자료 취합을 먼저 고른 이유와 시험 계획 예시</p></a>
-<a class="resource" href="../../04_교육자료제작/04_완성자료/02_AX과제선정_학습활동.html" target="_blank" rel="noopener"><span>HTML 학습활동</span><h3>나의 과제와 실행계획</h3><p>브라우저에서 과제를 고르고 계획을 저장하세요.</p></a>
-<a class="resource" href="../../04_교육자료제작/02_준비자료/04_AX과제선정_빈활동지.md" target="_blank" rel="noopener"><span>빈 활동지</span><h3>선택 이유와 4주 계획</h3><p>파일에 직접 작성할 때 쓰세요.</p></a>
-<a class="resource" href="../../03_교육과정설계/04_완성자료/01_교육과정_설계안.md" target="_blank" rel="noopener"><span>과정 설계안</span><h3>목표와 차시별 활동</h3><p>4차시·12시간의 목표와 확인 기준</p></a></div></section>'''
+<a class="resource" href="../../04_교육자료제작/04_완성자료/01_AX과제선정_강의자료.pptx" download="01_팀장과제선정_강의자료.pptx"><span>PPTX 강의자료</span><h3>01_팀장과제선정_강의자료</h3><p>자료 취합을 먼저 고른 이유와 시험 계획 예시</p></a>
+<a class="resource" href="../../04_교육자료제작/04_완성자료/02_AX과제선정_학습활동.html" target="_blank" rel="noopener"><span>HTML 활동지</span><h3>02_팀장과제선정_활동지</h3><p>브라우저에서 과제를 고르고 계획을 저장하세요.</p></a>
+<a class="resource" href="../../04_교육자료제작/02_준비자료/04_AX과제선정_빈활동지.md" target="_blank" rel="noopener"><span>빈 활동지</span><h3>04_팀장과제선정_빈활동지</h3><p>파일에 직접 작성할 때 쓰세요.</p></a>
+<a class="resource" href="../../03_교육과정설계/04_완성자료/01_교육과정_설계안.md" target="_blank" rel="noopener"><span>과정 설계안</span><h3>01_교육과정_설계안</h3><p>4차시·12시간의 목표와 확인 기준</p></a></div></section>'''
 page,n=re.subn(r'<section class="course-section" id="materials".*?(?=<section class="course-section" id="activities")',lambda _:materials+"\n",page,count=1,flags=re.S);assert n==1
 replace("기준 검토, 사례 판단, 피드백과 수정에 필요한 자료","기준 검토, 후보 비교와 실행계획 작성에 필요한 자료") if "기준 검토, 사례 판단, 피드백과 수정에 필요한 자료" in page else None
 replace("완성 예시 검토 후 새로운 사례에 적용하고 판단 수정","자료 취합 사례를 읽고 다른 후보의 계획을 직접 써 봅니다.")
@@ -81,6 +82,7 @@ replacements={
 for old,new in replacements.items():
     assert old in js,old
     js=js.replace(old,new)
+js=js.replace("'운영화면_미리보기.json':'운영시연_실제기록.json'", "'01_교육운영_미리보기.json':'02_교육운영_현장기록.json'")
 (OUT/"02_운영.js").write_text(js)
 css="""
 /* AX content adaptation. The established runtime and theme remain in use. */

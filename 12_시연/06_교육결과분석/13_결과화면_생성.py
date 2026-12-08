@@ -27,7 +27,7 @@ def main():
         ["최종 오류율(%p)",f'{q["mean_change_treated"]:+.2f}',f'{q["mean_change_control"]:+.2f}',f'{q["estimate"]:+.2f}',f'{q["ci95_low"]:+.2f}~{q["ci95_high"]:+.2f}']])
     page='''<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AX 교육 평가 질문별 결과</title>
+<title>02_평가질문별결과</title>
 <link rel="stylesheet" href="../../../11_시연강의/08_디자인/01_교원테마.css">
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:#333;font:17px/1.8 var(--font-family-body,'Noto Sans KR',sans-serif)}
@@ -119,7 +119,7 @@ ul{padding-left:22px}li{margin:8px 0}footer{padding:28px 0 50px;color:#666;font-
 <ul><li><strong>TEXT600:</strong> 가상 후기 600건의 감정별 점수, 주제, 공변량과의 관계를 읽습니다.</li><li><strong>RDD800:</strong> 가상 800명 중 지원 필요 점수 60점의 배정 기준 주변 314명을 비교합니다.</li></ul>
 <div class="links"><a href="../06_확장사례/00_확장사례_안내.md">별도 사례의 읽는 순서</a><a href="../../../11_시연강의/05_텍스트분석/10_텍스트결과보기.html">기존 KOTE·STM 결과 화면</a><a href="../06_확장사례/02_RDD800_기존실행본/08_결과/13_RDD기준점.png">기존 RDD 그림</a><a href="26_확장사례요약.json" download>기존 실행본 요약</a></div></details>
 <div class="actions"><a class="button primary" href="../../07_결과보고/04_완성자료/02_최종결과보고서.html">최종 보고서 열기</a><a class="button" href="../05_직접실행하기.md">내 컴퓨터에서 다시 계산하기</a></div></section>
-<footer><p>학습용 가상 과정 SYN_AX_PRODUCTIVITY_2027_01 · seed 2026120201</p>
+<footer><p>2027년 가상 팀장 교육 사례</p>
 <div class="links"><a href="14_실제실행기록.json">새 분석 실행기록</a><a href="25_통합검증기록.json">재현·조인 검증</a><a href="../06_확장사례/00_복사검증.json">기존 확장사례 복사 검증</a><a href="../06_분석실행.py" download>실행 코드 저장</a></div>
 </footer></main></body></html>
 '''

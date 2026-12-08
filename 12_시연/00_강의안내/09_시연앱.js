@@ -11,12 +11,36 @@ function validPath(path){return typeof path==='string' && /^(12_시연|11_시연
 function resourceURL(path){return validPath(path) ? new URL(path.split('/').map(encodeURIComponent).join('/'),repoBase).href : '';}
 function viewURL(path){if(validPath(path)&&path.endsWith('.md')&&repoBase.protocol!=='file:'&&repoBase.pathname.endsWith('/materials/'))return new URL('../reading/'+path.split('/').map(encodeURIComponent).join('/')+'.html',repoBase).href;return resourceURL(path);}
 function asFile(value){return typeof value==='string'?{path:value,label:value.split('/').pop()}:value;}
-function fileList(values,compact=false){const list=el('ul',null,'file-list');(values||[]).forEach(value=>{const f=asFile(value);if(!f||!validPath(f.path))return;const row=el('li',null,'file-row');const a=el('a',f.label||f.path.split('/').pop());a.href=resourceURL(f.path);a.target='_blank';a.rel='noopener noreferrer';row.append(a);if(!compact)row.append(el('code',f.path));if(f.kind&&!compact)row.append(el('p',f.kind));list.append(row);});return list;}
+function fileList(values, compact=false) {
+  const list = el('ul', null, 'file-list');
+  for (const value of values || []) {
+    const f = asFile(value);
+    if (!f || !validPath(f.path)) continue;
+    const filename = f.filename || f.path.split('/').pop();
+    const row = el('li', null, 'file-row');
+    const a = el('a', f.label || filename);
+    a.href = viewURL(f.path);
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    if (f.description) a.title = f.description;
+    row.append(a);
+    if (!f.path.endsWith('.html')) {
+      const download = el('a', '내려받기', 'file-download');
+      download.href = resourceURL(f.path);
+      download.download = filename;
+      download.setAttribute('aria-label', filename + ' 내려받기');
+      row.append(download);
+    }
+    if (!compact && f.kind) row.append(el('p', f.kind.toUpperCase()));
+    list.append(row);
+  }
+  return list;
+}
 function button(id,label,action,variant='secondary'){const b=el('button',label);b.id=id;b.type='button';b.dataset.action=action;b.dataset.astryxVariant=variant;return b;}
 function disclosure(title){const d=el('details');d.append(el('summary',title));const body=el('div',null,'detail-body');d.append(body);return {d,body};}
 function requestParts(prompt){const list=Array.isArray(prompt?.sections)&&prompt.sections.length?prompt.sections:prompt?.text?[{label:'기본 요청',text:prompt.text}]:[];return list.filter(x=>x&&typeof x.text==='string'&&x.text.trim()).map((x,i)=>({label:String(x.label||('요청 '+(i+1))),text:x.text}));}
 function labelState(value){return stateNames[value]||value||'준비 자료';}
-function resultLink(result,stage,index){const f=asFile(result);if(!f || !validPath(f.path))return null;const wrap=el('div',null,'file-row');const b=button('result-'+stage.id+'-'+index,f.label||'완성 결과 보기','open',index===0?'primary':'secondary');b.dataset.href=viewURL(f.path);wrap.append(b);wrap.append(el('p',labelState(f.status),'status-tag'));return wrap;}
+function resultLink(result,stage,index){const f=asFile(result);if(!f || !validPath(f.path))return null;const wrap=el('div',null,'file-row');const b=button('result-'+stage.id+'-'+index,f.label||'완성 결과 보기','open',index===0?'primary':'secondary');b.dataset.href=viewURL(f.path);if(f.description)b.title=f.description;if(/\.(pptx|docx|xlsx)$/i.test(f.path))b.dataset.download=f.filename;wrap.append(b);wrap.append(el('p',labelState(f.status),'status-tag'));return wrap;}
 function copyPanel(stage) {
   const prompts = requestParts(stage.prompt).map(part => {
     const target = part.text.startsWith('$literature-review') ? 'Codex 입력창' :
@@ -82,7 +106,7 @@ if(stage.inputs && stage.inputs.length){const material=disclosure('사용할 자
 if(requestParts(stage.prompt).length || stage.snippets?.length)section.append(copyPanel(stage));
 const results=stage.results||[];
 if(results.length){const zone=el('div',null,'result-zone');zone.append(el('h3','미리 준비한 결과'));const first=resultLink(results[0],stage,0);if(first)zone.append(first);if(results.length>1){const more=disclosure('함께 볼 결과 '+(results.length-1)+'개');results.slice(1).forEach((r,i)=>{const item=resultLink(r,stage,i+1);if(item)more.body.append(item);});zone.append(more.d);}section.append(zone);}
-const help=disclosure('직접 따라 하기');const guides=[];if(stage.guide)guides.push({label:'단계별 안내',path:stage.guide});if(stage.reproduce)guides.push({label:'내 컴퓨터에서 실행하기',path:stage.reproduce});if(guides.length){help.body.append(fileList(guides));section.append(help.d);}
+const help=disclosure('직접 따라 하기');const guides=[];if(stage.guide)guides.push({label:stage.guide.split('/').pop().replace(/\.md$/, ''),path:stage.guide});if(stage.reproduce)guides.push({label:stage.reproduce.split('/').pop().replace(/\.md$/, ''),path:stage.reproduce});if(guides.length){help.body.append(fileList(guides));section.append(help.d);}
 if(stage.nextFiles && stage.nextFiles.length){const next=el('div',null,'handoff');next.append(el('h3',stage.id==='report'?'차기 설계에 사용할 파일':'다음 단계에 쓸 파일'));next.append(fileList(stage.nextFiles,true));section.append(next);}
 const breakMinutes=stage.breakAfterMinutes||(flow.break?.afterStage===stage.id?flow.break.minutes:0);if(breakMinutes)section.append(el('p',breakMinutes+'분 휴식 후 교육운영을 이어갑니다.','break-note'));
 return section;
@@ -94,7 +118,7 @@ const stages=flow.stages.filter(s=>s && /^[a-z][a-z0-9_-]*$/.test(s.id));const n
 stages.forEach(stage=>{const li=el('li');const a=el('a');a.href='#'+stage.id;a.append(el('span',stage.number,'nav-number'),el('span',stage.navTitle||stage.title));li.append(a);nav.append(li);main.append(renderStage(stage));});
 $('loading').hidden=true;
 if(window.HRD_ASTRYX)window.HRD_ASTRYX.upgradeButtons(document.querySelectorAll('button'));
-document.addEventListener('click',event=>{const target=event.target.closest('button');if(!target)return;if(target.id==='close-copy'){if(typeof $('copy-dialog').close==='function')$('copy-dialog').close();else $('copy-dialog').removeAttribute('open');return;}if(target.dataset.action==='open'&&target.dataset.href){const a=el('a');a.href=target.dataset.href;a.target='_blank';a.rel='noopener noreferrer';a.click();}});
+document.addEventListener('click',event=>{const target=event.target.closest('button');if(!target)return;if(target.id==='close-copy'){if(typeof $('copy-dialog').close==='function')$('copy-dialog').close();else $('copy-dialog').removeAttribute('open');return;}if(target.dataset.action==='open'&&target.dataset.href){const a=el('a');a.href=target.dataset.href;a.target='_blank';a.rel='noopener noreferrer';if(target.dataset.download)a.download=target.dataset.download;a.click();}});
 $('copy-dialog').addEventListener('close',()=>{if(copyOrigin)copyOrigin.focus();});
 const sections=Array.from(document.querySelectorAll('.stage-section'));
 let offset=24,queued=false,activeToc=null;
