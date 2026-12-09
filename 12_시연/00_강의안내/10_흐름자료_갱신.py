@@ -29,8 +29,9 @@ DEMO_PAGES = {
 def rel(p): return p.relative_to(ROOT).as_posix()
 def item(label,path,kind=None):
     basename = Path(path).name
-    name = FILE_NAMES.get(basename, basename)
-    x={"label":name.rsplit(".", 1)[0],"path":path,"filename":name}
+    name = basename  # 내려받은 이름은 다음 요청문에서 참조하는 실제 파일명과 같아야 한다.
+    display_name = FILE_NAMES.get(basename, basename)
+    x={"label":Path(display_name).stem.replace("_가상", "_"),"path":path,"filename":name}
     if label != x["label"]:
         x["description"] = label
     if kind:x["kind"]=kind

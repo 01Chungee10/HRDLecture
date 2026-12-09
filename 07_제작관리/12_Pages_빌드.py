@@ -46,7 +46,7 @@ PUBLIC_SUPPORT = {
     "00_Start_Windows.cmd", "09_실습가이드/05_로컬실행.py",
 }
 SOURCE_SUFFIXES = {".py", ".ps1", ".js", ".mjs", ".r", ".json", ".html", ".txt", ".sql", ".css"}
-KINDS = {"markdown", "csv", "html", "javascript", "code", "json", "text", "pdf", "image", "font", "presentation", "document", "spreadsheet", "audio"}
+KINDS = {"markdown", "csv", "html", "javascript", "code", "json", "text", "pdf", "image", "font", "presentation", "document", "spreadsheet", "audio", "video"}
 ASSETS = {
     "index.html": "12_시연/00_강의안내/02_시연따라보기.html",
     "enterprise.html": f"{GUIDE}/01_실습페이지.html",
@@ -379,7 +379,7 @@ def render_document(title, body, origin, download_label):
 :root{{color-scheme:light;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#333333;background:#ffffff}}body{{margin:0;font-size:17px;line-height:1.8}}main{{max-width:900px;margin:32px auto;padding:30px 36px;background:white;border:1px solid #e5e5e5;border-radius:12px}}nav{{display:flex;flex-wrap:wrap;gap:18px;padding-bottom:20px;border-bottom:1px solid #e5e5e5;font-size:15px}}a{{color:#a43f00;text-underline-offset:4px}}h1{{font-size:30px;line-height:1.4}}h2{{font-size:24px;margin-top:42px}}h3{{font-size:20px;margin-top:30px}}code{{font-size:.88em;background:#f7f7f7;border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}}pre{{background:#f7f7f7;color:#333333;padding:18px;overflow:auto;border-radius:8px;line-height:1.6}}pre code{{background:none;padding:0;color:inherit;white-space:pre;overflow-wrap:normal}}blockquote{{margin:20px 0;padding:4px 18px;border-left:3px solid #ff7200;background:#fafafa;font-size:15px}}.table-wrap{{overflow:auto;margin:20px 0}}table{{border-collapse:collapse;width:100%;font-size:15px}}th,td{{border:1px solid #e5e5e5;padding:10px 12px;text-align:left;vertical-align:top}}th{{background:#f7f7f7}}li{{margin:7px 0}}@media(max-width:650px){{main{{margin:0;padding:22px 18px;border:0;border-radius:0}}h1{{font-size:26px}}}}
 .code-snippet{{margin:20px 0;border:1px solid #e5e5e5;border-radius:9px;overflow:hidden}}.code-header{{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 14px;background:#f7f7f7;font-size:14px;font-weight:600}}.code-snippet pre{{margin:0;border-radius:0;max-height:70vh}}button{{font:inherit;color:#fff;background:#a43f00;border:1px solid #a43f00;border-radius:5px;padding:7px 12px;cursor:pointer}}button:focus-visible,a:focus-visible{{outline:3px solid #cb580b;outline-offset:3px}}.copy-status{{font-size:14px;color:#555555}}.copy-status:empty{{margin:0}}pre:focus-visible{{outline:3px solid #cb580b}}
 .document-image{{display:block;max-width:100%;height:auto;border:1px solid #e5e5e5;border-radius:8px}}
-</style><link rel="stylesheet" href="{brand_css}"></head><body><main><nav aria-label="자료 이동"><a href="{back}">실습 안내로 돌아가기</a><a href="{raw}" download="{html.escape(published_filename(origin), quote=True)}">{html.escape(download_label)}</a></nav>
+</style><link rel="stylesheet" href="{brand_css}"></head><body><main><nav aria-label="자료 이동"><a href="{back}">실습 안내로 돌아가기</a><a href="{raw}" download="{html.escape(Path(origin).name, quote=True)}">{html.escape(download_label)}</a></nav>
 <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
 {body}
 </main><script src="{copy_script}"></script></body></html>'''

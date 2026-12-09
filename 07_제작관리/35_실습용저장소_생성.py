@@ -21,6 +21,12 @@ AGENT_GUIDE="""# 교원그룹 HRD AI 실습 지침
 - 스킬의 원본과 라이선스를 임의 수정하지 않습니다. 준비 스크립트가 고정 원본을 대조합니다.
 - 클론만으로 프로그램 설치, 로그인, 모델 다운로드나 외부 서비스 권한이 완료되지는 않습니다.
 
+## 영상 제작 스킬
+- .agents/skills/script-to-motion에 공개 원본 99개 파일과 UPSTREAM.json을 포함합니다.
+- 영상 요청에서는 해당 SKILL.md를 먼저 읽고 references, scripts, assets의 전체 폴더 구조를 사용합니다.
+- 시작 시 배포 파일과 고정 원본 해시를 확인합니다. 스킬 원본과 MIT 라이선스를 보존합니다.
+- 브리핑 검토본은 강의 첫 화면에서 재생합니다. 새 영상 제작에 쓰는 실행 프로그램과 선택 API 권한은 별도로 준비합니다.
+
 ## 자료와 결과
 - 요청문에 지정된 입력 파일을 먼저 읽고, 못 읽은 파일은 그 이름을 밝힙니다.
 - 학습자가 읽는 Excel·CSV 헤더는 이해하기 쉬운 한글을 사용합니다.
@@ -132,7 +138,7 @@ def export(out):
         "source_revision":revision,"source_worktree_modified":dirty,
         "course":"교원그룹 인재개발팀 · HRD 업무 수행과정에서 생성형 인공지능 활용하기",
         "canonical_entry":"12_시연/00_강의안내/02_시연따라보기.html",
-        "scope":"선택 심화 5개를 포함한 현재 38개 강의 항목, 요청문, 입력 자료, 제공 결과, 리서치 스킬과 로컬 실행 자산",
+        "scope":"선택 심화 5개를 포함한 현재 38개 강의 항목, 요청문, 입력 자료, 제공 결과, 리서치·영상 제작 스킬, 브리핑 영상과 로컬 실행 자산",
         "not_included":["이전 강의 작업 파일과 Git 이력","개인 결과와 계정 정보","프로그램 설치 파일","Python·R 패키지와 대형 모델 캐시"],
         "transformed":list(TRANSFORMS)+["11_시연강의/08_디자인/00_디자인적용기준.md"],
         "files":[{"path":p,"sha256":sha(data),"bytes":len(data)} for p,data in sorted(files.items())]}

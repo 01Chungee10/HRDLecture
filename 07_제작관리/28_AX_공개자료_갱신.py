@@ -13,8 +13,8 @@ AREA=ROOT/"12_시연"
 KINDS={".md":"markdown",".csv":"csv",".html":"html",".js":"javascript",".mjs":"javascript",
        ".py":"code",".r":"code",".ps1":"code",".sql":"code",".css":"code",".sh":"code",
        ".json":"json",".txt":"text",".pdf":"pdf",".png":"image",".jpg":"image",".jpeg":"image",
-       ".svg":"image",".webp":"image",".woff2":"font",".pptx":"presentation",".docx":"document",".hwpx":"document",".xlsx":"spreadsheet",".mp3":"audio",".wav":"audio",".ttf":"font",".srt":"text"}
-TEXT={".md",".csv",".html",".js",".mjs",".py",".r",".ps1",".sql",".css",".sh",".json",".txt",".svg",".srt"}
+       ".svg":"image",".webp":"image",".woff2":"font",".pptx":"presentation",".docx":"document",".hwpx":"document",".xlsx":"spreadsheet",".mp3":"audio",".wav":"audio",".ttf":"font",".srt":"text",".vtt":"text",".mp4":"video"}
+TEXT={".md",".csv",".html",".js",".mjs",".py",".r",".ps1",".sql",".css",".sh",".json",".txt",".svg",".srt",".vtt"}
 SKIP={"__pycache__","node_modules","private","_site","_learner",".git"}
 # The lecture distributes the briefing player; production notes and renderer stay
 # in the author repository, outside the public lesson and learner bundle.

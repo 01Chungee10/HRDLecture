@@ -2,6 +2,7 @@
 """ADDIE 강의 화면을 준비자료, 요청문, 실행 결과에서 만든다."""
 from pathlib import Path
 from html import escape
+from html.parser import HTMLParser
 from urllib.parse import urlsplit
 import xml.etree.ElementTree as ET
 import csv
@@ -75,7 +76,8 @@ def action(label, href):
     display_name = name.rsplit('.', 1)[0] if name else label
     anchor = link(display_name, href, 'action')
     if name and Path(name).suffix in {'.pptx', '.docx', '.xlsx'}:
-        return anchor.replace('<a ', f'<a download="{escape(name, quote=True)}" ', 1)
+        filename = Path(urlsplit(href).path).name
+        return anchor.replace('<a ', f'<a download="{escape(filename, quote=True)}" ', 1)
     return anchor
 
 def copy_controls(label, key, target, detail, secondary=True):
@@ -628,6 +630,7 @@ prompts['ax-cluster-python'] = {
     'handoff':'저장소를 작업 폴더로 열고 Python 파일을 실행합니다. 다운로드 실습은 설문 CSV·벡터 JSON과 코드를 같은 작업 폴더에 둡니다. 출력한 군집도.svg를 열고 문장별_군집.csv에서 대표 원문·응답 ID를 골라 다음 기수 개선안에 옮깁니다.',
 }
 for key, (title, target, command, stage, handoff) in command_specs.items():
+    assert command in (stage / '05_직접실행하기.md').read_text(encoding='utf-8'), f'복사 명령의 실행 안내 원문 누락: {key}'
     prompts[key] = {'title': title, 'target': target, 'text': command, 'kind': 'command',
                     'source': ax(f'{stage.name}/05_직접실행하기.md'), 'handoff': handoff}
 
@@ -694,6 +697,152 @@ LESSON_STAGES = {
 }
 lesson_stage = {lesson_id: stage for stage, ids in LESSON_STAGES.items() for lesson_id in ids}
 assert len(lesson_stage) == len(slides) and set(lesson_stage) == set(EXPECTED_SLIDE_IDS)
+
+PRACTICE_SOURCE = AX / '00_강의안내/23_파일과프롬프트_연결.json'
+practice_flow = read_json(PRACTICE_SOURCE)
+assert practice_flow.get('schemaVersion') == 1 and practice_flow.get('courseId') == '과정01', '실습 연결의 과정·스키마 오류'
+assert isinstance(practice_flow.get('stages'), dict), '실습 연결의 단계 목록이 없습니다.'
+assert set(practice_flow['stages']) == set(LESSON_STAGES), '실습 연결의 단계가 강의와 다릅니다.'
+
+def practice_source(path, project_skill=False):
+    assert isinstance(path, str) and path and not re.search(r'[\\\\\x00\r\n?#:]', path), path
+    parts = path.split('/')
+    assert all(part not in ('', '.', '..') for part in parts), path
+    assert re.match(r'^[0-9]{2}_', parts[0]) or (project_skill is True and re.match(r'^\.agents/skills/(literature-review|script-to-motion)/', path) and path.endswith('.md')), path
+    target = ROOT.joinpath(*parts)
+    assert target.is_file(), f'실습 연결 파일 누락: {path}'
+    return target
+
+class PracticePreBlocks(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.blocks = []
+        self.elements = {}
+        self.active = None
+        self.active_tag = None
+        self.active_id = None
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ('pre', 'textarea'):
+            self.active = []
+            self.active_tag = tag
+            self.active_id = dict(attrs).get('id')
+
+    def handle_data(self, value):
+        if self.active is not None:
+            self.active.append(value)
+
+    def handle_endtag(self, tag):
+        if tag == self.active_tag and self.active is not None:
+            value = ''.join(self.active).strip()
+            if tag == 'pre':
+                self.blocks.append(value)
+            if self.active_id:
+                assert self.active_id not in self.elements, f'요청문 HTML ID 중복: {self.active_id}'
+                self.elements[self.active_id] = value
+            self.active = None
+            self.active_tag = None
+            self.active_id = None
+
+practice_ids = set()
+practice_items = []
+for stage_id, stage in practice_flow['stages'].items():
+    assert isinstance(stage.get('practices'), list), stage_id
+    for practice in stage['practices']:
+        identifier = practice.get('id', '')
+        assert re.fullmatch(r'[a-z][a-z0-9-]*', identifier), identifier
+        assert identifier not in practice_ids, f'실습 ID 중복: {identifier}'
+        practice_ids.add(identifier)
+        practice_items.append(practice)
+        assert practice.get('title') and practice.get('targetApp'), identifier
+        assert practice.get('kind', 'prompt') in ('prompt', 'command', 'python', 'workflow'), identifier
+        assert practice.get('attachSteps') and all(isinstance(v, str) and v for v in practice['attachSteps']), identifier
+        assert practice.get('checks') and all(isinstance(v, str) and v for v in practice['checks']), identifier
+        key = practice.get('promptKey')
+        assert not key or key in prompts, f'요청문 키 누락: {key}'
+        text = practice.get('promptText') or prompts.get(key, {}).get('text')
+        if practice.get('kind') == 'workflow':
+            assert practice.get('instructions') and all(isinstance(v, str) and v for v in practice['instructions']), identifier
+            source = None
+        else:
+            assert isinstance(text, str) and text.strip(), f'요청문 누락: {identifier}'
+            source = practice_source(practice.get('promptSource'))
+        index = practice.get('promptBlockIndex')
+        if source and source.suffix == '.html':
+            reader = PracticePreBlocks()
+            reader.feed(source.read_text(encoding='utf-8'))
+            element_id = practice.get('promptElementId')
+            if element_id:
+                assert element_id in reader.elements, f'HTML 요청문 ID 누락: {identifier}'
+                original_text = reader.elements[element_id]
+            else:
+                if index is None:
+                    locator = re.fullmatch(r'HTML pre block (\d+)', practice.get('promptLocator', ''))
+                    assert locator, f'HTML 요청문 위치 누락: {identifier}'
+                    index = int(locator.group(1))
+                assert isinstance(index, int) and 0 <= index < len(reader.blocks), identifier
+                original_text = reader.blocks[index]
+            assert text.strip().endswith(original_text), f'HTML 원문 요청문 불일치: {identifier}'
+        elif index is not None:
+            assert isinstance(index, int) and index >= 0 and source.suffix == '.md', identifier
+            blocks = text_blocks(source.read_text(encoding='utf-8'))
+            assert index < len(blocks), f'요청문 원문 블록 누락: {identifier}'
+            excerpt = practice.get('promptSourceExcerpt')
+            if excerpt:
+                assert excerpt in blocks[index] and excerpt in text, f'선택 실습의 원문 분석 내용 불일치: {identifier}'
+            else:
+                assert text.strip() == blocks[index], f'요청문과 원문 불일치: {identifier}'
+        elif source and source.suffix == '.py':
+            assert text.strip() == source.read_text(encoding='utf-8').strip(), identifier
+        if practice.get('promptSha256'):
+            assert hashlib.sha256(text.encode('utf-8')).hexdigest() == practice['promptSha256'], f'요청문 SHA 불일치: {identifier}'
+        for field in ('inputs', 'outputs'):
+            assert isinstance(practice.get(field, []), list), identifier
+        references = practice.get('inputs', []) + practice.get('outputs', []) + practice.get('environment', []) + practice.get('next', {}).get('files', [])
+        for reference in references:
+            assert isinstance(reference, dict), identifier
+            assert reference.get('kind') in ('clone_file', 'learner_output', 'external_state'), identifier
+            if reference['kind'] == 'clone_file':
+                practice_source(reference.get('path'), project_skill=reference.get('projectSkill', False))
+                if reference.get('projectSkill'):
+                    assert reference.get('href') == 'https://github.com/01chungee10/HRDLecture-Kyowon/blob/main/' + reference['path'], identifier
+            if reference.get('fallbackPath'):
+                practice_source(reference['fallbackPath'])
+        assert all(isinstance(v, str) and v for v in practice.get('screenshotIds', [])), identifier
+practice_stage_ids = {practice['id']: stage_id for stage_id, stage in practice_flow['stages'].items() for practice in stage['practices']}
+assert {practice['id'] for practice in practice_items if practice.get('optional')} == set(EXTENSION_IDS)
+for practice in practice_items:
+    next_step = practice.get('next', {})
+    assert not next_step.get('stageId') or next_step['stageId'] in LESSON_STAGES, practice['id']
+    assert not next_step.get('practiceId') or next_step['practiceId'] in practice_ids, practice['id']
+    if next_step.get('practiceId') and next_step.get('stageId'):
+        assert practice_stage_ids[next_step['practiceId']] == next_step['stageId'], practice['id']
+practice_flow['source'] = PRACTICE_SOURCE.relative_to(ROOT).as_posix()
+
+# 본문과 기존 요청문 대화상자가 같은 파일·결과·다음 단계 정보를 사용한다.
+for practice in practice_items:
+    key = practice.get('promptKey')
+    if key not in prompts or practice.get('kind') != 'prompt':
+        continue
+    input_items = []
+    for reference in practice.get('inputs', []):
+        path = reference.get('path', '')
+        filename = reference.get('filename') or Path(path).name or reference.get('label', '참조 자료')
+        suffix = ' · 선택' if reference.get('required') is False else ''
+        role = ' · ' + reference['role'] if reference.get('role') else ''
+        if reference['kind'] == 'clone_file':
+            href = reference.get('href') if reference.get('projectSkill') else '../../' + path
+            input_items.append({'name': filename + suffix + role, 'href': href})
+        else:
+            kind = '내 실습 결과' if reference['kind'] == 'learner_output' else '앱에서 준비'
+            input_items.append({'name': filename + ' · ' + kind + suffix + role})
+        if reference.get('fallbackPath'):
+            fallback = reference['fallbackPath']
+            input_items.append({'name': Path(fallback).name + ' · 내 결과가 없을 때 제공 예시', 'href': '../../' + fallback})
+    prompts[key]['groups'] = [{'label': '참조 파일 · 내 결과와 제공 예시 구분', 'items': input_items}]
+    prompts[key]['target'] = practice['targetApp']
+    prompts[key]['handoff'] = practice.get('next', {}).get('description', '')
+
 unified = {
     'version': 1,
     'base': '11_시연강의/01_발표/',
@@ -705,6 +854,15 @@ unified = {
     ],
     'prompts': prompts,
     'agenda': agenda,
+    'practiceFlow': practice_flow,
+    'briefing': {
+        'video': '12_시연/00_강의안내/19_강의브리핑/media/briefing-review.mp4',
+        'poster': '12_시연/00_강의안내/19_강의브리핑/media/briefing-poster.jpg',
+        'captions': '12_시연/00_강의안내/19_강의브리핑/media/briefing.ko.vtt',
+        'guide': '12_시연/00_강의안내/19_강의브리핑/script.txt',
+        'durationSeconds': 330,
+        'status': 'silent-caption-review',
+    },
 }
 unified_js = 'window.HRD_UNIFIED_LECTURE = ' + json.dumps(
     unified, ensure_ascii=False, separators=(',', ':')
@@ -728,6 +886,8 @@ manifest.update({
     'canonical_entry': unified['canonical'],
     'unified_data': '12_시연/00_강의안내/18_통합강의본문.js',
     'lesson_count': len(slides),
+    'practice_count': len(practice_items),
+    'practice_source': {'path': practice_flow['source'], 'sha256': hashlib.sha256(PRACTICE_SOURCE.read_bytes()).hexdigest()},
     'html_bytes': len(html.encode('utf-8')),
     'validation_scope': '공통 강의 본문·요청문·기존 주소 연결의 정적 소스 생성. 브라우저 관찰은 별도 검증 기록을 따릅니다.',
 })

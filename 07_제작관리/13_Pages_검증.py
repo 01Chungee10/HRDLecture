@@ -69,7 +69,7 @@ ASSETS = {
 PYODIDE = json.loads(Path(__file__).with_name("31_Pyodide_배포자산.json").read_text(encoding="utf-8"))
 RUNTIME_DIGESTS = {f"{PYODIDE['directory']}/{name}": digest for name, digest in PYODIDE["sha256"].items()}
 ASSETS.update({"materials/" + source: source for source in RUNTIME_DIGESTS})
-KINDS = {"markdown", "csv", "html", "javascript", "code", "json", "text", "pdf", "image", "font", "presentation", "document", "spreadsheet", "audio"}
+KINDS = {"markdown", "csv", "html", "javascript", "code", "json", "text", "pdf", "image", "font", "presentation", "document", "spreadsheet", "audio", "video"}
 AX_ROUTES = {"start", "research", "needs", "design", "content", "operations", "evaluation", "report"}
 STEP_ROUTES = {"setup", "analysis", "design", "development", "operations", "evaluation", "finish", "report"}
 SKIP_SOURCE_DIRS = {".git", ".dual-brain", "__pycache__", "node_modules", "_site", "_learner", "private"}
@@ -205,6 +205,7 @@ def resolve_link(site, origin, value):
 
 
 UNIFIED_DATA = "12_시연/00_강의안내/18_통합강의본문.js"
+UNIFIED_PRACTICES = "12_시연/00_강의안내/23_파일과프롬프트_연결.json"
 UNIFIED_RENDERER = "12_시연/00_강의안내/09_시연앱.js"
 UNIFIED_ENTRY = "12_시연/00_강의안내/02_시연따라보기.html"
 LEGACY_DECK = "11_시연강의/01_발표/01_시연슬라이드.html"
@@ -295,13 +296,84 @@ def verify_unified_lecture(root, site, allowed, docs):
     require(not dynamic_ids & fragments.ids, "통합 본문과 그래프의 ID가 충돌합니다.")
     dynamic_ids |= fragments.ids
     flow = read_json(root / "12_시연/00_강의안내/01_시연흐름.json")
+    practice_flow = lecture.get("practiceFlow")
+    require(isinstance(practice_flow, dict) and practice_flow.get("source") == UNIFIED_PRACTICES and
+            practice_flow.get("courseId") == COURSE_ID and practice_flow.get("schemaVersion") == 1,
+            "실습 연결의 정본·과정·스키마 오류")
+    require(UNIFIED_PRACTICES in allowed, "실습 연결 정본이 공개 목록에 없습니다.")
+    practice_source = source_file(root, UNIFIED_PRACTICES)
+    require({key: value for key, value in practice_flow.items() if key != "source"} == read_json(practice_source) and
+            sha256(practice_source) == specification.get("practice_source", {}).get("sha256") and
+            specification.get("practice_source", {}).get("path") == UNIFIED_PRACTICES,
+            "실습 연결 원천·구성명세·통합 번들 불일치")
+    require(set(practice_flow.get("stages", {})) == AX_ROUTES and
+            all(isinstance(stage.get("practices"), list) for stage in practice_flow["stages"].values()),
+            "실습 연결의 단계 목록 오류")
+    practice_rows = [(stage_id, item) for stage_id, stage in practice_flow["stages"].items()
+                     for item in stage["practices"]]
+    require(all(isinstance(item, dict) and re.fullmatch(r"[a-z][a-z0-9-]*", item.get("id", ""))
+                for _, item in practice_rows), "실습 ID 형식 오류")
+    practice_ids = [item["id"] for _, item in practice_rows]
+    require(len(practice_ids) == len(set(practice_ids)) == specification.get("practice_count"),
+            "실습 ID 중복 또는 구성명세 개수 불일치")
+    expected_extra_practices = {
+        "needs-check", "design-check", "content-fix", "profile-followup",
+        "requirements-json", "design-from-json", "media-image", "media-video",
+        "notebook-audio", "workshop-notice", "personalized-mail", "evaluation-handoff",
+    }
+    require(set(practice_ids) == set(prompts) | UNIFIED_OPTIONAL_IDS | expected_extra_practices,
+            "복사 항목·추가 시연·선택 심화의 실습 연결 누락")
+    require({practice["id"] for _, practice in practice_rows if practice.get("optional")} == UNIFIED_OPTIONAL_IDS,
+            "실습의 선택 심화 5개 표시가 강의와 다릅니다.")
+    practice_stage_ids = {practice["id"]: stage_id for stage_id, practice in practice_rows}
+    require("article.id='practice-'+practice.id" in renderer and
+            "lecture.practiceFlow?.stages?.[stage.id]?.practices" in renderer and
+            "linked.forEach(item=>practice.append(renderLinkedPractice(item,stage,usedPaths)))" in renderer and
+            all("practiceStep(" + str(number) + "," in renderer for number in range(1, 5)),
+            "파일 준비·첨부·복사·검토를 잇는 실습 렌더러 누락")
+    require("kind==='clone_file'&&(validPath(f.path)||skillHref)" in renderer and
+            "a.href=skillHref||viewURL(f.path)" in renderer and
+            "const expected='https://github.com/01chungee10/HRDLecture-Kyowon/blob/main/'+path" in renderer and
+            "if(validPath(f.fallbackPath))" in renderer,
+            "제공 파일·개인 결과·스킬 문서의 링크 구분 누락")
+    require("copy.dataset.practiceKey=practice.id" in renderer and
+            "target.dataset.action==='copy-practice'" in renderer and "copyText(practicePrompt(practice)," in renderer and
+            "if(workflow)" in renderer, "실습 복사 또는 수동 진행 처리 누락")
+    for _, practice in practice_rows:
+        require(practice.get("title") and practice.get("targetApp") and
+                practice.get("kind") in {"prompt", "command", "python", "workflow"} and
+                practice.get("attachSteps") and practice.get("checks"), "실습 진행 정보 누락: " + practice["id"])
+        identifiers = {"practice-" + practice["id"], "practice-" + practice["id"] + "-title"}
+        if practice["kind"] != "workflow":
+            identifiers |= {"practice-" + practice["id"] + "-prompt", "practice-" + practice["id"] + "-destination"}
+        require(not identifiers & dynamic_ids, "실습 앵커가 기존 본문과 충돌합니다: " + practice["id"])
+        dynamic_ids |= identifiers
+    briefing = lecture.get("briefing")
+    require(isinstance(briefing, dict) and briefing.get("status") == "silent-caption-review" and
+            briefing.get("durationSeconds") == 330, "브리핑 상태·길이 표시 오류")
+    require("video.controls=true;video.playsInline=true;video.preload='metadata'" in renderer and
+            "video.autoplay=true" not in renderer and "captions.default=true" not in renderer and
+            "5분 30초 · 무음 자막 검토본" in renderer, "브리핑 재생·무음 자막 상태의 표시 누락")
+    for anchor in ("lecture-briefing", "lecture-briefing-title"):
+        require(".id='" + anchor + "'" in renderer and anchor not in dynamic_ids,
+                "브리핑 앵커 생성 오류: " + anchor)
+        dynamic_ids.add(anchor)
     for stage in flow.get("stages", []):
         stage_id = stage.get("id")
         require(stage_id in AX_ROUTES, "통합 본문의 알 수 없는 단계")
         dynamic_ids.update({stage_id, stage_id + "-title", stage_id + "-practice"})
         if stage.get("screenshots"):
             dynamic_ids.add(stage_id + "-screenshots")
-        if stage.get("prompt", {}).get("text") or stage.get("prompt", {}).get("sections") or stage.get("snippets"):
+        linked = practice_flow["stages"][stage_id]["practices"]
+        covered = {(item.get("promptText") or prompts.get(item.get("promptKey"), {}).get("text", "")).strip()
+                   for item in linked}
+        original_prompt = stage.get("prompt", {})
+        sections = original_prompt.get("sections") or ([{"text": original_prompt["text"]}] if original_prompt.get("text") else [])
+        uncovered = [part for part in sections if part.get("text", "").strip() and part["text"].strip() not in covered]
+        snippets = [] if stage_id == "start" else stage.get("snippets", [])
+        visible_snippets = [item for item in snippets if item.get("kind") == "python" or
+                            "macOS" not in item.get("target", "") or "PowerShell" in item.get("target", "")]
+        if uncovered or visible_snippets:
             dynamic_ids.update({"copy-heading-" + stage_id, "demo-source-" + stage_id, "copy-" + stage_id})
     for anchor in ("windows-start", "research-context", "evaluation-extensions"):
         require(".id='" + anchor + "'" in renderer, "필수 시작/본문 앵커의 렌더러 누락: " + anchor)
@@ -401,7 +473,108 @@ def verify_unified_lecture(root, site, allowed, docs):
             for item in group.get("items", []):
                 if item.get("href"):
                     check_reference("a", "href", item["href"])
+    practice_references = set()
+    learner_outputs = set()
+    project_skills = set()
+    practice_screenshots = set()
+    flow_stages = {stage["id"]: stage for stage in flow["stages"]}
+    for stage_id, practice in practice_rows:
+        identifier = practice["id"]
+        if practice["kind"] == "workflow":
+            require(practice.get("instructions") and not practice.get("promptKey") and not practice.get("promptText"),
+                    "수동 실습에 실제 절차가 없거나 가짜 요청문이 있습니다: " + identifier)
+        else:
+            key = practice.get("promptKey")
+            require(not key or key in prompts, "실습 복사 키 누락: " + identifier)
+            text = practice.get("promptText") or prompts.get(key, {}).get("text")
+            require(isinstance(text, str) and text.strip(), "실습 요청문 누락: " + identifier)
+            source = practice.get("promptSource")
+            require(safe_relative(source), "실습 요청문 원천 경로 오류: " + identifier)
+            check_reference("a", "href", "../../" + source)
+            original = source_file(root, source).read_text(encoding="utf-8-sig")
+            original = html.unescape(original) if source.endswith(".html") else original
+            excerpt = practice.get("promptSourceExcerpt")
+            require((excerpt in original and excerpt in text) if excerpt else text.strip() in original,
+                    "실습 요청문/원문 분석 내용 불일치: " + identifier)
+            if practice.get("promptSha256"):
+                require(hashlib.sha256(text.encode("utf-8")).hexdigest() == practice["promptSha256"],
+                        "실습 요청문 SHA 불일치: " + identifier)
+        references = (practice.get("inputs", []) + practice.get("outputs", []) +
+                      practice.get("environment", []) + practice.get("next", {}).get("files", []))
+        for reference in references:
+            require(isinstance(reference, dict) and reference.get("kind") in
+                    {"clone_file", "learner_output", "external_state"}, "실습 파일 종류 오류: " + identifier)
+            path = reference.get("path")
+            if reference["kind"] == "clone_file":
+                require(safe_relative(path), "실습 파일 경로 오류: " + identifier)
+                if reference.get("projectSkill"):
+                    require(re.match(r"^\.agents/skills/(literature-review|script-to-motion)/", path) and
+                            path.endswith(".md") and
+                            reference.get("href") == "https://github.com/01chungee10/HRDLecture-Kyowon/blob/main/" + path,
+                            "프로젝트 스킬의 공개 문서 링크 오류: " + identifier)
+                    source_file(root, path)
+                    check_reference("a", "href", reference["href"])
+                    project_skills.add(path)
+                else:
+                    check_reference("a", "href", "../../" + path)
+                    practice_references.add(path)
+            elif reference["kind"] == "learner_output":
+                require(not path or safe_relative(path.rstrip("/")), "개인 결과 경로 오류: " + identifier)
+                require(not reference.get("href") and not reference.get("download"),
+                        "존재하지 않는 개인 결과를 다운로드 링크로 제공: " + identifier)
+                if path:
+                    learner_outputs.add(path)
+            fallback = reference.get("fallbackPath")
+            if fallback:
+                require(safe_relative(fallback), "제공 예시 경로 오류: " + identifier)
+                check_reference("a", "href", "../../" + fallback)
+                practice_references.add(fallback)
+        next_step = practice.get("next", {})
+        if next_step.get("stageId"):
+            require(next_step["stageId"] in AX_ROUTES, "없는 다음 실습 단계: " + identifier)
+        if next_step.get("practiceId"):
+            require(next_step["practiceId"] in practice_ids and
+                    (not next_step.get("stageId") or practice_stage_ids[next_step["practiceId"]] == next_step["stageId"]),
+                    "다음 실습 ID·단계가 일치하지 않습니다: " + identifier)
+            check_reference("a", "href", "#practice-" + next_step["practiceId"])
+        elif next_step.get("stageId"):
+            check_reference("a", "href", "#" + next_step["stageId"])
+        shots = flow_stages[stage_id].get("screenshots", [])
+        for key in practice.get("screenshotIds", []):
+            matches = [shot for shot in shots if key in {shot.get("id"), shot.get("filename"), shot.get("path")}]
+            require(len(matches) == 1, "실습의 화면 캡처가 해당 단계에서 확인되지 않습니다: " + identifier + " / " + key)
+            check_reference("img", "src", "../../" + matches[0]["path"])
+            practice_screenshots.add(matches[0]["path"])
+        for key, step in practice.get("screenshotSteps", {}).items():
+            require(key in practice.get("screenshotIds", []) and step in {1, 2, 3, 4},
+                    "화면 캡처와 실습 단계 연결 오류: " + identifier)
+    briefing_assets = {
+        "video": ("source", "src", ".mp4"),
+        "poster": ("video", "poster", ".jpg"),
+        "captions": ("track", "src", ".vtt"),
+        "guide": ("a", "href", ".txt"),
+    }
+    for key, (tag, attribute, suffix) in briefing_assets.items():
+        path = briefing.get(key)
+        require(safe_relative(path) and path.startswith("12_시연/00_강의안내/19_강의브리핑/") and
+                path.endswith(suffix), "브리핑 자산 경로·형식 오류: " + key)
+        check_reference(tag, attribute, "../../" + path)
+    video_bytes = (site / "materials" / briefing["video"]).read_bytes()
+    require(len(video_bytes) > 100000 and video_bytes[4:8] == b"ftyp", "브리핑 MP4가 올바른 파일이 아닙니다.")
+    poster_bytes = (site / "materials" / briefing["poster"]).read_bytes()
+    require(poster_bytes.startswith(bytes.fromhex("ffd8")) and poster_bytes.endswith(bytes.fromhex("ffd9")),
+            "브리핑 포스터가 JPEG가 아닙니다.")
+    captions = (site / "materials" / briefing["captions"]).read_text(encoding="utf-8-sig")
+    cue_count = len(re.findall(r"^[0-9]{2}:[0-9]{2}:[0-9]{2}[.][0-9]{3} --> ", captions, re.M))
+    require(captions.startswith("WEBVTT") and cue_count > 0, "브리핑 자막에 유효한 VTT cue가 없습니다.")
     return anchor_map, {
+        "unified_practices": len(practice_rows),
+        "unified_practice_files": len(practice_references),
+        "unified_learner_output_paths": len(learner_outputs),
+        "unified_project_skill_documents": len(project_skills),
+        "unified_linked_screenshots": len(practice_screenshots),
+        "unified_briefing_assets": len(briefing_assets),
+        "unified_briefing_cues": cue_count,
         "unified_lessons": len(lessons),
         "unified_optional_lessons": len(UNIFIED_OPTIONAL_IDS),
         "unified_prompts": len(declared_prompt_keys),
@@ -604,14 +777,16 @@ def verify_ax_demo(root, site, allowed):
     checked = 0
     capture_paths = set()
     names = {}
+    friendly_names = read_json(root / "07_제작관리/33_자료명칭.json")
     for stage in stages:
         for key in ("inputs", "results", "nextFiles"):
             for item in stage.get(key, []):
                 name = item.get("filename", "")
                 path = item["path"]
-                require(re.fullmatch(r"[0-9]{2}_[가-힣][가-힣0-9_]*", item.get("label", "")) is not None
-                        and Path(name).stem.replace("_가상", "_") == item["label"] and Path(name).suffix == Path(path).suffix,
-                        "시연 자료 표시명·다운로드명 오류: " + path)
+                actual_name = Path(path).name
+                expected_label = Path(friendly_names.get(actual_name, actual_name)).stem.replace("_가상", "_")
+                require(name == actual_name and item.get("label") == expected_label,
+                        "시연 자료 표시명·실제 다운로드명 오류: " + path)
                 require(names.setdefault(path, name) == name, "같은 자료에 다른 이름 사용: " + path)
         refs = [stage.get("guide"), stage.get("reproduce"), stage.get("prompt", {}).get("path")]
         refs += [item if isinstance(item, str) else item.get("path") for key in ("inputs", "results", "nextFiles") for item in stage.get(key, [])]
