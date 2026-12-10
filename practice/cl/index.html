@@ -4,6 +4,7 @@
 <label for="person">참가자 선택</label> <select id="person"></select><article aria-live="polite"><h2 id="title"></h2><dl id="info"></dl></article>
 <h2>워크숍에서 할 일</h2><p>10:00 같은 조에서 최근 협업 사례 나누기<br>11:00 개선할 행동 한 가지 정하기<br>14:00 실행 계획을 다른 조와 바꿔 읽기<br>15:30 조별 공유 및 귀가 안내 확인</p>
 <h2>운영 담당자 실습</h2><p>참가자 01과 03을 차례로 선택해 셔틀 탑승자와 개별 이동자의 안내를 비교하세요. 아래 명단을 AI에 첨부하고 “조별 인원과 셔틀별 탑승 인원을 세고 개별 이동자는 따로 표시해 줘”라고 요청하세요. 각 조 4명, 셔틀별 4명, 개별 이동 4명이면 맞습니다.</p><a href="participants.csv" download>실습용 명단 CSV 받기</a>
+<p><a href="feedback.csv" download>후기 6건 CSV 받기</a> · R03과 R06을 읽고, 안내 화면에서 무엇을 먼저 보여줄지 제안하세요.</p>
 <script src="participants.js"></script><script>
 const menu=document.querySelector('select'),info=document.querySelector('dl');
 for(const row of participants) menu.add(new Option(row.name,row.id));
