@@ -1,0 +1,18 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CL 워크숍 | 내 일정 찾기</title>
+<style>body{font:17px/1.7 system-ui;color:#183c35;max-width:680px;margin:3rem auto;padding:0 1.3rem}select,button{font:inherit;padding:.4rem}article{border-left:4px solid #238571;background:#edf6f0;padding:1em;margin:1em 0}dt{font-weight:bold}dd{margin:0 0 .5em}a{color:#165f4d}</style>
+<a href="../../index.html">← 일반형 강의</a><h1>CL 워크숍 · 내 일정 찾기</h1><p>조직문화 리더(CL) 12명이 참여하는 연습용 워크숍입니다. 이름과 배정 정보는 모두 이 실습을 위해 만들었습니다.</p>
+<label for="person">참가자 선택</label> <select id="person"></select><article aria-live="polite"><h2 id="title"></h2><dl id="info"></dl></article>
+<h2>워크숍에서 할 일</h2><p>10:00 같은 조에서 최근 협업 사례 나누기<br>11:00 개선할 행동 한 가지 정하기<br>14:00 실행 계획을 다른 조와 바꿔 읽기<br>15:30 조별 공유 및 귀가 안내 확인</p>
+<h2>운영 담당자 실습</h2><p>참가자 01과 03을 차례로 선택해 셔틀 탑승자와 개별 이동자의 안내를 비교하세요. 아래 명단을 AI에 첨부하고 “조별 인원과 셔틀별 탑승 인원을 세고 개별 이동자는 따로 표시해 줘”라고 요청하세요. 각 조 4명, 셔틀별 4명, 개별 이동 4명이면 맞습니다.</p><a href="participants.csv" download>실습용 명단 CSV 받기</a>
+<script src="participants.js"></script><script>
+const menu=document.querySelector('select'),info=document.querySelector('dl');
+for(const row of participants) menu.add(new Option(row.name,row.id));
+function show(){
+ const r=participants.find(row=>row.id===menu.value);
+ document.querySelector('#title').textContent=r.name+' · '+r.team;
+ info.replaceChildren();
+ for(const [label,value] of Object.entries({'숙소':r.room,'오는 길':r.outbound,'돌아가는 길':r.inbound,'주차':r.parking,'운영 문의':r.staff+' · '+r.contact})){
+ const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=value;info.append(dt,dd);}
+}
+menu.addEventListener('change',show);show();
+</script></html>
