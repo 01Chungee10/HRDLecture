@@ -11,6 +11,16 @@
 <blockquote>교대 직전 사무실에서 전임자가 후임자에게 업무 파일을 건네는 장면을 가로 구도로 그려줘. 두 사람의 손과 파일이 보이게 하고 오른쪽 3분의 1은 수업 질문을 넣을 여백으로 남겨줘. 글자는 넣지 마.</blockquote>
 <p><b>ArtCraft 실습</b>　PhotoCraft에서 그림을 열고 오른쪽 여백에 “내일 아침, 무엇부터 하면 될까요?”를 넣습니다. 화면에 띄워 글자가 읽히는지 확인하고 PNG로 내보냅니다.</p>
 <p><b>15분 운영</b>　장면을 보고 빠진 정보 찾기 3분 → “금요일까지 민지가 재고표를 구매팀에 보낸다”를 인수인계 메모로 작성하기 5분 → 짝과 바꿔 세 항목 확인하기 5분 → 고친 문장 공유하기 2분.</p>
+<details><summary>반복 실습 · 다음 차수의 공지와 표지 만들기</summary>
+<p><b>준비</b>　<a href="https://lite.ego.app/">Ego Lite 설치 페이지</a>에서 운영체제에 맞게 설치하고 첫 실행 안내를 마칩니다. 새 터미널에서 <code>ego-browser skill</code>로 연결 안내를 확인하세요. 표지 제작에는 Python 3과 ArtCraft의 VectorCraft·PhotoCraft CLI가 필요합니다.</p>
+<p><b>한 번 시연</b>　<a href="practice/notice.html">교육 공지 작성 화면</a>에서 차수·일시·장소를 입력하고 ‘미리보기’를 누릅니다. 교육생에게 보일 문장을 확인하세요.</p>
+<p><b>Codex로 재현</b>　강의 폴더에서 다음 명령으로 Terra 6.1을 열고 아래 요청을 입력하세요.</p>
+<pre>codex -m gpt-6.1-terra</pre>
+<blockquote>$hrd-session-notice 2차, 12월 15일 14시, 교육장 A. Ego Lite로 공지를 미리 보고 본문과 ArtCraft 표지를 저장해줘.</blockquote>
+<p><b>스킬로 반복</b>　<code>.agents/skills/hrd-session-notice/SKILL.md</code>에 화면 입력 순서, 확인 기준, 저장 위치를 담았습니다. 같은 대화에서 “3차, 12월 22일 10시, 교육장 B로 다시 만들어줘”라고 요청하세요. 각 차수 폴더에서 공지와 표지가 짝을 이루는지 확인합니다.</p>
+<p><b>ArtCraft가 맡는 작업</b>　VectorCraft가 차수를 넣은 표지를 PNG로 렌더링하고 PhotoCraft가 게시용 WebP로 변환합니다. 표지만 다시 만들 때는 아래 한 줄을 실행하세요.</p>
+<pre>python3 practice/banner.py "3차" "outputs/3차/표지.webp"</pre>
+<p><a href="practice/example.webp">2차 표지 예시 보기</a></p></details>
 <h2 id="review">4. 후기를 읽고 다음 차시를 고치자</h2><p>먼저 제출물에서 세 항목을 모두 적은 인원을 집계합니다. 후기는 어떤 경험이 그 수행을 도왔거나 방해했는지 살펴보는 자료입니다.</p>
 <blockquote>후기 R01 · “짝이 마감일을 짚어 줘서 안심됐어요. 고쳐 쓸 시간은 짧았어요.”<br>후기 R02 · “서로 읽어 보니 누가 보낼지 빠졌더라고요. 한 번 더 써 보고 싶어요.”</blockquote>
 <p>아래 실습은 두 문장으로 해석 방식을 익히는 예입니다. 실제 분석 때는 익명 응답 ID, 차수, 직무, 후기 원문을 한 행에 기록하고 여러 차수의 응답을 모읍니다.</p>
